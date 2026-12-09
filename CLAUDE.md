@@ -49,7 +49,7 @@ contents-wiki/              # 레포 루트 = Obsidian Vault
 │   ├── products/{slug}.md
 │   ├── overviews/          # 다수 게시물 종합 (레시피, 훅/카피 모음 등)
 │   └── company/vanaplace.md  # 회사 개요·브랜드 메시지·톤앤매너 (재생성 기준점)
-├── scripts/                # ingest, fetch_*, process_media, new_post, build_index, lint_wiki, tests/
+├── scripts/                # ingest, fetch_*, process_media, new_post, build_index, lint_wiki, wiki_common(공용 frontmatter·페이지·auto 마커), tests/
 ├── .claude/skills/         # ingest-post, write-wiki (+ references/)
 └── docs/plan.md
 ```
@@ -157,7 +157,7 @@ contents-wiki/              # 레포 루트 = Obsidian Vault
 | `uv run python scripts/ingest.py --batch <FILE> [--limit N]` | 일괄 수집 (JSONL 줄마다 `{"url", "notion_meta"}`, 새 시도 10건 단위). 종료 코드 0 성공 / 1 실패 있음 / 3 계정 제한 의심 중단 | 사용 가능 |
 | `uv run python scripts/process_media.py <dir>` | 폴더 단위 미디어 재처리 확인용 (`--no-whisper`, `--no-ocr`). raw 폴더에 직접 돌리지 않는다(meta.json 미갱신) | 사용 가능 |
 | `uv run python scripts/new_post.py <stem>` | 게시물 위키 골격 생성(meta.json 값 채움) + 인플루언서 허브 연결·생성 (`--influencer SLUG`, `--force`) | 사용 가능 |
-| `uv run python scripts/build_index.py` | `index.md`와 허브 auto 구역 재생성 | Phase 3 예정 |
+| `uv run python scripts/build_index.py` | `index.md`와 허브 auto 구역 재생성 (`--check`: 쓰지 않고 최신 여부만 확인, 최신 아니면 종료 코드 1) | 사용 가능 |
 | `uv run python scripts/lint_wiki.py` | 위키 완료 게이트 | Phase 3 예정 |
 
 ## 작업 진행 기록

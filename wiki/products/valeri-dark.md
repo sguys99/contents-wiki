@@ -93,7 +93,7 @@ _(게시물 누적 후 작성)_
 
 ## 게시물과 레시피
 <!-- auto:start -->
-_(build_index.py가 생성)_
+_(게시물 없음)_
 <!-- auto:end -->
 
 [^1]: 회사 소개서는 Valeri를 "모데나 DOP 인증, 12년·25년 배럴 숙성"으로 소개하지만, Custode 라벨·표시사항은 IGP(Aceto Balsamico di Modena IGP)다. 소개서 PDF도 "다크 Custode의 제품 인증은 IGP"라고 적었다. ([[references/VANAPLACE Introduction.pdf#page=5]], [[references/Valeri 다크 발사믹 Custode 소개자료.pdf#page=9]])

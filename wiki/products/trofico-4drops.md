@@ -86,7 +86,7 @@ _(게시물 누적 후 작성)_
 
 ## 게시물과 레시피
 <!-- auto:start -->
-_(build_index.py가 생성)_
+_(게시물 없음)_
 <!-- auto:end -->
 
 [^1]: 0.28%는 COA 실측값(05 상세페이지)이다. 라벨·소개서 표기는 "산도 ≤0.5%"(엑스트라버진 기준 0.8% 대비)다. [[references/TROFICO_4DROPS_소개서.pdf#page=10]], [[references/img/Trofico/500ml_누끼_뒤.png]]

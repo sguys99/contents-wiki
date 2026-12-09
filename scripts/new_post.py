@@ -22,20 +22,15 @@ from pathlib import Path
 
 import yaml
 
+from wiki_common import AUTO_END, AUTO_START, PLATFORMS, STEM_RE, FrontmatterError, split_frontmatter
+from wiki_common import read_frontmatter as _read_frontmatter
+
 # templates.md 1.1 골격의 키 순서 (schema.md 2.1)
 POST_KEYS = [
     "type", "title", "stem", "platform", "format", "url", "published_at", "date_source", "collected_at",
     "influencer", "products", "content_type", "tags", "dish", "campaign_no", "route", "sponsored_qty",
     "notion_url", "disclosure", "metrics", "raw",
 ]
-
-# schema.md 5절 stem 정규식. 그룹: 날짜, handle, postid
-STEM_RE = {
-    "blog": re.compile(r"^(\d{8})-blog-([a-z0-9_-]+)-(\d+)$"),
-    "insta": re.compile(r"^(\d{8})-insta-([a-z0-9._]+)-([A-Za-z0-9_-]+)$"),
-}
-
-PLATFORMS = ("blog", "insta")
 
 # templates.md 1.2 구성 분석 > 흐름 표 (포맷별 열)
 FLOW_HEADERS = {
@@ -45,7 +40,7 @@ FLOW_HEADERS = {
     "reel": "| 장면 | 시각 | 화면 | 자막·음성 |\n|---|---|---|---|",
 }
 
-AUTO_EMPTY = "<!-- auto:start -->\n_(build_index.py가 생성)_\n<!-- auto:end -->"
+AUTO_EMPTY = f"{AUTO_START}\n_(build_index.py가 생성)_\n{AUTO_END}"
 
 SKILL = ".claude/skills/write-wiki/SKILL.md"
 JUDGMENT_KEYS = ["products(확인)", "content_type", "tags", "dish", "disclosure"]
@@ -126,25 +121,9 @@ def date_part(v) -> str | None:
 
 # ---------------------------------------------------------------- frontmatter 읽기·쓰기
 
-def split_frontmatter(text: str):
-    """(frontmatter 문자열, 본문) 또는 frontmatter가 없으면 (None, text)."""
-    if not text.startswith("---\n"):
-        return None, text
-    end = text.find("\n---\n", 4)
-    if end == -1:
-        if text.endswith("\n---"):
-            end = len(text) - 4
-        else:
-            return None, text
-    return text[4:end + 1], text[end + 5:]
-
-
 def read_frontmatter(path: Path) -> dict:
-    fm, _ = split_frontmatter(path.read_text(encoding="utf-8"))
-    if fm is None:
-        return {}
-    data = yaml.safe_load(fm)
-    return data if isinstance(data, dict) else {}
+    """frontmatter dict. 없으면 {}. 파싱 실패는 wiki_common.FrontmatterError."""
+    return _read_frontmatter(path) or {}
 
 
 def render_post(meta: dict, stem: str, platform: str, influencer_slug: str) -> str:
@@ -286,7 +265,7 @@ def load_hubs(root: Path) -> dict[str, dict]:
         for p in sorted(d.glob("*.md")):
             try:
                 hubs[p.stem] = read_frontmatter(p)
-            except yaml.YAMLError as e:
+            except FrontmatterError as e:
                 raise NewPostError(f"{p}: frontmatter 파싱 실패 ({e})") from e
     return hubs
 

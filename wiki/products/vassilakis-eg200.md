@@ -82,7 +82,7 @@ _(게시물 누적 후 작성)_
 
 ## 게시물과 레시피
 <!-- auto:start -->
-_(build_index.py가 생성)_
+_(게시물 없음)_
 <!-- auto:end -->
 
 [^1]: 가문 연수는 상세페이지 01·02의 "160년"을 따랐다. 상세페이지 06은 "159년", 상세페이지 04 인트로는 "150년", 병 라벨은 "155 years"로 적혀 있다. 창립 연도는 모든 자료에서 1865년이다. ([[references/img/Vassilakis/06_상세페이지_바실라키스.jpg]], [[references/img/Vassilakis/04_상세페이지_바실라키스.jpg]], [[references/img/Vassilakis/EG200_항공샷.jpg]])

@@ -82,7 +82,7 @@ _(게시물 누적 후 작성)_
 
 ## 게시물과 레시피
 <!-- auto:start -->
-_(build_index.py가 생성)_
+_(게시물 없음)_
 <!-- auto:end -->
 
 [^1]: 한글 표기가 자료마다 다르다. 상세페이지는 "카스텔리 아이오띠"([[references/img/Castelli Iotti/detail_01.jpg]]), 소개서는 "카스텔리 이오티"([[references/Castelli Iotti_소개서.pdf#page=1]])로 적는다.

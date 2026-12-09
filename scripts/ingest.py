@@ -56,6 +56,8 @@ from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
 from zoneinfo import ZoneInfo
 
+from wiki_common import PRODUCT_TAGS  # Notion 태그 → 제품 slug (lint_wiki.py와 공유)
+
 KST = ZoneInfo("Asia/Seoul")
 
 # schema.md 5절과 같은 정규식. 그룹: 날짜, handle, postid
@@ -63,8 +65,6 @@ STEM_RE = {
     "blog": re.compile(r"^(\d{8})-blog-([a-z0-9_-]+)-(\d+)$"),
     "insta": re.compile(r"^(\d{8})-insta-([a-z0-9._]+)-([A-Za-z0-9_-]+)$"),
 }
-
-PRODUCT_TAGS = {"트로피코": "trofico-4drops", "EG200": "vassilakis-eg200", "MG200": "vassilakis-mg200"}
 
 NOTION_KEYS = {
     "name": "이름/채널",

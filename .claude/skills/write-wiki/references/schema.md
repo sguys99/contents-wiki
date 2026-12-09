@@ -1,7 +1,7 @@
 # 위키 frontmatter 스키마
 
 `wiki/` 아래 모든 페이지의 YAML frontmatter 규칙. 위키를 쓰는 Claude와 `scripts/lint_wiki.py`·`build_index.py`(Phase 3)의 기준 문서다.
-본문 섹션 골격, auto 구역 표 형식, 재활용 포인트 표는 [templates.md](templates.md)를 따른다. 이 문서는 frontmatter만 다룬다.
+본문 섹션 골격, auto 구역 표 형식, 재활용 포인트 표는 [templates.md](templates.md)를 따른다. 이 문서는 frontmatter와 lint 검사 목록(5절, 본문 검사 L22~L24 포함)을 다룬다.
 
 허용값은 여기서 다시 정의하지 않는다. `content_type`은 `CLAUDE.md` "분류 체계" 표, 제품 slug는 `wiki/products/*.md` 파일명 목록(= `CLAUDE.md` "제품 slug 목록")이 기준이다.
 
@@ -251,15 +251,19 @@ stem 정규식 (블로그 blogId에는 `-`가 들어갈 수 있으나 logNo는 �
 - 블로그: `^(\d{8})-blog-([a-z0-9_-]+)-(\d+)$`
 - 인스타: `^(\d{8})-insta-([a-z0-9._]+)-([A-Za-z0-9_-]+)$`
 
-수준은 별도 표시가 없으면 오류(완료 게이트 실패), `경고`는 출력만 한다.
+수준은 별도 표시가 없으면 오류(완료 게이트 실패), `경고`는 출력만 한다 (`--strict`면 경고도 실패).
+
+실행: `uv run python scripts/lint_wiki.py [--strict] [--root DIR]`. 발견마다 한 줄 `ERROR L7 wiki/posts/x.md: 메시지` / `WARN L12 ...: 메시지`(경로 → ID 순), 끝에 `오류 N · 경고 M`. 오류가 있으면(`--strict`면 경고도) 종료 코드 1. 코드에서는 `lint_wiki.lint(root)`가 `Finding(level, rule, path, message)` 목록을 돌려준다. L11은 메시지가 `C1: ...`처럼 조건부 규칙 ID로 시작한다.
+
+본문 링크 공통 (L4, L5, L24): 임베드 `![[...]]`와 링크 `[[...]]`를 모두 검사한다. alias(`|`, 표 안 `\|` 포함)와 `#` 뒤(`#page=N`, `#헤딩`)는 떼고 경로를 본다. 펜스 코드 블록과 인라인 코드 안의 링크는 검사하지 않는다. 검사 대상은 `wiki/` 페이지 본문이다(`index.md`는 L19가 본다).
 
 | ID | 대상 | 검사 |
 |---|---|---|
-| L1 | 전체 페이지 | frontmatter가 YAML로 파싱되고 `type`이 5값 중 하나이며 폴더와 짝이 맞음 |
+| L1 | 전체 페이지 | frontmatter가 YAML로 파싱되고 `type`이 5값 중 하나이며 폴더와 짝이 맞음. `wiki/` 아래 다른 위치의 `.md`(`wiki/x.md`, `wiki/posts/sub/x.md`, 모르는 폴더)와 `.md`가 아닌 파일도 오류 (숨김 파일·폴더는 제외). 따옴표 없는 없는 날짜(`2026-02-30`)는 PyYAML이 읽지 못하므로 여기서 걸림 |
 | L2 | 전체 페이지 | 종류별 표의 키가 전부 있고, 표에 없는 키가 없음 |
-| L3 | 전체 페이지 | `필수 = Y` 키가 null이 아님. 타입·형식(날짜, 리스트, map 하위 키)이 맞음 |
+| L3 | 전체 페이지 | `필수 = Y` 키가 null이 아님. 타입·형식(날짜, 리스트, map 하위 키)이 맞음. bool은 int로 치지 않음. 리스트 중복 항목, `tags`의 `#`·공백도 오류. null 허용 키를 `key:`(빈 값)나 `~`로 쓰면 경고 (1절 2) |
 | L4 | 전체 페이지 | 본문의 `[[wiki/...]]` 링크 대상 `.md`가 실재 |
-| L5 | 전체 페이지 | 본문의 임베드·링크 `[[raw/...]]`, `[[references/...]]` 대상 파일이 실재 (`#page=N` 등 `#` 뒤는 떼고 검사). `references/`는 로컬 전용이라 폴더가 없으면 경고로 낮춤 |
+| L5 | 전체 페이지 | 본문의 임베드·링크 `[[raw/...]]`, `[[references/...]]` 대상 파일이 실재 (`#page=N` 등 `#` 뒤는 떼고 검사). 폴더를 가리키면 오류. `references/`는 로컬 전용이라 폴더가 없으면 경고로 낮춤 (페이지당 한 줄, 확인 못 한 링크 수) |
 | L6 | 게시물 | `stem`이 파일명과 같고 위 정규식에 맞음 |
 | L7 | 게시물 | `content_type`이 `CLAUDE.md` 분류표 값 |
 | L8 | 게시물 | `products`의 각 값에 대해 `wiki/products/{slug}.md`가 실재 |
@@ -274,6 +278,10 @@ stem 정규식 (블로그 blogId에는 `-`가 들어갈 수 있으나 logNo는 �
 | L16a | 제품 | `aliases` 값이 제품 사이에서 겹치지 않음 (대소문자·공백 무시) |
 | L17 | 제품 | `notion_tag`가 null이 아니면 4절 태그 → slug 표에서 자기 slug와 짝 |
 | L18 | 종합 | `sources`의 각 stem에 대해 `wiki/posts/{stem}.md`가 실재 |
-| L19 | 위키 전체 | `index.md`와 허브 auto 구역이 최신: `build_index.py`를 메모리에서 실행한 결과와 현재 파일이 같음 |
-| L20 | 허브 | auto 구역 마커가 정확히 1쌍 (마커 형식은 templates.md) |
-| L21 | 회사 | `slug`가 파일명과 같고 `sources`의 각 경로가 실재 (`references/` 없으면 경고) |
+| L19 | 위키 전체 | `index.md`와 허브 auto 구역이 최신: `build_index.py`를 메모리에서 실행한 결과와 현재 파일이 같음. 최신이 아닌 파일마다 오류 1개. `build_index.py`의 렌더 경고 중 다른 항목이 이미 잡는 것(파싱 안 되는 게시물 = L1, 마커 문제 허브 = L20)을 뺀 나머지(미작성 raw의 meta.json 오류 등)는 경고 |
+| L20 | 허브 | auto 구역 마커가 정확히 1쌍 (마커 형식은 templates.md). 구역 뒤에 각주 정의(`[^n]: ...`, 들여쓴 이어지는 줄) 아닌 줄이 있으면 경고 |
+| L21 | 회사 | `slug`가 파일명과 같고 `sources`의 각 경로가 `references/`로 시작하며 실재 (`references/` 없으면 경고) |
+| L22 | 게시물 | 본문에 필수 섹션 `## 요약`, `## 구성 분석`, `## 재활용 포인트`, `## 대표 이미지`가 있고 비어 있지 않음 (templates.md 1.1). `content_type: recipe`이면 `## 레시피`, `products`가 `[]`가 아니면 `## 제품 언급과 셀링포인트`도 필수. 게시물에 auto 마커가 없음. "비어 있음" = 빈 줄, 표 머리행·구분선, 빈 목록 항목(`1.`), `- 라벨:` 자리표시, `(포맷별 흐름 표)`, 하위 헤딩 외에 내용이 없음 |
+| L23 | 게시물 | (경고) 본문 품질: 재활용 포인트 표 데이터 행 3개 미만, 대표 이미지 임베드가 3~6장 밖(`single-image`는 1장이 아님), 대표 이미지에 영상·음성 임베드, 필수가 아닌 `## ` 섹션이 비었거나 "없음"만 있음(templates.md 0절), 골격 자리표시 `(포맷별 흐름 표)`, 빈 목록 항목, 뒤가 빈 `- 훅:` 같은 항목(하위 목록이나 데이터 행 있는 표가 바로 뒤따르면 정상), 데이터 행 없는 표, frontmatter에 남은 `#` 주석(new_post.py 골격) |
+| L24 | 전체 페이지 | 본문 wikilink 대상이 `wiki/`·`raw/`·`references/`로 시작하는 Vault 루트 기준 전체 경로 (CLAUDE.md 운영 규칙 9). `[[wiki/...md]]`처럼 확장자를 붙이거나 같은 페이지 헤딩 링크 `[[#...]]`, 내부 파일로 가는 Markdown 링크 `[..](path)`도 오류(`http(s)`·`mailto`는 허용). 표 줄 안의 alias는 경고 (templates.md 0절) |
+| L25 | 설정 | `CLAUDE.md` "분류 체계" 표 값 집합 == `wiki_common.CONTENT_TYPES`, "제품 slug 목록" 집합 == `wiki/products/*.md` 파일명 집합. 표·목록을 고칠 때 코드·허브를 함께 고치게 한다. 섹션이나 값 줄을 못 찾아도 오류 (표 행은 첫 칸이 `` `값` ``, 목록은 `` - `slug`: ``) |

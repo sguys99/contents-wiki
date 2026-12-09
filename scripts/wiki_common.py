@@ -5,7 +5,7 @@
 - raw 아카이브 목록: parse_stem, iter_raw_archives
 - auto 구역 마커: AUTO_START, AUTO_END, find_auto_blocks, replace_auto_block
 - wikilink 값 해석: link_target, link_slug
-- 허용값 상수: PLATFORMS, FORMATS, CONTENT_TYPES (기준 문서는 CLAUDE.md 분류표, schema.md)
+- 허용값 상수: PLATFORMS, FORMATS, CONTENT_TYPES, PRODUCT_TAGS (기준 문서는 CLAUDE.md 분류표·Notion 태그표, schema.md)
 
 파일 내용은 read_text_exact로 읽는다. Path.read_text는 줄바꿈(\r\n)을 바꿔 읽으므로
 허브 auto 구역 밖을 바이트 그대로 보존하거나 디스크와 비교할 때 쓰면 안 된다.
@@ -36,6 +36,9 @@ FORMATS = {
 
 # CLAUDE.md "분류 체계" 표. 값을 늘리면 CLAUDE.md 표를 먼저 고친다
 CONTENT_TYPES = ("recipe", "review", "promo", "lifestyle", "gift", "info")
+
+# Notion `협찬 제품 태그` → 제품 slug (CLAUDE.md Notion 절, schema.md 4절). ingest.py·lint_wiki.py L17이 쓴다
+PRODUCT_TAGS = {"트로피코": "trofico-4drops", "EG200": "vassilakis-eg200", "MG200": "vassilakis-mg200"}
 
 # 페이지 종류(frontmatter type) → 폴더 (schema.md 1절 1)
 PAGE_DIRS = {
@@ -101,6 +104,8 @@ def parse_frontmatter(text: str) -> dict | None:
         data = yaml.safe_load(fm)
     except yaml.YAMLError as e:
         raise FrontmatterError(f"YAML 파싱 실패: {' '.join(str(e).split())}") from e
+    except ValueError as e:  # PyYAML은 없는 날짜(2026-02-30)를 ValueError로 던진다
+        raise FrontmatterError(f"YAML 값 변환 실패: {e}") from e
     if data is None:
         return {}
     if not isinstance(data, dict):

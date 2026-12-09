@@ -1,0 +1,944 @@
+"""위키 완료 게이트. schema.md 5절 검사 L1~L25(조건부 규칙 C1~C8은 L11)를 돌린다.
+
+사용법:
+    uv run python scripts/lint_wiki.py [--strict] [--root DIR]
+
+- 출력: 발견 하나에 한 줄 `ERROR L7 wiki/posts/x.md: 메시지` / `WARN L12 ...: 메시지`
+  (경로 → 규칙 ID 순), 마지막 줄 `오류 N · 경고 M`.
+- 종료 코드: 오류가 있으면 1 (--strict면 경고도 1), 없으면 0.
+- API: lint(root) -> list[Finding]. 테스트와 다른 스크립트는 subprocess 없이 이것을 부른다.
+
+검사 범위는 wiki/ 아래 페이지, index.md·허브 auto 구역의 최신 여부(L19, build_index.render_all과 비교),
+CLAUDE.md 분류표·제품 slug 목록과 코드·파일의 일치(L25)다. raw/는 읽기만 한다.
+"""
+
+import argparse
+import json
+import re
+import sys
+from dataclasses import dataclass
+from datetime import date
+from pathlib import Path
+
+import build_index
+from wiki_common import (
+    AUTO_END,
+    AUTO_START,
+    CONTENT_TYPES,
+    FORMATS,
+    PAGE_DIRS,
+    PLATFORMS,
+    PRODUCT_TAGS,
+    Page,
+    find_auto_blocks,
+    link_slug,
+    load_page,
+    parse_stem,
+    read_text_exact,
+    split_frontmatter,
+)
+
+ERROR = "ERROR"
+WARN = "WARN"
+
+CLAUDE_MD = "CLAUDE.md"
+REFERENCES = "references"
+LINK_ROOTS = ("wiki/", "raw/", "references/")  # CLAUDE.md 운영 규칙 9
+
+CATEGORIES = ("엑스트라버진 올리브오일", "발사믹 식초")  # schema.md 2.3
+DATE_SOURCES = ("published", "collected")
+ALL_FORMATS = tuple(f for p in PLATFORMS for f in FORMATS[p])
+METRIC_KEYS = ("likes", "comments", "views")
+
+# templates.md 1.1 필수 섹션, 조건부 섹션
+REQUIRED_SECTIONS = ("요약", "구성 분석", "재활용 포인트", "대표 이미지")
+SEC_PRODUCTS = "제품 언급과 셀링포인트"
+SEC_RECIPE = "레시피"
+SEC_REUSE = "재활용 포인트"
+SEC_IMAGES = "대표 이미지"
+FLOW_PLACEHOLDER = "(포맷별 흐름 표)"  # new_post.py가 포맷을 모를 때 남기는 자리표시
+VIDEO_EXT = (".mp4", ".m4a", ".mov", ".webm", ".mp3")
+
+
+@dataclass(frozen=True)
+class Finding:
+    level: str    # ERROR | WARN
+    rule: str     # L1 ~ L25, L16a
+    path: str     # Vault 루트 기준 경로
+    message: str
+
+    def __str__(self) -> str:
+        return f"{self.level} {self.rule} {self.path}: {self.message}"
+
+
+def rule_key(rule: str):
+    m = re.match(r"^L(\d+)(.*)$", rule)
+    return (int(m.group(1)), m.group(2)) if m else (10**6, rule)
+
+
+def sort_findings(findings):
+    return sorted(findings, key=lambda f: (f.path, rule_key(f.rule)))  # 안정 정렬: 같은 규칙은 검사 순서
+
+
+class Linter:
+    def __init__(self, root):
+        self.root = Path(root)
+        self.findings: list[Finding] = []
+        self.has_refs = (self.root / REFERENCES).is_dir()
+
+    def add(self, level, rule, path, message):
+        self.findings.append(Finding(level, rule, path, message))
+
+    def err(self, rule, path, message):
+        self.add(ERROR, rule, path, message)
+
+    def warn(self, rule, path, message):
+        self.add(WARN, rule, path, message)
+
+
+# ---------------------------------------------------------------- 값 검사 (L3)
+
+def _show(v) -> str:
+    return repr(v) if isinstance(v, str) else str(v).lower() if isinstance(v, bool) else str(v)
+
+
+def is_int(v) -> bool:
+    return isinstance(v, int) and not isinstance(v, bool)
+
+
+def v_str(v):
+    if not isinstance(v, str):
+        return f"문자열이어야 한다 (지금 {type(v).__name__} {_show(v)}). 자유 텍스트는 큰따옴표로 감싼다"
+    if not v.strip():
+        return "빈 문자열이다. 값이 없으면 null로 쓴다"
+    return None
+
+
+def v_date(v):
+    s = str(v)
+    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", s):
+        return f"날짜 형식 YYYY-MM-DD가 아니다 ({_show(v)})"
+    try:
+        date.fromisoformat(s)
+    except ValueError:
+        return f"없는 날짜다 ({s})"
+    return None
+
+
+def v_enum(values):
+    def check(v):
+        if v not in values:
+            return f"허용값 {', '.join(values)} 중 하나여야 한다 (지금 {_show(v)})"
+        return None
+    return check
+
+
+def v_url(v):
+    e = v_str(v)
+    if e:
+        return e
+    if not re.match(r"^https?://\S+$", v):
+        return f"http(s) URL이어야 한다 ({_show(v)})"
+    return None
+
+
+def v_pos_int(v):
+    if not is_int(v) or v <= 0:
+        return f"양의 정수여야 한다 (지금 {_show(v)})"
+    return None
+
+
+def v_bool(v):
+    if not isinstance(v, bool):
+        return f"true / false / null 중 하나여야 한다 (지금 {_show(v)})"
+    return None
+
+
+def v_slug(v):
+    e = v_str(v)
+    if e:
+        return e
+    if not re.fullmatch(r"[a-z0-9._-]+", v):
+        return f"소문자 ASCII(영문 소문자·숫자·`.`·`_`·`-`)여야 한다 ({_show(v)})"
+    return None
+
+
+def v_list(min_len=0, item=v_str, unique=True):
+    def check(v):
+        if not isinstance(v, list):
+            return f"리스트여야 한다 (지금 {type(v).__name__} {_show(v)}). 값이 없으면 []"
+        if len(v) < min_len:
+            return f"항목이 {min_len}개 이상이어야 한다"
+        for x in v:
+            e = item(x)
+            if e:
+                return f"항목 {_show(x)}: {e}"
+        if unique:
+            seen = set()
+            dup = [x for x in v if isinstance(x, str) and (x in seen or seen.add(x))]
+            if dup:
+                return f"중복 항목: {', '.join(dict.fromkeys(dup))}"
+        return None
+    return check
+
+
+def v_tag(x):
+    e = v_str(x)
+    if e:
+        return e
+    if x.startswith("#"):
+        return "`#` 없이 쓴다"
+    if re.search(r"\s", x):
+        return "공백을 넣지 않는다 (여러 단어는 붙여 쓴다)"
+    return None
+
+
+def v_metrics(v):
+    if not isinstance(v, dict):
+        return f"map {{likes, comments, views}}이어야 한다 (지금 {_show(v)})"
+    missing = [k for k in METRIC_KEYS if k not in v]
+    extra = [str(k) for k in v if k not in METRIC_KEYS]
+    if missing:
+        return f"하위 키 없음: {', '.join(missing)} (모르면 null)"
+    if extra:
+        return f"정의되지 않은 하위 키: {', '.join(extra)}"
+    bad = [k for k in METRIC_KEYS if v[k] is not None and (not is_int(v[k]) or v[k] < 0)]
+    if bad:
+        return f"{', '.join(bad)}: 0 이상 정수 또는 null이어야 한다"
+    return None
+
+
+def v_handles(v):
+    if not isinstance(v, dict):
+        return f"map {{blog, insta}}이어야 한다 (지금 {_show(v)})"
+    extra = [str(k) for k in v if k not in PLATFORMS]
+    if extra:
+        return f"정의되지 않은 하위 키: {', '.join(extra)}"
+    bad = [k for k in PLATFORMS if v.get(k) is not None and not isinstance(v.get(k), str)]
+    if bad:
+        return f"{', '.join(bad)}: 문자열 또는 null이어야 한다"
+    return None
+
+
+def v_prices(v):
+    if not isinstance(v, dict):
+        return f"map {{규격: 정가}}이어야 한다 (지금 {_show(v)})"
+    bad = [str(k) for k, x in v.items() if x is not None and (not is_int(x) or x <= 0)]
+    if bad:
+        return f"{', '.join(bad)}: 정가는 양의 정수(원) 또는 null이어야 한다"
+    return None
+
+
+# 키 → (필수: Y | N | C, 검사 함수). schema.md 2절 표
+SPEC = {
+    "post": {
+        "type": ("Y", None), "title": ("N", v_str), "stem": ("Y", v_str), "platform": ("Y", v_enum(PLATFORMS)),
+        "format": ("Y", v_enum(ALL_FORMATS)), "url": ("Y", v_url), "published_at": ("Y", v_date),
+        "collected_at": ("Y", v_date), "date_source": ("Y", v_enum(DATE_SOURCES)), "influencer": ("Y", None),
+        "products": ("Y", v_list()), "content_type": ("Y", v_str), "tags": ("Y", v_list(item=v_tag)),
+        "dish": ("C", v_str), "campaign_no": ("N", v_pos_int), "route": ("N", v_str),
+        "sponsored_qty": ("N", v_pos_int), "notion_url": ("N", v_url), "disclosure": ("N", v_bool),
+        "metrics": ("Y", v_metrics), "raw": ("Y", v_str),
+    },
+    "influencer": {
+        "type": ("Y", None), "slug": ("Y", v_slug), "display_name": ("N", v_str), "handles": ("Y", v_handles),
+    },
+    "product": {
+        "type": ("Y", None), "slug": ("Y", v_slug), "brand": ("Y", v_str), "name": ("Y", v_str),
+        "category": ("Y", v_str), "sizes": ("Y", v_list(min_len=1)), "prices": ("Y", v_prices),
+        "aliases": ("Y", v_list(min_len=1, unique=False)), "notion_tag": ("N", v_str),
+    },
+    "overview": {
+        "type": ("Y", None), "title": ("Y", v_str), "updated_at": ("Y", v_date), "sources": ("Y", v_list(min_len=1)),
+    },
+    "company": {
+        "type": ("Y", None), "slug": ("Y", v_slug), "name": ("Y", v_str), "updated_at": ("Y", v_date),
+        "sources": ("Y", v_list(min_len=1)),
+    },
+}
+
+NULL_HINT = {
+    "content_type": "raw를 읽고 CLAUDE.md 분류표 값 " + "·".join(CONTENT_TYPES) + " 중 하나를 쓴다",
+    "influencer": '"[[wiki/influencers/{slug}]]" 형식으로 쓴다',
+    "products": "제품이 없으면 []",
+    "tags": "태그가 없으면 []",
+}
+
+
+def blank_keys(fm_text: str) -> list[str]:
+    """`key:`(빈 값)이나 `key: ~`로 쓴 최상위 키. 다음 줄이 들여쓰기면 블록 형식이라 뺀다."""
+    lines = fm_text.splitlines()
+    out = []
+    for i, line in enumerate(lines):
+        m = re.match(r"^([A-Za-z_]\w*):[ \t]*(~)?[ \t]*$", line)
+        if not m:
+            continue
+        nxt = lines[i + 1] if i + 1 < len(lines) else ""
+        if m.group(2) is None and nxt[:1] in (" ", "\t", "-"):
+            continue
+        out.append(m.group(1))
+    return out
+
+
+def check_keys(lt: Linter, page: Page):
+    """L2, L3. 반환: 값 검사를 통과한 키 집합 (뒤 검사는 이 키만 믿는다)."""
+    spec = SPEC[page.kind]
+    fm = page.fm
+    missing = [k for k in spec if k not in fm]
+    extra = [str(k) for k in fm if k not in spec]
+    if missing:
+        lt.err("L2", page.rel, f"키 없음: {', '.join(missing)}. 값이 없어도 키는 쓰고 null로 둔다 (schema.md 1절 2)")
+    if extra:
+        lt.err("L2", page.rel, f"정의되지 않은 키: {', '.join(extra)}. 필요하면 schema.md를 먼저 고친다")
+
+    ok = set()
+    for key, (req, check) in spec.items():
+        if key not in fm or key == "type":
+            continue
+        v = fm[key]
+        if v is None:
+            if req == "Y":
+                hint = NULL_HINT.get(key, "값을 채운다 (schema.md 2절)")
+                lt.err("L3", page.rel, f"`{key}` 값이 null이다. {hint}")
+            continue
+        e = check(v) if check else None
+        if e:
+            lt.err("L3", page.rel, f"`{key}`: {e}")
+        else:
+            ok.add(key)
+
+    fm_text, _ = split_frontmatter(page.text)
+    blanks = [k for k in blank_keys(fm_text or "") if k in spec and spec[k][0] != "Y" and fm.get(k) is None]
+    if blanks:
+        lt.warn("L3", page.rel, f"빈 값 또는 `~`로 쓴 키: {', '.join(blanks)}. `null`로 쓴다 (schema.md 1절 2)")
+    return ok
+
+
+# ---------------------------------------------------------------- 본문: 코드 제거, wikilink
+
+_FENCE_RE = re.compile(r"^\s*(`{3,}|~{3,})")
+_INLINE_CODE_RE = re.compile(r"(`+)(?:(?!\1).)+?\1")
+_WIKILINK_RE = re.compile(r"(!?)\[\[([^\[\]\n]+?)\]\]")
+_MDLINK_RE = re.compile(r"(?<!!)(?<!\])\[[^\[\]\n]*\]\(([^()\s]+)(?:\s+\"[^\"]*\")?\)")
+
+
+def code_free_lines(body: str) -> list[str]:
+    """펜스 코드 블록 줄은 빈 줄로, 인라인 코드는 지운다. 줄 번호는 유지."""
+    out, fence = [], None
+    for line in body.split("\n"):
+        m = _FENCE_RE.match(line)
+        if fence:
+            if m and m.group(1)[0] == fence[0] and len(m.group(1)) >= len(fence):
+                fence = None
+            out.append("")
+            continue
+        if m:
+            fence = m.group(1)
+            out.append("")
+            continue
+        out.append(_INLINE_CODE_RE.sub("", line))
+    return out
+
+
+@dataclass(frozen=True)
+class Link:
+    embed: bool
+    raw: str      # [[ ]] 안 원문
+    target: str   # alias(|)·#부분을 뗀 경로
+    alias: bool
+    line: str     # 링크가 있는 줄
+
+
+def iter_links(lines: list[str]):
+    for line in lines:
+        for m in _WIKILINK_RE.finditer(line):
+            inner = m.group(2)
+            alias = "|" in inner
+            target = inner.split("|", 1)[0].removesuffix("\\")  # 표 안 `\|` 이스케이프
+            target = target.split("#", 1)[0].strip()
+            yield Link(bool(m.group(1)), inner, target, alias, line)
+
+
+def check_body_links(lt: Linter, page: Page, lines: list[str]):
+    """L4, L5, L24."""
+    unchecked_refs = 0
+    for ln in iter_links(lines):
+        shown = ("!" if ln.embed else "") + f"[[{ln.raw}]]"
+        t = ln.target
+        if not t:
+            if not ln.raw.lstrip().startswith("#"):
+                lt.err("L24", page.rel, f"{shown}: 링크 대상이 비어 있다")
+            else:
+                lt.err("L24", page.rel, f"{shown}: 같은 페이지 헤딩 링크 대신 전체 경로를 쓴다 (CLAUDE.md 운영 규칙 9)")
+            continue
+        if not t.startswith(LINK_ROOTS):
+            lt.err("L24", page.rel, f"{shown}: Vault 루트 기준 전체 경로(wiki/·raw/·references/로 시작)로 쓴다 "
+                                    "(CLAUDE.md 운영 규칙 9)")
+            continue
+        if ln.alias and ln.line.lstrip().startswith("|"):
+            lt.warn("L24", page.rel, f"{shown}: 표 안에서는 alias(`|`)를 쓰지 않는다 (templates.md 0절)")
+        if t.startswith("wiki/"):
+            if t.endswith(".md"):
+                lt.err("L24", page.rel, f"{shown}: wiki 링크에는 확장자 .md를 붙이지 않는다 (schema.md 1절 7)")
+                path = lt.root / t
+            else:
+                path = lt.root / t
+                if not path.is_file():
+                    path = lt.root / (t + ".md")
+            if not path.is_file():
+                lt.err("L4", page.rel, f"{shown}: 대상 페이지 {t}.md가 없다. 경로 오타인지 확인한다")
+            continue
+        path = lt.root / t
+        if path.is_file():
+            continue
+        if t.startswith("references/") and not lt.has_refs:
+            unchecked_refs += 1
+        elif path.is_dir():
+            lt.err("L5", page.rel, f"{shown}: 폴더가 아니라 파일을 가리켜야 한다")
+        else:
+            lt.err("L5", page.rel, f"{shown}: 파일이 없다. raw/references의 실제 파일명·확장자를 확인한다")
+    if unchecked_refs:  # 다른 PC에서는 정상인 상황이라 페이지당 한 줄로 줄인다
+        lt.warn("L5", page.rel, f"references/ 폴더가 없어 references 링크 {unchecked_refs}개를 확인하지 못했다 "
+                                "(로컬 전용 자료)")
+
+    for line in lines:
+        for m in _MDLINK_RE.finditer(line):
+            href = m.group(1)
+            if re.match(r"^(https?|mailto):", href):
+                continue
+            lt.err("L24", page.rel, f"Markdown 링크 {m.group(0)}: 내부 파일은 wikilink `[[...]]`로 쓴다 "
+                                    "(CLAUDE.md 운영 규칙 9)")
+
+
+# ---------------------------------------------------------------- 게시물 본문 (L22, L23)
+
+_TABLE_SEP_RE = re.compile(r"^\s*\|?\s*:?-{2,}:?\s*(\|\s*:?-{2,}:?\s*)*\|?\s*$")
+_BARE_ITEM_RE = re.compile(r"^\s*(?:[-*+]|\d+[.)])\s*$")
+_STUB_ITEM_RE = re.compile(r"^\s*(?:[-*+]|\d+[.)])\s+([^:]+?):\s*$")
+_HEADING_RE = re.compile(r"^\s{0,3}#{1,6}[ \t]")  # `#태그`(공백 없음)는 헤딩이 아니다
+
+
+def is_table_line(s: str) -> bool:
+    return s.lstrip().startswith("|")
+
+
+def split_sections(lines: list[str]):
+    """[(헤딩, [줄...]), ...]. `## ` 헤딩 기준. 첫 헤딩 앞은 헤딩 None."""
+    secs = [(None, [])]
+    for line in lines:
+        m = re.match(r"^##[ \t]+(.+?)[ \t#]*$", line)
+        if m and not line.startswith("###"):
+            secs.append((m.group(1).strip(), []))
+        elif re.match(r"^#[ \t]", line):
+            secs.append((line.lstrip("# ").strip(), []))
+        else:
+            secs[-1][1].append(line)
+    return secs
+
+
+def table_stats(lines: list[str]):
+    """[(머리행 인덱스, 데이터 행 수)]."""
+    out = []
+    i = 0
+    while i < len(lines):
+        if is_table_line(lines[i]) and i + 1 < len(lines) and _TABLE_SEP_RE.match(lines[i + 1]):
+            j = i + 2
+            while j < len(lines) and is_table_line(lines[j]):
+                j += 1
+            out.append((i, j - i - 2))
+            i = j
+        else:
+            i += 1
+    return out
+
+
+def substantive(lines: list[str]) -> list[str]:
+    """빈 줄, 표 머리행·구분선, 빈 목록 항목, `- 라벨:` 자리표시, 흐름 표 자리표시, 하위 헤딩을 뺀 줄."""
+    heads = {i for i, _ in table_stats(lines)}
+    out = []
+    for i, line in enumerate(lines):
+        s = line.strip()
+        if (not s or i in heads or _TABLE_SEP_RE.match(line) or _BARE_ITEM_RE.match(line)
+                or _STUB_ITEM_RE.match(line) or s == FLOW_PLACEHOLDER or _HEADING_RE.match(line)):
+            continue
+        out.append(s)
+    return out
+
+
+def check_post_body(lt: Linter, page: Page, lines: list[str], fm: dict):
+    rel = page.rel
+    blocks, problems = find_auto_blocks("\n".join(lines))
+    if blocks or problems or any(AUTO_START in x or AUTO_END in x for x in lines):
+        lt.err("L22", rel, "게시물 페이지에 auto 구역 마커가 있다. 마커는 허브에만 둔다 (templates.md 4절)")
+
+    secs = split_sections(lines)
+    by_name = {}
+    for name, body in secs:
+        if name is not None and name not in by_name:
+            by_name[name] = body
+
+    required = list(REQUIRED_SECTIONS)
+    if fm.get("content_type") == "recipe":
+        required.append(SEC_RECIPE)
+    if isinstance(fm.get("products"), list) and fm["products"]:
+        required.append(SEC_PRODUCTS)
+    for name in required:
+        why = {SEC_RECIPE: " (content_type: recipe)", SEC_PRODUCTS: " (products가 비어 있지 않음)"}.get(name, "")
+        if name not in by_name:
+            lt.err("L22", rel, f"필수 섹션이 없다: `## {name}`{why} (templates.md 1.1)")
+        elif not substantive(by_name[name]):
+            lt.err("L22", rel, f"필수 섹션이 비어 있다: `## {name}`{why}. raw를 읽고 채운다")
+
+    for name, body in secs:
+        if name is None or name in required:
+            continue
+        sub = substantive(body)
+        if not sub:
+            lt.warn("L23", rel, f"`## {name}` 섹션이 비어 있다. 해당 없으면 헤딩째 지운다 (templates.md 0절)")
+        elif len(sub) == 1 and sub[0].strip("_*() .") == "없음":
+            lt.warn("L23", rel, f"`## {name}` 섹션에 '없음'만 있다. 해당 없으면 헤딩째 지운다 (templates.md 0절)")
+
+    if SEC_REUSE in by_name and substantive(by_name[SEC_REUSE]):
+        stats = table_stats(by_name[SEC_REUSE])
+        rows = stats[0][1] if stats else 0
+        if rows < 3:
+            lt.warn("L23", rel, f"재활용 포인트 표가 {rows}행이다. 최소 3행 (templates.md 1.2)")
+
+    if SEC_IMAGES in by_name and substantive(by_name[SEC_IMAGES]):
+        embeds = [ln for ln in iter_links(by_name[SEC_IMAGES]) if ln.embed]
+        n = len(embeds)
+        if fm.get("format") == "single-image":
+            if n != 1:
+                lt.warn("L23", rel, f"대표 이미지 임베드가 {n}장이다. single-image는 1장 (templates.md 1.2)")
+        elif not 3 <= n <= 6:
+            lt.warn("L23", rel, f"대표 이미지 임베드가 {n}장이다. 3~6장 (templates.md 1.2)")
+        vids = [ln.target for ln in embeds if ln.target.lower().endswith(VIDEO_EXT)]
+        if vids:
+            lt.warn("L23", rel, f"대표 이미지에 영상·음성 파일 임베드: {', '.join(vids)}. "
+                                "릴스는 keyframes/scene-NN.jpg에서 고른다")
+
+    # 골격 자리표시
+    if any(x.strip() == FLOW_PLACEHOLDER for x in lines):
+        lt.warn("L23", rel, f"골격 자리표시 `{FLOW_PLACEHOLDER}`가 남아 있다. 포맷별 흐름 표로 바꾼다")
+    for i, line in enumerate(lines):
+        if _BARE_ITEM_RE.match(line):
+            lt.warn("L23", rel, f"빈 목록 항목이 남아 있다: `{line.strip()}`")
+            continue
+        m = _STUB_ITEM_RE.match(line)
+        if m:
+            j = next((k for k in range(i + 1, len(lines)) if lines[k].strip()), None)
+            nxt = lines[j] if j is not None else ""
+            indent = len(line) - len(line.lstrip())
+            nested = bool(nxt.strip()) and len(nxt) - len(nxt.lstrip()) > indent
+            # `- 흐름:` 바로 뒤에 데이터 행이 있는 표가 오면 정상
+            stats = table_stats(lines[j:]) if j is not None and is_table_line(nxt) else []
+            table_follows = bool(stats) and stats[0][0] == 0 and stats[0][1] > 0
+            if not nested and not table_follows:
+                lt.warn("L23", rel, f"`{line.strip()}` 뒤가 비어 있다. 내용을 쓰거나 줄을 지운다")
+    for name, body in secs:
+        for h, rows in table_stats(body):
+            if rows == 0 and substantive(body):
+                lt.warn("L23", rel, f"`## {name}`의 표 `{body[h].strip()}`에 데이터 행이 없다")
+
+    fm_text, _ = split_frontmatter(page.text)
+    comments = [x.strip() for x in (fm_text or "").splitlines() if x.lstrip().startswith("#")]
+    if comments:
+        lt.warn("L23", rel, f"frontmatter에 골격 주석 {len(comments)}줄이 남아 있다 ({comments[0][:40]}…). 지운다")
+
+
+# ---------------------------------------------------------------- CLAUDE.md (L25)
+
+def claude_section(text: str, title: str) -> list[str] | None:
+    lines = text.splitlines()
+    for i, line in enumerate(lines):
+        if re.match(rf"^##[ \t]+{re.escape(title)}", line):
+            out = []
+            for x in lines[i + 1:]:
+                if re.match(r"^#{1,2}[ \t]", x):
+                    break
+                out.append(x)
+            return out
+    return None
+
+
+def parse_claude_md(root: Path):
+    """(분류표 값 리스트 | None, 제품 slug 리스트 | None, 문제 목록)."""
+    p = root / CLAUDE_MD
+    if not p.is_file():
+        return None, None, [f"{CLAUDE_MD}가 없다"]
+    text = read_text_exact(p)
+    problems = []
+    types = slugs = None
+    sec = claude_section(text, "분류 체계")
+    if sec is None:
+        problems.append("`## 분류 체계` 섹션을 찾지 못했다")
+    else:
+        types = [m.group(1) for x in sec if (m := re.match(r"^\s*\|\s*`([^`]+)`\s*\|", x))]
+        if not types:
+            problems.append("`## 분류 체계` 표에서 `값` 행을 찾지 못했다")
+            types = None
+    sec = claude_section(text, "제품 slug 목록")
+    if sec is None:
+        problems.append("`## 제품 slug 목록` 섹션을 찾지 못했다")
+    else:
+        slugs = [m.group(1) for x in sec if (m := re.match(r"^\s*[-*]\s+`([^`]+)`", x))]
+        if not slugs:
+            problems.append("`## 제품 slug 목록`에서 `- \\`slug\\`:` 항목을 찾지 못했다")
+            slugs = None
+    return types, slugs, problems
+
+
+def check_config(lt: Linter, product_names: list[str]):
+    types, slugs, problems = parse_claude_md(lt.root)
+    for pr in problems:
+        lt.err("L25", CLAUDE_MD, pr)
+    if types is not None and set(types) != set(CONTENT_TYPES):
+        only_md = sorted(set(types) - set(CONTENT_TYPES))
+        only_code = sorted(set(CONTENT_TYPES) - set(types))
+        lt.err("L25", CLAUDE_MD, f"분류표와 wiki_common.CONTENT_TYPES가 다르다 (표에만: {', '.join(only_md) or '-'}, "
+                                 f"코드에만: {', '.join(only_code) or '-'}). 표와 CONTENT_TYPES를 함께 고친다")
+    if slugs is not None and set(slugs) != set(product_names):
+        only_md = sorted(set(slugs) - set(product_names))
+        only_files = sorted(set(product_names) - set(slugs))
+        lt.err("L25", CLAUDE_MD, f"제품 slug 목록과 wiki/products/*.md가 다르다 (목록에만: {', '.join(only_md) or '-'}, "
+                                 f"파일에만: {', '.join(only_files) or '-'}). 목록과 제품 허브를 함께 고친다")
+    return slugs
+
+
+# ---------------------------------------------------------------- 페이지 수집 (L1)
+
+def collect_pages(lt: Linter) -> dict[str, list[Page]]:
+    pages = {k: [] for k in PAGE_DIRS}
+    dir_kind = {v: k for k, v in PAGE_DIRS.items()}
+    wiki = lt.root / "wiki"
+    if not wiki.is_dir():
+        return pages
+    for p in sorted(wiki.rglob("*")):
+        rel = p.relative_to(lt.root).as_posix()
+        if any(part.startswith(".") for part in p.relative_to(wiki).parts) or not p.is_file():
+            continue
+        parent = p.parent.relative_to(lt.root).as_posix()
+        if p.suffix != ".md":
+            lt.err("L1", rel, "wiki/에는 .md 페이지만 둔다. 이미지·자료는 raw/나 references/에 두고 링크한다")
+            continue
+        kind = dir_kind.get(parent)
+        if kind is None:
+            lt.err("L1", rel, "알 수 없는 위치의 페이지다. wiki/posts·influencers·products·overviews·company "
+                              "바로 아래에만 둔다 (schema.md 1절 1)")
+            continue
+        try:
+            pages[kind].append(load_page(lt.root, p, kind))
+        except UnicodeDecodeError:
+            lt.err("L1", rel, "UTF-8로 읽히지 않는다")
+    for items in pages.values():
+        items.sort(key=lambda pg: pg.name)
+    return pages
+
+
+def check_type(lt: Linter, page: Page) -> bool:
+    """L1. frontmatter를 믿고 다음 검사를 해도 되면 True."""
+    if page.fm is None:
+        lt.err("L1", page.rel, f"frontmatter를 읽지 못했다: {page.error}. 파일 첫 줄 `---`부터 YAML을 확인한다")
+        return False
+    t = page.fm.get("type")
+    if t not in PAGE_DIRS:
+        lt.err("L1", page.rel, f"`type`이 {' | '.join(PAGE_DIRS)} 중 하나가 아니다 (지금 {_show(t)})")
+        return False
+    if t != page.kind:
+        lt.err("L1", page.rel, f"`type: {t}`인데 {PAGE_DIRS[page.kind]}/에 있다. "
+                               f"{PAGE_DIRS[t]}/로 옮기거나 type을 `{page.kind}`로 고친다")
+        return False
+    return True
+
+
+# ---------------------------------------------------------------- 종류별
+
+def load_meta(lt: Linter, raw_rel: str):
+    p = lt.root / raw_rel / "meta.json"
+    try:
+        m = json.loads(read_text_exact(p))
+        return m if isinstance(m, dict) else None
+    except (OSError, ValueError, UnicodeDecodeError):
+        return None
+
+
+def check_post(lt: Linter, page: Page, ok: set, hubs: dict, products: set):
+    fm, rel = page.fm, page.rel
+    stem = fm.get("stem") if "stem" in ok else None
+    parts = None
+
+    # L6
+    if stem is not None:
+        if stem != page.name:
+            lt.err("L6", rel, f"`stem` {stem}이(가) 파일명 {page.name}과 다르다")
+        parts = parse_stem(stem)
+        if parts is None:
+            lt.err("L6", rel, f"`stem` {stem}이(가) stem 정규식에 맞지 않는다 (schema.md 5절)")
+
+    # L7
+    ct = fm.get("content_type")
+    if "content_type" in ok and ct not in CONTENT_TYPES:
+        lt.err("L7", rel, f"`content_type` {_show(ct)}은(는) CLAUDE.md 분류표 값이 아니다 "
+                          f"({', '.join(CONTENT_TYPES)}). 새 값은 표와 lint를 먼저 고친다")
+
+    # L8
+    if "products" in ok:
+        for s in fm["products"]:
+            if s not in products:
+                lt.err("L8", rel, f"`products`의 {s}: wiki/products/{s}.md가 없다. 제품 slug 목록 값을 쓴다")
+
+    # L9
+    meta = None
+    if "raw" in ok:
+        d = lt.root / fm["raw"]
+        if not d.is_dir():
+            lt.err("L9", rel, f"`raw` {fm['raw']} 폴더가 없다")
+        elif not (d / "meta.json").is_file():
+            lt.err("L9", rel, f"{fm['raw']}meta.json이 없다. ingest가 끝까지 됐는지 확인한다")
+        else:
+            meta = load_meta(lt, fm["raw"])
+
+    # L10
+    hub = None
+    inf = fm.get("influencer")
+    if inf is not None:
+        if not isinstance(inf, str):
+            lt.err("L10", rel, f"`influencer`가 문자열이 아니다 ({_show(inf)}). "
+                               '"[[wiki/influencers/{slug}]]"처럼 큰따옴표로 감싼다 (schema.md 1절 8)')
+        else:
+            slug = link_slug(inf, PAGE_DIRS["influencer"])
+            if slug is None:
+                lt.err("L10", rel, f'`influencer` {_show(inf)}가 "[[wiki/influencers/{{slug}}]]" 형식이 아니다 '
+                                   "(alias·확장자 없이)")
+            elif slug not in hubs:
+                lt.err("L10", rel, f"인플루언서 허브 wiki/influencers/{slug}.md가 없다")
+            else:
+                hub = hubs[slug]
+
+    # L11 조건부 규칙
+    def c(cid, msg):
+        lt.err("L11", rel, f"{cid}: {msg}")
+
+    dish = fm.get("dish")
+    if "content_type" in ok and ct in CONTENT_TYPES:
+        if ct == "recipe" and not (isinstance(dish, str) and dish.strip()):
+            c("C1", "`content_type: recipe`이면 `dish`에 대표 요리명을 쓴다")
+        if ct != "recipe" and dish is not None:
+            c("C1", f"`content_type: {ct}`이면 `dish: null`이다 (recipe만 dish를 쓴다)")
+    platform = fm.get("platform") if "platform" in ok else None
+    fmt = fm.get("format") if "format" in ok else None
+    if platform == "blog" and fmt is not None and fmt != "blog-post":
+        c("C2", f"`platform: blog`이면 `format: blog-post`다 (지금 {fmt})")
+    if platform == "insta" and fmt is not None and fmt not in FORMATS["insta"]:
+        c("C3", f"`platform: insta`이면 `format`은 {', '.join(FORMATS['insta'])} 중 하나다 (지금 {fmt})")
+    pub = str(fm["published_at"]) if "published_at" in ok else None
+    col = str(fm["collected_at"]) if "collected_at" in ok else None
+    if fm.get("date_source") == "collected" and pub and col and pub != col:
+        c("C4", f"`date_source: collected`이면 `published_at`({pub}) == `collected_at`({col})이다")
+    if parts and pub and parts.date != pub.replace("-", ""):
+        c("C5", f"stem 날짜 {parts.date}와 `published_at` {pub}이 다르다")
+    if parts and platform and parts.platform != platform:
+        c("C6", f"stem 플랫폼 {parts.platform}과 `platform` {platform}이 다르다")
+    if stem and platform and "raw" in ok and fm["raw"] != f"raw/{platform}/{stem}/":
+        c("C6", f"`raw`는 raw/{platform}/{stem}/ 이어야 한다 (끝 슬래시 포함, 지금 {fm['raw']})")
+    if parts and hub and hub.fm and isinstance(hub.fm.get("handles"), dict):
+        h = hub.fm["handles"].get(parts.platform)
+        if h != parts.handle:
+            c("C7", f"허브 {hub.rel}의 handles.{parts.platform}({_show(h)})이 stem handle {parts.handle}과 다르다. "
+                    "같은 사람이면 허브 handles를 채우고, 아니면 influencer를 고친다")
+    if fm.get("notion_url") is None:
+        set_keys = [k for k in ("campaign_no", "route", "sponsored_qty") if fm.get(k) is not None]
+        if set_keys:
+            c("C8", f"`notion_url`이 null이면 {', '.join(set_keys)}도 null이다")
+
+    # L12
+    if meta is not None and isinstance(meta.get("notion"), dict) and "products" in ok:
+        tagged = meta["notion"].get("product_slugs")
+        if isinstance(tagged, list) and set(tagged) != set(fm["products"]):
+            lt.warn("L12", rel, f"`products` [{', '.join(fm['products'])}]가 Notion 협찬 제품 태그 매핑 "
+                                f"[{', '.join(map(str, tagged))}]와 다르다. 의도한 차이면 본문에 이유를 적는다")
+
+
+def check_influencer(lt: Linter, page: Page, ok: set):
+    fm, rel = page.fm, page.rel
+    handles = fm.get("handles")
+    if isinstance(handles, dict):
+        missing = [k for k in PLATFORMS if k not in handles]
+        if missing:
+            lt.err("L14", rel, f"`handles`에 {', '.join(missing)} 키가 없다. 모르면 null로 쓴다")
+        elif all(handles.get(k) is None for k in PLATFORMS):
+            lt.err("L14", rel, "`handles`의 blog·insta가 모두 null이다. 최소 하나는 채운다")
+    if "slug" in ok:
+        slug = fm["slug"]
+        if slug != page.name:
+            lt.err("L13", rel, f"`slug` {slug}이(가) 파일명 {page.name}과 다르다")
+        if isinstance(handles, dict) and slug not in [handles.get(k) for k in PLATFORMS]:
+            lt.err("L13", rel, f"`slug` {slug}이(가) handles.blog·handles.insta 어느 것과도 같지 않다 (CLAUDE.md 명명 규칙)")
+
+
+def check_product(lt: Linter, page: Page, ok: set, slug_list):
+    fm, rel = page.fm, page.rel
+    if "slug" in ok:
+        if fm["slug"] != page.name:
+            lt.err("L15", rel, f"`slug` {fm['slug']}이(가) 파일명 {page.name}과 다르다")
+        if slug_list is not None and fm["slug"] not in slug_list:
+            lt.err("L15", rel, f"`slug` {fm['slug']}이(가) CLAUDE.md 제품 slug 목록에 없다")
+    if "category" in ok and fm["category"] not in CATEGORIES:
+        lt.err("L16", rel, f"`category`는 {' | '.join(CATEGORIES)} 중 하나다 (지금 {_show(fm['category'])})")
+    if "sizes" in ok and "prices" in ok:
+        sizes, keys = {str(s) for s in fm["sizes"]}, {str(k) for k in fm["prices"]}
+        if sizes != keys:
+            lt.err("L16", rel, f"`prices` 키 집합({', '.join(sorted(keys))})이 `sizes`({', '.join(sorted(sizes))})와 다르다")
+    tag = fm.get("notion_tag")
+    if "notion_tag" in ok:
+        if tag not in PRODUCT_TAGS:
+            lt.err("L17", rel, f"`notion_tag` {_show(tag)}은(는) Notion 태그({', '.join(PRODUCT_TAGS)})가 아니다. "
+                               "대응 태그가 없으면 null")
+        elif PRODUCT_TAGS[tag] != page.name:
+            lt.err("L17", rel, f"`notion_tag` {tag}은(는) {PRODUCT_TAGS[tag]}의 태그다 (schema.md 4절)")
+
+
+def norm_alias(s: str) -> str:
+    return re.sub(r"\s+", "", s).casefold()
+
+
+def check_aliases(lt: Linter, products: list[tuple[Page, set]]):
+    """L16a. 제품 사이 별칭 중복 (같은 제품 안의 대소문자 변형은 허용)."""
+    owners: dict[str, set] = {}
+    for page, ok in products:
+        if "aliases" not in ok:
+            continue
+        for a in page.fm["aliases"]:
+            owners.setdefault(norm_alias(a), set()).add(page.name)
+    for page, ok in products:
+        if "aliases" not in ok:
+            continue
+        clash = {}
+        for a in page.fm["aliases"]:
+            others = owners[norm_alias(a)] - {page.name}
+            if others:
+                clash[a] = others
+        for a, others in clash.items():
+            lt.err("L16a", page.rel, f"별칭 {a!r}이(가) 다른 제품({', '.join(sorted(others))})과 겹친다 "
+                                     "(대소문자·공백 무시). 브랜드명만으로 된 별칭은 빼고 이미지로 판단한다")
+
+
+def check_overview(lt: Linter, page: Page, ok: set, posts: set):
+    if "sources" in ok:
+        for s in page.fm["sources"]:
+            if s not in posts:
+                lt.err("L18", page.rel, f"`sources`의 {s}: wiki/posts/{s}.md가 없다 (stem만 쓴다, wikilink 아님)")
+
+
+def check_company(lt: Linter, page: Page, ok: set):
+    fm, rel = page.fm, page.rel
+    if "slug" in ok and fm["slug"] != page.name:
+        lt.err("L21", rel, f"`slug` {fm['slug']}이(가) 파일명 {page.name}과 다르다")
+    if "sources" in ok:
+        unchecked = 0
+        for s in fm["sources"]:
+            if not s.startswith("references/"):
+                lt.err("L21", rel, f"`sources`의 {s!r}: references/ 기준 파일 경로로 쓴다")
+            elif (lt.root / s).is_file():
+                continue
+            elif not lt.has_refs:
+                unchecked += 1
+            else:
+                lt.err("L21", rel, f"`sources`의 {s!r}: 파일이 없다")
+        if unchecked:
+            lt.warn("L21", rel, f"references/ 폴더가 없어 `sources` {unchecked}개를 확인하지 못했다 (로컬 전용 자료)")
+
+
+def check_hub_markers(lt: Linter, page: Page):
+    """L20. auto 마커 정확히 1쌍, 구역 뒤에는 각주 정의만."""
+    blocks, problems = find_auto_blocks(page.text)
+    if problems or len(blocks) != 1:
+        detail = "; ".join(problems) or f"마커 {len(blocks)}쌍"
+        lt.err("L20", page.rel, f"auto 구역 마커가 정확히 1쌍이 아니다 ({detail}). templates.md 4절대로 바로잡고 "
+                                "build_index.py를 다시 돌린다")
+        return
+    tail = page.text[blocks[0].inner_end:].split("\n")[1:]
+    stray = [x for x in tail if x.strip() and not re.match(r"^\[\^[^\]]+\]:", x) and not x.startswith((" ", "\t"))]
+    if stray:
+        lt.warn("L20", page.rel, f"auto 구역 뒤에 각주 정의가 아닌 줄이 있다 ({stray[0].strip()[:40]}). "
+                                 "서술은 구역 앞으로 옮긴다 (templates.md 4절)")
+
+
+def check_index(lt: Linter):
+    """L19. build_index.render_all 결과와 디스크 비교."""
+    try:
+        files, warnings = build_index.render_all(lt.root)
+    except Exception as e:  # noqa: BLE001  렌더 실패도 게이트 실패로 보고
+        lt.err("L19", "index.md", f"build_index 렌더링 실패: {type(e).__name__}: {e}")
+        return
+    for rel in build_index.stale_files(lt.root, files):
+        lt.err("L19", rel, "index.md·허브 auto 구역이 최신이 아니다. uv run python scripts/build_index.py 를 돌린다")
+    for w in warnings:
+        # 파싱 안 되는 게시물(L1), 마커 문제 허브(L20)는 이미 보고한다
+        if "인덱스에서 뺌" in w or "auto 구역이 정확히 1쌍이 아니라" in w:
+            continue
+        path, _, msg = w.partition(": ")
+        lt.warn("L19", path, f"build_index 경고: {msg}")
+
+
+# ---------------------------------------------------------------- 진입점
+
+def lint(root) -> list[Finding]:
+    lt = Linter(root)
+    pages = collect_pages(lt)
+
+    product_names = [p.name for p in pages["product"]]
+    slug_list = check_config(lt, product_names)
+
+    valid: dict[str, list[tuple[Page, set]]] = {k: [] for k in PAGE_DIRS}
+    for kind, items in pages.items():
+        for page in items:
+            if check_type(lt, page):
+                valid[kind].append((page, check_keys(lt, page)))
+
+    hubs = {p.name: p for p in pages["influencer"]}
+    product_set = set(product_names)
+    post_set = {p.name for p in pages["post"]}
+
+    for page, ok in valid["post"]:
+        check_post(lt, page, ok, hubs, product_set)
+    for page, ok in valid["influencer"]:
+        check_influencer(lt, page, ok)
+    for page, ok in valid["product"]:
+        check_product(lt, page, ok, slug_list)
+    check_aliases(lt, valid["product"])
+    for page, ok in valid["overview"]:
+        check_overview(lt, page, ok, post_set)
+    for page, ok in valid["company"]:
+        check_company(lt, page, ok)
+
+    for kind, items in pages.items():
+        for page in items:
+            lines = code_free_lines(page.body)
+            check_body_links(lt, page, lines)
+            if kind == "post":
+                check_post_body(lt, page, lines, page.fm or {})
+            if kind in ("influencer", "product"):
+                check_hub_markers(lt, page)
+
+    check_index(lt)
+    return sort_findings(lt.findings)
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(description="위키 완료 게이트 (schema.md 5절 L1~L25)")
+    ap.add_argument("--strict", action="store_true", help="경고도 실패로 친다 (종료 코드 1)")
+    ap.add_argument("--root", default=str(Path(__file__).resolve().parent.parent), help="Vault 루트 (기본: 레포 루트)")
+    args = ap.parse_args(argv)
+
+    findings = lint(Path(args.root))
+    for f in findings:
+        print(f)
+    n_err = sum(f.level == ERROR for f in findings)
+    n_warn = sum(f.level == WARN for f in findings)
+    print(f"오류 {n_err} · 경고 {n_warn}")
+    return 1 if n_err or (args.strict and n_warn) else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

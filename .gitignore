@@ -31,4 +31,7 @@ __pycache__/
 !.vscode/extensions.json
 
 # company-provided materials (local only, ~600MB incl. IR deck)
-references/
+/references/
+
+# Playwright MCP scratch output
+.playwright-mcp/

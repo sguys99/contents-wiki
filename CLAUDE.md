@@ -58,6 +58,17 @@ contents-wiki/              # 레포 루트 = Obsidian Vault
 - `raw/`의 jpg/png/webp/gif/mp4/m4a는 Git LFS로 추적된다 (`.gitattributes`).
 - `references/`는 `.gitignore` 대상이다(약 600MB, IR 자료 포함). 다른 PC에서는 제품 페이지의 references 임베드가 깨지는 것이 정상이다. 새 자료를 받으면 이 폴더에 넣고 제품·회사 페이지를 갱신한다.
 
+## 외부 참고 자료 (사용자 지정, 2026-12-09)
+
+| 자료 | 용도 | 위키 반영 |
+|---|---|---|
+| https://www.aman.com/ | 회사가 좋아하는 사진·디자인 톤앤매너 | `wiki/company/vanaplace.md` 톤앤매너 > 비주얼 톤, 이미지 선별 기준(templates.md) |
+| https://vanaplace.com/ | 자사몰. 브랜드 메시지, 판매가, 상품 번호(`shop_view/?idx=N`) | 검토만 함. references 스냅샷 저장 여부 사용자 확인 대기 |
+| Google Drive 공유 드라이브 `VANAPLACE` (ID `0APYfftdsejbRUk9PVA`) | 회사 문서 저장소. 상세페이지·연출컷 원본, 시음회 회차별 자료, 인스타 시안 | 검토만 함. 필요한 파일을 references/에 내려받을지 사용자 확인 대기 |
+| https://github.com/sguys99/olive-tasting | 시음회 시음노트 웹페이지. 제품 요약(출처 포함), 향미 태그, 문구 규칙 | 검토만 함 |
+
+- 비용·인사 파일(수입 비용표, 근무시간 등)은 위키에 옮기지 않는다.
+
 ## 명명 규칙
 
 - **게시물 stem**: `{YYYYMMDD}-{blog|insta}-{handle}-{postid}` (ASCII)

@@ -308,7 +308,7 @@ raw: raw/blog/20251020-blog-spspxm123-224054896987/
 
 - [x] 1-1. `CLAUDE.md` 작성: 목적, 데이터 흐름, 운영 규칙(7절), 폴더 구조, 명명 규칙, 분류 체계, 스킬 안내, Notion DB 위치(data source URL) (완료 2026-12-09, 146줄. 7절 8개에 4개 규칙 추가: 루트 기준 wikilink(`[[wiki/...]]`, 5.5 예시도 수정), 허브 auto 구역은 스크립트만 갱신, 원문 그대로 인용하고 출처 위치 표기, 비밀정보 저장 금지. 결정: 인플루언서 slug는 처음 정한 뒤 고정, content_type 허용값 기준은 CLAUDE.md 표, URL 정규화 세부는 2-1 테스트가 기준)
 - [x] 1-2. `.claude/skills/write-wiki/references/schema.md`: 게시물/인플루언서/제품 frontmatter 스키마 (5.5, 5.6) (완료 2026-12-09, 255줄. 5.5에 `type`, `date_source` 추가. 키는 항상 쓰고 모르면 null. 허브 frontmatter는 정체성 정보만 두고 캠페인·경로·게시물 목록은 auto 구역에서 계산. 조건부 규칙 C1~C8과 lint 항목 L1~L20을 정의. 날짜는 KST 기준. `/p/` 단일 영상은 `format: reel`. overview 최소 스키마도 포함)
-- [ ] 1-3. `.claude/skills/write-wiki/references/templates.md`: 게시물 본문 골격, 허브 골격, 재활용 포인트 표 형식
+- [x] 1-3. `.claude/skills/write-wiki/references/templates.md`: 게시물 본문 골격, 허브 골격, 재활용 포인트 표 형식 (완료 2026-12-09, 281줄. 필수 섹션은 요약·구성 분석·재활용 포인트·대표 이미지, 나머지는 조건부. 출처 위치 표기는 `본문 N문단`/`슬라이드 N`/`00:12~00:18`. 재활용 포인트는 유형 4종(이미지/클립/카피/구성)으로 최소 3행, 파일 위치는 wikilink. auto 구역은 허브마다 1개, 페이지 맨 끝. 가상 블로그 완성 예시 포함)
 - [ ] 1-4. 제품 사전 확정: 4절 표의 한글 별칭을 사용자에게 확인받고 `wiki/products/{slug}.md` 7개 생성 (제품 정보 + 빈 auto 구역)
 - [ ] 1-5. 제품 특징·셀링포인트 입력 (사용자 제공 자료 기반, 없으면 빈칸 유지)
 
@@ -320,7 +320,7 @@ raw: raw/blog/20251020-blog-spspxm123-224054896987/
 
 - [ ] 2-1. `ingest.py` 진입점: URL 정규화, 플랫폼·포맷 판별, stem 생성(5.3), 기존 stem 존재 시 건너뜀(`--force`로만 덮어씀), `--notion-meta`(JSON)로 Notion 메타 주입, 실패 시 `raw/_failed.md`에 기록. meta.json 키 이름은 frontmatter와 맞춘다(schema.md 4절). 게시일은 KST로 변환(인스타는 UTC로 옴)
 - [ ] 2-2. 단위 테스트: URL 정규화와 stem 생성 (Notion의 실제 링크 형태 전부: `blog`/`m.blog`, `/p/`, `/reel/`, `/reels/`, 쿼리 포함)
-- [ ] 2-3. `fetch_blog.py`: 모바일 PostView 파싱 → `content.md`(이미지 마커 포함), 원본 해상도 이미지, 게시일, 해시태그, `page-full.png`
+- [ ] 2-3. `fetch_blog.py`: 모바일 PostView 파싱 → `content.md`(이미지 마커 포함), 원본 해상도 이미지, 게시일, 해시태그, `page-full.png`. content.md는 원문 문단 하나를 빈 줄로 구분된 블록 하나로 쓴다(templates.md의 `본문 N문단` 표기 기준)
 - [ ] 2-4. 블로그 파서 테스트: 실제 게시물 HTML 1개를 fixture로 저장해 제목/게시일/이미지 수/본문 첫 문장 검증
 - [ ] 2-5. 블로그 검증: Notion 1번 링크(`blog.naver.com/spspxm123/224054896987`)로 수집, 이미지 개수·화질을 원본 페이지와 대조
 - [ ] 2-6. `fetch_insta.py`: 캐러셀(gallery-dl) / 릴스(yt-dlp), 쿠키 사용, 폴백 체인, 요청 간격

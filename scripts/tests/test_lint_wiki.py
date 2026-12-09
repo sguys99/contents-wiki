@@ -148,10 +148,15 @@ def put_raw(root, stem=STEM, notion=True, images=3, **meta_kw):
     platform = stem.split("-")[1]
     d = root / "raw" / platform / stem
     (d / "images").mkdir(parents=True, exist_ok=True)
+    # post_fm()의 기계적 값과 일치하는 meta.json (L26)
     meta = {"stem": stem, "platform": platform, "format": "blog-post" if platform == "blog" else "reel",
-            "published_at": f"{stem[:4]}-{stem[4:6]}-{stem[6:8]}"}
+            "url": f"https://example.com/{stem}", "title": "공복 올레샷",
+            "published_at": f"{stem[:4]}-{stem[4:6]}-{stem[6:8]}", "date_source": "published",
+            "collected_at": "2026-12-09T10:00:00+09:00",
+            "metrics": {"likes": 18, "comments": 11, "views": None}}
     if notion:
         meta["notion"] = {"name": "이혜민", "notion_url": "https://app.notion.com/p/0123",
+                          "campaign_no": 1, "route": "네이버 카페", "sponsored_qty": 2,
                           "product_tags": ["트로피코"], "product_slugs": ["trofico-4drops"]}
     meta.update(meta_kw)
     (d / "meta.json").write_text(json.dumps(meta, ensure_ascii=False), encoding="utf-8")
@@ -788,3 +793,34 @@ def test_cli_output_sorted_by_path_then_rule(root, capsys):
     lines = capsys.readouterr().out.strip().splitlines()[:-1]
     keys = [(ln.split()[2].rstrip(":"), lint_wiki.rule_key(ln.split()[1])) for ln in lines]
     assert keys == sorted(keys)
+
+
+# ---------------------------------------------------------------- L26 frontmatter ↔ meta.json
+
+def test_l26_clean_when_post_matches_meta(root):
+    assert not [f for f in lint_after(root) if f.rule == "L26"]
+
+
+def test_l26_error_keys_differ(root):
+    put_raw(root, STEM, url="https://m.blog.naver.com/other", date_source="collected")
+    fs = lint_after(root)
+    assert_found(fs, "L26", path=POST, text="`url`")
+    assert_found(fs, "L26", path=POST, text="`date_source`")
+
+
+def test_l26_warning_after_recollection(root):
+    # --force 재수집으로 meta.json의 수집일·지표·제목이 바뀐 상황
+    put_raw(root, STEM, collected_at="2027-01-05T09:00:00+09:00", title="새 제목",
+            metrics={"likes": 30, "comments": 11, "views": None})
+    fs = lint_after(root)
+    for key in ("`collected_at`", "`metrics`", "`title`"):
+        assert_found(fs, "L26", level=WARN, path=POST, text=key)
+    assert not found(fs, "L26", level=ERROR)
+
+
+def test_l26_notion_values(root):
+    # meta.json에 Notion 행이 없으면 campaign_no·route·sponsored_qty·notion_url은 null이어야 한다
+    put_raw(root, STEM, notion=False)
+    fs = lint_after(root)
+    for key in ("`campaign_no`", "`route`", "`sponsored_qty`", "`notion_url`"):
+        assert_found(fs, "L26", level=WARN, path=POST, text=key)

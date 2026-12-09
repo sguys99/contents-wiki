@@ -1,0 +1,28 @@
+{
+  "stem": "20251101-blog-samplecook-224000000002",
+  "platform": "blog",
+  "format": "blog-post",
+  "url": "https://m.blog.naver.com/PostView.naver?blogId=samplecook&logNo=224000000002",
+  "source_url": "https://blog.naver.com/samplecook/224000000002",
+  "handle": "samplecook",
+  "postid": "224000000002",
+  "title": "공복 올리브오일 한 달 후기",
+  "published_at": "2025-11-01",
+  "collected_at": "2026-12-10T10:10:00+09:00",
+  "date_source": "published",
+  "metrics": {"likes": 64, "comments": 9, "views": null},
+  "notion": {
+    "name": "샘플 요리 채널",
+    "campaign_no": 3,
+    "post_type": "블로그",
+    "route": "네이버 카페",
+    "sponsored_qty": 1,
+    "product_tags": ["트로피코"],
+    "notion_url": "https://app.notion.com/p/fedcba9876543210fedcba9876543210",
+    "product_slugs": ["trofico-4drops"]
+  },
+  "disclosure_hint": [],
+  "hashtags": ["공복올리브오일"],
+  "image_count": 3,
+  "paragraph_count": 5
+}

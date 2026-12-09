@@ -1,4 +1,4 @@
-"""위키 완료 게이트. schema.md 5절 검사 L1~L25(조건부 규칙 C1~C8은 L11)를 돌린다.
+"""위키 완료 게이트. schema.md 5절 검사 L1~L26(조건부 규칙 C1~C8은 L11)를 돌린다.
 
 사용법:
     uv run python scripts/lint_wiki.py [--strict] [--root DIR]
@@ -21,6 +21,7 @@ from datetime import date
 from pathlib import Path
 
 import build_index
+import new_post
 from wiki_common import (
     AUTO_END,
     AUTO_START,
@@ -759,6 +760,42 @@ def check_post(lt: Linter, page: Page, ok: set, hubs: dict, products: set):
                                 f"[{', '.join(map(str, tagged))}]와 다르다. 의도한 차이면 본문에 이유를 적는다")
 
 
+    # L26 frontmatter ↔ meta.json (new_post.py가 meta에서 옮기는 값)
+    if meta is not None:
+        check_meta_drift(lt, page, ok, meta)
+
+
+L26_ERROR_KEYS = ("stem", "platform", "format", "url", "published_at", "date_source")
+L26_WARN_KEYS = ("title", "collected_at", "metrics", "campaign_no", "route", "sponsored_qty", "notion_url")
+
+
+def check_meta_drift(lt: Linter, page: Page, ok: set, meta: dict):
+    """게시물 frontmatter가 raw meta.json과 어긋나면 L26. 손 편집이나 --force 재수집 뒤 갱신 누락을 잡는다."""
+    fm, rel = page.fm, page.rel
+    try:
+        want = new_post.mechanical_values(meta)
+    except (TypeError, ValueError) as e:
+        lt.warn("L26", rel, f"meta.json 값을 해석하지 못해 대조를 건너뛴다 ({e})")
+        return
+    want["stem"], want["platform"] = meta.get("stem"), meta.get("platform")
+
+    def norm(k, v):
+        if k in ("published_at", "collected_at") and v is not None:
+            return str(v)
+        if k == "metrics" and isinstance(v, dict):
+            return {x: v.get(x) for x in ("likes", "comments", "views")}
+        return v
+
+    for k in L26_ERROR_KEYS + L26_WARN_KEYS:
+        if k not in fm:
+            continue  # L2가 보고
+        have, exp = norm(k, fm[k]), norm(k, want[k])
+        if have == exp:
+            continue
+        msg = (f"`{k}` {_show(have)}이(가) meta.json 값 {_show(exp)}과 다르다. "
+               "손으로 고쳤으면 되돌리고, 재수집 뒤라면 meta.json 값으로 갱신한다")
+        (lt.err if k in L26_ERROR_KEYS else lt.warn)("L26", rel, msg)
+
 def check_influencer(lt: Linter, page: Page, ok: set):
     fm, rel = page.fm, page.rel
     handles = fm.get("handles")
@@ -926,7 +963,7 @@ def lint(root) -> list[Finding]:
 
 
 def main(argv=None) -> int:
-    ap = argparse.ArgumentParser(description="위키 완료 게이트 (schema.md 5절 L1~L25)")
+    ap = argparse.ArgumentParser(description="위키 완료 게이트 (schema.md 5절 L1~L26)")
     ap.add_argument("--strict", action="store_true", help="경고도 실패로 친다 (종료 코드 1)")
     ap.add_argument("--root", default=str(Path(__file__).resolve().parent.parent), help="Vault 루트 (기본: 레포 루트)")
     args = ap.parse_args(argv)

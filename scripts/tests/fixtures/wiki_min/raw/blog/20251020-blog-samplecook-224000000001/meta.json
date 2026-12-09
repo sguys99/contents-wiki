@@ -1,0 +1,28 @@
+{
+  "stem": "20251020-blog-samplecook-224000000001",
+  "platform": "blog",
+  "format": "blog-post",
+  "url": "https://m.blog.naver.com/PostView.naver?blogId=samplecook&logNo=224000000001",
+  "source_url": "https://blog.naver.com/samplecook/224000000001",
+  "handle": "samplecook",
+  "postid": "224000000001",
+  "title": "올리브오일 한 스푼으로 완성하는 토마토 카프레제",
+  "published_at": "2025-10-20",
+  "collected_at": "2026-12-10T10:00:00+09:00",
+  "date_source": "published",
+  "metrics": {"likes": 120, "comments": 15, "views": null},
+  "notion": {
+    "name": "샘플 요리 채널",
+    "campaign_no": 1,
+    "post_type": "블로그",
+    "route": "네이버 카페",
+    "sponsored_qty": 2,
+    "product_tags": ["트로피코"],
+    "notion_url": "https://app.notion.com/p/0123456789abcdef0123456789abcdef",
+    "product_slugs": ["trofico-4drops"]
+  },
+  "disclosure_hint": [{"keyword": "제공받아", "source": "text"}],
+  "hashtags": ["카프레제", "올리브오일", "4드롭스"],
+  "image_count": 3,
+  "paragraph_count": 6
+}

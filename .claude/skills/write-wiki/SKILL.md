@@ -7,7 +7,7 @@ description: 수집된 raw/{blog|insta}/{stem}/ 아카이브를 읽고 wiki/post
 
 raw 아카이브 1건을 게시물 페이지 1개로 정리한다. 규칙의 기준은 아래 두 문서이고, 이 문서는 그 규칙을 지키는 작업 순서다. 둘과 어긋나면 기준 문서와 `CLAUDE.md`를 따른다.
 
-- [references/schema.md](references/schema.md): frontmatter 키·허용값, 조건부 규칙 C1~C8, lint 항목 L1~L25
+- [references/schema.md](references/schema.md): frontmatter 키·허용값, 조건부 규칙 C1~C8, lint 항목 L1~L26
 - [references/templates.md](references/templates.md): 본문 골격, 섹션별 작성 기준, 출처 위치 표기, 허브 골격
 
 지켜야 할 원칙 (CLAUDE.md 운영 규칙 요약): raw는 고치지 않는다. 위키의 모든 서술과 인용은 raw에 근거한다. 웹 검색으로 빈틈을 메우지 않고, 없으면 "원문에 없음"이라 쓴다. 커밋은 사용자 지시가 있을 때만.
@@ -173,7 +173,7 @@ uv run python scripts/lint_wiki.py
 ```
 
 - lint는 오류가 있으면 0이 아닌 코드로 끝나고 `ERROR Lnn path: msg`, `WARN Lnn path: msg`를 출력한다. `--strict`를 붙이면 경고도 실패로 친다.
-- 오류는 게시물 frontmatter·본문이나 허브 서술을 고쳐 없애고, 두 명령을 다시 돌린다. 오류 0이 될 때까지 완료가 아니다. 자주 나오는 것: L3 `content_type` 미기입(골격의 null), L22 비어 있는 필수 섹션, L23 골격 자리표시 잔여(경고), L11 C1(`dish`)·C8, L4·L5 링크 경로 오타, L19 build_index 재실행 누락.
+- 오류는 게시물 frontmatter·본문이나 허브 서술을 고쳐 없애고, 두 명령을 다시 돌린다. 오류 0이 될 때까지 완료가 아니다. 자주 나오는 것: L3 `content_type` 미기입(골격의 null), L22 비어 있는 필수 섹션, L23 골격 자리표시 잔여(경고), L11 C1(`dish`)·C8, L4·L5 링크 경로 오타, L19 build_index 재실행 누락, L26 meta.json에서 옮긴 값(url·날짜·metrics 등)을 손으로 고침(되돌린다).
 - 경고(L12 products와 Notion 태그 차이 등)는 의도한 차이면 본문에 이유가 적혀 있는지 확인한다. Phase 4 파일럿과 배치 마무리에서는 `--strict`로 경고 0을 맞춘다.
 
 자체 점검 (lint가 못 보는 것):

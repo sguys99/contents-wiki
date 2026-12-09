@@ -126,7 +126,12 @@ def read_frontmatter(path: Path) -> dict:
     return _read_frontmatter(path) or {}
 
 
-def render_post(meta: dict, stem: str, platform: str, influencer_slug: str) -> str:
+def mechanical_values(meta: dict) -> dict:
+    """meta.json에서 기계적으로 정해지는 게시물 frontmatter 값 (lint L26이 같은 함수로 대조한다).
+
+    날짜는 'YYYY-MM-DD' 문자열, metrics는 {likes, comments, views} dict. Notion 행 URL이 없으면
+    campaign_no·route·sponsored_qty도 null (C8).
+    """
     notion = meta.get("notion") or {}
     notion_url = notion.get("notion_url") or None
     if notion_url:
@@ -135,10 +140,29 @@ def render_post(meta: dict, stem: str, platform: str, influencer_slug: str) -> s
         sponsored_qty = pos_int(notion.get("sponsored_qty"))
     else:  # C8: Notion 행 URL이 없으면 Notion 값은 모두 null
         campaign_no = route = sponsored_qty = None
-    products = list(dict.fromkeys(notion.get("product_slugs") or []))
     m = meta.get("metrics") or {}
-    metrics = ", ".join(f"{k}: {yint(to_int(m.get(k)))}" for k in ("likes", "comments", "views"))
-    collected = date_part(meta.get("collected_at"))
+    return {
+        "title": meta.get("title"),
+        "format": meta.get("format"),
+        "url": meta.get("url"),
+        "published_at": date_part(meta.get("published_at")),
+        "date_source": meta.get("date_source"),
+        "collected_at": date_part(meta.get("collected_at")),
+        "campaign_no": campaign_no,
+        "route": route,
+        "sponsored_qty": sponsored_qty,
+        "notion_url": notion_url,
+        "metrics": {k: to_int(m.get(k)) for k in ("likes", "comments", "views")},
+    }
+
+
+def render_post(meta: dict, stem: str, platform: str, influencer_slug: str) -> str:
+    v = mechanical_values(meta)
+    notion = meta.get("notion") or {}
+    notion_url, campaign_no, route, sponsored_qty = v["notion_url"], v["campaign_no"], v["route"], v["sponsored_qty"]
+    products = list(dict.fromkeys(notion.get("product_slugs") or []))
+    metrics = ", ".join(f"{k}: {yint(n)}" for k, n in v["metrics"].items())
+    collected = v["collected_at"]
 
     fm = [
         "type: post",
@@ -147,7 +171,7 @@ def render_post(meta: dict, stem: str, platform: str, influencer_slug: str) -> s
         f"platform: {platform}",
         f"format: {yplain(meta.get('format'))}",
         f"url: {yplain(meta.get('url'))}",
-        f"published_at: {date_part(meta.get('published_at')) or 'null'}",
+        f"published_at: {v['published_at'] or 'null'}",
         f"date_source: {yplain(meta.get('date_source'))}",
         f"collected_at: {collected or 'null'}",
         f"influencer: {yq(f'[[wiki/influencers/{influencer_slug}]]')}",

@@ -139,7 +139,7 @@ handles: {blog: spspxm123, insta: samplecook}
 | `category` | str | Y | `엑스트라버진 올리브오일` \| `발사믹 식초` | 사용자 확인 | 제품 분류 |
 | `sizes` | list[str] | Y | 규격 문자열 리스트, 1개 이상 (`"100ml"`) | plan 4절 | 판매 규격 |
 | `prices` | map | Y | `{규격: 정가}`, 키 집합 = `sizes`, 값 int(원) 또는 null | plan 4절 | 규격별 정가 |
-| `aliases` | list[str] | Y | 1개 이상 | plan 4절 + 사용자 확인 | 본문 표기를 slug로 정규화할 때 쓰는 별칭 (영문·한글·하이픈 변형). Obsidian 별칭 검색에도 쓰임 |
+| `aliases` | list[str] | Y | 1개 이상 | plan 4절 + 사용자 확인 | 본문 표기를 slug로 정규화할 때 쓰는 별칭 (영문·한글·하이픈 변형). Obsidian 별칭 검색에도 쓰임. **제품 간 중복 금지**: 브랜드명만으로 된 표기(`Castelli IOTTI`, `Vassilakis Estate` 등)는 여러 제품에 걸치므로 넣지 않는다(브랜드 제품이 1개뿐인 Trofico는 예외). 게시물에 브랜드명만 나오면 병·라벨 이미지로 판단한다 |
 | `notion_tag` | str | N | `트로피코` \| `EG200` \| `MG200` | Notion `협찬 제품 태그` | 대응 태그가 없으면 null |
 
 ```yaml
@@ -271,6 +271,7 @@ stem 정규식 (블로그 blogId에는 `-`가 들어갈 수 있으나 logNo는 �
 | L14 | 인플루언서 | `handles`에 `blog`·`insta` 키가 모두 있고 최소 하나는 null이 아님 |
 | L15 | 제품 | `slug`가 파일명과 같고 `CLAUDE.md` 제품 slug 목록에 있음 |
 | L16 | 제품 | `category`가 2값 중 하나, `prices` 키 집합 == `sizes` |
+| L16a | 제품 | `aliases` 값이 제품 사이에서 겹치지 않음 (대소문자·공백 무시) |
 | L17 | 제품 | `notion_tag`가 null이 아니면 4절 태그 → slug 표에서 자기 slug와 짝 |
 | L18 | 종합 | `sources`의 각 stem에 대해 `wiki/posts/{stem}.md`가 실재 |
 | L19 | 위키 전체 | `index.md`와 허브 auto 구역이 최신: `build_index.py`를 메모리에서 실행한 결과와 현재 파일이 같음 |

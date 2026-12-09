@@ -11,14 +11,71 @@ notion_tag: EG200
 ---
 
 ## 제품 정보
-- 브랜드: Vassilakis
-- 제품명: EG200
-- 분류: 엑스트라버진 올리브오일
+- 브랜드: Vassilakis (라인명 Vassilakis Estate) ([[references/바실라키스 소개서.pdf#page=18]])
+- 정식 제품명: 바실라키스 에스테이트 엑스트 버진 올리브유 [압착올리브유 100% 함유] (원문 표기 그대로) ([[references/img/Vassilakis/07_상세페이지_바실라키스.jpg]])
+- 분류: 엑스트라버진 올리브오일 (식품유형: 저온압착 올리브유) ([[references/img/Vassilakis/07_상세페이지_바실라키스.jpg]])
 - 규격·정가: 200ml 40,000원
+- 원산지·생산자: 그리스 크레타 섬 북동부 미라벨로 계곡, 제조사 VASSILAKIS EMM. S.A., 수입 (주)바나플레이스 ([[references/바실라키스 소개서.pdf#page=7]], [[references/img/Vassilakis/07_상세페이지_바실라키스.jpg]])
+- 품종: 코로네이키 (라벨 "koroneiki variety") ([[references/바실라키스 소개서.pdf#page=8]], [[references/img/Vassilakis/EG200_항공샷.jpg]])
+- 수확: 조기 수확(Early Harvest), 열매가 완전히 익기 전 초록색일 때 수확해 착유 ([[references/바실라키스 소개서.pdf#page=19]])
+- 품질 수치: 산도 0.23%, 폴리페놀 841 mg/kg (시험성적서) ([[references/img/Vassilakis/07_상세페이지_바실라키스.jpg]]), 과산화물가 6.7 (국제 기준 ≤20) ([[references/바실라키스 소개서.pdf#page=25]])
+- 영양정보: 100ml당 828kcal, 지방 92g, 포화지방 13g, 트랜스지방·나트륨·탄수화물·당류·콜레스테롤·단백질 0 (총 200ml, 1,656kcal) ([[references/img/Vassilakis/07_상세페이지_바실라키스.jpg]])
+- 보관: 직사광선이 없는 건조하고 서늘한 곳에 실온보관 ([[references/img/Vassilakis/07_상세페이지_바실라키스.jpg]])
+- 패키지: 짙은 색 유리병, 금색 캡, 중앙 금색 원형 "Ve" 엠블럼, 라벨에 "EARLY HARVEST", "155 years gold award winner" ([[references/img/Vassilakis/EG200_항공샷.jpg]])
+- 판매 구성: 자료 없음
 - Notion 협찬 제품 태그: `EG200`
 
 ## 특징·셀링포인트
-_(자료 없음)_
+- **얼리 하베스트 프리미엄 피니싱 오일**: 첫 수확 올리브만 담은 피니싱용 프리미엄 EVOO ([[references/img/Vassilakis/05_상세페이지_바실라키스.jpg]])
+- **160년·5대 가문**: 1865년 크레타에서 석조 압착소를 세운 바실라키스 가문이 5대째 운영[^1] ([[references/img/Vassilakis/01_상세페이지_바실라키스.jpg]], [[references/바실라키스 소개서.pdf#page=4]])
+- **수확 당일 냉압착**: 손수확 후 몇 시간 안에 27°C 이하로 냉압착, 산지 병입 ([[references/img/Vassilakis/06_상세페이지_바실라키스.jpg]])
+- **시험성적서로 보인 저산도·폴리페놀**: 산도 0.23%, 폴리페놀 841 mg/kg[^2] ([[references/img/Vassilakis/07_상세페이지_바실라키스.jpg]])
+- **크레타 미라벨로 테루아**: 석회암 토양, 해양성 기후, 4,000년 올리브 재배 역사 ([[references/바실라키스 소개서.pdf#page=7]])
+- **지속가능 생산**: 태양광 압착 공장, 가축 방목·유기 퇴비 자연농법[^3], 공정무역·4,000명 소농 지원 ([[references/img/Vassilakis/04_상세페이지_바실라키스.jpg]])
+- **인증·수상**: ISO 22000, HACCP, IFS Food, 그리스 수출 인증 ([[references/바실라키스 소개서.pdf#page=15]]). EG200과 확실히 연결된 수상은 자료에 없고, 라벨에 상 이름 없이 "gold award winner"만 적혀 있다 ([[references/img/Vassilakis/EG200_항공샷.jpg]])
+  - 브랜드 공통 수상(제품 구분 없음): "Best Greek Olive Oil Producer & Bottler", TerraOlivo·Berlin GOOA·New York International·World Olive Oil·Athena·Domina IOOC·Great Taste 등 배지 ([[references/img/Vassilakis/06_상세페이지_바실라키스.jpg]], [[references/바실라키스 소개서.pdf#page=26]])
+
+## 맛·용도·페어링
+- 맛·향: 선명한 과일향과 은은한 알싸함, 키워드 FRUITY · PEPPERY · BOLD ([[references/img/Vassilakis/05_상세페이지_바실라키스.jpg]]). 풍미 프로필: 과일향 Strong, 쌉싸름함 Medium-High, 부드러움 Medium-High ([[references/바실라키스 소개서.pdf#page=19]])
+- 추천 용도: 피니싱 오일 (수확 Early / 풍미 Fruity & Peppery / 사용 Finishing) ([[references/img/Vassilakis/05_상세페이지_바실라키스.jpg]]). 미식·선물용, 백화점·프리미엄 식품관 포지션 ([[references/바실라키스 소개서.pdf#page=29]])
+- 페어링: 신선한 샐러드, 생선 카르파초, 브루스케타, 스테이크 피니싱 ([[references/바실라키스 소개서.pdf#page=20]])
+- MG200과의 차이: EG200은 조기 수확한 초록 열매로 과일향과 알싸함이 강한 피니싱용이고, MG200은 중기 수확으로 더 부드러운 조리·데일리용이다 ([[wiki/products/vassilakis-mg200]])
+
+## 핵심 카피
+> "첫 수확 올리브만 담아, 신선한 과일향과 은은한 쌉싸름을 선사합니다." ([[references/바실라키스 소개서.pdf#page=18]])
+
+> "첫 수확 올리브만 담아, 신선한 과일향과 은은한 알싸함을 선사합니다. 미식가와 셰프들이 사랑하는 피니싱용 프리미엄 올리브 오일." ([[references/img/Vassilakis/05_상세페이지_바실라키스.jpg]])
+
+> "그리스의 자연이 빚은 서로 다른 매력, EG200 & MG200" ([[references/img/Vassilakis/05_상세페이지_바실라키스.jpg]])
+
+> "신선함이 살아있는 수확당일 냉압착 가공" ([[references/img/Vassilakis/06_상세페이지_바실라키스.jpg]])
+
+> "160년 동안, 아무도 '하라'고 하지 않았습니다." ([[references/img/Vassilakis/01_상세페이지_바실라키스.jpg]])
+
+## 제품 이미지
+| 이미지 | 내용 | 활용 메모 |
+|---|---|---|
+| [[references/img/Vassilakis/EG200.jpg]] | EG200 측면 연출 (흰 린넨, 오일 보트, 올리브 가지, 통곡물빵, 무화과, 통후추), 4480×6720 | 고해상 원본. EG200_1.jpg(750×1125), 1.jpg(1000² 크롭)는 같은 컷 |
+| [[references/img/Vassilakis/EG200_1.jpg]] | EG200.jpg 축소본 | 피드·캐러셀용 |
+| [[references/img/Vassilakis/1.jpg]] | EG200.jpg 정방형 크롭 | 썸네일 |
+| [[references/img/Vassilakis/EG200_항공샷.jpg]] | EG200 탑뷰 플랫레이 (빵, 무화과, 통후추, 흰 치즈), 4480×6720 | 라벨 글자가 가장 선명. EG200_2.jpg는 축소본 |
+| [[references/img/Vassilakis/EG200_2.jpg]] | EG200_항공샷.jpg 축소본 | 피드용 |
+| [[references/img/Vassilakis/EG200+MG200.jpg]] | 두 병 나란히, 병 위에 올리브 가지 (MG 좌, EG 우) | 비교 콘텐츠. 3.jpg는 정방형 크롭 |
+| [[references/img/Vassilakis/3.jpg]] | EG200+MG200.jpg 정방형 크롭 | 썸네일 |
+| [[references/img/Vassilakis/EG200+MG200_02.jpg]] | 두 병, 석회암 판석 위, 오일 보트, 가로형 | 배너. 4.jpg는 정방형 크롭 |
+| [[references/img/Vassilakis/4.jpg]] | EG200+MG200_02.jpg 정방형 크롭 | 썸네일 |
+| [[references/img/Vassilakis/01_상세페이지_바실라키스.jpg]] | 상세 1: 크레타·조르바 스토리, 가족 사진, Friendly Olive Tour | 브랜드 스토리 |
+| [[references/img/Vassilakis/02_상세페이지_바실라키스.jpg]] | 상세 2: 고목과 창업 가문, 산도 0.3% 이하, EVOO 등급 피라미드 | 등급 설명 소재 |
+| [[references/img/Vassilakis/04_상세페이지_바실라키스.jpg]] | 상세 3: 인트로, 4가지 재배 철학, 지속가능 3항목 | "150년" 표기 주의[^1] |
+| [[references/img/Vassilakis/05_상세페이지_바실라키스.jpg]] | 상세 4: EG200·MG200 비교표, 제품별 연출·설명 | 두 제품 차이 원본[^2] |
+| [[references/img/Vassilakis/06_상세페이지_바실라키스.jpg]] | 상세 5: 냉압착 공정 아이콘, 수상 배지, TerraOlivo 2017 상장 | 수상 소재 |
+| [[references/img/Vassilakis/07_상세페이지_바실라키스.jpg]] | 상세 6: 폴리페놀·산도 시험성적서, 영양정보, 제품 정보 표 | 수치 근거 |
+
+![[references/img/Vassilakis/EG200.jpg]]
+
+![[references/img/Vassilakis/EG200_항공샷.jpg]]
+
+![[references/img/Vassilakis/EG200+MG200_02.jpg]]
 
 ## 인플루언서가 강조한 포인트
 _(게시물 누적 후 작성)_
@@ -27,3 +84,7 @@ _(게시물 누적 후 작성)_
 <!-- auto:start -->
 _(build_index.py가 생성)_
 <!-- auto:end -->
+
+[^1]: 가문 연수는 상세페이지 01·02의 "160년"을 따랐다. 상세페이지 06은 "159년", 상세페이지 04 인트로는 "150년", 병 라벨은 "155 years"로 적혀 있다. 창립 연도는 모든 자료에서 1865년이다. ([[references/img/Vassilakis/06_상세페이지_바실라키스.jpg]], [[references/img/Vassilakis/04_상세페이지_바실라키스.jpg]], [[references/img/Vassilakis/EG200_항공샷.jpg]])
+[^2]: 상세페이지 05 비교표는 폴리페놀을 EG200 "높음(항산화 효과 뛰어남)", MG200 "적당함(균형잡힌 영양)"으로 적었다. 하지만 시험성적서 실측은 EG200 841 mg/kg, MG200 856 mg/kg으로 MG200이 더 높다. ([[references/img/Vassilakis/05_상세페이지_바실라키스.jpg]], [[references/img/Vassilakis/07_상세페이지_바실라키스.jpg]])
+[^3]: 상세페이지 04는 "무농약 자연농법"이라고 쓰지만, 자료에 무농약·유기농 인증은 없다. 자료에 나온 인증은 ISO 22000, HACCP, IFS Food, 그리스 수출 인증뿐이다. ([[references/img/Vassilakis/04_상세페이지_바실라키스.jpg]], [[references/바실라키스 소개서.pdf#page=15]])

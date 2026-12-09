@@ -6,19 +6,76 @@ name: "MG200"
 category: 엑스트라버진 올리브오일
 sizes: ["200ml"]
 prices: {200ml: 32500}
-aliases: [바실라키스 MG200, MG200, MG-200, Vassilakis MG200]
+aliases: [바실라키스 MG200, MG200, MG-200, Vassilakis MG200, My Olive Oil, 마이 올리브유]
 notion_tag: MG200
 ---
 
 ## 제품 정보
-- 브랜드: Vassilakis
-- 제품명: MG200
-- 분류: 엑스트라버진 올리브오일
+- 브랜드: Vassilakis (라인명 My Olive Oil, 병 라벨 "my oil olive") ([[references/바실라키스 소개서.pdf#page=21]], [[references/img/Vassilakis/MG200_항공샷.jpg]])
+- 정식 제품명: 바실라키스 마이 올리브유 [압착올리브유 100% 함유] ([[references/img/Vassilakis/07_상세페이지_바실라키스.jpg]])
+- 분류: 엑스트라버진 올리브오일 (식품유형: 저온압착 올리브유) ([[references/img/Vassilakis/07_상세페이지_바실라키스.jpg]])
 - 규격·정가: 200ml 32,500원
+- 원산지·생산자: 그리스 크레타 섬 북동부 미라벨로 계곡, 제조사 VASSILAKIS EMM. S.A., 수입 (주)바나플레이스 ([[references/바실라키스 소개서.pdf#page=7]], [[references/img/Vassilakis/07_상세페이지_바실라키스.jpg]])
+- 품종: 코로네이키 (라벨 "koroneiki variety, COLD EXTRACTION") ([[references/바실라키스 소개서.pdf#page=8]], [[references/img/Vassilakis/MG200_항공샷.jpg]])
+- 수확·원료: 중기 수확(Mid Harvest), 열매가 초록색과 보라색이 섞이는 시기에 수확 ([[references/바실라키스 소개서.pdf#page=22]]). 상세페이지 표기는 "산·해안 블렌드"[^1] ([[references/img/Vassilakis/05_상세페이지_바실라키스.jpg]])
+- 품질 수치: 산도 0.29%, 폴리페놀 856 mg/kg (시험성적서)[^2] ([[references/img/Vassilakis/07_상세페이지_바실라키스.jpg]]), 과산화물가 5.9 (국제 기준 ≤20) ([[references/바실라키스 소개서.pdf#page=25]])
+- 영양정보: 100ml당 828kcal, 지방 92g, 포화지방 13g, 트랜스지방·나트륨·탄수화물·당류·콜레스테롤·단백질 0 (총 200ml, 1,656kcal) ([[references/img/Vassilakis/07_상세페이지_바실라키스.jpg]])
+- 보관: 직사광선이 없는 건조하고 서늘한 곳에 실온보관 ([[references/img/Vassilakis/07_상세페이지_바실라키스.jpg]])
+- 패키지: 투명 유리병(황금빛 오일이 보임), 금색 캡, 세로 금색 띠에 "my / oil / olive" 타이포, 라벨에 "155 years", "EST CRETE 1865" ([[references/img/Vassilakis/MG200_항공샷.jpg]])
+- 판매 구성: 자료 없음
 - Notion 협찬 제품 태그: `MG200`
 
 ## 특징·셀링포인트
-_(자료 없음)_
+- **미드 하베스트 데일리 올라운더**: 은은한 과일향과 부드러운 질감으로 매일 식탁에 쓰는 올라운더 EVOO ([[references/img/Vassilakis/05_상세페이지_바실라키스.jpg]])
+- **160년·5대 가문**: 1865년 크레타에서 석조 압착소를 세운 바실라키스 가문이 5대째 운영[^3] ([[references/img/Vassilakis/01_상세페이지_바실라키스.jpg]], [[references/바실라키스 소개서.pdf#page=4]])
+- **수확 당일 냉압착**: 손수확 후 몇 시간 안에 27°C 이하로 냉압착, 산지 병입 ([[references/img/Vassilakis/06_상세페이지_바실라키스.jpg]])
+- **시험성적서로 보인 저산도·폴리페놀**: 산도 0.29%, 폴리페놀 856 mg/kg[^4] ([[references/img/Vassilakis/07_상세페이지_바실라키스.jpg]])
+- **합리적 가격의 고품질 데일리 오일**: 가정용·일상용, 온라인몰·마트 프리미엄 코너 포지션 ([[references/바실라키스 소개서.pdf#page=29]])
+- **지속가능 생산**: 태양광 압착 공장, 가축 방목·유기 퇴비 자연농법[^5], 공정무역·4,000명 소농 지원 ([[references/img/Vassilakis/04_상세페이지_바실라키스.jpg]])
+- **인증·수상**: ISO 22000, HACCP, IFS Food, 그리스 수출 인증 ([[references/바실라키스 소개서.pdf#page=15]]). 제품 수상으로는 TerraOlivo(Jerusalem, Israel) 2017 Gold가 있다. 상장에 "My Olive Oil Koroneiki", Vassilakis Emm. S.A.로 적혀 있다 ([[references/img/Vassilakis/06_상세페이지_바실라키스.jpg]])
+  - 브랜드 공통 수상(제품 구분 없음): "Best Greek Olive Oil Producer & Bottler", TerraOlivo·Berlin GOOA·New York International·World Olive Oil·Athena·Domina IOOC·Great Taste 등 배지 ([[references/img/Vassilakis/06_상세페이지_바실라키스.jpg]], [[references/바실라키스 소개서.pdf#page=26]])
+
+## 맛·용도·페어링
+- 맛·향: 부드럽고 균형잡힌 마무리, 키워드 SMOOTH · MILD · VERSATILE ([[references/img/Vassilakis/05_상세페이지_바실라키스.jpg]]). 풍미 프로필: 과일향 Medium, 쌉싸름함 Mild, 부드러움 High ([[references/바실라키스 소개서.pdf#page=22]])
+- 추천 용도: 조리 & 데일리 올라운더 (수확 Mid / 풍미 Smooth & Mild / 사용 Everyday) ([[references/img/Vassilakis/05_상세페이지_바실라키스.jpg]])
+- 페어링: 구이, 수프, 마리네이드 ([[references/img/Vassilakis/05_상세페이지_바실라키스.jpg]]), 모든 샐러드, 파스타·리조또, 구이요리, 수프·스튜 ([[references/바실라키스 소개서.pdf#page=23]])
+- EG200과의 차이: MG200은 중기 수확으로 쓴맛·매운맛이 덜하고 부드러워 조리·데일리용이고, EG200은 조기 수확으로 과일향과 알싸함이 강한 피니싱용이다 ([[wiki/products/vassilakis-eg200]])
+
+## 핵심 카피
+> "은은한 과일향과 부드러운 질감으로 어떤 요리에도 자연스럽게 스며듭니다." ([[references/바실라키스 소개서.pdf#page=21]])
+
+> "매일의 식탁을 위한 올라운더 올리브 오일." ([[references/img/Vassilakis/05_상세페이지_바실라키스.jpg]])
+
+> "조기 수확보다 더 익어 쓴맛과 매운맛은 줄어들고, 부드럽고 둥근 풍미가 특징인 대중적인 맛입니다." ([[references/바실라키스 소개서.pdf#page=22]])
+
+> "프리미엄 피니싱부터 데일리 올라운더까지, 당신의 취향과 요리에 맞춰 선택하세요." ([[references/img/Vassilakis/05_상세페이지_바실라키스.jpg]])
+
+> "신선함이 살아있는 수확당일 냉압착 가공" ([[references/img/Vassilakis/06_상세페이지_바실라키스.jpg]])
+
+## 제품 이미지
+| 이미지 | 내용 | 활용 메모 |
+|---|---|---|
+| [[references/img/Vassilakis/MG200.jpg]] | MG200 측면 연출 (오일 보트, 올리브 가지, 방울토마토, 생면 파스타, 파스타 샐러드), 4480×6720 | 고해상 원본. MG200_1.jpg(750×1125), 2.jpg(1000² 크롭)는 같은 컷 |
+| [[references/img/Vassilakis/MG200_1.jpg]] | MG200.jpg 축소본 | 피드·캐러셀용 |
+| [[references/img/Vassilakis/2.jpg]] | MG200.jpg 정방형 크롭 | 썸네일 |
+| [[references/img/Vassilakis/MG200_항공샷.jpg]] | MG200 탑뷰 플랫레이 (파스타면, 방울토마토, 블랙올리브 링, 그린올리브), 4480×6720 | 라벨 글자가 가장 선명. MG200_2.jpg는 축소본 |
+| [[references/img/Vassilakis/MG200_2.jpg]] | MG200_항공샷.jpg 축소본 | 피드용 |
+| [[references/img/Vassilakis/EG200+MG200.jpg]] | 두 병 나란히, 병 위에 올리브 가지 (MG 좌, EG 우) | 비교 콘텐츠. 3.jpg는 정방형 크롭 |
+| [[references/img/Vassilakis/3.jpg]] | EG200+MG200.jpg 정방형 크롭 | 썸네일 |
+| [[references/img/Vassilakis/EG200+MG200_02.jpg]] | 두 병, 석회암 판석 위, 오일 보트, 가로형 | 배너. 4.jpg는 정방형 크롭 |
+| [[references/img/Vassilakis/4.jpg]] | EG200+MG200_02.jpg 정방형 크롭 | 썸네일 |
+| [[references/img/Vassilakis/01_상세페이지_바실라키스.jpg]] | 상세 1: 크레타·조르바 스토리, 가족 사진, Friendly Olive Tour | 브랜드 스토리 |
+| [[references/img/Vassilakis/02_상세페이지_바실라키스.jpg]] | 상세 2: 고목과 창업 가문, 산도 0.3% 이하, EVOO 등급 피라미드 | 등급 설명 소재 |
+| [[references/img/Vassilakis/04_상세페이지_바실라키스.jpg]] | 상세 3: 인트로, 4가지 재배 철학, 지속가능 3항목 | "150년" 표기 주의[^3] |
+| [[references/img/Vassilakis/05_상세페이지_바실라키스.jpg]] | 상세 4: EG200·MG200 비교표, 제품별 연출·설명 | 두 제품 차이 원본[^4] |
+| [[references/img/Vassilakis/06_상세페이지_바실라키스.jpg]] | 상세 5: 냉압착 공정 아이콘, 수상 배지, TerraOlivo 2017 My Olive Oil 상장 | 수상 소재 |
+| [[references/img/Vassilakis/07_상세페이지_바실라키스.jpg]] | 상세 6: 폴리페놀·산도 시험성적서, 영양정보, 제품 정보 표 | 수치 근거 |
+
+![[references/img/Vassilakis/MG200.jpg]]
+
+![[references/img/Vassilakis/MG200_항공샷.jpg]]
+
+![[references/img/Vassilakis/EG200+MG200.jpg]]
 
 ## 인플루언서가 강조한 포인트
 _(게시물 누적 후 작성)_
@@ -27,3 +84,9 @@ _(게시물 누적 후 작성)_
 <!-- auto:start -->
 _(build_index.py가 생성)_
 <!-- auto:end -->
+
+[^1]: 상세페이지 05는 MG200을 "산·해안 블렌드"라고 적었다. 반면 소개서는 전 제품을 "Single Origin, 크레타섬 단일 산지", "화학첨가물·지역 혼합 無"로 소개하고, 상세페이지 04·06도 "미라벨로 단일 산지", "싱글 산지 관리"라고 쓴다. 블렌드가 무엇을 섞는다는 뜻인지는 자료에 없다. ([[references/바실라키스 소개서.pdf#page=15]], [[references/img/Vassilakis/04_상세페이지_바실라키스.jpg]], [[references/img/Vassilakis/06_상세페이지_바실라키스.jpg]])
+[^2]: 소개서는 MG200 폴리페놀을 844 mg/kg으로 적었다. 본문은 상세페이지 시험성적서 값 856을 따랐다. ([[references/바실라키스 소개서.pdf#page=21]], [[references/바실라키스 소개서.pdf#page=25]])
+[^3]: 가문 연수는 상세페이지 01·02의 "160년"을 따랐다. 상세페이지 06은 "159년", 상세페이지 04 인트로는 "150년", 병 라벨은 "155 years"로 적혀 있다. 창립 연도는 모든 자료에서 1865년이다. ([[references/img/Vassilakis/06_상세페이지_바실라키스.jpg]], [[references/img/Vassilakis/04_상세페이지_바실라키스.jpg]], [[references/img/Vassilakis/MG200_항공샷.jpg]])
+[^4]: 상세페이지 05 비교표는 폴리페놀을 EG200 "높음(항산화 효과 뛰어남)", MG200 "적당함(균형잡힌 영양)"으로 적었다. 하지만 시험성적서 실측은 MG200 856 mg/kg, EG200 841 mg/kg으로 MG200이 더 높다. ([[references/img/Vassilakis/05_상세페이지_바실라키스.jpg]], [[references/img/Vassilakis/07_상세페이지_바실라키스.jpg]])
+[^5]: 상세페이지 04는 "무농약 자연농법"이라고 쓰지만, 자료에 무농약·유기농 인증은 없다. 자료에 나온 인증은 ISO 22000, HACCP, IFS Food, 그리스 수출 인증뿐이다. ([[references/img/Vassilakis/04_상세페이지_바실라키스.jpg]], [[references/바실라키스 소개서.pdf#page=15]])

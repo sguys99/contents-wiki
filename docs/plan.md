@@ -125,11 +125,13 @@ contents-wiki/                    # 레포 루트 = Obsidian Vault
 │   │   ├── contact-sheet.jpg     # 키프레임 그리드 1장 (Claude 열람용)
 │   │   └── ocr.json              # 키프레임/슬라이드 OCR (화면 자막 텍스트)
 │   └── _failed.md                # 수집 실패 기록 (URL, 사유, 다음 시도)
+├── references/                   # 회사 제공 자료 (소개서 PDF, 제품·상세페이지 이미지). 로컬 전용, gitignore
 ├── wiki/
 │   ├── posts/{stem}.md
 │   ├── influencers/{slug}.md
 │   ├── products/{slug}.md
-│   └── overviews/                # 다수 게시물 종합 (레시피 모음, 훅/카피 모음 등)
+│   ├── overviews/                # 다수 게시물 종합 (레시피 모음, 훅/카피 모음 등)
+│   └── company/vanaplace.md      # 회사 개요·브랜드 메시지·톤앤매너
 ├── scripts/
 │   ├── ingest.py                 # 진입점: URL 정규화 → 플랫폼 판별 → fetch → media 처리 → meta.json
 │   ├── fetch_blog.py
@@ -311,9 +313,10 @@ raw: raw/blog/20251020-blog-spspxm123-224054896987/
 - [x] 1-2. `.claude/skills/write-wiki/references/schema.md`: 게시물/인플루언서/제품 frontmatter 스키마 (5.5, 5.6) (완료 2026-12-09, 255줄. 5.5에 `type`, `date_source` 추가. 키는 항상 쓰고 모르면 null. 허브 frontmatter는 정체성 정보만 두고 캠페인·경로·게시물 목록은 auto 구역에서 계산. 조건부 규칙 C1~C8과 lint 항목 L1~L20을 정의. 날짜는 KST 기준. `/p/` 단일 영상은 `format: reel`. overview 최소 스키마도 포함)
 - [x] 1-3. `.claude/skills/write-wiki/references/templates.md`: 게시물 본문 골격, 허브 골격, 재활용 포인트 표 형식 (완료 2026-12-09, 281줄. 필수 섹션은 요약·구성 분석·재활용 포인트·대표 이미지, 나머지는 조건부. 출처 위치 표기는 `본문 N문단`/`슬라이드 N`/`00:12~00:18`. 재활용 포인트는 유형 4종(이미지/클립/카피/구성)으로 최소 3행, 파일 위치는 wikilink. auto 구역은 허브마다 1개, 페이지 맨 끝. 가상 블로그 완성 예시 포함)
 - [x] 1-4. 제품 사전 확정: 4절 표의 한글 별칭을 사용자에게 확인받고 `wiki/products/{slug}.md` 7개 생성 (제품 정보 + 빈 auto 구역) (완료 2026-12-09. 별칭에 EG-200·MG-200과 영문 브랜드 표기를 추가하고, category를 확정. 7개 모두 schema.md 2.3 검사 통과(키 집합, slug와 파일명 일치, prices와 sizes 짝, auto 마커 1쌍). 파일명과 CLAUDE.md 제품 slug 목록도 일치)
-- [x] 1-5. 제품 특징·셀링포인트 입력 (사용자 제공 자료 기반, 없으면 빈칸 유지) (완료 2026-12-09, 사용자 결정에 따라 빈칸 유지. 7개 페이지의 `## 특징·셀링포인트`는 `_(자료 없음)_`. 자료를 받으면 templates.md 3절 규칙대로 출처(자료명, 받은 날짜)를 적고 채운다. 인플루언서 근거 포인트는 Phase 6-2에서 집계)
+- [x] 1-5. 제품 특징·셀링포인트 입력 (사용자 제공 자료 기반, 없으면 빈칸 유지) (완료 2026-12-09, 사용자가 `references/`(브랜드 소개서 4개, 회사 자료 3개, 제품·상세페이지 이미지 약 90장)를 제공해 7개 페이지를 보완. 섹션은 제품 정보 / 특징·셀링포인트 / 맛·용도·페어링 / 핵심 카피 / 제품 이미지 / 인플루언서 포인트 / auto / 각주. 모든 사실에 `[[references/...pdf#page=N]]` 출처를 단다. 결정: 자료 간 불일치는 최신 상세페이지 > 소개서 > 회사 자료 순으로 우선하고 나머지는 각주. 발레리 화이트는 미취급. Dark-Tube는 Dark와 같은 제품을 원통 케이스에 담은 것. aliases는 제품끼리 겹치지 않게 함(브랜드명만으로 된 표기 제외, 예외는 Trofico). `references/`는 로컬 전용(gitignore))
+- [x] 1-6. (추가) 회사 페이지 `wiki/company/vanaplace.md`: 회사 개요, 취급 브랜드, 브랜드 메시지, 톤앤매너(피할 표현 포함), 시음 포인트, 로고·시각 자료. schema.md에 `type: company` 추가 (완료 2026-12-09. IR 재무·투자 수치와 제휴처 실명은 넣지 않음)
 
-완료 기준: CLAUDE.md와 references 2개, 제품 페이지 7개 존재. 사용자 검토 완료.
+완료 기준: CLAUDE.md와 references 2개, 제품 페이지 7개(+ 회사 페이지) 존재. 사용자 검토 완료.
 
 ### Phase 2. 수집 스크립트
 

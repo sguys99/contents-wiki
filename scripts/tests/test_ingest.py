@@ -151,8 +151,10 @@ def test_parse_notion_meta_english_and_missing():
 
 def test_detect_disclosure():
     assert ingest.detect_disclosure("바나플레이스로부터 제품을 제공받아 작성한 #광고 입니다 #AD") == \
-        ["제공받아", "광고", "#ad"]
-    assert ingest.detect_disclosure("소정의 원고료를 받았습니다 #Sponsored") == ["원고료", "소정의", "#sponsored"]
+        ["광고", "제공받아", "#ad", "#광고"]
+    assert ingest.detect_disclosure("소정의 원고료를 받았습니다 #Sponsored") == ["원고료", "소정의 원고료", "#sponsored"]
+    assert ingest.detect_disclosure("Paid partnership with brand") == ["paid partnership"]
+    assert ingest.detect_disclosure("[광고] 유료 광고 포함") == ["[광고]", "광고", "유료 광고 포함"]
     assert ingest.detect_disclosure("내돈내산 후기 #adorable") == []
     assert ingest.detect_disclosure(None) == []
 
@@ -208,7 +210,8 @@ def test_ingest_writes_meta(tmp_path, fetcher):
     assert meta["metrics"] == {"likes": 10, "comments": 2, "views": None}
     assert meta["notion"]["campaign_no"] == 16
     assert meta["notion"]["product_slugs"] == ["vassilakis-eg200"]
-    assert meta["disclosure_hint"] == ["협찬", "원고료"]
+    assert meta["disclosure_hint"] == [{"keyword": "협찬", "source": "caption"}, {"keyword": "#협찬", "source": "caption"},
+                                       {"keyword": "원고료", "source": "text"}]
     assert meta["extraction"]["notes"] == ["process_media 없음: 미디어 처리 생략"]
     assert meta["slide_count"] == 5 and "text" not in meta
     assert (dest / "caption.txt").exists()
@@ -222,6 +225,41 @@ def test_ingest_collected_date_and_media(tmp_path, fetcher, monkeypatch):
     assert meta["date_source"] == "collected"
     assert meta["published_at"] == meta["collected_at"][:10]
     assert meta["speech"] is False
+
+
+def fake_process(out, meta):
+    (out / "ocr.json").write_text(json.dumps({"engine": "x", "items": {
+        "images/02.jpg": {"text": "업체로부터 제품을 제공 받아", "lines": []},
+        "images/01.jpg": {"text": "내돈내산", "lines": []},
+        "keyframes/scene-01.jpg": {"text": "", "lines": [], "error": "boom"},
+    }}, ensure_ascii=False), encoding="utf-8")
+    (out / "transcript.srt").write_text("1\n00:00:00,000 --> 00:00:02,000\n체험단으로 받았어요\n", encoding="utf-8")
+    (out / "video-01").mkdir()
+    (out / "video-01" / "transcript.srt").write_text("1\n00:00:01,000 --> 00:00:03,000\n협찬 협찬\n", encoding="utf-8")
+    return {"ocr": {"count": 3}}
+
+
+def test_ingest_disclosure_sources(tmp_path, fetcher, monkeypatch):
+    fetcher(lambda info, out: {**fake_fetch(info, out), "title": "협찬 캡션 첫 줄"})
+    monkeypatch.setattr(ingest, "load_media", lambda: fake_process)
+    meta = json.loads((ingest.ingest(URL, tmp_path) / "meta.json").read_text(encoding="utf-8"))
+    assert [(h["keyword"], h["source"]) for h in meta["disclosure_hint"]] == [
+        ("협찬", "title"), ("협찬", "caption"), ("#협찬", "caption"), ("원고료", "text"),
+        ("제공 받아", "ocr:images/02.jpg"), ("업체로부터", "ocr:images/02.jpg"),
+        ("체험단", "transcript:."), ("협찬", "transcript:video-01"),
+    ]
+
+
+def test_ingest_disclosure_skip_media_text_only(tmp_path, fetcher):
+    fetcher(fake_fetch)
+    meta = json.loads((ingest.ingest(URL, tmp_path, skip_media=True) / "meta.json").read_text(encoding="utf-8"))
+    assert {h["source"] for h in meta["disclosure_hint"]} == {"caption", "text"}
+
+
+def test_find_disclosure_dedupes(tmp_path):
+    (tmp_path / "transcript.srt").write_text("1\n00:00:00,000 --> 00:00:01,000\n협찬\n\n2\n00:00:01,000 --> 00:00:02,000\n협찬\n",
+                                            encoding="utf-8")
+    assert ingest.find_disclosure({}, tmp_path) == [{"keyword": "협찬", "source": "transcript:."}]
 
 
 def test_ingest_skips_existing(tmp_path, fetcher, capsys):

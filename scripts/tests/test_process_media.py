@@ -132,7 +132,7 @@ def test_process_ocr_disabled(tmp_path, monkeypatch):
     pm.Image.new("RGB", (40, 40), "white").save(tmp_path / "images" / "01.jpg")
     monkeypatch.setenv("PROCESS_MEDIA_NO_OCR", "1")
     assert pm.process(tmp_path, {}) == {}
-    assert not (tmp_path / "ocr.json").exists() and pm.ocr_texts(tmp_path) == ""
+    assert not (tmp_path / "ocr.json").exists()
 
 
 def test_ocr_lines_order_and_filter():
@@ -183,4 +183,3 @@ def test_process_images_only_real_ocr(tmp_path):
     assert data["items"]["images/001.jpg"]["text"].replace(" ", "") == "올리브오일협찬\nextravirgin"
     assert "발사믹" in data["items"]["images/002.gif"]["text"]
     assert data["items"]["cover.jpg"] == {"text": "", "lines": []}
-    assert "협찬" in pm.ocr_texts(tmp_path)

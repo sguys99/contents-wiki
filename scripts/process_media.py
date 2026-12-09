@@ -287,14 +287,6 @@ def run_ocr(out_dir: Path, targets: list[Path]) -> dict:
     return stats
 
 
-def ocr_texts(out_dir: Path) -> str:
-    """ocr.json의 모든 텍스트를 이어 붙인다 (협찬 표기 감지용). 파일이 없으면 ""."""
-    f = Path(out_dir) / "ocr.json"
-    if not f.is_file():
-        return ""
-    return "\n".join(v["text"] for v in json.loads(f.read_text(encoding="utf-8"))["items"].values() if v["text"])
-
-
 def find_units(out_dir: Path) -> list[Path]:
     units = [out_dir] if (out_dir / "video.mp4").is_file() else []
     units += sorted(p.parent for p in out_dir.glob("slide-*/video.mp4"))

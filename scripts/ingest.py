@@ -5,7 +5,7 @@
 
 흐름: parse_url → find_existing(있고 --force 아니면 "skip: {stem}") → fetch(raw/{platform}/.tmp-{postid})
 → 게시일 KST 변환(없으면 수집일, date_source: collected) → make_stem → process_media(--skip-media면 생략)
-→ meta.json → tmp를 raw/{platform}/{stem}으로 rename. --force일 때 기존 폴더는 새 수집이 끝난 뒤에만 지운다.
+→ disclosure_hint(제목·캡션·본문 + ocr.json + transcript.srt에서 키워드와 위치) → meta.json → tmp를 raw/{platform}/{stem}으로 rename. --force일 때 기존 폴더는 새 수집이 끝난 뒤에만 지운다.
 실패하면 raw/_failed.md에 한 줄 추가하고 종료 코드 1. tmp 폴더는 남기지 않는다.
 
 Fetcher 계약 (scripts/fetch_blog.py, scripts/fetch_insta.py):
@@ -60,9 +60,13 @@ NOTION_KEYS = {
     "notion_url": "url",
 }
 
+# 소문자로 적는다(본문을 소문자화해 비교). 겹치는 키워드("[광고]"와 "광고")는 둘 다 잡힌다.
+# 오탐 주의: "광고"는 "광고 아님", "광고판" 같은 말에도 걸린다. 그래서 disclosure_hint는 참고값이고
+# 판단은 write-wiki가 source 위치를 직접 보고 한다. "내돈내산"은 어느 키워드에도 걸리지 않아야 한다.
 DISCLOSURE_KEYWORDS = [
-    "협찬", "제공받아", "제공 받아", "지원받아", "광고", "원고료", "유료광고", "소정의", "체험단",
-    "#ad", "#sponsored",
+    "[광고]", "광고", "협찬", "제공받아", "제공 받아", "제공을 받아", "지원받아", "지원 받아", "원고료", "소정의 원고료",
+    "유료광고", "유료 광고 포함", "체험단", "브랜드로부터", "업체로부터", "paid partnership",
+    "#ad", "#sponsored", "#협찬", "#광고",
 ]
 
 FAILED_HEADER = """# 수집 실패 기록
@@ -225,6 +229,26 @@ def detect_disclosure(text: str) -> list[str]:
     return found
 
 
+def srt_text(path: Path) -> str:
+    """srt에서 번호·시각 줄을 뺀 대사만."""
+    lines = path.read_text(encoding="utf-8").splitlines()
+    return "\n".join(ln for ln in lines if ln.strip() and not ln.strip().isdigit() and "-->" not in ln)
+
+
+def find_disclosure(got: dict, out_dir: Path) -> list[dict]:
+    """협찬 키워드와 찾은 위치. 순서: title·caption·text → ocr.json 항목(파일 순) → transcript.srt(루트, 하위 폴더)."""
+    sources = [(k, str(got[k])) for k in ("title", "caption", "text") if got.get(k)]
+    ocr = out_dir / "ocr.json"
+    if ocr.is_file():
+        items = json.loads(ocr.read_text(encoding="utf-8"))["items"]
+        sources += [(f"ocr:{key}", v.get("text")) for key, v in items.items()]
+    for srt in [out_dir / "transcript.srt", *sorted(out_dir.glob("*/transcript.srt"))]:
+        if srt.is_file():
+            sources.append((f"transcript:{srt.parent.relative_to(out_dir).as_posix()}", srt_text(srt)))
+    pairs = [(k, src) for src, text in sources for k in detect_disclosure(text)]
+    return [{"keyword": k, "source": src} for k, src in dict.fromkeys(pairs)]
+
+
 def load_fetch(platform: str):
     return importlib.import_module(f"fetch_{platform}").fetch
 
@@ -285,7 +309,6 @@ def ingest(url: str, raw_root="raw", force=False, notion_meta=None, skip_media=F
         extraction = dict(got.get("extraction") or {})
         extraction["notes"] = list(extraction.get("notes") or [])
         metrics = got.get("metrics") or {}
-        hint_text = "\n".join(str(got[k]) for k in ("title", "caption", "text") if got.get(k))
         meta = {
             "stem": stem,
             "platform": platform,
@@ -300,7 +323,7 @@ def ingest(url: str, raw_root="raw", force=False, notion_meta=None, skip_media=F
             "date_source": date_source,
             "metrics": {k: metrics.get(k) for k in ("likes", "comments", "views")},
             "notion": notion,
-            "disclosure_hint": detect_disclosure(hint_text),
+            "disclosure_hint": [],  # 미디어 처리 뒤 채운다 (OCR·전사 포함)
             "extraction": extraction,
         }
         meta |= {k: v for k, v in got.items() if k not in meta and k != "text"}
@@ -312,6 +335,7 @@ def ingest(url: str, raw_root="raw", force=False, notion_meta=None, skip_media=F
             extraction["notes"].append("process_media 없음: 미디어 처리 생략")
         else:
             meta |= {k: v for k, v in (process(tmp, meta) or {}).items() if k not in ("stem", "url", "platform")}
+        meta["disclosure_hint"] = find_disclosure(got, tmp)
 
         stage = "save"
         (tmp / "meta.json").write_text(json.dumps(meta, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

@@ -223,7 +223,7 @@ meta.json의 정확한 키 이름은 Phase 2-1 `ingest.py`가 정하되, 아래 
 | meta.json | 수집 일시 | `collected_at` (날짜 부분) |
 | meta.json | 블로그 제목 / 인스타 캡션 첫 줄 | `title` |
 | meta.json | 좋아요(블로그 공감)·댓글·조회수 | `metrics.likes`, `metrics.comments`, `metrics.views` |
-| meta.json | `disclosure_hint` (2-12) | `disclosure` 판단의 참고값 (그대로 옮기지 않음) |
+| meta.json | `disclosure_hint` (2-12): `[{keyword, source}]`, source는 `title`·`caption`·`text`·`ocr:{이미지 경로}`·`transcript:{영상 폴더}` | `disclosure` 판단의 참고값 (그대로 옮기지 않음, source 위치를 직접 확인) |
 | meta.json | blogId / 인스타 계정명 | stem의 handle, 허브 `handles.blog` / `handles.insta` |
 | Notion | `이름/채널` | 허브 `display_name`. 같은 사람 판정(`번호`와 짝)에도 씀 |
 | Notion | `번호` | `campaign_no` |

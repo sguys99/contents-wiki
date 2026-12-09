@@ -1,0 +1,11 @@
+raw/**/*.jpg filter=lfs diff=lfs merge=lfs -text
+raw/**/*.jpeg filter=lfs diff=lfs merge=lfs -text
+raw/**/*.png filter=lfs diff=lfs merge=lfs -text
+raw/**/*.webp filter=lfs diff=lfs merge=lfs -text
+raw/**/*.gif filter=lfs diff=lfs merge=lfs -text
+raw/**/*.mp4 filter=lfs diff=lfs merge=lfs -text
+raw/**/*.m4a filter=lfs diff=lfs merge=lfs -text
+raw/**/*.JPG filter=lfs diff=lfs merge=lfs -text
+raw/**/*.JPEG filter=lfs diff=lfs merge=lfs -text
+raw/**/*.PNG filter=lfs diff=lfs merge=lfs -text
+raw/**/*.MP4 filter=lfs diff=lfs merge=lfs -text

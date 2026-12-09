@@ -1,6 +1,6 @@
 # 바나플레이스 인플루언서 컨텐츠 위키 구축 계획서 (초안)
 
-> 작성일: 2026-12-09 · 상태: 초안 (Phase 0 착수 전)
+> 작성일: 2026-12-09 · 상태: Phase 0 완료 (2026-12-09), Phase 1 착수 전
 > 진행 기록: 각 작업 항목의 체크박스를 완료 시 `[x]`로 바꾸고, 필요하면 항목 끝에 `(완료 YYYY-MM-DD, 메모)`를 붙인다.
 
 ---
@@ -265,7 +265,7 @@ raw: raw/blog/20251020-blog-spspxm123-224054896987/
 | 키프레임 | 장면 중간 시점 1장 | `keyframes/scene-NN.jpg` |
 | 클립 | 장면 경계대로 재인코딩 컷 (정확한 경계, 원본 해상도) | `clips/scene-NN.mp4` |
 | 컨택트 시트 | `ffmpeg tile` 또는 Pillow, 장면 번호·시각 라벨 | `contact-sheet.jpg` |
-| OCR | `ocrmac` (macOS Vision, 한국어) | `ocr.json` (키프레임 + 캐러셀 슬라이드 + 블로그 이미지) |
+| OCR | `ocrmac` (macOS Vision, 한국어; `framework='vision'`, `language_preference=['ko-KR','en-US']` 기본) | `ocr.json` (키프레임 + 캐러셀 슬라이드 + 블로그 이미지) |
 
 - 릴스는 음성 없이 배경음악 + 화면 자막인 경우가 많다. 따라서 **키프레임 OCR과 컨택트 시트가 핵심 텍스트 원천**이다.
 - 컨택트 시트는 Claude가 영상 흐름을 이미지 1장으로 파악하게 해 토큰을 절약한다. 세부 확인이 필요한 장면만 개별 키프레임을 연다.
@@ -297,7 +297,7 @@ raw: raw/blog/20251020-blog-spspxm123-224054896987/
 - [x] 0-4. Git LFS 설정: `git lfs install`, `.gitattributes`에 `raw/**/*.{jpg,jpeg,png,webp,gif,mp4,m4a}` 추적 등록 (완료 2026-12-09, 대소문자 변형 JPG/JPEG/PNG/MP4 패턴도 추가, 레포 LFS 훅 설치)
 - [x] 0-5. GitHub 원격 레포가 private인지 확인 (원격 미설정이면 생성 시 private로) (완료 2026-12-09, `gh repo view` 결과 `sguys99/contents-wiki` = PRIVATE)
 - [x] 0-6. `uv` 프로젝트 초기화 (Python 3.12): `requests`, `beautifulsoup4`, `pyyaml`, `pillow`, `playwright`, `yt-dlp`, `gallery-dl`, `mlx-whisper`, `ocrmac`, `pytest` (완료 2026-12-09, uv 관리 Python 3.12.13, `requires-python = ">=3.12,<3.13"`로 고정(mlx·pyobjc·numba 휠 호환), pytest는 dev 그룹, `testpaths = ["scripts/tests"]`)
-- [ ] 0-7. 도구 동작 확인: `ffmpeg -version`, `.venv/bin/yt-dlp --version`, `.venv/bin/gallery-dl --version`, mlx-whisper 모델 1회 다운로드, `ocrmac` 한글 샘플 OCR
+- [x] 0-7. 도구 동작 확인: `ffmpeg -version`, `.venv/bin/yt-dlp --version`, `.venv/bin/gallery-dl --version`, mlx-whisper 모델 1회 다운로드, `ocrmac` 한글 샘플 OCR (완료 2026-12-09: ffmpeg 9.0.2 scene detect 동작, yt-dlp 2026.12.06, gallery-dl 1.32.22, mlx-whisper large-v3-turbo 한글 전사 정상(모델 1.5GB, `~/.cache/huggingface`), ocrmac `framework='vision'` 한글 OCR 정상(livetext는 `unit='line'` 필요, 6배 느림), Playwright `channel='chrome'` 헤드리스 동작. 미검증: 실제 소음·음악 릴스, brew whisper 폴백)
 - [x] 0-8. Obsidian: 레포 루트를 Vault로 열고 `scripts/`, `.venv/`, `docs/`, `.claude/`를 제외 폴더로 설정한 최소 `.obsidian/app.json` 커밋 대상에 추가 (완료 2026-12-09, 추가: `newLinkFormat: absolute`, `useMarkdownLinks: false`로 5.5의 루트 기준 wikilink와 맞춤. Vault 첫 열기는 사용자가 앱에서 "Open folder as vault")
 
 완료 기준: `uv sync` 성공, 위 도구 버전 출력, `git lfs track` 결과에 raw 미디어 패턴 표시.

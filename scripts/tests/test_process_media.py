@@ -183,3 +183,13 @@ def test_process_images_only_real_ocr(tmp_path):
     assert data["items"]["images/001.jpg"]["text"].replace(" ", "") == "올리브오일협찬\nextravirgin"
     assert "발사믹" in data["items"]["images/002.gif"]["text"]
     assert data["items"]["cover.jpg"] == {"text": "", "lines": []}
+
+
+def test_silent_audio_skips_whisper(tmp_path):
+    if not shutil.which("ffmpeg"):
+        pytest.skip("ffmpeg 없음")
+    audio = tmp_path / "a.m4a"
+    pm.run(["ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i", "anullsrc=r=44100:cl=mono", "-t", "2", str(audio)])
+    srt = tmp_path / "t.srt"
+    assert pm.transcribe(audio, srt) is False  # whisper import 전에 끝나야 함
+    assert srt.read_text() == ""

@@ -116,7 +116,19 @@ def write_srt(segments: list[dict], path: Path) -> None:
     path.write_text("\n".join(blocks), encoding="utf-8")
 
 
+SILENCE_MAX_DB = -50.0  # 최대 음량이 이보다 작으면 무음으로 본다 (무음에서도 whisper가 "감사합니다." 등을 지어냄)
+
+
+def max_volume(audio: Path) -> float:
+    err = run(["ffmpeg", "-hide_banner", "-nostats", "-i", str(audio), "-af", "volumedetect", "-f", "null", "-"]).stderr
+    m = re.search(r"max_volume:\s*(-?[\d.]+|-inf) dB", err)
+    return float(m.group(1)) if m else 0.0
+
+
 def transcribe(audio: Path, srt: Path) -> bool:
+    if max_volume(audio) < SILENCE_MAX_DB:
+        write_srt([], srt)
+        return False
     import mlx_whisper  # 무거운 import라 전사할 때만
 
     result = mlx_whisper.transcribe(str(audio), path_or_hf_repo=WHISPER_MODEL, language="ko",

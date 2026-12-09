@@ -1,6 +1,6 @@
 # 바나플레이스 인플루언서 컨텐츠 위키 구축 계획서 (초안)
 
-> 작성일: 2026-12-09 · 상태: Phase 0 완료 (2026-12-09), Phase 1 착수 전
+> 작성일: 2026-12-09 · 상태: Phase 0 완료 (2026-12-09), Phase 1 진행 중
 > 진행 기록: 각 작업 항목의 체크박스를 완료 시 `[x]`로 바꾸고, 필요하면 항목 끝에 `(완료 YYYY-MM-DD, 메모)`를 붙인다.
 
 ---
@@ -152,7 +152,7 @@ contents-wiki/                    # 레포 루트 = Obsidian Vault
   - 블로그: handle = blogId, postid = logNo → `20251020-blog-spspxm123-224054896987`
   - 인스타: handle = 계정명, postid = shortcode → `20260105-insta-{계정명}-DTaI-5kkrAh` (shortcode는 대소문자를 구분하므로 원형 유지. 소문자화하면 서로 다른 게시물이 충돌할 수 있다)
   - 날짜 = 게시일. 게시일을 못 얻으면 수집일 + meta에 `date_source: collected` 표시
-- **인플루언서 slug**: 블로그 blogId가 있으면 그것, 없으면 인스타 계정명. 허브 frontmatter에 `handles`, `display_name`(Notion `이름/채널`) 기록
+- **인플루언서 slug**: 블로그 blogId가 있으면 그것, 없으면 인스타 계정명. 허브 frontmatter에 `handles`, `display_name`(Notion `이름/채널`) 기록. 처음 정한 slug는 바꾸지 않고, 나중에 확인된 다른 플랫폼 핸들은 `handles`에만 추가
 - **제품 slug**: 4절 표
 - **URL 정규화**: 쿼리(`igsh`, `utm_*`, `img_index`) 제거, `/reels/` → `/reel/`, `blog.naver.com/{id}/{no}` → `m.blog.naver.com/PostView.naver?blogId={id}&logNo={no}`
 
@@ -167,7 +167,7 @@ contents-wiki/                    # 레포 루트 = Obsidian Vault
 | `gift` | 선물·패키지·언박싱 중심 |
 | `info` | 건강·식품 정보 전달 중심 |
 
-보조 분류는 `tags`(자유 태그: 요리명, 재료, 상황 등)로 표현한다. 값이 부족하면 이 표에 먼저 추가한 뒤 사용한다.
+보조 분류는 `tags`(자유 태그: 요리명, 재료, 상황 등)로 표현한다. 허용값의 기준은 CLAUDE.md의 표다. 값이 부족하면 그 표에 먼저 추가한 뒤 사용한다.
 
 ### 5.5 게시물 페이지 스키마 (`wiki/posts/{stem}.md`)
 
@@ -180,7 +180,7 @@ format: blog-post         # blog-post | carousel | reel | single-image
 url: https://...          # 원본 URL (정규화)
 published_at: 2025-10-20
 collected_at: 2026-12-10
-influencer: "[[influencers/spspxm123]]"
+influencer: "[[wiki/influencers/spspxm123]]"   # Vault 루트 기준 전체 경로
 products: [trofico-4drops]
 content_type: recipe
 tags: [샐러드, 드레싱]
@@ -306,7 +306,7 @@ raw: raw/blog/20251020-blog-spspxm123-224054896987/
 
 목표: Claude가 매 세션 같은 규칙으로 일하도록 운영 문서를 만든다.
 
-- [ ] 1-1. `CLAUDE.md` 작성: 목적, 데이터 흐름, 운영 규칙(7절), 폴더 구조, 명명 규칙, 분류 체계, 스킬 안내, Notion DB 위치(data source URL)
+- [x] 1-1. `CLAUDE.md` 작성: 목적, 데이터 흐름, 운영 규칙(7절), 폴더 구조, 명명 규칙, 분류 체계, 스킬 안내, Notion DB 위치(data source URL) (완료 2026-12-09, 146줄. 7절 8개에 4개 규칙 추가: 루트 기준 wikilink(`[[wiki/...]]`, 5.5 예시도 수정), 허브 auto 구역은 스크립트만 갱신, 원문 그대로 인용하고 출처 위치 표기, 비밀정보 저장 금지. 결정: 인플루언서 slug는 처음 정한 뒤 고정, content_type 허용값 기준은 CLAUDE.md 표, URL 정규화 세부는 2-1 테스트가 기준)
 - [ ] 1-2. `.claude/skills/write-wiki/references/schema.md`: 게시물/인플루언서/제품 frontmatter 스키마 (5.5, 5.6)
 - [ ] 1-3. `.claude/skills/write-wiki/references/templates.md`: 게시물 본문 골격, 허브 골격, 재활용 포인트 표 형식
 - [ ] 1-4. 제품 사전 확정: 4절 표의 한글 별칭을 사용자에게 확인받고 `wiki/products/{slug}.md` 7개 생성 (제품 정보 + 빈 auto 구역)

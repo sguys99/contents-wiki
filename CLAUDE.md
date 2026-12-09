@@ -144,14 +144,17 @@ contents-wiki/              # 레포 루트 = Obsidian Vault
 
 - 건당 3~8초 랜덤 대기, 일괄 처리는 10건 단위로 끊는다.
 - 계정 제한 징후(로그인 요구, 연속 실패)가 보이면 중단하고 사용자에게 보고한다.
+- 쿠키는 Chrome Default 프로필(sguys99@gmail.com)에서 읽는다. `fetch_insta.check_session()`이 sessionid가 없으면 요청 전에 중단한다. 로그인 직후에는 Chrome이 쿠키를 디스크에 쓸 때까지(종료하거나 잠시 대기) 세션이 안 보일 수 있다.
+- `InstaBlocked` 실패(`_failed.md` "계정 제한 의심")가 나오면 일괄 처리를 멈춘다.
 
 ## 주요 명령
 
 | 명령 | 용도 | 상태 |
 |---|---|---|
 | `uv sync` | 의존성 설치 | 사용 가능 |
-| `uv run pytest` | 단위 테스트 (`scripts/tests`) | 사용 가능 (테스트는 Phase 2부터) |
-| `uv run python scripts/ingest.py <url>` | 단건 수집 (`--force`, `--notion-meta`) | Phase 2 예정 |
+| `uv run pytest` | 단위 테스트 (`scripts/tests`) | 사용 가능 |
+| `uv run python scripts/ingest.py <url>` | 단건 수집 (`--force`, `--notion-meta`, `--skip-media`) | 사용 가능 |
+| `uv run python scripts/process_media.py <dir>` | 폴더 단위 미디어 재처리 확인용 (`--no-whisper`, `--no-ocr`) | 사용 가능 |
 | `uv run python scripts/build_index.py` | `index.md`와 허브 auto 구역 재생성 | Phase 3 예정 |
 | `uv run python scripts/lint_wiki.py` | 위키 완료 게이트 | Phase 3 예정 |
 

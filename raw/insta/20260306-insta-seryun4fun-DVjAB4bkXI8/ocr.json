@@ -1,0 +1,774 @@
+{
+  "engine": "ocrmac vision ko-KR,en-US",
+  "items": {
+    "cover.jpg": {
+      "text": "Olive oil\nextra\nASTIOURL STONE\nT5O RFOlOT\nIPBODEO GOES\nSKG noplie\n200mle\nOUANTITITAA DIE\nEstate\nTasilts\nextra virgin olive ol\nCapruxo naplevo elmioado\nkoroneiki yariety\nnoxtla xopovikn\n155\nVasilatas Dsate\nLTRIE SE PICENHNOA SANODH CATA FUKOTIAY\nTODUCT OF GREEGE EAAHNIKOTE\nBARLY HARVEST\nnoolins orproubi\nStr otivin/ xxa nomommA 2!\nPY AIN MNEDIN\nTON/ EL40125\nohle",
+      "lines": [
+        {
+          "text": "Olive oil",
+          "confidence": 0.5,
+          "bbox": [
+            0.2351,
+            0.3441,
+            0.0891,
+            0.0634
+          ]
+        },
+        {
+          "text": "extra",
+          "confidence": 1.0,
+          "bbox": [
+            0.2622,
+            0.3351,
+            0.0733,
+            0.0483
+          ]
+        },
+        {
+          "text": "ASTIOURL STONE",
+          "confidence": 0.5,
+          "bbox": [
+            0.0959,
+            0.3999,
+            0.0832,
+            0.0628
+          ]
+        },
+        {
+          "text": "T5O RFOlOT",
+          "confidence": 0.5,
+          "bbox": [
+            0.1269,
+            0.4123,
+            0.0551,
+            0.0365
+          ]
+        },
+        {
+          "text": "IPBODEO GOES",
+          "confidence": 0.5,
+          "bbox": [
+            0.1462,
+            0.4139,
+            0.0701,
+            0.049
+          ]
+        },
+        {
+          "text": "SKG noplie",
+          "confidence": 0.5,
+          "bbox": [
+            0.1969,
+            0.3873,
+            0.0923,
+            0.0619
+          ]
+        },
+        {
+          "text": "200mle",
+          "confidence": 1.0,
+          "bbox": [
+            -0.0101,
+            0.434,
+            0.0601,
+            0.0406
+          ]
+        },
+        {
+          "text": "OUANTITITAA DIE",
+          "confidence": 0.5,
+          "bbox": [
+            0.0183,
+            0.4412,
+            0.0806,
+            0.0536
+          ]
+        },
+        {
+          "text": "Estate",
+          "confidence": 0.5,
+          "bbox": [
+            0.0672,
+            0.4484,
+            0.0557,
+            0.0375
+          ]
+        },
+        {
+          "text": "Tasilts",
+          "confidence": 0.5,
+          "bbox": [
+            0.0877,
+            0.441,
+            0.07,
+            0.0447
+          ]
+        },
+        {
+          "text": "extra virgin olive ol",
+          "confidence": 1.0,
+          "bbox": [
+            0.4099,
+            0.5516,
+            0.3064,
+            0.065
+          ]
+        },
+        {
+          "text": "Capruxo naplevo elmioado",
+          "confidence": 0.5,
+          "bbox": [
+            0.4146,
+            0.5922,
+            0.267,
+            0.0527
+          ]
+        },
+        {
+          "text": "koroneiki yariety",
+          "confidence": 0.5,
+          "bbox": [
+            0.4545,
+            0.5847,
+            0.1844,
+            0.0391
+          ]
+        },
+        {
+          "text": "noxtla xopovikn",
+          "confidence": 0.5,
+          "bbox": [
+            0.4557,
+            0.6108,
+            0.17,
+            0.0368
+          ]
+        },
+        {
+          "text": "155",
+          "confidence": 1.0,
+          "bbox": [
+            0.7375,
+            0.6074,
+            0.0281,
+            0.0123
+          ]
+        },
+        {
+          "text": "Vasilatas Dsate",
+          "confidence": 0.5,
+          "bbox": [
+            0.2966,
+            0.7447,
+            0.3397,
+            0.0856
+          ]
+        },
+        {
+          "text": "LTRIE SE PICENHNOA SANODH CATA FUKOTIAY",
+          "confidence": 0.5,
+          "bbox": [
+            0.2629,
+            0.8032,
+            0.2794,
+            0.0577
+          ]
+        },
+        {
+          "text": "TODUCT OF GREEGE EAAHNIKOTE",
+          "confidence": 0.5,
+          "bbox": [
+            0.2789,
+            0.7979,
+            0.266,
+            0.0549
+          ]
+        },
+        {
+          "text": "BARLY HARVEST",
+          "confidence": 1.0,
+          "bbox": [
+            0.3761,
+            0.7908,
+            0.1846,
+            0.0415
+          ]
+        },
+        {
+          "text": "noolins orproubi",
+          "confidence": 0.5,
+          "bbox": [
+            0.384,
+            0.8065,
+            0.1627,
+            0.031
+          ]
+        },
+        {
+          "text": "Str otivin/ xxa nomommA 2!",
+          "confidence": 0.5,
+          "bbox": [
+            0.3204,
+            0.8272,
+            0.2206,
+            0.0424
+          ]
+        },
+        {
+          "text": "PY AIN MNEDIN",
+          "confidence": 0.5,
+          "bbox": [
+            0.5481,
+            0.8476,
+            0.126,
+            0.0202
+          ]
+        },
+        {
+          "text": "TON/ EL40125",
+          "confidence": 0.5,
+          "bbox": [
+            0.5508,
+            0.8375,
+            0.1013,
+            0.0194
+          ]
+        },
+        {
+          "text": "ohle",
+          "confidence": 0.5,
+          "bbox": [
+            0.5406,
+            0.8592,
+            0.05,
+            0.0123
+          ]
+        }
+      ]
+    },
+    "keyframes/scene-01.jpg": {
+      "text": "아침에 올리브오일 먹는 사람?\nDotate",
+      "lines": [
+        {
+          "text": "아침에 올리브오일 먹는 사람?",
+          "confidence": 1.0,
+          "bbox": [
+            0.15,
+            0.2203,
+            0.7,
+            0.0453
+          ]
+        },
+        {
+          "text": "Dotate",
+          "confidence": 0.5,
+          "bbox": [
+            0.409,
+            0.34,
+            0.1051,
+            0.0328
+          ]
+        }
+      ]
+    },
+    "keyframes/scene-02.jpg": {
+      "text": "일단 난 아님ㅋㅋ",
+      "lines": [
+        {
+          "text": "일단 난 아님ㅋㅋ",
+          "confidence": 0.3,
+          "bbox": [
+            0.3055,
+            0.2216,
+            0.3863,
+            0.0443
+          ]
+        }
+      ]
+    },
+    "keyframes/scene-03.jpg": {
+      "text": "Olive\n평소에 많이먹거든...\nstate",
+      "lines": [
+        {
+          "text": "Olive",
+          "confidence": 0.5,
+          "bbox": [
+            0.5511,
+            0.15,
+            0.1061,
+            0.0406
+          ]
+        },
+        {
+          "text": "평소에 많이먹거든...",
+          "confidence": 1.0,
+          "bbox": [
+            0.2556,
+            0.2219,
+            0.5028,
+            0.0438
+          ]
+        },
+        {
+          "text": "state",
+          "confidence": 0.5,
+          "bbox": [
+            0.5425,
+            0.2728,
+            0.1068,
+            0.0291
+          ]
+        }
+      ]
+    },
+    "keyframes/scene-04.jpg": {
+      "text": "요즘 먹는\n그리스 올리브오일\nextra virgin olive oil\nvoll sopoveikn\ntoroneiki\nvariets\nTREGAINGAMANOU KATA BROTOMILY JUIS ADOB\nIOCT OF GREECE / EAAHNIKO TIPOION / ELAON\nvassila Fallsf ate\nBARLY HARVEST\nmponjins orysoushe\netanpeuto mapotro\nCOLF EXTLAGION\nKoroneiki variety\nacaso\nCJ\nTAGETIOHOOT ON GNERGE\nAATINIKO TIPE\nEstate\nLIT CASTLINS\nMassilakis",
+      "lines": [
+        {
+          "text": "요즘 먹는",
+          "confidence": 1.0,
+          "bbox": [
+            0.386,
+            0.2029,
+            0.228,
+            0.0364
+          ]
+        },
+        {
+          "text": "그리스 올리브오일",
+          "confidence": 1.0,
+          "bbox": [
+            0.2747,
+            0.2412,
+            0.4423,
+            0.0443
+          ]
+        },
+        {
+          "text": "extra virgin olive oil",
+          "confidence": 1.0,
+          "bbox": [
+            0.1995,
+            0.3802,
+            0.2588,
+            0.0858
+          ]
+        },
+        {
+          "text": "voll sopoveikn",
+          "confidence": 0.5,
+          "bbox": [
+            0.2262,
+            0.4209,
+            0.1408,
+            0.0436
+          ]
+        },
+        {
+          "text": "toroneiki",
+          "confidence": 0.5,
+          "bbox": [
+            0.2356,
+            0.4087,
+            0.0822,
+            0.0237
+          ]
+        },
+        {
+          "text": "variets",
+          "confidence": 0.5,
+          "bbox": [
+            0.3094,
+            0.4231,
+            0.0722,
+            0.0278
+          ]
+        },
+        {
+          "text": "TREGAINGAMANOU KATA BROTOMILY JUIS ADOB",
+          "confidence": 0.5,
+          "bbox": [
+            -0.0005,
+            0.5361,
+            0.2849,
+            0.0923
+          ]
+        },
+        {
+          "text": "IOCT OF GREECE / EAAHNIKO TIPOION / ELAON",
+          "confidence": 0.5,
+          "bbox": [
+            0.0012,
+            0.528,
+            0.3012,
+            0.0992
+          ]
+        },
+        {
+          "text": "vassila Fallsf ate",
+          "confidence": 0.5,
+          "bbox": [
+            0.0396,
+            0.503,
+            0.271,
+            0.0923
+          ]
+        },
+        {
+          "text": "BARLY HARVEST",
+          "confidence": 1.0,
+          "bbox": [
+            0.0785,
+            0.5274,
+            0.1683,
+            0.0555
+          ]
+        },
+        {
+          "text": "mponjins orysoushe",
+          "confidence": 0.5,
+          "bbox": [
+            0.082,
+            0.5396,
+            0.1438,
+            0.0446
+          ]
+        },
+        {
+          "text": "etanpeuto mapotro",
+          "confidence": 0.5,
+          "bbox": [
+            0.6798,
+            0.5695,
+            0.1922,
+            0.0778
+          ]
+        },
+        {
+          "text": "COLF EXTLAGION",
+          "confidence": 0.5,
+          "bbox": [
+            0.6889,
+            0.5622,
+            0.1322,
+            0.0456
+          ]
+        },
+        {
+          "text": "Koroneiki variety",
+          "confidence": 1.0,
+          "bbox": [
+            0.6972,
+            0.5555,
+            0.1355,
+            0.0477
+          ]
+        },
+        {
+          "text": "acaso",
+          "confidence": 0.5,
+          "bbox": [
+            0.6907,
+            0.5862,
+            0.1033,
+            0.0384
+          ]
+        },
+        {
+          "text": "CJ",
+          "confidence": 0.5,
+          "bbox": [
+            0.6306,
+            0.6406,
+            0.0382,
+            0.0156
+          ]
+        },
+        {
+          "text": "TAGETIOHOOT ON GNERGE",
+          "confidence": 0.5,
+          "bbox": [
+            0.6607,
+            0.6056,
+            0.197,
+            0.0751
+          ]
+        },
+        {
+          "text": "AATINIKO TIPE",
+          "confidence": 0.5,
+          "bbox": [
+            0.6683,
+            0.6159,
+            0.09,
+            0.0319
+          ]
+        },
+        {
+          "text": "Estate",
+          "confidence": 1.0,
+          "bbox": [
+            0.7028,
+            0.6703,
+            0.0833,
+            0.0406
+          ]
+        },
+        {
+          "text": "LIT CASTLINS",
+          "confidence": 0.5,
+          "bbox": [
+            0.7031,
+            0.6816,
+            0.089,
+            0.0392
+          ]
+        },
+        {
+          "text": "Massilakis",
+          "confidence": 1.0,
+          "bbox": [
+            0.7076,
+            0.656,
+            0.1194,
+            0.0557
+          ]
+        }
+      ]
+    },
+    "keyframes/scene-05.jpg": {
+      "text": "atra rigin\n#두가지세트라흥미진진:\niatis Estate\nBET HARVEST\n1mm 200mle\n255\nrcans",
+      "lines": [
+        {
+          "text": "atra rigin",
+          "confidence": 0.5,
+          "bbox": [
+            0.2213,
+            0.1388,
+            0.2372,
+            0.0686
+          ]
+        },
+        {
+          "text": "#두가지세트라흥미진진:",
+          "confidence": 0.5,
+          "bbox": [
+            0.1481,
+            0.2125,
+            0.6963,
+            0.0542
+          ]
+        },
+        {
+          "text": "iatis Estate",
+          "confidence": 0.5,
+          "bbox": [
+            -0.0263,
+            0.3288,
+            0.3512,
+            0.1556
+          ]
+        },
+        {
+          "text": "BET HARVEST",
+          "confidence": 0.5,
+          "bbox": [
+            -0.0126,
+            0.3639,
+            0.2275,
+            0.0936
+          ]
+        },
+        {
+          "text": "1mm 200mle",
+          "confidence": 0.5,
+          "bbox": [
+            0.0331,
+            0.444,
+            0.1946,
+            0.0989
+          ]
+        },
+        {
+          "text": "255",
+          "confidence": 0.5,
+          "bbox": [
+            0.725,
+            0.5687,
+            0.0806,
+            0.0281
+          ]
+        },
+        {
+          "text": "rcans",
+          "confidence": 0.5,
+          "bbox": [
+            0.7212,
+            0.583,
+            0.0742,
+            0.028
+          ]
+        }
+      ]
+    },
+    "keyframes/scene-06.jpg": {
+      "text": "",
+      "lines": []
+    },
+    "keyframes/scene-07.jpg": {
+      "text": "올리브오일 듬뿍~",
+      "lines": [
+        {
+          "text": "올리브오일 듬뿍~",
+          "confidence": 0.5,
+          "bbox": [
+            0.2944,
+            0.2234,
+            0.4194,
+            0.0375
+          ]
+        }
+      ]
+    },
+    "keyframes/scene-08.jpg": {
+      "text": "bbuchi",
+      "lines": [
+        {
+          "text": "bbuchi",
+          "confidence": 0.5,
+          "bbox": [
+            0.4416,
+            0.3052,
+            0.2024,
+            0.1811
+          ]
+        }
+      ]
+    },
+    "keyframes/scene-09.jpg": {
+      "text": "스\n200mle\n그리스 올리브오일\nextra virgin olive oil\nkorong\napuno napleo miabo\nmistla xopovakn\nROACT OF GRESCEDEAAHNIKO TT\nNE OCANTIN/RAD IOSOmEE 27\nRPONInS OETAOTIGHT\nON/ELAIKS\nonle",
+      "lines": [
+        {
+          "text": "스",
+          "confidence": 0.5,
+          "bbox": [
+            0.2389,
+            0.3781,
+            0.0361,
+            0.0203
+          ]
+        },
+        {
+          "text": "200mle",
+          "confidence": 1.0,
+          "bbox": [
+            0.135,
+            0.4518,
+            0.0425,
+            0.0283
+          ]
+        },
+        {
+          "text": "그리스 올리브오일",
+          "confidence": 1.0,
+          "bbox": [
+            0.1936,
+            0.452,
+            0.6083,
+            0.0918
+          ]
+        },
+        {
+          "text": "extra virgin olive oil",
+          "confidence": 1.0,
+          "bbox": [
+            0.4372,
+            0.5426,
+            0.2282,
+            0.0401
+          ]
+        },
+        {
+          "text": "korong",
+          "confidence": 0.5,
+          "bbox": [
+            0.4708,
+            0.5623,
+            0.0628,
+            0.0209
+          ]
+        },
+        {
+          "text": "apuno napleo miabo",
+          "confidence": 0.5,
+          "bbox": [
+            0.4694,
+            0.5713,
+            0.1697,
+            0.0333
+          ]
+        },
+        {
+          "text": "mistla xopovakn",
+          "confidence": 0.5,
+          "bbox": [
+            0.4721,
+            0.5824,
+            0.1304,
+            0.0268
+          ]
+        },
+        {
+          "text": "ROACT OF GRESCEDEAAHNIKO TT",
+          "confidence": 0.5,
+          "bbox": [
+            0.3458,
+            0.7172,
+            0.1986,
+            0.0423
+          ]
+        },
+        {
+          "text": "NE OCANTIN/RAD IOSOmEE 27",
+          "confidence": 0.5,
+          "bbox": [
+            0.3712,
+            0.7381,
+            0.1652,
+            0.0336
+          ]
+        },
+        {
+          "text": "RPONInS OETAOTIGHT",
+          "confidence": 0.5,
+          "bbox": [
+            0.4244,
+            0.7251,
+            0.1146,
+            0.0234
+          ]
+        },
+        {
+          "text": "ON/ELAIKS",
+          "confidence": 0.5,
+          "bbox": [
+            0.5454,
+            0.7476,
+            0.0728,
+            0.0155
+          ]
+        },
+        {
+          "text": "onle",
+          "confidence": 0.5,
+          "bbox": [
+            0.5333,
+            0.7641,
+            0.0389,
+            0.0078
+          ]
+        }
+      ]
+    }
+  }
+}

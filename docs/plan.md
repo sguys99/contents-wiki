@@ -292,7 +292,7 @@ raw: raw/blog/20251020-blog-spspxm123-224054896987/
 목표: 템플릿 잔재를 치우고 수집 스크립트를 돌릴 환경을 만든다.
 
 - [x] 0-1. 템플릿 잔재 삭제 후보를 사용자에게 확인받기: `README.md`(Next.js 템플릿 설명), `vitest.config.ts`, `.env.example`, `DESIGN.md`, `docs/*-template.md`, `.claude/agents/dev/*`(Next.js용), `.mcp.json`의 `shadcn` (완료 2026-12-09, 확정: 목록 전부 삭제하되 범용인 `.claude/agents/dev/code-reviewer.md`는 유지, 추가로 `img/`와 `skills-lock.json` 삭제. 디자인·다이어그램·humanize 스킬은 유지)
-- [ ] 0-2. 확인된 항목 삭제, README를 이 위키 소개(목적, 사용법, 폴더 구조 요약)로 교체
+- [x] 0-2. 확인된 항목 삭제, README를 이 위키 소개(목적, 사용법, 폴더 구조 요약)로 교체 (완료 2026-12-09)
 - [ ] 0-3. `.gitignore` 정리: Next.js 항목 제거, `.venv/`, `__pycache__/`, `*.cookies`, `cookies.txt`, `.DS_Store`, Obsidian 작업공간 파일(`.obsidian/workspace*.json`) 추가, `/data/*` 규칙 제거
 - [ ] 0-4. Git LFS 설정: `git lfs install`, `.gitattributes`에 `raw/**/*.{jpg,jpeg,png,webp,gif,mp4,m4a}` 추적 등록
 - [ ] 0-5. GitHub 원격 레포가 private인지 확인 (원격 미설정이면 생성 시 private로)

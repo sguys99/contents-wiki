@@ -323,7 +323,7 @@ raw: raw/blog/20251020-blog-spspxm123-224054896987/
 목표: URL 하나로 `raw/{platform}/{stem}/`이 완성되게 한다. 각 스크립트는 실제 Notion 링크 1개로 검증한다.
 
 - [x] 2-1. `ingest.py` 진입점: URL 정규화, 플랫폼·포맷 판별, stem 생성(5.3), 기존 stem 존재 시 건너뜀(`--force`로만 덮어씀), `--notion-meta`(JSON)로 Notion 메타 주입, 실패 시 `raw/_failed.md`에 기록. meta.json 키 이름은 frontmatter와 맞춘다(schema.md 4절). 게시일은 KST로 변환(인스타는 UTC로 옴) (완료 2026-12-09. meta.json 키: `stem, platform, format, url, source_url, handle, postid, title, published_at, collected_at(+09:00), date_source, metrics, notion, disclosure_hint, extraction{notes}` + fetcher·media 추가 키. fetcher 계약 `fetch(info, out_dir) -> dict`, `process_media.process(out_dir, meta) -> dict`는 ingest.py docstring이 기준. 결정: blogId는 url에서 원형 유지·stem/handle은 소문자, 시간대 없는 날짜 문자열은 KST로 해석(UTC 값은 timestamp나 offset으로 넘김, yt-dlp는 `timestamp` 사용), `--force`는 새 수집 성공 후에만 기존 폴더 삭제, `_failed.md` 단계값 url/notion-meta/fetch/meta/media/save)
-- [ ] 2-2. 단위 테스트: URL 정규화와 stem 생성 (Notion의 실제 링크 형태 전부: `blog`/`m.blog`, `/p/`, `/reel/`, `/reels/`, 쿼리 포함)
+- [x] 2-2. 단위 테스트: URL 정규화와 stem 생성 (Notion의 실제 링크 형태 전부: `blog`/`m.blog`, `/p/`, `/reel/`, `/reels/`, 쿼리 포함) (완료 2026-12-09, `scripts/tests/test_ingest.py` 52개 통과. 실제 Notion 링크 14종 + 합성 형태(PostView, 스킴 없음, `/{계정}/p/`), KST 변환, find_existing(`-`·`_` shortcode), Notion 속성명 메타, ingest 흐름(건너뜀·--force 실패 시 보존·_failed.md·tmp 정리). pytest는 pyproject `pythonpath = ["scripts"]`)
 - [ ] 2-3. `fetch_blog.py`: 모바일 PostView 파싱 → `content.md`(이미지 마커 포함), 원본 해상도 이미지, 게시일, 해시태그, `page-full.png`. content.md는 원문 문단 하나를 빈 줄로 구분된 블록 하나로 쓴다(templates.md의 `본문 N문단` 표기 기준)
 - [ ] 2-4. 블로그 파서 테스트: 실제 게시물 HTML 1개를 fixture로 저장해 제목/게시일/이미지 수/본문 첫 문장 검증
 - [ ] 2-5. 블로그 검증: Notion 1번 링크(`blog.naver.com/spspxm123/224054896987`)로 수집, 이미지 개수·화질을 원본 페이지와 대조

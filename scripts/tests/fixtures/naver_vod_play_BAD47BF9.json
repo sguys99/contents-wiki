@@ -1,0 +1,95 @@
+{
+ "meta": {
+  "masterVideoId": "BAD47BF96B12CE30F6C9D7F1347A39E93E12",
+  "subject": "공복올리브유 엑스트라버진 올리브오일",
+  "cover": {
+   "type": "single",
+   "source": "https://phinf.pstatic.net/image.nmv/blog_2025_10_27_1512/XIfKTPnFgN_03.jpg"
+  }
+ },
+ "videos": {
+  "type": "video",
+  "list": [
+   {
+    "id": "BAD47BF96B12CE30F6C9D7F1347A39E93E12",
+    "duration": 17.275,
+    "size": 1370175,
+    "type": "avc1",
+    "encodingOption": {
+     "id": "480P_01",
+     "name": "480p",
+     "profile": "BASE",
+     "width": 480,
+     "height": 854,
+     "isEncodingComplete": "true",
+     "completeProgress": "100"
+    },
+    "bitrate": {
+     "video": 504.0,
+     "audio": 128.0
+    },
+    "source": "https://b01-kr-naver-vod.pstatic.net/blog/a/read/v2/VOD_ALPHA/blog/BAD47BF96B12CE30F6C9D7F1347A39E93E12/pd/1761518520442/0ae0735e-b2bd-11f0-a4f5-80615f0bcf8a.mp4?_lsu_sa_=REDACTED"
+   },
+   {
+    "id": "F4922E08AAA474FCCA3012D3A6F7C853AC56",
+    "duration": 17.275,
+    "size": 2086639,
+    "type": "avc1",
+    "encodingOption": {
+     "id": "720P_01",
+     "name": "720p",
+     "profile": "MAIN",
+     "width": 720,
+     "height": 1280,
+     "isEncodingComplete": "true",
+     "completeProgress": "100"
+    },
+    "bitrate": {
+     "video": 773.0,
+     "audio": 192.0
+    },
+    "source": "https://b01-kr-naver-vod.pstatic.net/blog/a/read/v2/VOD_ALPHA/blog/BAD47BF96B12CE30F6C9D7F1347A39E93E12/pd/1761518520442/base_pathfinder_pf3448100_0ae46aff-b2bd-11f0-a4f5-80615f0bcf8a.mp4?_lsu_sa_=REDACTED"
+   },
+   {
+    "id": "E7B1DD75F131BB8A3A00E598D100BD991046",
+    "duration": 17.275,
+    "size": 826880,
+    "type": "avc1",
+    "encodingOption": {
+     "id": "270P_01",
+     "name": "270p",
+     "profile": "BASE",
+     "width": 270,
+     "height": 480,
+     "isEncodingComplete": "true",
+     "completeProgress": "100"
+    },
+    "bitrate": {
+     "video": 285.0,
+     "audio": 96.0
+    },
+    "source": "https://b01-kr-naver-vod.pstatic.net/blog/a/read/v2/VOD_ALPHA/blog/BAD47BF96B12CE30F6C9D7F1347A39E93E12/pd/1761518520442/0ae83b91-b2bd-11f0-a4f5-80615f0bcf8a.mp4?_lsu_sa_=REDACTED"
+   },
+   {
+    "id": "070622145948C096D5F93D625CE5D5AE3841",
+    "duration": 17.275,
+    "size": 323760,
+    "type": "avc1",
+    "encodingOption": {
+     "id": "144P_01",
+     "name": "144p",
+     "profile": "BASE",
+     "width": 144,
+     "height": 256,
+     "isEncodingComplete": "true",
+     "completeProgress": "100"
+    },
+    "bitrate": {
+     "video": 83.0,
+     "audio": 64.0
+    },
+    "source": "https://b01-kr-naver-vod.pstatic.net/blog/a/read/v2/VOD_ALPHA/blog/BAD47BF96B12CE30F6C9D7F1347A39E93E12/pd/1761518520442/0aec3332-b2bd-11f0-a4f5-80615f0bcf8a.mp4?_lsu_sa_=REDACTED"
+   }
+  ]
+ }
+}

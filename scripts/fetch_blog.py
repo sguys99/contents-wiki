@@ -18,7 +18,7 @@ content.md 형식 (templates.md `본문 N문단`의 기준):
     - 이미지 캡션: 이미지 마커 다음 블록에 일반 텍스트로 쓴다(문단으로 센다).
     - 마커 (각각 한 블록, 문단 번호에서 제외 = MARKER_RE):
         ![image 001](images/001.jpg)      이미지 (3자리, 확장자는 실제 파일). 이미지 그룹·스트립은 장마다 1개
-        [video 01]                        본문 동영상 (2자리). 다운로드는 2-11, 정보는 반환값 videos
+        [video 01]                        본문 동영상 (2자리). 파일은 video-NN/ (아래 본문 동영상)
         [link: 제목](https://...)         링크 카드(oglink)
         [map: 장소명 주소]                  지도 카드
     - 스티커, 구분선은 버린다.
@@ -34,6 +34,15 @@ content.md 형식 (templates.md `본문 N문단`의 기준):
 ("2025. 10. 27. 8:42" 또는 "3시간 전" 같은 상대 표기)를 수집 시각 기준으로 바꾼다.
 지표: comments = #_post_property commentCount. likes = 네이버 공감 API의 반응 수 합(실패하면 None). views는 없음.
 해시태그: 페이지 JSON의 tagNames(태그 영역) 우선, 없으면 본문 #태그를 순서대로 중복 없이.
+
+본문 동영상 (2026-12-09 실측, _fetch_video):
+    video-NN/thumbnail.jpg  항상(페이지 모듈 데이터의 thumbnail, 원본 크기)
+    video-NN/video.mp4      재생 API(VOD_API, 쿠키 불필요)에 vid + inkey로 요청해 받은 해상도 목록 중 가장 큰 MP4.
+                            최대 해상도 = 페이지 originalWidth/Height(720p·1080p 실측). inkey는 임시 토큰이라
+                            매번 페이지에서 새로 얻고 meta에는 남기지 않는다.
+    yt-dlp의 Naver 추출기는 tv.naver.com 주소만 받아 블로그 글 주소는 Unsupported URL(실측)이라 쓰지 않는다.
+    실패하면 썸네일만 두고 videos[i].status = "thumbnail-only", reason에 사유. 게시물 수집은 계속한다.
+    장면·전사·컨택트 시트는 process_media가 video-NN/ 단위로 만든다.
 """
 
 import json
@@ -56,7 +65,8 @@ LIKE_API = (
     "https://apis.naver.com/blogserver/like/v1/search/contents"
     "?suppress_response_codes=true&pool=blogid&q=BLOG%5B{blog_id}_{log_no}%5D"
 )
-NAVER_IMG_HOSTS = ("mblogthumb-phinf.pstatic.net", "postfiles.pstatic.net", "blogfiles.pstatic.net")
+VOD_API = "https://apis.naver.com/rmcnmv/rmcnmv/vod/play/v2.0/{vid}"
+NAVER_IMG_HOSTS =("mblogthumb-phinf.pstatic.net", "postfiles.pstatic.net", "blogfiles.pstatic.net")
 MARKER_RE = re.compile(r"^(!\[image \d{3}\]\(images/\d{3}\.\w+\)|\[video \d{2}\]|\[link: .*\]\(.*\)|\[map: .*\])$")
 ZW = " \t\r\n​ ﻿"
 
@@ -74,6 +84,22 @@ def original_image_url(url: str, host: str = "blogfiles.pstatic.net", query: str
 def image_ext(url: str) -> str:
     ext = Path(urlsplit(url).path).suffix.lower().lstrip(".")
     return {"jpeg": "jpg"}.get(ext, ext) if ext in ("jpg", "jpeg", "png", "gif", "webp") else "jpg"
+
+
+def best_vod_source(play: dict) -> dict:
+    """재생 API 응답 → 가장 큰 해상도의 {url, width, height, duration, size}. 목록이 없으면 ValueError."""
+    items = [x for x in (play.get("videos") or {}).get("list") or [] if x.get("source")]
+    if not items:
+        raise ValueError("재생 API에 영상 목록 없음")
+
+    def dims(x):
+        e = x.get("encodingOption") or {}
+        return int(e.get("width") or 0), int(e.get("height") or 0)
+
+    best = max(items, key=lambda x: (dims(x)[0] * dims(x)[1], x.get("size") or 0))
+    w, h = dims(best)
+    return {"url": best["source"], "width": w or None, "height": h or None,
+            "duration": best.get("duration"), "size": best.get("size")}
 
 
 def count_paragraphs(content_md: str) -> int:
@@ -333,6 +359,42 @@ def _download(img: dict, out_dir: Path) -> dict:
     raise RuntimeError(f"이미지 {img['index']:03d} 다운로드 실패: {last}")
 
 
+def _fetch_video(v: dict, out_dir: Path) -> dict:
+    """썸네일 + 최대 해상도 MP4를 video-NN/에 받고 meta용 항목을 돌려준다(inkey 제외). 예외를 올리지 않는다."""
+    d = out_dir / f"video-{v['index']:02d}"
+    d.mkdir(exist_ok=True)
+    as_int = lambda x: int(x) if str(x).isdigit() else None  # 페이지 값은 "720" 같은 문자열
+    rec = {"index": v["index"], "marker": v["marker"], "dir": d.name, "vid": v["vid"], "title": v["title"],
+           "thumbnail": v["thumbnail"], "status": "thumbnail-only", "source": None,
+           "width": as_int(v["width"]), "height": as_int(v["height"]), "duration": None}
+    errors = []
+    try:
+        (d / "thumbnail.jpg").write_bytes(_get(v["thumbnail"]).content)
+    except Exception as e:
+        errors.append(f"썸네일: {type(e).__name__}: {e}")
+    try:
+        if not v["vid"] or not v["inkey"]:
+            raise ValueError("vid/inkey 없음")
+        best = best_vod_source(_get(VOD_API.format(vid=v["vid"]), params={"key": v["inkey"]}).json())
+        part = d / "video.mp4.part"
+        with _get(best["url"], stream=True) as r, open(part, "wb") as f:
+            for chunk in r.iter_content(1 << 20):
+                f.write(chunk)
+        if best["size"] and part.stat().st_size != best["size"]:
+            raise ValueError(f"크기 불일치 {part.stat().st_size} != {best['size']}")
+        part.rename(d / "video.mp4")
+        rec.update(status="downloaded", source="naver-vod-api",
+                   **{k: best[k] for k in ("width", "height", "duration")})
+    except Exception as e:
+        (d / "video.mp4.part").unlink(missing_ok=True)
+        errors.append(f"영상: {type(e).__name__}: {e}")
+    if rec["status"] != "downloaded" and not (d / "thumbnail.jpg").exists():
+        rec["status"] = "failed"
+    if errors:
+        rec["reason"] = "; ".join(errors)
+    return rec
+
+
 def fetch(info: dict, out_dir: Path) -> dict:
     out_dir = Path(out_dir)
     url, blog_id, log_no = info["url"], info["handle"], info["postid"]
@@ -359,6 +421,9 @@ def fetch(info: dict, out_dir: Path) -> dict:
             notes.append(f"이미지 {img['index']:03d}: 원본 대신 {used}")
     (out_dir / "content.md").write_text(post["content_md"], encoding="utf-8")
 
+    videos = [_fetch_video(v, out_dir) for v in post["videos"]]
+    notes += [f"동영상 {v['index']:02d} {v['status']}: {v['reason']}" for v in videos if "reason" in v]
+
     try:
         likes = _likes(blog_id, log_no)
     except Exception as e:
@@ -377,5 +442,5 @@ def fetch(info: dict, out_dir: Path) -> dict:
         "image_count": len(post["images"]),
         "paragraph_count": post["paragraph_count"],
         "images": [{"file": i["file"], "src": i["src"]} for i in post["images"]],
-        "videos": post["videos"],
+        "videos": videos,
     }

@@ -4,13 +4,15 @@ fixture: 2026-12-09에 받은 실제 모바일 PostView HTML (spspxm123/22405489
 기대값은 실제 페이지(본문, 게시일 "2025. 10. 27. 8:42", 댓글 11, 페이지 attachmentSetCount image 25)에서 확인했다.
 """
 
+import json
 import re
 from datetime import date, datetime
 from pathlib import Path
 
 import pytest
 
-from fetch_blog import MARKER_RE, count_paragraphs, image_ext, original_image_url, parse_post
+import fetch_blog
+from fetch_blog import MARKER_RE, best_vod_source, count_paragraphs, image_ext, original_image_url, parse_post
 from ingest import to_kst_date
 
 HTML = (Path(__file__).parent / "fixtures" / "blog_spspxm123_224054896987.html").read_text(encoding="utf-8")
@@ -136,3 +138,75 @@ def test_date_fallback_relative(text, expected):
 def test_no_body_raises():
     with pytest.raises(ValueError):
         parse_post("<html><body><p>삭제된 게시물</p></body></html>")
+
+
+# ---------- 본문 동영상 (2-11) ----------
+# fixture: 2026-12-09 재생 API 실제 응답(spspxm123 영상 1)을 줄이고 source의 _lsu_sa_ 토큰을 지웠다.
+PLAY = json.loads((Path(__file__).parent / "fixtures" / "naver_vod_play_BAD47BF9.json").read_text(encoding="utf-8"))
+VIDEO = {"index": 1, "marker": "[video 01]", "vid": "VID1", "inkey": "TEMPKEY", "title": "제목",
+         "thumbnail": "https://phinf.pstatic.net/t.jpg", "width": "720", "height": "1280"}
+
+
+def test_best_vod_source_picks_largest():
+    best = best_vod_source(PLAY)
+    assert (best["width"], best["height"], best["duration"], best["size"]) == (720, 1280, 17.275, 2086639)
+    assert best["url"].startswith("https://b01-kr-naver-vod.pstatic.net/")
+
+
+def test_best_vod_source_empty():
+    with pytest.raises(ValueError):
+        best_vod_source({"videos": {"list": []}})
+
+
+class FakeResp:
+    def __init__(self, content=b"", data=None):
+        self.content, self.data = content, data
+
+    def json(self):
+        return self.data
+
+    def iter_content(self, n):
+        yield self.content
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *a):
+        pass
+
+
+def _fake_get(video_bytes, fail_api=False):
+    calls = []
+
+    def get(url, **kw):
+        calls.append((url, kw))
+        if url.startswith("https://phinf"):
+            return FakeResp(b"jpg")
+        if url.startswith("https://apis.naver.com/rmcnmv"):
+            if fail_api:
+                raise RuntimeError("403")
+            return FakeResp(data=PLAY)
+        return FakeResp(video_bytes)
+    return get, calls
+
+
+def test_fetch_video_downloaded(tmp_path, monkeypatch):
+    get, calls = _fake_get(b"x" * 2086639)
+    monkeypatch.setattr(fetch_blog, "_get", get)
+    rec = fetch_blog._fetch_video(VIDEO, tmp_path)
+    assert rec == {"index": 1, "marker": "[video 01]", "dir": "video-01", "vid": "VID1", "title": "제목",
+                   "thumbnail": VIDEO["thumbnail"], "status": "downloaded", "source": "naver-vod-api",
+                   "width": 720, "height": 1280, "duration": 17.275}
+    assert "inkey" not in rec
+    assert calls[1] == (fetch_blog.VOD_API.format(vid="VID1"), {"params": {"key": "TEMPKEY"}})
+    assert (tmp_path / "video-01" / "video.mp4").stat().st_size == 2086639
+    assert (tmp_path / "video-01" / "thumbnail.jpg").read_bytes() == b"jpg"
+
+
+@pytest.mark.parametrize("video_bytes, fail_api, why", [(b"short", False, "크기 불일치"), (b"", True, "403")])
+def test_fetch_video_thumbnail_only(tmp_path, monkeypatch, video_bytes, fail_api, why):
+    monkeypatch.setattr(fetch_blog, "_get", _fake_get(video_bytes, fail_api)[0])
+    rec = fetch_blog._fetch_video(VIDEO, tmp_path)
+    assert rec["status"] == "thumbnail-only" and rec["source"] is None and why in rec["reason"]
+    assert (rec["width"], rec["height"], rec["duration"]) == (720, 1280, None)  # 페이지 값
+    assert sorted(p.name for p in (tmp_path / "video-01").iterdir()) == ["thumbnail.jpg"]

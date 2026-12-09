@@ -298,7 +298,7 @@ raw: raw/blog/20251020-blog-spspxm123-224054896987/
 - [x] 0-5. GitHub 원격 레포가 private인지 확인 (원격 미설정이면 생성 시 private로) (완료 2026-12-09, `gh repo view` 결과 `sguys99/contents-wiki` = PRIVATE)
 - [ ] 0-6. `uv` 프로젝트 초기화 (Python 3.12): `requests`, `beautifulsoup4`, `pyyaml`, `pillow`, `playwright`, `yt-dlp`, `gallery-dl`, `mlx-whisper`, `ocrmac`, `pytest`
 - [ ] 0-7. 도구 동작 확인: `ffmpeg -version`, `.venv/bin/yt-dlp --version`, `.venv/bin/gallery-dl --version`, mlx-whisper 모델 1회 다운로드, `ocrmac` 한글 샘플 OCR
-- [ ] 0-8. Obsidian: 레포 루트를 Vault로 열고 `scripts/`, `.venv/`, `docs/`, `.claude/`를 제외 폴더로 설정한 최소 `.obsidian/app.json` 커밋 대상에 추가
+- [x] 0-8. Obsidian: 레포 루트를 Vault로 열고 `scripts/`, `.venv/`, `docs/`, `.claude/`를 제외 폴더로 설정한 최소 `.obsidian/app.json` 커밋 대상에 추가 (완료 2026-12-09, 추가: `newLinkFormat: absolute`, `useMarkdownLinks: false`로 5.5의 루트 기준 wikilink와 맞춤. Vault 첫 열기는 사용자가 앱에서 "Open folder as vault")
 
 완료 기준: `uv sync` 성공, 위 도구 버전 출력, `git lfs track` 결과에 raw 미디어 패턴 표시.
 

@@ -116,8 +116,71 @@ def test_process_synthetic_video(tmp_path):
         assert (unit / s["keyframe"]).is_file() and (unit / s["clip"]).is_file()
     assert len(list((unit / "clips").iterdir())) == len(scenes)
     assert (unit / "audio.m4a").is_file() and (unit / "contact-sheet.jpg").is_file()
+    # 단색 키프레임 3장 → OCR 키는 남고 텍스트는 비어 있다
+    items = json.loads((tmp_path / "ocr.json").read_text())["items"]
+    assert list(items) == [f"slide-02/keyframes/scene-0{i}.jpg" for i in (1, 2, 3)]
+    assert out["ocr"]["count"] == 3 and out["ocr"]["with_text"] == 0
 
 
 def test_process_without_video_returns_empty(tmp_path):
     (tmp_path / "images").mkdir()
     assert pm.process(tmp_path, {}) == {}
+
+
+def test_process_ocr_disabled(tmp_path, monkeypatch):
+    (tmp_path / "images").mkdir()
+    pm.Image.new("RGB", (40, 40), "white").save(tmp_path / "images" / "01.jpg")
+    monkeypatch.setenv("PROCESS_MEDIA_NO_OCR", "1")
+    assert pm.process(tmp_path, {}) == {}
+    assert not (tmp_path / "ocr.json").exists() and pm.ocr_texts(tmp_path) == ""
+
+
+def test_ocr_lines_order_and_filter():
+    # Vision bbox: [x, y, w, h], 좌하단 원점. 화면 위쪽 = y 큼
+    fake = [
+        ("아래 줄", 0.9, [0.1, 0.1, 0.5, 0.1]),
+        ("오른쪽", 0.8, [0.6, 0.78, 0.3, 0.1]),   # 왼쪽보다 살짝 낮지만 같은 행
+        ("왼쪽", 0.9, [0.1, 0.8, 0.3, 0.1]),
+        ("잡음", 0.29, [0.1, 0.5, 0.2, 0.1]),
+        ("  ", 1.0, [0.1, 0.4, 0.2, 0.1]),
+        ("가운데", 0.3, [0.2, 0.5, 0.3, 0.1]),
+    ]
+    lines = pm.ocr_lines(fake)
+    assert [ln["text"] for ln in lines] == ["왼쪽", "오른쪽", "가운데", "아래 줄"]
+    assert lines[0]["bbox"] == [0.1, 0.1, 0.3, 0.1]  # 좌상단 원점으로 뒤집힘
+    assert lines[-1]["bbox"] == [0.1, 0.8, 0.5, 0.1]
+
+
+def _ocr_ready():
+    try:
+        import ocrmac  # noqa: F401
+    except Exception:
+        return False
+    return pm.Path(pm.FONT).is_file()
+
+
+@pytest.mark.skipif(not _ocr_ready(), reason="ocrmac 또는 macOS 한글 폰트 없음")
+def test_process_images_only_real_ocr(tmp_path):
+    font = pm.ImageFont.truetype(pm.FONT, 48)
+    (tmp_path / "images").mkdir()
+    im = pm.Image.new("RGB", (640, 260), "white")
+    d = pm.ImageDraw.Draw(im)
+    d.text((30, 40), "올리브오일 협찬", fill="black", font=font)
+    d.text((30, 150), "extra virgin", fill="black", font=font)
+    im.save(tmp_path / "images" / "001.jpg")
+    frames = [pm.Image.new("RGB", (400, 160), "white") for _ in range(2)]
+    pm.ImageDraw.Draw(frames[0]).text((20, 50), "발사믹", fill="black", font=font)
+    frames[0].save(tmp_path / "images" / "002.gif", save_all=True, append_images=frames[1:])
+    pm.Image.new("RGB", (100, 100), "gray").save(tmp_path / "cover.jpg")
+    (tmp_path / "page-full.png").write_bytes(b"")  # 대상 아님
+
+    out = pm.process(tmp_path, {})
+
+    assert out == {"ocr": {"count": 3, "with_text": 2}}
+    data = json.loads((tmp_path / "ocr.json").read_text())
+    assert data["engine"] == pm.OCR_ENGINE
+    assert list(data["items"]) == ["images/001.jpg", "images/002.gif", "cover.jpg"]
+    assert data["items"]["images/001.jpg"]["text"].replace(" ", "") == "올리브오일협찬\nextravirgin"
+    assert "발사믹" in data["items"]["images/002.gif"]["text"]
+    assert data["items"]["cover.jpg"] == {"text": "", "lines": []}
+    assert "협찬" in pm.ocr_texts(tmp_path)

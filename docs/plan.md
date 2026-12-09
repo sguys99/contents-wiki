@@ -331,7 +331,7 @@ raw: raw/blog/20251020-blog-spspxm123-224054896987/
 - [ ] 2-7. 인스타 검증: 캐러셀 1개(예: 16번 `DTR3GVDk1C7`), 릴스 1개(예: 18번 `DVjAB4bkXI8`)로 수집, 슬라이드 수·영상 길이 대조
 - [x] 2-8. `process_media.py`: 오디오 분리, 전사, 장면 분할·보정, 키프레임, 클립, 컨택트 시트 (완료 2026-12-09. 영상 단위 = `video.mp4`가 있는 폴더(릴스는 게시물 폴더, 캐러셀 `slide-NN/`, 블로그 `video-NN/`), 산출물은 그 폴더 안에. meta 반환 `media[{dir, duration, width, height, has_audio, speech, scene_count}]` + `duration`(합) + `speech`. 음성 판정: 세그먼트 `no_speech_prob`<0.6, `avg_logprob`>-1.0, `compression_ratio`≤2.4, 환각 문구 목록 제외, 같은 문장 3회 이상 반복이면 제거. 음악만 있는 시험 영상에서 Whisper가 "다음 영상에서 만나요."를 지어내 문구 목록으로 걸러짐. 음성 없는 영상은 빈 srt, 전사 생략(`--no-whisper`) 시 srt 없음·speech null. 클립 libx264 CRF 18 원본 해상도. 컨택트 시트 360px 4열(12장 초과 5열). 회전 메타데이터는 미처리. 15초 한국어 영상 4.5초 처리)
 - [x] 2-9. 장면 보정 로직 테스트: 병합(1.5초 미만)·분할(8초 초과) 경계값 테스트 (완료 2026-12-09, `test_process_media.py` 13개. 병합 규칙: 앞에서부터 처리, 짧은 첫 장면은 다음과, 마지막은 이전과, 중간은 더 짧은 이웃과(동률이면 이전) 병합. 8초 초과는 ceil(길이/8) 등분. 센티초 정수 연산으로 1.5/1.49, 8.0/8.01 경계 정확. 합성 영상 통합 테스트 포함)
-- [ ] 2-10. OCR 단계: 키프레임, 캐러셀 슬라이드, 블로그 이미지 → `ocr.json`
+- [x] 2-10. OCR 단계: 키프레임, 캐러셀 슬라이드, 블로그 이미지 → `ocr.json` (완료 2026-12-09. `process_media.process`가 영상 없는 폴더에서도 실행. 대상 `images/*`(GIF·WebP는 첫 프레임), `cover.*`, 각 영상 단위 `keyframes/scene-*.jpg`, `page-full.png` 제외. 게시물 폴더 루트에 `ocr.json` 하나: `{engine, items{경로: {text, lines[{text, confidence, bbox(좌상단 원점, 정규화)}]}}}`, 글자 없는 항목도 키 유지. 신뢰도 0.3 미만 줄 제외, 행 단위 정렬 후 좌→우. 이미지 하나 실패는 해당 항목 `error`로 남기고 계속. meta에는 `ocr{count, with_text}`만. 블로그 25장 5.2초(0.21초/장), 22장에서 글자 검출, 영문 라벨 양호·4px 크기 한글은 판독 불가. 투명 PNG는 배경 처리 없이 RGB 변환(미검증))
 - [ ] 2-11. 블로그 본문 삽입 동영상 처리: yt-dlp 시도, 실패 시 썸네일 + meta 기록
 - [ ] 2-12. 협찬 표기 키워드 감지를 meta.json `disclosure_hint`로 기록
 

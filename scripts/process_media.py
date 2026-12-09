@@ -1,7 +1,7 @@
-"""영상 단위(video unit)별 미디어 처리: 오디오 분리, 전사, 장면 분할·보정, 키프레임, 클립, 컨택트 시트.
+"""미디어 처리: 영상 단위(video unit)별 오디오 분리, 전사, 장면 분할·보정, 키프레임, 클립, 컨택트 시트 + 이미지 OCR.
 
 사용법 (수동 재처리):
-    uv run python scripts/process_media.py DIR [--no-whisper]
+    uv run python scripts/process_media.py DIR [--no-whisper] [--no-ocr]
 
 영상 단위 = video.mp4가 들어 있는 폴더. 파생 파일은 같은 폴더에 둔다.
     릴스·단일 영상        out_dir/video.mp4
@@ -18,6 +18,13 @@ ingest.py는 tmp 폴더에서 process(out_dir, meta)를 부르고 그 폴더를 
     HALLUCINATIONS 문구가 아니어야 믿을 만한 음성으로 본다. 같은 문장만 3번 이상 반복되면
     음악 위 환각으로 보고 버린다. 남은 세그먼트만 srt에 쓴다.
 PROCESS_MEDIA_NO_WHISPER=1 또는 process(..., whisper=False)면 전사를 건너뛴다 (speech=null).
+
+OCR (영상이 없는 블로그·캐러셀도 실행): images/*(GIF는 첫 프레임), cover.*, 단위별 keyframes/scene-NN.jpg
+→ out_dir/ocr.json 하나. {"engine", "items": {상대경로: {"text", "lines": [{text, confidence, bbox}]}}}
+    bbox = [x, y, w, h] 0~1, 좌상단 원점 (Vision은 좌하단 원점이라 뒤집는다). 줄은 위→아래, 같은 줄은 왼→오른.
+    confidence < OCR_MIN_CONF(0.3) 줄은 버린다. 글자 없는 항목도 키를 남긴다(빈 text). 실패 항목은 "error" 키.
+    meta에는 {ocr: {count, with_text}}만 넣는다. ocr.json은 검색·협찬 감지 보조용이고 인용 전엔 이미지를 직접 본다.
+PROCESS_MEDIA_NO_OCR=1 또는 process(..., ocr=False)면 OCR을 건너뛴다.
 """
 
 import argparse
@@ -36,6 +43,10 @@ WHISPER_MODEL = "mlx-community/whisper-large-v3-turbo"
 SCENE_THRESHOLD = 0.3
 THUMB_W = 360
 FONT = "/System/Library/Fonts/AppleSDGothicNeo.ttc"
+OCR_ENGINE = "ocrmac vision ko-KR,en-US"
+OCR_LANGS = ["ko-KR", "en-US"]
+OCR_MIN_CONF = 0.3  # 이보다 낮은 줄은 대부분 무늬·질감을 글자로 본 잡음
+IMAGE_EXTS = {".jpg", ".jpeg", ".png", ".webp", ".gif"}
 
 # 음악만 있는 구간에서 whisper가 지어내는 문구 (공백 제거 후 부분 일치)
 HALLUCINATIONS = [
@@ -226,9 +237,62 @@ def process_unit(unit: Path, whisper: bool = True) -> dict:
         scenes.append(s)
     (unit / "scenes.json").write_text(json.dumps(scenes, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     contact_sheet(unit, scenes, unit / "contact-sheet.jpg")
-    # 2-10 OCR: 여기서 keyframes/*.jpg → unit/ocr.json
     entry["scene_count"] = len(scenes)
     return entry
+
+
+def ocr_lines(results: list) -> list[dict]:
+    """ocrmac 결과 [(text, conf, [x, y, w, h] 좌하단 원점)] → 읽는 순서로 정렬·필터한 줄."""
+    lines = [{"text": t.strip(), "confidence": round(c, 3), "bbox": [round(x, 4), round(1 - y - h, 4), round(w, 4), round(h, 4)]}
+             for t, c, (x, y, w, h) in results if c >= OCR_MIN_CONF and t.strip()]
+    rows: list[list[dict]] = []
+    for ln in sorted(lines, key=lambda ln: ln["bbox"][1]):
+        first = rows[-1][0]["bbox"] if rows else None
+        if first and ln["bbox"][1] < first[1] + first[3] / 2:  # 윗변이 행 첫 줄의 세로 중앙보다 위면 같은 행
+            rows[-1].append(ln)
+        else:
+            rows.append([ln])
+    return [ln for row in rows for ln in sorted(row, key=lambda ln: ln["bbox"][0])]
+
+
+def ocr_image(path: Path) -> list[dict]:
+    from ocrmac import ocrmac  # pyobjc Vision import가 무거워 OCR할 때만
+
+    with Image.open(path) as im:  # GIF·WebP는 첫 프레임
+        rgb = im.convert("RGB")
+    return ocr_lines(ocrmac.OCR(rgb, framework="vision", language_preference=OCR_LANGS).recognize())
+
+
+def ocr_targets(out_dir: Path, units: list[Path]) -> list[Path]:
+    imgs = sorted(p for p in (out_dir / "images").glob("*") if p.suffix.lower() in IMAGE_EXTS)
+    imgs += sorted(p for p in out_dir.glob("cover.*") if p.suffix.lower() in IMAGE_EXTS)
+    for unit in units:
+        imgs += sorted((unit / "keyframes").glob("scene-*.jpg"))
+    return imgs
+
+
+def run_ocr(out_dir: Path, targets: list[Path]) -> dict:
+    items = {}
+    for path in targets:
+        try:
+            lines = ocr_image(path)
+            items[path.relative_to(out_dir).as_posix()] = {"text": "\n".join(ln["text"] for ln in lines), "lines": lines}
+        except Exception as e:  # 이미지 한 장 때문에 수집 전체를 버리지 않는다
+            items[path.relative_to(out_dir).as_posix()] = {"text": "", "lines": [], "error": f"{type(e).__name__}: {e}"[:200]}
+    (out_dir / "ocr.json").write_text(json.dumps({"engine": OCR_ENGINE, "items": items}, ensure_ascii=False, indent=2) + "\n",
+                                      encoding="utf-8")
+    stats = {"count": len(items), "with_text": sum(bool(v["text"]) for v in items.values())}
+    if errors := sum("error" in v for v in items.values()):
+        stats["errors"] = errors
+    return stats
+
+
+def ocr_texts(out_dir: Path) -> str:
+    """ocr.json의 모든 텍스트를 이어 붙인다 (협찬 표기 감지용). 파일이 없으면 ""."""
+    f = Path(out_dir) / "ocr.json"
+    if not f.is_file():
+        return ""
+    return "\n".join(v["text"] for v in json.loads(f.read_text(encoding="utf-8"))["items"].values() if v["text"])
 
 
 def find_units(out_dir: Path) -> list[Path]:
@@ -238,15 +302,15 @@ def find_units(out_dir: Path) -> list[Path]:
     return units
 
 
-def process(out_dir: Path, meta: dict | None = None, whisper: bool | None = None) -> dict:
-    """ingest.py 계약. meta에 합칠 {media, duration, speech}를 돌려준다. 영상이 없으면 {}."""
+def process(out_dir: Path, meta: dict | None = None, whisper: bool | None = None, ocr: bool | None = None) -> dict:
+    """ingest.py 계약. meta에 합칠 {media, duration, speech}(영상 있을 때)와 {ocr}(OCR 대상 있을 때)를 돌려준다."""
     out_dir = Path(out_dir)
     if whisper is None:
         whisper = os.environ.get("PROCESS_MEDIA_NO_WHISPER") != "1"
-    # 2-10 OCR: 캐러셀 슬라이드(images/), 블로그 이미지도 여기서 ocr.json으로
+    if ocr is None:
+        ocr = os.environ.get("PROCESS_MEDIA_NO_OCR") != "1"
     units = find_units(out_dir)
-    if not units:
-        return {}
+    result = {}
     media = []
     for unit in units:
         try:
@@ -254,17 +318,22 @@ def process(out_dir: Path, meta: dict | None = None, whisper: bool | None = None
         except Exception as e:
             raise RuntimeError(f"{unit.relative_to(out_dir).as_posix()}: {e}") from e
         media.append({"dir": unit.relative_to(out_dir).as_posix(), **entry})
-    flags = [m["speech"] for m in media]
-    speech = True if True in flags else (None if None in flags else False)
-    return {"media": media, "duration": round(sum(m["duration"] for m in media), 2), "speech": speech}
+    if media:
+        flags = [m["speech"] for m in media]
+        speech = True if True in flags else (None if None in flags else False)
+        result = {"media": media, "duration": round(sum(m["duration"] for m in media), 2), "speech": speech}
+    if ocr and (targets := ocr_targets(out_dir, units)):  # 키프레임이 생긴 뒤라 마지막에
+        result["ocr"] = run_ocr(out_dir, targets)
+    return result
 
 
 def main(argv=None) -> int:
-    ap = argparse.ArgumentParser(description="폴더 안 영상 단위를 처리하고 결과 dict를 출력")
+    ap = argparse.ArgumentParser(description="폴더 안 영상 단위·이미지를 처리하고 결과 dict를 출력")
     ap.add_argument("dir", type=Path)
     ap.add_argument("--no-whisper", action="store_true", help="전사 생략")
+    ap.add_argument("--no-ocr", action="store_true", help="OCR 생략")
     args = ap.parse_args(argv)
-    result = process(args.dir, {}, whisper=False if args.no_whisper else None)
+    result = process(args.dir, {}, whisper=False if args.no_whisper else None, ocr=False if args.no_ocr else None)
     print(json.dumps(result, ensure_ascii=False, indent=2))
     return 0
 

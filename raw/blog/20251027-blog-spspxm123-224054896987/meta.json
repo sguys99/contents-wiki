@@ -8,7 +8,7 @@
   "postid": "224054896987",
   "title": "엑스트라버진 올리브오일 공복 올리브유 올레샷 트로피코 오일 먹는법",
   "published_at": "2025-10-27",
-  "collected_at": "2026-12-09T17:01:26+09:00",
+  "collected_at": "2026-12-09T17:33:46+09:00",
   "date_source": "published",
   "metrics": {
     "likes": 18,
@@ -30,8 +30,18 @@
     ]
   },
   "disclosure_hint": [
-    "협찬",
-    "광고"
+    {
+      "keyword": "광고",
+      "source": "text"
+    },
+    {
+      "keyword": "협찬",
+      "source": "text"
+    },
+    {
+      "keyword": "제공을 받아",
+      "source": "text"
+    }
   ],
   "extraction": {
     "tool": "requests",
@@ -158,12 +168,32 @@
     {
       "index": 1,
       "marker": "[video 01]",
+      "dir": "video-01",
       "vid": "BAD47BF96B12CE30F6C9D7F1347A39E93E12",
-      "inkey": "V1257f0030ce5de96aa0b01d2991dd77d6e08a2f6f617dc76dbc7fd56ad29cca5bb7e01d2991dd77d6e08",
-      "thumbnail": "https://phinf.pstatic.net/image.nmv/blog_2025_10_27_1512/XIfKTPnFgN_03.jpg",
       "title": "공복올리브유 엑스트라버진 올리브오일",
-      "width": "720",
-      "height": "1280"
+      "thumbnail": "https://phinf.pstatic.net/image.nmv/blog_2025_10_27_1512/XIfKTPnFgN_03.jpg",
+      "status": "downloaded",
+      "source": "naver-vod-api",
+      "width": 720,
+      "height": 1280,
+      "duration": 17.275
     }
-  ]
+  ],
+  "media": [
+    {
+      "dir": "video-01",
+      "duration": 17.23,
+      "width": 720,
+      "height": 1280,
+      "has_audio": true,
+      "speech": false,
+      "scene_count": 4
+    }
+  ],
+  "duration": 17.23,
+  "speech": false,
+  "ocr": {
+    "count": 29,
+    "with_text": 25
+  }
 }

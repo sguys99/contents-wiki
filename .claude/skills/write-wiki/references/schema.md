@@ -7,7 +7,7 @@
 
 ## 1. 공통 규칙
 
-1. **`type` 키**: 모든 페이지에 있다. 값은 `post` | `influencer` | `product` | `overview`이고, 폴더와 짝이 맞아야 한다 (`wiki/posts/` → `post`, `wiki/influencers/` → `influencer`, `wiki/products/` → `product`, `wiki/overviews/` → `overview`). lint는 이 값으로 페이지 종류를 판별한다.
+1. **`type` 키**: 모든 페이지에 있다. 값은 `post` | `influencer` | `product` | `overview` | `company`이고, 폴더와 짝이 맞아야 한다 (`wiki/posts/` → `post`, `wiki/influencers/` → `influencer`, `wiki/products/` → `product`, `wiki/overviews/` → `overview`, `wiki/company/` → `company`). lint는 이 값으로 페이지 종류를 판별한다.
 2. **키 존재**: 아래 표의 키는 값이 없어도 항상 쓴다. 모르는 값은 키를 빼지 않고 `null`로 쓴다 (빈 값 `key:`나 `~` 대신 `null`).
 3. **`필수` 열**: 키가 있어야 하는지가 아니라 null이 아닌 값이 필요한지를 뜻한다. `Y` = null 불가, `N` = null 허용, `조건` = 3절 조건부 규칙에 따름.
 4. **정의되지 않은 키 금지**: 표에 없는 키는 lint 오류다. 새 키가 필요하면 이 문서를 먼저 고치고 lint도 함께 고친다.
@@ -176,6 +176,28 @@ sources: [20251020-blog-spspxm123-224054896987, 20260105-insta-samplecook-C0aBcD
 ---
 ```
 
+### 2.5 회사 페이지 (`wiki/company/{slug}.md`, `type: company`)
+
+현재 `vanaplace.md` 1개. 근거는 `references/`의 회사 공통 자료.
+
+| 키 | 타입 | 필수 | 허용값·형식 | 출처 | 설명 |
+|---|---|---|---|---|---|
+| `type` | str | Y | `company` | 고정 | 페이지 종류 |
+| `slug` | str | Y | 소문자 ASCII | 고정 | 파일명과 같음 |
+| `name` | str | Y | 큰따옴표 문자열 | references | 회사명 표기 (예: `"VANAPLACE (바나플레이스)"`) |
+| `updated_at` | date | Y | `YYYY-MM-DD` | 판단 | 마지막으로 내용을 고친 날 |
+| `sources` | list[str] | Y | `references/` 기준 파일 경로 리스트, 1개 이상 | 판단 | 근거 자료. wikilink 아님 |
+
+```yaml
+---
+type: company
+slug: vanaplace
+name: "VANAPLACE (바나플레이스)"
+updated_at: 2026-12-09
+sources: ["references/VANAPLACE Introduction.pdf", "references/바나플레이스 시음회 설명자료.pdf"]
+---
+```
+
 ## 3. 조건부 규칙 (게시물)
 
 | ID | 조건 | 규칙 |
@@ -233,11 +255,11 @@ stem 정규식 (블로그 blogId에는 `-`가 들어갈 수 있으나 logNo는 �
 
 | ID | 대상 | 검사 |
 |---|---|---|
-| L1 | 전체 페이지 | frontmatter가 YAML로 파싱되고 `type`이 4값 중 하나이며 폴더와 짝이 맞음 |
+| L1 | 전체 페이지 | frontmatter가 YAML로 파싱되고 `type`이 5값 중 하나이며 폴더와 짝이 맞음 |
 | L2 | 전체 페이지 | 종류별 표의 키가 전부 있고, 표에 없는 키가 없음 |
 | L3 | 전체 페이지 | `필수 = Y` 키가 null이 아님. 타입·형식(날짜, 리스트, map 하위 키)이 맞음 |
 | L4 | 전체 페이지 | 본문의 `[[wiki/...]]` 링크 대상 `.md`가 실재 |
-| L5 | 전체 페이지 | 본문의 임베드 `![[raw/...]]`와 링크 `[[raw/...]]` 대상 파일이 실재 |
+| L5 | 전체 페이지 | 본문의 임베드·링크 `[[raw/...]]`, `[[references/...]]` 대상 파일이 실재 (`#page=N` 등 `#` 뒤는 떼고 검사). `references/`는 로컬 전용이라 폴더가 없으면 경고로 낮춤 |
 | L6 | 게시물 | `stem`이 파일명과 같고 위 정규식에 맞음 |
 | L7 | 게시물 | `content_type`이 `CLAUDE.md` 분류표 값 |
 | L8 | 게시물 | `products`의 각 값에 대해 `wiki/products/{slug}.md`가 실재 |
@@ -253,3 +275,4 @@ stem 정규식 (블로그 blogId에는 `-`가 들어갈 수 있으나 logNo는 �
 | L18 | 종합 | `sources`의 각 stem에 대해 `wiki/posts/{stem}.md`가 실재 |
 | L19 | 위키 전체 | `index.md`와 허브 auto 구역이 최신: `build_index.py`를 메모리에서 실행한 결과와 현재 파일이 같음 |
 | L20 | 허브 | auto 구역 마커가 정확히 1쌍 (마커 형식은 templates.md) |
+| L21 | 회사 | `slug`가 파일명과 같고 `sources`의 각 경로가 실재 (`references/` 없으면 경고) |

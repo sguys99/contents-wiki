@@ -34,11 +34,13 @@ contents-wiki/          # 레포 루트 = Obsidian Vault
 ├── raw/                # 수집 원본, 불변 아카이브
 │   ├── blog/{stem}/    # 본문, 이미지, 스크린샷, OCR
 │   └── insta/{stem}/   # 캡션, 이미지/영상, 전사, 장면 클립, OCR
+├── references/         # 회사 제공 자료 (소개서, 제품 이미지). 로컬 전용, git 미추적
 ├── wiki/
 │   ├── posts/          # 게시물 1개 = 페이지 1개
 │   ├── influencers/    # 인플루언서 허브
 │   ├── products/       # 제품 허브
-│   └── overviews/      # 여러 게시물 종합 (레시피, 훅/카피 모음 등)
+│   ├── overviews/      # 여러 게시물 종합 (레시피, 훅/카피 모음 등)
+│   └── company/        # 회사 개요, 브랜드 메시지, 톤앤매너
 ├── scripts/            # 수집·미디어 처리·index 생성·lint 스크립트
 ├── .claude/skills/     # ingest-post, write-wiki 등 스킬
 └── docs/plan.md        # 구축 계획과 진행 현황

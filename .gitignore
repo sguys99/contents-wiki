@@ -29,3 +29,6 @@ __pycache__/
 .vscode/*
 !.vscode/settings.json
 !.vscode/extensions.json
+
+# company-provided materials (local only, ~600MB incl. IR deck)
+references/

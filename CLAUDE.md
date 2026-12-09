@@ -19,7 +19,7 @@ Notion DB(큐) / 사용자 URL
 ## 운영 규칙
 
 1. **raw는 불변.** 수집된 원문·이미지·영상은 수정·요약·번역하지 않는다. 재수집은 사용자 지시가 있을 때만 (`--force`).
-2. **위키는 raw에 근거한다.** 모든 서술·인용은 raw에 있어야 한다. 웹 검색으로 빈틈을 메우지 않는다. 수집 외 목적의 WebFetch 금지 (요약기라 원문이 남지 않음).
+2. **위키는 raw에 근거한다.** 게시물·인플루언서 서술과 인용은 raw에 있어야 한다. 제품·회사 정보(`wiki/products/`, `wiki/company/`)는 회사 제공 자료 `references/`에 근거하고 출처 링크(`[[references/{파일}.pdf#page=N]]`)를 단다. 자료끼리 어긋나면 최신 상세페이지 > 브랜드 소개서 > 회사 공통 자료 순으로 우선하고 나머지 값은 각주로 남긴다. 웹 검색으로 빈틈을 메우지 않는다. 수집 외 목적의 WebFetch 금지 (요약기라 원문이 남지 않음).
 3. **위키 먼저, 부족하면 raw 재독.** 질의 응답과 재생성은 `index.md`(grep) → `wiki/` → `raw/` 순서로 참조한다.
 4. **자료가 없으면 없다고 말한다.**
 5. **index.md는 스크립트로만 갱신한다.**
@@ -42,11 +42,13 @@ contents-wiki/              # 레포 루트 = Obsidian Vault
 │   ├── insta/{stem}/       # meta.json, caption.txt, images/01.jpg…, video.mp4, audio.m4a, transcript.srt,
 │   │                       # scenes.json, keyframes/, clips/scene-NN.mp4, contact-sheet.jpg, ocr.json
 │   └── _failed.md          # 수집 실패 기록 (URL, 사유, 다음 시도)
+├── references/             # 회사 제공 자료 (브랜드 소개서 PDF, 제품·상세페이지 이미지). 로컬 전용, git 미추적
 ├── wiki/
 │   ├── posts/{stem}.md     # 게시물 1개 = 페이지 1개
 │   ├── influencers/{slug}.md
 │   ├── products/{slug}.md
-│   └── overviews/          # 다수 게시물 종합 (레시피, 훅/카피 모음 등)
+│   ├── overviews/          # 다수 게시물 종합 (레시피, 훅/카피 모음 등)
+│   └── company/vanaplace.md  # 회사 개요·브랜드 메시지·톤앤매너 (재생성 기준점)
 ├── scripts/                # ingest, fetch_*, process_media, build_index, lint_wiki, tests/
 ├── .claude/skills/         # ingest-post, write-wiki (+ references/)
 └── docs/plan.md
@@ -54,6 +56,7 @@ contents-wiki/              # 레포 루트 = Obsidian Vault
 
 - 릴스는 음성 없이 음악 + 화면 자막인 경우가 많다. 영상 내용은 `contact-sheet.jpg` → `ocr.json` → 필요한 장면의 `keyframes/`만 개별 열람 순으로 파악한다.
 - `raw/`의 jpg/png/webp/gif/mp4/m4a는 Git LFS로 추적된다 (`.gitattributes`).
+- `references/`는 `.gitignore` 대상이다(약 600MB, IR 자료 포함). 다른 PC에서는 제품 페이지의 references 임베드가 깨지는 것이 정상이다. 새 자료를 받으면 이 폴더에 넣고 제품·회사 페이지를 갱신한다.
 
 ## 명명 규칙
 

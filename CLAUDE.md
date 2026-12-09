@@ -101,7 +101,7 @@ contents-wiki/              # 레포 루트 = Obsidian Vault
 
 ## 제품 slug 목록
 
-상세(규격, 정가, 별칭, 셀링포인트)는 `wiki/products/{slug}.md` (Phase 1-4에서 생성 예정, 그 전에는 `docs/plan.md` 4절).
+상세(규격, 정가, 별칭, 셀링포인트)는 `wiki/products/{slug}.md`.
 
 - `trofico-4drops`: Trofico (4Drops) / 4DROPS 100ml·500ml
 - `vassilakis-eg200`: Vassilakis / EG200
@@ -129,6 +129,7 @@ contents-wiki/              # 레포 루트 = Obsidian Vault
 - 위치: `Vanaplace / 마케팅/ 디자인 / 마케팅 / 인플루언서 협찬 현황`
 - data source: `collection://4316150b-f13c-8182-8ffe-000ba60b8a38`
 - 역할: 수집 큐(읽기) + 처리 상태 역기록(쓰기, Phase 5에서 활성화). 접근은 Notion MCP.
+- 절차: 큐 조회·JSONL 변환은 ingest-post 스킬 7절, 상태 역기록은 write-wiki 스킬 8절. 큐 파일은 `.queue/`(gitignore). 수집 여부는 `ingest.py --check`로 판정한다(상태 속성이 생기기 전까지 유일한 기준).
 - 기존 속성: `이름/채널`(title), `번호`, `링크`, `게시물 유형`(블로그/인스타), `경로`(네이버 카페/김형록 지인/쇼핑커넥트), `협찬 수량`, `협찬 제품 태그`(트로피코/EG200/MG200)
 - 상태 속성(`수집 상태`, `위키 stem`, `게시일`)은 아직 없다. Phase 5-1에서 사용자 확인 후 추가한다. 그 전에 DB 스키마를 바꾸지 않는다.
 - 같은 `번호`에 같은 인플루언서의 블로그 + 인스타가 짝지어 있는 경우가 많고, 같은 인플루언서가 여러 번호에 등장한다.
@@ -155,6 +156,7 @@ contents-wiki/              # 레포 루트 = Obsidian Vault
 | `uv run pytest` | 단위 테스트 (`scripts/tests`) | 사용 가능 |
 | `uv run python scripts/ingest.py <url>` | 단건 수집 (`--force`, `--notion-meta`, `--skip-media`). 종료 코드 0 수집·skip / 1 실패 | 사용 가능 |
 | `uv run python scripts/ingest.py --batch <FILE> [--limit N]` | 일괄 수집 (JSONL 줄마다 `{"url", "notion_meta"}`, 새 시도 10건 단위). 종료 코드 0 성공 / 1 실패 있음 / 3 계정 제한 의심 중단 | 사용 가능 |
+| `uv run python scripts/ingest.py --check URL... \| --check --batch FILE [--json]` | 수집 상태 확인 (위키완료/수집완료/실패/미수집 = Phase 5 Notion `수집 상태` 값, + URL 오류). 네트워크·쓰기 없음 | 사용 가능 |
 | `uv run python scripts/process_media.py <dir>` | 폴더 단위 미디어 재처리 확인용 (`--no-whisper`, `--no-ocr`). raw 폴더에 직접 돌리지 않는다(meta.json 미갱신) | 사용 가능 |
 | `uv run python scripts/new_post.py <stem>` | 게시물 위키 골격 생성(meta.json 값 채움) + 인플루언서 허브 연결·생성 (`--influencer SLUG`, `--force`) | 사용 가능 |
 | `uv run python scripts/build_index.py` | `index.md`와 허브 auto 구역 재생성 (`--check`: 쓰지 않고 최신 여부만 확인, 최신 아니면 종료 코드 1) | 사용 가능 |

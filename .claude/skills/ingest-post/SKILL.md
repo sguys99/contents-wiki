@@ -14,6 +14,7 @@ description: 바나플레이스 협찬 게시물(네이버 블로그, 인스타 
 | URL 1개 | 단건 모드 (2절) |
 | URL 2개 이상 | JSONL을 만들어 일괄 모드 (3절) |
 | Notion 큐 | 행을 JSONL로 옮겨 일괄 모드 (7절) |
+| 수집 여부만 확인 | `ingest.py --check URL …` 또는 `--check --batch FILE` (`--json`). 위키완료/수집완료/실패/미수집/URL 오류, 네트워크·쓰기 없음 (7절 3단계) |
 
 지원 URL: `blog.naver.com/{id}/{no}`, `m.blog.naver.com/{id}/{no}`, `PostView.naver?blogId=&logNo=`, `instagram.com/p/{code}/`, `/reel/{code}/`, `/reels/{code}/`, `/{계정}/p/{code}/`. 쿼리(`igsh`, `utm_*`, `img_index`)는 스크립트가 지운다. 그 외(네이버 카페, 단축 URL, 유튜브 등)는 `url` 단계에서 실패하므로 사용자에게 원 게시물 주소를 받는다.
 
@@ -37,7 +38,7 @@ uv run python scripts/ingest.py <url> [--notion-meta JSON] [--force] [--skip-med
 uv run python scripts/ingest.py --batch <FILE> [--limit N] [--force] [--skip-media]
 ```
 
-FILE은 JSONL이다. 한 줄에 객체 하나, `notion_meta`는 `--notion-meta`와 같은 형태(없으면 `null`). 빈 줄과 `#`로 시작하는 줄은 무시한다. 파일은 레포 밖(세션 scratchpad 등)에 만든다.
+FILE은 JSONL이다. 한 줄에 객체 하나, `notion_meta`는 `--notion-meta`와 같은 형태(없으면 `null`). 빈 줄과 `#`로 시작하는 줄은 무시한다. 파일은 레포 밖(세션 scratchpad 등)이나 `.gitignore` 대상인 `.queue/`에 만든다(Notion 큐는 `.queue/`, 7절).
 
 ```jsonl
 # 16번 냠냠간단요리
@@ -143,4 +144,49 @@ uv run python -c "import json,sys; m=json.load(open(sys.argv[1])); [print(k, '='
 
 ## 7. Notion 큐
 
-Notion MCP로 미수집 행을 조회해 JSONL로 옮기고 완료 후 상태를 역기록하는 절차는 작업 3-6에서 이 절에 추가한다. 그 전에는 사용자가 준 행 정보(`링크`, `번호`, `이름/채널`, `게시물 유형`, `경로`, `협찬 수량`, `협찬 제품 태그`, 페이지 url)를 `notion_meta`로 넣어 3절 일괄 모드를 쓴다. Notion DB 스키마는 바꾸지 않는다.
+Notion DB `인플루언서 협찬 게시물`(data source `collection://4316150b-f13c-8182-8ffe-000ba60b8a38`)을 읽기만 한다. DB 스키마 변경·행 수정은 하지 않는다(상태 역기록은 write-wiki 8절, Phase 5-2 이후).
+
+실제 값 형태 (2026-12-10 조회, 57행):
+
+| 속성 | 타입 | rows 응답 값 |
+|---|---|---|
+| `이름/채널` | title | 문자열 |
+| `번호` | number | 정수. 같은 번호에 블로그·인스타 행이 따로 있다 |
+| `링크` | url | URL 1개. 셀 하나에 여러 개 들어간 행은 없었다 |
+| `게시물 유형` | select | `블로그` / `인스타` |
+| `경로` | select | `네이버 카페` / `김형록 지인` / `쇼핑커넥트`. 비면 키가 없다 |
+| `협찬 수량` | number | 정수. 비면 키가 없다 |
+| `협찬 제품 태그` | multi_select | JSON 배열 문자열(`"[\"EG200\",\"MG200\"]"`). parse_notion_meta가 그대로 받는다 |
+| `url` | (행 페이지) | `https://app.notion.com/p/{32자리 hex}` |
+
+1. 조회: `ToolSearch`로 `notion-query-data-sources`를 불러 rows 모드로 전 행을 읽는다(최대 100행, 현재 57행이라 1회). 행이 100에 가까워지면 `게시물 유형` 필터로 나눠 조회한다.
+   ```json
+   {"data": {"mode": "rows", "data_source_url": "collection://4316150b-f13c-8182-8ffe-000ba60b8a38",
+             "sort": [{"property": "번호", "direction": "ascending"}], "limit": 100}}
+   ```
+   Phase 5-2 전에는 `수집 상태` 속성이 없으므로 Notion에서 미수집을 거르지 않는다. 미수집 판정은 3단계 `--check`가 한다.
+2. 큐 만들기: 응답의 `results`를 `.queue/notion-rows.json`에 저장하고(Write) 플랫폼별 JSONL로 바꾼다. 행 객체를 그대로 `notion_meta`로 넣는다(`링크`는 무시되고 `url` = 행 페이지 URL이 `notion_url`이 된다). `.queue/`는 `.gitignore` 대상이라 커밋되지 않고 세션이 바뀌어도 이어서 실행할 수 있다.
+   ```bash
+   uv run python - <<'EOF'
+   import json, sys; from pathlib import Path; sys.path.insert(0, "scripts"); from ingest import parse_url
+   rows = json.loads(Path(".queue/notion-rows.json").read_text())["results"]
+   out = {"blog": [], "insta": []}
+   for r in rows:
+       link = (r.get("링크") or "").strip()
+       try:
+           p = parse_url(link)["platform"]
+       except ValueError:
+           print("확인 필요(링크 없음·여러 개·미지원):", r["url"], repr(link)); continue
+       if {"블로그": "blog", "인스타": "insta"}.get(r.get("게시물 유형")) != p:
+           print("확인 필요(게시물 유형 ≠ 링크):", r["url"], link)
+       out[p].append(json.dumps({"url": link, "notion_meta": r}, ensure_ascii=False))
+   for p, lines in out.items():
+       Path(f".queue/{p}.jsonl").write_text("\n".join(lines) + "\n"); print(p, len(lines))
+   EOF
+   ```
+   "확인 필요" 행은 큐에 넣지 않고(유형 불일치는 넣되) 행 URL과 함께 사용자에게 보고한다. 링크를 추측해 고치지 않는다. 같은 게시물이 두 행에 있으면 `--check` 결과의 같은 stem으로 드러나니 함께 보고한다.
+3. 상태 확인: `uv run python scripts/ingest.py --check --batch .queue/blog.jsonl` (인스타도 같게). 상태별 개수와 `실패` 행의 마지막 사유를 사용자에게 보여 준다. 네트워크·쓰기 없음.
+   - `위키완료`·`수집완료`는 `--batch`에서 skip된다. `실패`는 `--batch`가 다시 시도하므로, 4절 기준(같은 사유 반복 등)으로 이번에 빼기로 했으면 `--check --json` 결과에서 빼고 큐를 다시 쓴다.
+   - `URL 오류`는 2단계에서 걸러졌어야 한다. 나오면 해당 행을 보고한다.
+4. 수집: 3절 일괄 모드로 블로그 큐 먼저, 인스타 큐는 나중에 10건 단위로. 사용자가 "N개 처리"라고 했으면 `--limit N`(10 초과면 10씩 나눔). 인스타 배치 사이에는 사용자 지시를 받는다.
+5. 마무리: 배치 뒤 `--check`를 다시 돌려 보고하고, 5절 점검 → 6절 write-wiki로 넘긴다. Notion에 쓸 값(`수집 상태`·`위키 stem`·`게시일`)은 write-wiki 8절대로 정리만 하고, Phase 5-2 전에는 Notion에 쓰지 않는다.

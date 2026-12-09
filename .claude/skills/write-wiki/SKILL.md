@@ -188,7 +188,36 @@ uv run python scripts/lint_wiki.py
 
 ## 8. Notion 상태 기록
 
-절차는 Phase 3-6에서 추가한다. 실제 쓰기는 Phase 5에서 활성화되므로 그 전에는 Notion에 쓰지 않는다.
+**Phase 5-2에서 속성(`수집 상태`·`위키 stem`·`게시일`)이 추가되기 전에는 실행하지 않는다.** 그 전에는 아래 3단계의 "기록 예정" 표만 사용자에게 보고하고 Notion에는 아무것도 쓰지 않는다. DB 스키마는 어느 단계에서도 바꾸지 않는다(속성 추가는 plan 5-1·5-2에서 사용자 확인 후).
+
+7절 게이트(lint 오류 0)를 통과한 뒤에만 한다. 기록 대상은 Notion 행 URL이 있는 게시물뿐이다(meta.json `notion.notion_url`, 게시물 frontmatter `notion_url`). 없는 게시물은 "Notion 행 없음"으로 보고한다.
+
+1. 상태 계산: `ingest.py --check --json`이 기준이다. 손으로 판정하지 않는다.
+   ```bash
+   uv run python scripts/ingest.py --check --json --batch .queue/blog.jsonl   # Notion 큐(ingest-post 7절)가 있으면
+   uv run python scripts/ingest.py --check --json <url> [<url> ...]            # 없으면 meta.json의 url
+   ```
+   큐로 돌리면 결과에 `notion_url`이 실린다. URL로 돌렸으면 같은 stem의 meta.json `notion.notion_url`을 붙인다.
+2. 값 매핑:
+
+   | `--check` status | `수집 상태` | `위키 stem` | `게시일` |
+   |---|---|---|---|
+   | `위키완료` | 위키완료 | `stem` | `published_at` (`date_source: collected`면 비움) |
+   | `수집완료` | 수집완료 | `stem` | 위와 같음 |
+   | `실패` | 실패 | 비움 | 비움 |
+   | `미수집` | 미수집 (이미 미수집이면 쓰지 않음) | 비움 | 비움 |
+   | `URL 오류` | 쓰지 않음. 행 URL과 함께 보고 | | |
+
+   - `date_source: collected`면 stem 날짜와 `published_at`이 수집일이라 게시일로 쓰지 않는다. 보고에 "게시일 미확인"으로 적는다.
+   - `실패`는 `last_failure`(일시·단계·사유)를 함께 보고한다. 5-1 속성안에는 사유 칸이 없으므로, 5-1에서 사유 기록 방법(예: `실패 사유` text 속성)을 사용자에게 같이 묻는다. 정해지기 전에는 사유를 Notion에 쓰지 않는다.
+3. 기록 예정 보고 (Phase 5-2 전에는 여기서 끝): `행 URL | 수집 상태 | 위키 stem | 게시일 | 비고(게시일 미확인, 실패 사유, Notion 행 없음)`.
+4. 기록 (Phase 5-2 후): 먼저 `notion-fetch`로 `collection://4316150b-f13c-8182-8ffe-000ba60b8a38` 스키마를 읽어 세 속성의 이름·타입(select/text/date)과 select 값이 있는지 확인한다. 하나라도 없으면 쓰지 않고 보고한다. 행마다 `notion-update-page`를 한 번 호출하고 이 세 속성만 보낸다(다른 속성·본문은 건드리지 않는다).
+   ```json
+   {"page_id": "https://app.notion.com/p/…", "command": "update_properties",
+    "properties": {"수집 상태": "위키완료", "위키 stem": "20251027-blog-spspxm123-224054896987",
+                   "date:게시일:start": "2025-10-27", "date:게시일:is_datetime": 0}}
+   ```
+   비울 값은 `null`로 보낸다(`"위키 stem": null`, `"date:게시일:start": null`). 경고가 오면 그 행을 보고한다. 끝나면 기록한 행 수와 상태별 개수를 `--check` 요약과 맞춰 보고한다.
 
 ## 9. 일괄 작성
 

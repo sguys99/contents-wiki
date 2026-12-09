@@ -490,3 +490,128 @@ def test_batch_argument_errors(argv, fetcher):
         ingest.main(argv)
     assert e.value.code == 2
     assert calls == []
+
+
+# --- 수집 상태 확인 (--check) ---
+
+def check_vault(tmp_path):
+    """raw 3건(위키 있음 1) + _failed.md(실패만 1건, 실패 후 수집 성공 1건, 파싱 불가 URL 1행)."""
+    raw = tmp_path / "raw"
+    for stem in ("20260105-blog-blogger-1001", "20260106-insta-acct-AAA1", "20260107-insta-acct-REEL_1"):
+        d = raw / stem.split("-")[1] / stem
+        d.mkdir(parents=True)
+        (d / "meta.json").write_text(json.dumps({"stem": stem, "published_at": f"{stem[:4]}-{stem[4:6]}-{stem[6:8]}",
+                                                 "date_source": "published"}), encoding="utf-8")
+    (tmp_path / "wiki" / "posts").mkdir(parents=True)
+    (tmp_path / "wiki" / "posts" / "20260105-blog-blogger-1001.md").write_text("---\n---\n", encoding="utf-8")
+    (raw / "_failed.md").write_text(ingest.FAILED_HEADER + "".join([
+        "| 2026-12-01 10:00 | https://blog.naver.com/blogger/2002 | fetch | RuntimeError: 첫 실패 | 그대로 재실행 |\n",
+        "| 2026-12-02 11:00 | https://youtube.com/x | url | ValueError: 지원하지 않는 URL | URL 형식 확인 |\n",
+        "| 2026-12-03 12:00 | https://m.blog.naver.com/PostView.naver?blogId=blogger&logNo=2002 | media | "
+        "RuntimeError: a \\| b | 그대로 재실행 |\n",
+        "| 2026-12-04 09:00 | https://www.instagram.com/p/AAA1/ | fetch | RuntimeError: 일시 오류 | 그대로 재실행 |\n",
+    ]), encoding="utf-8")
+    return raw
+
+
+def check(raw, *args):
+    return ingest.main(["--check", "--raw-root", str(raw), *args])
+
+
+def test_check_statuses(tmp_path, fetcher, capsys):
+    calls = fetcher(queue_fetch())
+    raw = check_vault(tmp_path)
+    urls = [blog(1001), insta("AAA1"), blog(2002), insta("ZZZ9"), "https://youtube.com/x"]
+    assert check(raw, *urls) == 0
+    out = capsys.readouterr().out.splitlines()
+    assert out[:5] == [
+        f"위키완료\t20260105-blog-blogger-1001\t{blog(1001)}",
+        f"수집완료\t20260106-insta-acct-AAA1\t{insta('AAA1')}",  # 실패 뒤 수집 성공: raw가 우선
+        f"실패\t-\t{blog(2002)}\t(2026-12-03 12:00 media: RuntimeError: a | b)",  # 최신 행
+        f"미수집\t-\t{insta('ZZZ9')}",
+        "URL 오류\t-\thttps://youtube.com/x\t(지원하지 않는 URL: https://youtube.com/x)",
+    ]
+    assert "위키완료 1 · 수집완료 1 · 실패 1 · 미수집 1 · URL 오류 1 (전체 5)" in out
+    assert any("Notion `수집 상태` 값이 아니다" in ln for ln in out)
+    assert calls == []  # 네트워크(fetch) 없음
+
+
+@pytest.mark.parametrize("url", [
+    "https://www.instagram.com/reels/REEL_1/",
+    "https://www.instagram.com/reel/REEL_1/?igsh=abc%3D%3D",
+    "instagram.com/acct/p/REEL_1",
+])
+def test_check_insta_variants(tmp_path, capsys, url):
+    raw = check_vault(tmp_path)
+    assert check(raw, url) == 0
+    assert capsys.readouterr().out.startswith("수집완료\t20260107-insta-acct-REEL_1\t")
+
+
+@pytest.mark.parametrize("url", [
+    "https://blog.naver.com/blogger/2002",
+    "https://m.blog.naver.com/blogger/2002",
+    "https://m.blog.naver.com/PostView.naver?blogId=blogger&logNo=2002",
+    "blog.naver.com/PostView.nhn?blogId=blogger&logNo=2002&from=search",
+])
+def test_check_blog_variants_match_failure(tmp_path, capsys, url):
+    raw = check_vault(tmp_path)
+    assert check(raw, url) == 0
+    assert capsys.readouterr().out.startswith("실패\t-\t")
+
+
+def test_check_json_shape(tmp_path, capsys):
+    raw = check_vault(tmp_path)
+    assert check(raw, "--json", blog(1001), blog(2002), "nope") == 0
+    res = json.loads(capsys.readouterr().out)
+    keys = {"input", "url", "platform", "postid", "status", "stem", "wiki", "published_at", "date_source",
+            "last_failure", "notion_url"}
+    assert all(keys <= set(r) for r in res)
+    assert res[0] == {
+        "input": blog(1001), "url": BLOG.format("blogger", "1001"), "platform": "blog", "postid": "1001",
+        "status": "위키완료", "stem": "20260105-blog-blogger-1001", "wiki": "wiki/posts/20260105-blog-blogger-1001.md",
+        "published_at": "2026-01-05", "date_source": "published", "last_failure": None, "notion_url": None}
+    assert res[1]["status"] == "실패" and res[1]["stem"] is None
+    assert res[1]["last_failure"] == {"time": "2026-12-03 12:00", "stage": "media", "reason": "RuntimeError: a | b"}
+    assert res[2]["status"] == "URL 오류" and res[2]["url"] is None and "error" in res[2]
+
+
+def test_check_batch_file(tmp_path, fetcher, capsys):
+    calls = fetcher(queue_fetch())
+    raw = check_vault(tmp_path)
+    queue = tmp_path / "queue.jsonl"
+    rows = [{"url": insta("AAA1"), "notion_meta": {"번호": 3, "url": "https://app.notion.com/p/aaa"}},
+            {"url": blog(3003), "notion_meta": None},
+            {"url": blog(2002), "notion_meta": json.dumps({"url": "https://app.notion.com/p/bbb"})}]
+    queue.write_text("# 큐\n" + "\n".join(json.dumps(r, ensure_ascii=False) for r in rows) + "\n", encoding="utf-8")
+    assert check(raw, "--batch", str(queue), "--json") == 0
+    res = json.loads(capsys.readouterr().out)
+    assert [(r["status"], r["notion_url"]) for r in res] == [
+        ("수집완료", "https://app.notion.com/p/aaa"), ("미수집", None), ("실패", "https://app.notion.com/p/bbb")]
+    assert check(raw, "--batch", str(queue)) == 0
+    assert "수집완료 1 · 실패 1 · 미수집 1" in capsys.readouterr().out
+    assert check(raw, "--batch", str(tmp_path / "missing.jsonl")) == 1
+    assert calls == [] and not (raw / ".tmp-AAA1").exists()
+
+
+def test_check_no_raw_dir(tmp_path, capsys):
+    assert check(tmp_path / "raw", blog(1)) == 0  # raw·_failed.md·wiki 없어도 동작, 아무것도 만들지 않음
+    assert capsys.readouterr().out.startswith("미수집\t-\t")
+    assert list(tmp_path.iterdir()) == []
+
+
+@pytest.mark.parametrize("argv", [
+    ["--check"],
+    ["--check", URL, "--force"],
+    ["--check", URL, "--skip-media"],
+    ["--check", URL, "--notion-meta", "{}"],
+    ["--check", "--batch", "q.jsonl", "--limit", "3"],
+    ["--check", "--batch", "q.jsonl", URL],
+    ["--json", URL],
+    [URL, URL],
+])
+def test_check_argument_errors(argv, fetcher):
+    calls = fetcher(queue_fetch())
+    with pytest.raises(SystemExit) as e:
+        ingest.main(argv)
+    assert e.value.code == 2
+    assert calls == []

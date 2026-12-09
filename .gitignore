@@ -33,5 +33,8 @@ __pycache__/
 # company-provided materials (local only, ~600MB incl. IR deck)
 /references/
 
+# Notion 수집 큐 JSONL (ingest-post 7절, 재생성 가능한 임시 파일)
+.queue/
+
 # Playwright MCP scratch output
 .playwright-mcp/

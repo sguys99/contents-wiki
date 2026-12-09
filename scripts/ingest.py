@@ -3,8 +3,23 @@
 사용법:
     uv run python scripts/ingest.py URL [--force] [--notion-meta JSON] [--skip-media] [--raw-root raw]
     uv run python scripts/ingest.py --batch FILE [--limit N] [--force] [--skip-media] [--raw-root raw]
+    uv run python scripts/ingest.py --check URL [URL ...] [--json] [--raw-root raw]
+    uv run python scripts/ingest.py --check --batch FILE [--json] [--raw-root raw]
 
 단건(URL): 종료 코드 0 = 수집 또는 skip, 1 = 실패.
+
+상태 확인(--check, run_check): 수집하지 않는다. 네트워크·파일 쓰기 없음. URL마다 상태 하나:
+    위키완료 = raw 있음(find_existing) + {raw-root의 부모}/wiki/posts/{stem}.md 있음
+    수집완료 = raw 있음, 위키 페이지 없음
+    실패     = raw 없음, raw/_failed.md에 같은 게시물(정규화한 platform+postid)의 행이 있음 (가장 아래 행 = 최신)
+    미수집   = 위 어느 것도 아님
+    URL 오류 = parse_url 실패. Notion `수집 상태` 값이 아니다(앞의 4개는 plan 5-1 select 값과 같은 글자).
+    --batch FILE은 수집용과 같은 JSONL이고 notion_meta는 notion_url만 읽어 결과에 싣는다.
+    텍스트 출력: 줄마다 "상태<TAB>stem 또는 -<TAB>입력 URL"(실패면 일시·단계·사유) + 상태별 개수.
+    --json: 입력마다 {input, url, platform, postid, status, stem, wiki, published_at, date_source,
+            last_failure{time, stage, reason}|null, notion_url[, error]} 배열. published_at·date_source는 meta.json 값.
+            last_failure는 상태와 관계없이 _failed.md의 최신 행(누적 로그라 수집 성공 뒤에도 남는다).
+    --force·--limit·--notion-meta·--skip-media와 함께 쓸 수 없다. 종료 코드 0, FILE 오류 1, 인자 오류 2.
 
 일괄(--batch FILE, run_batch): FILE은 JSONL. 한 줄에 {"url": "...", "notion_meta": {...} | null}.
     notion_meta는 --notion-meta와 같은 형태(영문 키 또는 Notion 속성명, 객체나 JSON 문자열). 빈 줄·#으로 시작하는 줄은 무시.
@@ -482,18 +497,125 @@ def run_batch(path, raw_root="raw", force=False, skip_media=False, limit=BATCH_L
     return EXIT_FAILED if failed else EXIT_OK
 
 
+# --- 수집 상태 확인 (--check) ---
+
+# Notion `수집 상태` select 값(plan 5-1)과 같은 글자. "URL 오류"만 Notion 값이 아니다.
+STATUS_WIKI, STATUS_RAW, STATUS_FAILED, STATUS_NONE, STATUS_BAD_URL = "위키완료", "수집완료", "실패", "미수집", "URL 오류"
+CHECK_STATUSES = (STATUS_WIKI, STATUS_RAW, STATUS_FAILED, STATUS_NONE, STATUS_BAD_URL)
+
+
+def read_failures(raw_root) -> dict:
+    """raw/_failed.md 행을 (platform, postid) → 마지막 행 {time, stage, reason}으로. 파싱 못 하는 URL 행은 건너뛴다."""
+    path = Path(raw_root) / "_failed.md"
+    out = {}
+    if not path.is_file():
+        return out
+    for line in path.read_text(encoding="utf-8").splitlines():
+        cells = [c.strip() for c in re.split(r"(?<!\\)\|", line.strip())[1:-1]]
+        if len(cells) < 4 or not re.fullmatch(r"\d{4}-\d{2}-\d{2} \d{2}:\d{2}", cells[0]):
+            continue
+        try:
+            info = parse_url(cells[1].replace("%7C", "|"))
+        except ValueError:
+            continue
+        # 파일은 시간순으로 덧붙여지므로 뒤의 행이 최신
+        out[(info["platform"], info["postid"])] = {
+            "time": cells[0], "stage": cells[2], "reason": cells[3].replace("\\|", "|")}
+    return out
+
+
+def check_status(url: str, raw_root="raw", failures=None, notion_meta=None) -> dict:
+    """URL 하나의 수집 상태. 네트워크·쓰기 없음. 위키 루트 = raw_root의 부모(레포 루트)."""
+    raw_root = Path(raw_root)
+    failures = read_failures(raw_root) if failures is None else failures
+    notion_url = None
+    if notion_meta:
+        try:
+            notion_url = parse_notion_meta(notion_meta)["notion_url"]
+        except (ValueError, TypeError):
+            pass
+    res = {"input": url, "url": None, "platform": None, "postid": None, "status": STATUS_BAD_URL, "stem": None,
+           "wiki": None, "published_at": None, "date_source": None, "last_failure": None, "notion_url": notion_url}
+    try:
+        info = parse_url(url)
+    except ValueError as e:
+        res["error"] = str(e)
+        return res
+    res |= {"url": info["url"], "platform": info["platform"], "postid": info["postid"],
+            "last_failure": failures.get((info["platform"], info["postid"]))}
+    existing = find_existing(info["platform"], info["postid"], raw_root)
+    if existing is None:
+        res["status"] = STATUS_FAILED if res["last_failure"] else STATUS_NONE
+        return res
+    res["stem"] = existing.name
+    try:
+        meta = json.loads((existing / "meta.json").read_text(encoding="utf-8"))
+        res["published_at"], res["date_source"] = meta.get("published_at"), meta.get("date_source")
+    except (OSError, ValueError):
+        pass
+    wiki = f"wiki/posts/{existing.name}.md"
+    if (raw_root.parent / wiki).is_file():
+        res["status"], res["wiki"] = STATUS_WIKI, wiki
+    else:
+        res["status"] = STATUS_RAW
+    return res
+
+
+def run_check(items: list[dict], raw_root="raw", as_json=False) -> int:
+    """items: [{url, notion_meta}] (read_batch 결과 또는 URL 목록). 결과를 출력하고 0을 돌려준다."""
+    failures = read_failures(raw_root)
+    results = [check_status(it["url"], raw_root, failures, it.get("notion_meta")) for it in items]
+    if as_json:
+        print(json.dumps(results, ensure_ascii=False, indent=2))
+        return EXIT_OK
+    for r in results:
+        line = f"{r['status']}\t{r['stem'] or '-'}\t{r['input']}"
+        if r["status"] == STATUS_FAILED:
+            f = r["last_failure"]
+            line += f"\t({f['time']} {f['stage']}: {f['reason']})"
+        elif r["status"] == STATUS_BAD_URL:
+            line += f"\t({r['error']})"
+        print(line)
+    counts = {s: sum(r["status"] == s for r in results) for s in CHECK_STATUSES}
+    print("\n== 수집 상태 ==")
+    print(" · ".join(f"{s} {n}" for s, n in counts.items()) + f" (전체 {len(results)})")
+    if counts[STATUS_BAD_URL]:
+        print("URL 오류는 Notion `수집 상태` 값이 아니다: 링크를 사용자에게 확인한다.")
+    return EXIT_OK
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description="게시물 URL을 raw/{platform}/{stem}/으로 수집")
     src = ap.add_mutually_exclusive_group(required=True)
-    src.add_argument("url", nargs="?", help="게시물 URL 1개")
+    src.add_argument("url", nargs="*", default=[], help="게시물 URL 1개 (--check에서는 여러 개)")
     src.add_argument("--batch", metavar="FILE", help='JSONL 큐: 한 줄에 {"url": ..., "notion_meta": {...}|null}')
+    ap.add_argument("--check", action="store_true", help="수집하지 않고 수집 상태만 확인 (네트워크·쓰기 없음)")
+    ap.add_argument("--json", action="store_true", help="--check 결과를 JSON 배열로 출력")
     ap.add_argument("--limit", type=int, help=f"--batch에서 새로 시도할 최대 건수 (기본 {BATCH_LIMIT})")
     ap.add_argument("--force", action="store_true", help="이미 수집된 게시물도 다시 수집")
     ap.add_argument("--notion-meta", help="Notion 행 JSON (영문 키 또는 Notion 속성명)")
     ap.add_argument("--skip-media", action="store_true", help="process_media 단계 생략")
-    ap.add_argument("--raw-root", default="raw")
+    ap.add_argument("--raw-root", default="raw", help="raw 폴더 (--check는 그 부모를 위키 루트로 본다)")
     args = ap.parse_args(argv)
+    if args.check:
+        bad = [name for name, on in (("--force", args.force), ("--limit", args.limit is not None),
+                                     ("--notion-meta", args.notion_meta), ("--skip-media", args.skip_media)) if on]
+        if bad:
+            ap.error(f"--check는 수집하지 않으므로 {', '.join(bad)}와 함께 쓸 수 없다")
+        if args.batch is None:
+            return run_check([{"url": u} for u in args.url], args.raw_root, args.json)
+        try:
+            items = read_batch(args.batch)
+        except (OSError, ValueError) as e:
+            print(f"batch 파일 오류: {e}", file=sys.stderr)
+            return EXIT_FAILED
+        return run_check(items, args.raw_root, args.json)
+    if args.json:
+        ap.error("--json은 --check와 함께만 쓴다")
     if args.batch is None:
+        if len(args.url) > 1:
+            ap.error("URL은 1개만 (여러 개는 --batch, 상태 확인은 --check)")
+        args.url = args.url[0]
         if args.limit is not None:
             ap.error("--limit은 --batch와 함께만 쓴다")
     else:

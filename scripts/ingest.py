@@ -237,7 +237,10 @@ def srt_text(path: Path) -> str:
 
 def find_disclosure(got: dict, out_dir: Path) -> list[dict]:
     """협찬 키워드와 찾은 위치. 순서: title·caption·text → ocr.json 항목(파일 순) → transcript.srt(루트, 하위 폴더)."""
-    sources = [(k, str(got[k])) for k in ("title", "caption", "text") if got.get(k)]
+    texts = [(k, str(got[k])) for k in ("title", "caption", "text") if got.get(k)]
+    # 인스타는 title ⊂ caption == text라 같은 문장이 세 번 잡힌다: 다른 텍스트에 포함된 것은 건너뛴다(같으면 앞의 것 유지)
+    sources = [(k, t) for i, (k, t) in enumerate(texts)
+               if not any(t in u and (t != u or j < i) for j, (_, u) in enumerate(texts) if j != i)]
     ocr = out_dir / "ocr.json"
     if ocr.is_file():
         items = json.loads(ocr.read_text(encoding="utf-8"))["items"]

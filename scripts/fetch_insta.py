@@ -16,6 +16,11 @@ Tier (docs/plan.md 6.2). InstaBlocked는 폴백하지 않고 바로 올린다:
 게시일: gallery-dl "date"는 시간대 없는 UTC 문자열이라 UTC로 읽어 타임스탬프로 넘긴다. yt-dlp는 timestamp.
 지표: gallery-dl은 likes만 준다(댓글 수·조회수 없음 → None). yt-dlp는 like/comment/view_count.
 
+2026-12-09 실측 (2-7): 캐러셀 DTR3GVDk1C7은 gallery-dl tier 1로 webp 6장(1440x1440 = width_original, 원본 해상도).
+gallery-dl "count"(7)는 받지 않는 배경음악 항목까지 세므로 슬라이드 수는 받은 파일로 센다.
+릴스 DVjAB4bkXI8은 yt-dlp tier 1로 720x1280(포맷 중 최대), cover는 썸네일 최대 640x1136.
+yt-dlp 릴스 info에 view_count가 없어 views는 None (조회수를 얻으려면 API 원본의 play_count가 필요).
+
 시작 전 check_session()이 Chrome Default 프로필의 sessionid 쿠키를 확인한다(없으면 InstaBlocked).
 2026-12-09 실측: 비로그인이면 gallery-dl은 media info API에서 401, yt-dlp는 메타데이터까지는 받는다.
 

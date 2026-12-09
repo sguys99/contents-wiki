@@ -1,5 +1,6 @@
 """fetch_insta 오프라인 테스트. 네트워크 없음: run_tool을 가짜로 바꿔 도구 출력 파일을 직접 만든다.
-메타데이터 키는 gallery-dl 1.32 / yt-dlp 2026.12 인스타 추출기 소스의 필드를 따른다."""
+메타데이터 키·값 형태는 2026-12-09 실제 수집(gallery-dl 1.32.22 캐러셀 DTR3GVDk1C7, yt-dlp 2026.12.06 릴스
+DVjAB4bkXI8)의 source/*.json에서 가져왔다. 계정명·캡션은 가짜."""
 
 import json
 import subprocess
@@ -12,17 +13,20 @@ from ingest import to_kst_date
 
 CAPTION = "\n  바나플레이스 올리브오일로 만든 샐러드 🥗\n둘째 줄\n\n#올리브오일 #협찬 #salad #올리브오일"
 
-GDL_POST = {  # gallery-dl --write-metadata 파일별 JSON 공통 부분
+GDL_POST = {  # gallery-dl --write-metadata 파일별 JSON 공통 부분 (실측 키)
     "category": "instagram", "subcategory": "post", "post_shortcode": "DTR3GVDk1C7",
-    "username": "Sample.Cook", "fullname": "샘플 쿡", "description": CAPTION,
-    "date": "2026-01-09 16:30:00", "post_date": "2026-01-09 16:30:00", "likes": 321,
-    "type": "post", "count": 4,
+    "post_url": "https://www.instagram.com/p/DTR3GVDk1C7/", "sidecar_shortcode": "DTR3GVDk1C7",
+    "username": "Sample.Cook", "fullname": "샘플 쿡", "description": CAPTION, "tags": ["#협찬"],
+    "date": "2026-01-09 16:29:58", "post_date": "2026-01-09 16:30:00", "likes": 321, "liked": False,
+    "type": "post", "count": 5,  # count에는 받지 않는 배경음악 항목이 1개 더 들어 있다 (실측 6장 + 1)
+    "audio_title": "Original audio",
 }
 
-YTDLP_REEL = {  # yt-dlp --write-info-json (릴스)
-    "id": "DVjAB4bkXI8", "channel": "Sample.Cook", "uploader": "샘플 쿡", "description": CAPTION,
+YTDLP_REEL = {  # yt-dlp --write-info-json (릴스, 실측 키). 인스타 릴스에는 view_count가 없었다
+    "id": "DVjAB4bkXI8", "channel": "Sample.Cook", "uploader": "샘플 쿡", "uploader_id": "123",
+    "description": CAPTION, "title": "Video by Sample.Cook",
     "timestamp": 1767976200, "upload_date": "20260109", "like_count": 50, "comment_count": 7,
-    "view_count": 1234, "duration": 21.3,
+    "duration": 21.3, "width": 720, "height": 1280, "format_id": "dash-1v+dash-2a",
     "http_headers": {"Referer": "https://www.instagram.com/", "Cookie": "sessionid=SECRET; csrftoken=x"},
     "cookies": "sessionid=SECRET; Domain=.instagram.com",
     "formats": [{"format_id": "dash-1", "url": "https://cdn/x.mp4", "http_headers": {"Cookie": "sessionid=SECRET"}}],
@@ -52,9 +56,11 @@ def fake_tool(files: dict, calls: list, fail: Exception | None = None):
 
 def gdl_carousel():
     files = {}
-    for n, ext, w in [(1, "jpg", 1080), (2, "mp4", 720), (2, "jpg", 1080), (3, "webp", 1080), (4, "jpg", 1080)]:
+    for n, ext, w in [(1, "webp", 1440), (2, "mp4", 720), (2, "jpg", 1080), (3, "webp", 1440), (4, "webp", 1440)]:
         files[f"{n:02d}.{ext}"] = b"x"
-        files[f"{n:02d}.{ext}.json"] = {**GDL_POST, "num": n, "extension": ext, "width": w,
+        files[f"{n:02d}.{ext}.json"] = {**GDL_POST, "num": n, "extension": ext, "width": w, "height": w,
+                                        "width_original": w, "height_original": w,
+                                        "video_url": "https://cdn/v.mp4" if ext == "mp4" else None,
                                         "_http_headers": {"User-Agent": "Mozilla/5.0"}}
     return files
 
@@ -77,6 +83,8 @@ def test_gallery_dl_date_is_utc():
     post = fi.post_from_gallery_dl([GDL_POST])
     # 2026-01-09 16:30 UTC = 2026-01-10 01:30 KST. naive 문자열을 그대로 넘기면 ingest가 KST로 읽어 하루 어긋난다
     assert to_kst_date(post["published_at"]) == date(2026, 1, 10)
+    # 실측: DTR3GVDk1C7 post_date "2026-01-09 05:59:44" (UTC) → KST 14:59, 같은 날
+    assert to_kst_date(fi.post_from_gallery_dl([{"post_date": "2026-01-09 05:59:44"}])["published_at"]) == date(2026, 1, 9)
     assert post | {"published_at": 0} == {"username": "Sample.Cook", "caption": CAPTION, "published_at": 0,
                                           "likes": 321, "comments": None, "views": None, "duration": None}
 
@@ -84,7 +92,8 @@ def test_gallery_dl_date_is_utc():
 def test_ytdlp_mapping():
     post = fi.post_from_ytdlp([YTDLP_REEL])
     assert to_kst_date(post["published_at"]) == date(2026, 1, 10)
-    assert (post["likes"], post["comments"], post["views"], post["duration"]) == (50, 7, 1234, 21.3)
+    assert (post["likes"], post["comments"], post["views"], post["duration"]) == (50, 7, None, 21.3)
+    assert fi.post_from_ytdlp([{**YTDLP_REEL, "view_count": 99}])["views"] == 99
 
 
 def test_fetch_carousel_layout(tmp_path, monkeypatch):
@@ -94,7 +103,7 @@ def test_fetch_carousel_layout(tmp_path, monkeypatch):
 
     assert calls == ["gallery_dl"]
     names = sorted(p.relative_to(tmp_path).as_posix() for p in tmp_path.rglob("*") if p.is_file())
-    assert names == ["caption.txt", "images/01.jpg", "images/02.jpg", "images/03.webp", "images/04.jpg",
+    assert names == ["caption.txt", "images/01.webp", "images/02.jpg", "images/03.webp", "images/04.webp",
                      "slide-02/video.mp4", "source/gallery-dl.json"]
     assert (tmp_path / "caption.txt").read_text(encoding="utf-8") == CAPTION
     src = json.loads((tmp_path / "source/gallery-dl.json").read_text(encoding="utf-8"))
@@ -122,7 +131,7 @@ def test_fetch_reel_strips_secrets(tmp_path, monkeypatch):
         assert bad not in text
     assert json.loads(text)[0]["formats"][0] == {"format_id": "dash-1", "url": "https://cdn/x.mp4"}
     assert got["format"] == "reel" and got["duration"] == 21.3
-    assert got["metrics"] == {"likes": 50, "comments": 7, "views": 1234}
+    assert got["metrics"] == {"likes": 50, "comments": 7, "views": None}
     assert "slide_count" not in got
 
 

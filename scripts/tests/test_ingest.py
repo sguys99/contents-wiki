@@ -316,3 +316,10 @@ def test_failure_hint_for_insta_blocked(tmp_path):
     rows = (tmp_path / "_failed.md").read_text(encoding="utf-8").strip().splitlines()
     assert rows[-2].endswith("| 계정 제한 의심: 중단 후 사용자 확인 |")
     assert rows[-1].endswith(f"| {ingest.FAILED_HINTS['fetch']} |")
+
+
+def test_find_disclosure_skips_contained_text(tmp_path):
+    cap = "올리브오일 #협찬\n두번째 줄"
+    got = {"title": "올리브오일 #협찬", "caption": cap, "text": cap}
+    assert ingest.find_disclosure(got, tmp_path) == [
+        {"keyword": k, "source": "caption"} for k in ingest.detect_disclosure(cap)]

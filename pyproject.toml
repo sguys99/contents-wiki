@@ -1,0 +1,24 @@
+[project]
+name = "contents-wiki"
+version = "0.1.0"
+description = "바나플레이스 인플루언서 컨텐츠 위키 수집 스크립트"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "beautifulsoup4>=4.15.0",
+    "gallery-dl>=1.32.22",
+    "mlx-whisper>=0.4.3",
+    "ocrmac>=1.0.1",
+    "pillow>=13.0.0",
+    "playwright>=1.65.3",
+    "pyyaml>=6.0.4",
+    "requests>=2.34.2",
+    "yt-dlp>=2026.12.6",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["scripts/tests"]

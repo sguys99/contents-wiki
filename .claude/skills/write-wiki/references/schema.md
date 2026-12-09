@@ -113,7 +113,7 @@ raw: raw/insta/20260105-insta-samplecook-C0aBcDeFgHi/
 | 키 | 타입 | 필수 | 허용값·형식 | 출처 | 설명 |
 |---|---|---|---|---|---|
 | `type` | str | Y | `influencer` | 고정 | 페이지 종류 |
-| `slug` | str | Y | 소문자 ASCII, `.`·`_` 허용 | 판단 (명명 규칙) | 파일명과 같음. 처음 정한 뒤 바꾸지 않음 |
+| `slug` | str | Y | 소문자 ASCII, `.`·`_`·`-` 허용 (블로그 blogId에 `-`가 있음) | 판단 (명명 규칙) | 파일명과 같음. 처음 정한 뒤 바꾸지 않음 |
 | `display_name` | str | N | 큰따옴표 문자열 | Notion `이름/채널` | Notion 행이 없으면 null |
 | `handles` | map | Y | `{blog: <blogId 또는 null>, insta: <계정명 또는 null>}` | meta (stem의 handle) | 두 키는 항상 있음. 최소 하나는 null이 아님 |
 

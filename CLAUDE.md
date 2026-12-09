@@ -11,7 +11,7 @@
 Notion DB(큐) / 사용자 URL
   → [ingest-post] scripts/ingest.py URL | --batch FILE (fetch_blog / fetch_insta / process_media)
   → raw/{blog|insta}/{stem}/            불변 아카이브
-  → [write-wiki] Claude가 raw 텍스트·이미지·컨택트 시트를 읽고 작성
+  → [write-wiki] new_post.py 골격 → Claude가 raw 텍스트·이미지·컨택트 시트를 읽고 작성
   → wiki/posts/{stem}.md + 인플루언서·제품 허브 갱신
   → build_index.py(index.md, 허브 auto 구역) → lint_wiki.py(완료 게이트) → Notion 상태 역기록
 ```
@@ -49,7 +49,7 @@ contents-wiki/              # 레포 루트 = Obsidian Vault
 │   ├── products/{slug}.md
 │   ├── overviews/          # 다수 게시물 종합 (레시피, 훅/카피 모음 등)
 │   └── company/vanaplace.md  # 회사 개요·브랜드 메시지·톤앤매너 (재생성 기준점)
-├── scripts/                # ingest, fetch_*, process_media, build_index, lint_wiki, tests/
+├── scripts/                # ingest, fetch_*, process_media, new_post, build_index, lint_wiki, tests/
 ├── .claude/skills/         # ingest-post, write-wiki (+ references/)
 └── docs/plan.md
 ```
@@ -76,7 +76,7 @@ contents-wiki/              # 레포 루트 = Obsidian Vault
   - 인스타: handle = 계정명, postid = shortcode → `20260105-insta-{계정명}-DTaI-5kkrAh`
   - shortcode는 대소문자를 구분하므로 원형 유지. 소문자화하면 다른 게시물과 충돌할 수 있다.
   - 날짜 = 게시일. 게시일을 못 얻으면 수집일을 쓰고 meta.json에 `date_source: collected` 표시.
-- **인플루언서 slug**: 블로그 blogId가 있으면 그것, 없으면 인스타 계정명 (소문자, `.`·`_`는 그대로). 허브 frontmatter에 `handles`, `display_name`(Notion `이름/채널`) 기록.
+- **인플루언서 slug**: 블로그 blogId가 있으면 그것, 없으면 인스타 계정명 (소문자, `.`·`_`·`-`는 그대로). 허브 frontmatter에 `handles`, `display_name`(Notion `이름/채널`) 기록.
   - slug는 허브를 처음 만들 때 정하고 이후 바꾸지 않는다. 같은 사람의 다른 플랫폼 핸들이 나중에 확인되면 `handles`에만 추가한다. 같은 사람인지는 Notion `이름/채널`·`번호` 짝으로 판단한다.
 - **제품 slug**: 아래 제품 slug 목록.
 - **URL 정규화**:
@@ -113,16 +113,15 @@ contents-wiki/              # 레포 루트 = Obsidian Vault
 
 ## 스키마·템플릿 참조
 
-- 프론트매터 스키마(게시물/인플루언서/제품): `.claude/skills/write-wiki/references/schema.md` (Phase 1-2 작성 예정)
-- 게시물 본문 골격, 허브 골격, 재활용 포인트 표: `.claude/skills/write-wiki/references/templates.md` (Phase 1-3 작성 예정)
-- 위 파일이 생기기 전에는 `docs/plan.md` 5.5~5.7을 따른다.
+- 프론트매터 스키마(게시물/인플루언서/제품): `.claude/skills/write-wiki/references/schema.md`
+- 게시물 본문 골격, 허브 골격, 재활용 포인트 표: `.claude/skills/write-wiki/references/templates.md`
 
 ## 스킬 (`.claude/skills/`)
 
 | 스킬 | 역할 | 트리거 예시 | 상태 |
 |---|---|---|---|
 | `ingest-post` | URL 또는 Notion 큐를 받아 `ingest.py`로 `raw/{platform}/{stem}/` 생성, 수집 결과 점검 후 write-wiki로 연결 | "이 링크 ingest 해줘 https://blog.naver.com/xxx/123", "Notion에서 미수집 건 10개 처리해줘" | 작성됨 (3-1) |
-| `write-wiki` | raw를 읽고 `wiki/posts/{stem}.md` 작성, 허브 갱신, index 재생성, lint 통과 확인, Notion 상태 기록 | "이 stem 위키 써줘", "수집된 것 위키로 정리해줘" | Phase 3-2 예정 |
+| `write-wiki` | raw를 읽고 `wiki/posts/{stem}.md` 작성, 허브 갱신, index 재생성, lint 통과 확인, Notion 상태 기록 | "이 stem 위키 써줘", "수집된 것 위키로 정리해줘" | 작성됨 (3-2) |
 
 ## Notion
 
@@ -157,6 +156,7 @@ contents-wiki/              # 레포 루트 = Obsidian Vault
 | `uv run python scripts/ingest.py <url>` | 단건 수집 (`--force`, `--notion-meta`, `--skip-media`). 종료 코드 0 수집·skip / 1 실패 | 사용 가능 |
 | `uv run python scripts/ingest.py --batch <FILE> [--limit N]` | 일괄 수집 (JSONL 줄마다 `{"url", "notion_meta"}`, 새 시도 10건 단위). 종료 코드 0 성공 / 1 실패 있음 / 3 계정 제한 의심 중단 | 사용 가능 |
 | `uv run python scripts/process_media.py <dir>` | 폴더 단위 미디어 재처리 확인용 (`--no-whisper`, `--no-ocr`). raw 폴더에 직접 돌리지 않는다(meta.json 미갱신) | 사용 가능 |
+| `uv run python scripts/new_post.py <stem>` | 게시물 위키 골격 생성(meta.json 값 채움) + 인플루언서 허브 연결·생성 (`--influencer SLUG`, `--force`) | 사용 가능 |
 | `uv run python scripts/build_index.py` | `index.md`와 허브 auto 구역 재생성 | Phase 3 예정 |
 | `uv run python scripts/lint_wiki.py` | 위키 완료 게이트 | Phase 3 예정 |
 

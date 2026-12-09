@@ -2,6 +2,22 @@
 
 사용법:
     uv run python scripts/ingest.py URL [--force] [--notion-meta JSON] [--skip-media] [--raw-root raw]
+    uv run python scripts/ingest.py --batch FILE [--limit N] [--force] [--skip-media] [--raw-root raw]
+
+단건(URL): 종료 코드 0 = 수집 또는 skip, 1 = 실패.
+
+일괄(--batch FILE, run_batch): FILE은 JSONL. 한 줄에 {"url": "...", "notion_meta": {...} | null}.
+    notion_meta는 --notion-meta와 같은 형태(영문 키 또는 Notion 속성명, 객체나 JSON 문자열). 빈 줄·#으로 시작하는 줄은 무시.
+    파일 전체를 먼저 검사하고 형식이 틀린 줄이 있으면 아무것도 수집하지 않고 종료 코드 1.
+    위에서부터 처리한다. 이미 수집된 게시물(parse_url + find_existing)은 "skip: {stem}"만 찍고 넘어간다(--force면 다시 수집).
+    새로 시도한 건이 --limit(기본 10, CLAUDE.md "10건 단위")에 닿으면 멈추고 남은 건수를 알린다.
+    같은 명령을 다시 실행하면 수집된 건은 skip되어 이어서 처리된다.
+    즉시 중단: InstaBlocked(_failed.md "계정 제한 의심"), 인스타 실패가 3건 연속(블로그 건은 연속 횟수를 바꾸지 않음,
+    인스타 성공이면 0으로). 블로그 실패는 기록만 하고 계속한다.
+    실패 기록은 ingest()가 건마다 _failed.md에 한 줄 남긴다(일괄 처리는 따로 기록하지 않음).
+    끝에 요약: 수집 / 건너뜀 / 실패(URL·사유) / 중단 사유 / 남은 건(아직 수집 안 된 줄 수).
+    종료 코드: 0 = 실패 없음(한도로 멈춘 경우 포함), 1 = 실패 1건 이상 또는 FILE 형식 오류,
+              2 = 인자 오류(argparse 기본값), 3 = 계정 제한 의심으로 중단(사용자 확인 전 재실행 금지).
 
 흐름: parse_url → find_existing(있고 --force 아니면 "skip: {stem}") → fetch(raw/{platform}/.tmp-{postid})
 → 게시일 KST 변환(없으면 수집일, date_source: collected) → make_stem → process_media(--skip-media면 생략)
@@ -80,8 +96,8 @@ FAILED_HEADER = """# 수집 실패 기록
 FAILED_HINTS = {
     "url": "URL 형식 확인",
     "notion-meta": "--notion-meta JSON 확인",
-    "fetch": "--force 재시도, 반복되면 Playwright 폴백 또는 사용자 수동 저장",
-    "media": "--skip-media로 수집 후 미디어 처리 재시도",
+    "fetch": "그대로 재실행 1회(폴백은 자동), 반복되면 사용자 수동 저장 (ingest-post 스킬)",
+    "media": "그대로 재실행, 반복되면 --skip-media로 먼저 보존 후 원인 해결 뒤 사용자 승인 --force 재수집",
 }
 
 _CODE = r"[A-Za-z0-9_-]+"
@@ -267,15 +283,18 @@ def load_media():
     return getattr(mod, "process", None)
 
 
+def is_blocked(err: BaseException) -> bool:
+    """fetch_insta.InstaBlocked인지. 이름으로 본다(ingest가 플랫폼 모듈을 import하지 않게)."""
+    return type(err).__name__ == "InstaBlocked"
+
+
 def record_failure(raw_root, url: str, stage: str, err: Exception) -> None:
     path = Path(raw_root) / "_failed.md"
     if not path.exists():
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(FAILED_HEADER, encoding="utf-8")
     reason = " ".join(f"{type(err).__name__}: {err}".split()).replace("|", "\\|")[:200]
-    # fetch_insta.InstaBlocked: 이름으로 본다(ingest가 플랫폼 모듈을 import하지 않게)
-    blocked = type(err).__name__ == "InstaBlocked"
-    hint = "계정 제한 의심: 중단 후 사용자 확인" if blocked else FAILED_HINTS.get(stage, "--force 재시도")
+    hint = "계정 제한 의심: 중단 후 사용자 확인" if is_blocked(err) else FAILED_HINTS.get(stage, "그대로 재실행")
     now = datetime.now(KST)
     with path.open("a", encoding="utf-8") as f:
         f.write(f"| {now:%Y-%m-%d %H:%M} | {url.replace('|', '%7C')} | {stage} | {reason} | {hint} |\n")
@@ -367,14 +386,127 @@ def ingest(url: str, raw_root="raw", force=False, notion_meta=None, skip_media=F
             shutil.rmtree(tmp)
 
 
+BATCH_LIMIT = 10  # CLAUDE.md "일괄 처리는 10건 단위로 끊는다"
+INSTA_FAIL_STREAK = 3  # 인스타 연속 실패 = 계정 제한 징후
+EXIT_OK, EXIT_FAILED, EXIT_BLOCKED = 0, 1, 3  # 2는 argparse 인자 오류
+
+
+def read_batch(path) -> list[dict]:
+    """JSONL을 [{line, url, notion_meta}]로. 형식이 틀린 줄이 하나라도 있으면 ValueError."""
+    items = []
+    for n, line in enumerate(Path(path).read_text(encoding="utf-8").splitlines(), 1):
+        s = line.strip()
+        if not s or s.startswith("#"):
+            continue
+        try:
+            obj = json.loads(s)
+        except json.JSONDecodeError as e:
+            raise ValueError(f"{path} {n}행: JSON이 아님 ({e.msg})") from None
+        if not isinstance(obj, dict) or not isinstance(obj.get("url"), str) or not obj["url"].strip():
+            raise ValueError(f"{path} {n}행: url 문자열이 있는 객체가 아님")
+        notion = obj.get("notion_meta")
+        if notion is not None and not isinstance(notion, (dict, str)):
+            raise ValueError(f"{path} {n}행: notion_meta는 객체, JSON 문자열, null 중 하나")
+        items.append({"line": n, "url": obj["url"].strip(), "notion_meta": notion or None})
+    return items
+
+
+def _platform(url: str) -> str | None:
+    try:
+        return parse_url(url)["platform"]
+    except ValueError:
+        return None
+
+
+def _existing(url: str, raw_root) -> Path | None:
+    try:
+        info = parse_url(url)
+    except ValueError:
+        return None  # ingest()가 url 단계 실패로 기록한다
+    return find_existing(info["platform"], info["postid"], raw_root)
+
+
+def run_batch(path, raw_root="raw", force=False, skip_media=False, limit=BATCH_LIMIT) -> int:
+    """JSONL 큐를 위에서부터 수집한다. 규칙과 종료 코드는 모듈 docstring '일괄'."""
+    items = read_batch(path)
+    collected, skipped, failed = [], [], []
+    stop, blocked, attempted, streak, pos = None, False, 0, 0, 0
+    while pos < len(items):
+        item = items[pos]
+        existing = None if force else _existing(item["url"], raw_root)
+        if existing:
+            print(f"skip: {existing.name}")
+            skipped.append(existing.name)
+            pos += 1
+            continue
+        if attempted >= limit:
+            stop = f"한도 {limit}건 도달"
+            break
+        attempted += 1
+        pos += 1
+        platform = _platform(item["url"])
+        print(f"[{attempted}/{limit}] {item['url']}", flush=True)
+        try:
+            dest = ingest(item["url"], raw_root, force, item["notion_meta"], skip_media)
+        except Exception as e:
+            reason = " ".join(f"{type(e).__name__}: {e}".split())[:200]
+            failed.append((item["url"], reason))
+            print(f"실패: {reason}", file=sys.stderr, flush=True)
+            if is_blocked(e):
+                stop, blocked = f"계정 제한 의심 ({reason})", True
+                break
+            if platform == "insta":
+                streak += 1
+                if streak >= INSTA_FAIL_STREAK:
+                    stop, blocked = f"인스타 {INSTA_FAIL_STREAK}건 연속 실패 (계정 제한 징후)", True
+                    break
+            continue
+        collected.append(dest.name)
+        if platform == "insta":
+            streak = 0
+    remaining = [it for it in items[pos:] if force or not _existing(it["url"], raw_root)]
+
+    print("\n== 일괄 수집 요약 ==")
+    print(f"수집: {len(collected)}건")
+    for name in collected:
+        print(f"  - {name}")
+    print(f"건너뜀(이미 수집): {len(skipped)}건")
+    print(f"실패: {len(failed)}건" + (" (raw/_failed.md에 기록됨)" if failed else ""))
+    for url, reason in failed:
+        print(f"  - {url} | {reason}")
+    print(f"중단: {stop or '없음'}")
+    print(f"남은 건: {len(remaining)}건" + (f" (다음 줄 {remaining[0]['line']}행부터)" if remaining else ""))
+    if blocked:
+        print("계정 제한 의심: 일괄 처리를 멈추고 사용자에게 보고한다. 확인 전에는 다시 실행하지 않는다.")
+        return EXIT_BLOCKED
+    return EXIT_FAILED if failed else EXIT_OK
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description="게시물 URL을 raw/{platform}/{stem}/으로 수집")
-    ap.add_argument("url")
+    src = ap.add_mutually_exclusive_group(required=True)
+    src.add_argument("url", nargs="?", help="게시물 URL 1개")
+    src.add_argument("--batch", metavar="FILE", help='JSONL 큐: 한 줄에 {"url": ..., "notion_meta": {...}|null}')
+    ap.add_argument("--limit", type=int, help=f"--batch에서 새로 시도할 최대 건수 (기본 {BATCH_LIMIT})")
     ap.add_argument("--force", action="store_true", help="이미 수집된 게시물도 다시 수집")
     ap.add_argument("--notion-meta", help="Notion 행 JSON (영문 키 또는 Notion 속성명)")
     ap.add_argument("--skip-media", action="store_true", help="process_media 단계 생략")
     ap.add_argument("--raw-root", default="raw")
     args = ap.parse_args(argv)
+    if args.batch is None:
+        if args.limit is not None:
+            ap.error("--limit은 --batch와 함께만 쓴다")
+    else:
+        if args.notion_meta:
+            ap.error("--batch에서는 줄마다 notion_meta를 쓴다 (--notion-meta와 함께 쓸 수 없음)")
+        limit = BATCH_LIMIT if args.limit is None else args.limit
+        if limit < 1:
+            ap.error("--limit은 1 이상")
+        try:
+            return run_batch(args.batch, args.raw_root, args.force, args.skip_media, limit)
+        except (OSError, ValueError) as e:
+            print(f"batch 파일 오류: {e}", file=sys.stderr)
+            return EXIT_FAILED
     try:
         ingest(args.url, args.raw_root, args.force, args.notion_meta, args.skip_media)
     except Exception as e:

@@ -323,3 +323,170 @@ def test_find_disclosure_skips_contained_text(tmp_path):
     got = {"title": "올리브오일 #협찬", "caption": cap, "text": cap}
     assert ingest.find_disclosure(got, tmp_path) == [
         {"keyword": k, "source": "caption"} for k in ingest.detect_disclosure(cap)]
+
+
+# --- 일괄 처리 (--batch) ---
+
+class InstaBlocked(RuntimeError):  # fetch_insta.InstaBlocked와 이름만 같으면 된다
+    pass
+
+
+def insta(code):
+    return f"https://www.instagram.com/p/{code}/"
+
+
+def blog(no):
+    return f"https://blog.naver.com/blogger/{no}"
+
+
+def queue_fetch(fail=(), blocked=()):
+    def fn(info, out):
+        pid = info["postid"]
+        if pid in blocked:
+            raise InstaBlocked("401 unauthorized")
+        if pid in fail:
+            raise RuntimeError(f"{pid} 실패")
+        return {"handle": info["handle"] or "acct", "published_at": "2026-01-05", "title": "t", "metrics": {},
+                "format": "blog-post" if info["platform"] == "blog" else "carousel", "extraction": {}}
+    return fn
+
+
+def write_queue(tmp_path, urls, extra=""):
+    path = tmp_path / "queue.jsonl"
+    lines = [json.dumps({"url": u, "notion_meta": None}) for u in urls]
+    path.write_text(extra + "\n".join(lines) + "\n", encoding="utf-8")
+    return path
+
+
+def failed_rows(raw):
+    path = raw / "_failed.md"
+    return [ln for ln in path.read_text(encoding="utf-8").splitlines() if ln.startswith("| 20")] if path.exists() else []
+
+
+def batch(raw, queue, *args):
+    return ingest.main(["--batch", str(queue), "--raw-root", str(raw), *args])
+
+
+def test_batch_skips_existing_and_limits(tmp_path, fetcher, capsys):
+    calls = fetcher(queue_fetch())
+    raw = tmp_path / "raw"
+    (raw / "insta" / "20250101-insta-acct-AAA1").mkdir(parents=True)
+    queue = write_queue(tmp_path, [insta("AAA1"), insta("BBB2"), blog(1001), insta("CCC3"), insta("AAA1")],
+                        extra="# 주석 줄\n\n")
+    assert batch(raw, queue, "--limit", "2") == 0
+    out = capsys.readouterr().out
+    assert [c["postid"] for c in calls] == ["BBB2", "1001"]
+    assert "skip: 20250101-insta-acct-AAA1" in out
+    assert "중단: 한도 2건 도달" in out
+    assert "남은 건: 1건 (다음 줄 6행부터)" in out  # 마지막 줄 AAA1은 이미 수집돼 남은 건이 아니다
+
+    calls.clear()
+    assert batch(raw, queue) == 0  # 다시 실행하면 이어서
+    out = capsys.readouterr().out
+    assert [c["postid"] for c in calls] == ["CCC3"]
+    assert "수집: 1건" in out and "건너뜀(이미 수집): 4건" in out
+    assert "중단: 없음" in out and "남은 건: 0건" in out
+    assert failed_rows(raw) == []
+
+
+def test_batch_default_limit_is_10(tmp_path, fetcher, capsys):
+    calls = fetcher(queue_fetch())
+    queue = write_queue(tmp_path, [blog(2000 + i) for i in range(12)])
+    assert batch(tmp_path / "raw", queue) == 0
+    assert len(calls) == 10
+    assert "남은 건: 2건" in capsys.readouterr().out
+
+
+def test_batch_force_retries_existing(tmp_path, fetcher):
+    calls = fetcher(queue_fetch())
+    raw = tmp_path / "raw"
+    (raw / "insta" / "20250101-insta-acct-AAA1").mkdir(parents=True)
+    assert batch(raw, write_queue(tmp_path, [insta("AAA1")]), "--force") == 0
+    assert [c["postid"] for c in calls] == ["AAA1"] and calls[0]["force"] is True
+    assert sorted(p.name for p in (raw / "insta").iterdir()) == ["20260105-insta-acct-AAA1"]
+
+
+def test_batch_passes_notion_meta(tmp_path, fetcher):
+    fetcher(queue_fetch())
+    raw = tmp_path / "raw"
+    queue = tmp_path / "queue.jsonl"
+    queue.write_text(json.dumps({"url": blog(3001), "notion_meta": {"번호": 7, "협찬 제품 태그": ["MG200"]}},
+                                ensure_ascii=False) + "\n", encoding="utf-8")
+    assert batch(raw, queue, "--skip-media") == 0
+    meta = json.loads((raw / "blog" / "20260105-blog-blogger-3001" / "meta.json").read_text(encoding="utf-8"))
+    assert meta["notion"]["campaign_no"] == 7
+    assert meta["notion"]["product_slugs"] == ["vassilakis-mg200"]
+    assert meta["extraction"]["notes"] == ["미디어 처리 생략 (--skip-media)"]
+
+
+def test_batch_stops_on_insta_blocked(tmp_path, fetcher, capsys):
+    calls = fetcher(queue_fetch(blocked={"BBB2"}))
+    raw = tmp_path / "raw"
+    queue = write_queue(tmp_path, [insta("AAA1"), insta("BBB2"), insta("CCC3"), blog(1001)])
+    assert batch(raw, queue) == ingest.EXIT_BLOCKED == 3
+    out = capsys.readouterr().out
+    assert [c["postid"] for c in calls] == ["AAA1", "BBB2"]
+    assert "중단: 계정 제한 의심 (InstaBlocked: 401 unauthorized)" in out
+    assert f"  - {insta('BBB2')} | InstaBlocked: 401 unauthorized" in out
+    assert "남은 건: 2건 (다음 줄 3행부터)" in out
+    rows = failed_rows(raw)
+    assert len(rows) == 1  # ingest()가 한 번만 기록
+    assert insta("BBB2") in rows[0] and rows[0].endswith("| 계정 제한 의심: 중단 후 사용자 확인 |")
+
+
+def test_batch_stops_after_three_insta_failures(tmp_path, fetcher, capsys):
+    # 블로그 실패·성공은 인스타 연속 실패 횟수를 바꾸지 않는다. 인스타 성공은 0으로 되돌린다
+    calls = fetcher(queue_fetch(fail={"AAA1", "BBB2", "1001", "DDD4", "EEE5", "FFF6"}))
+    raw = tmp_path / "raw"
+    urls = [insta("AAA1"), insta("BBB2"), insta("CCC3"), insta("DDD4"), blog(1001), blog(1002), insta("EEE5"),
+            insta("FFF6"), insta("GGG7")]
+    assert batch(raw, write_queue(tmp_path, urls)) == 3
+    out = capsys.readouterr().out
+    assert [c["postid"] for c in calls] == ["AAA1", "BBB2", "CCC3", "DDD4", "1001", "1002", "EEE5", "FFF6"]
+    assert "중단: 인스타 3건 연속 실패 (계정 제한 징후)" in out
+    assert "수집: 2건" in out and "실패: 6건 (raw/_failed.md에 기록됨)" in out
+    assert "남은 건: 1건 (다음 줄 9행부터)" in out
+    assert len(failed_rows(raw)) == 6
+
+
+def test_batch_blog_failures_continue(tmp_path, fetcher, capsys):
+    calls = fetcher(queue_fetch(fail={"1001", "1002", "1003"}))
+    raw = tmp_path / "raw"
+    urls = [blog(1001), blog(1002), blog(1003), blog(1004), "https://youtube.com/x"]
+    assert batch(raw, write_queue(tmp_path, urls)) == 1
+    out = capsys.readouterr().out
+    assert [c["postid"] for c in calls] == ["1001", "1002", "1003", "1004"]
+    assert "수집: 1건" in out and "실패: 4건" in out and "중단: 없음" in out
+    rows = failed_rows(raw)
+    assert len(rows) == 4 and "| url | ValueError" in rows[-1]
+
+
+@pytest.mark.parametrize("content", [
+    '{"url": "https://blog.naver.com/a/1"}\nnot json\n',
+    '{"notion_meta": null}\n',
+    '["https://blog.naver.com/a/1"]\n',
+    '{"url": "https://blog.naver.com/a/1", "notion_meta": 3}\n',
+])
+def test_batch_bad_file_collects_nothing(tmp_path, fetcher, capsys, content):
+    calls = fetcher(queue_fetch())
+    queue = tmp_path / "queue.jsonl"
+    queue.write_text(content, encoding="utf-8")
+    assert batch(tmp_path / "raw", queue) == 1
+    assert calls == []
+    assert "batch 파일 오류" in capsys.readouterr().err
+    assert batch(tmp_path / "raw", tmp_path / "missing.jsonl") == 1
+
+
+@pytest.mark.parametrize("argv", [
+    [],
+    [URL, "--batch", "q.jsonl"],
+    [URL, "--limit", "3"],
+    ["--batch", "q.jsonl", "--notion-meta", "{}"],
+    ["--batch", "q.jsonl", "--limit", "0"],
+])
+def test_batch_argument_errors(argv, fetcher):
+    calls = fetcher(queue_fetch())
+    with pytest.raises(SystemExit) as e:
+        ingest.main(argv)
+    assert e.value.code == 2
+    assert calls == []

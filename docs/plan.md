@@ -341,7 +341,7 @@ raw: raw/blog/20251020-blog-spspxm123-224054896987/
 
 목표: "ingest 해줘" 한마디로 수집부터 위키까지 이어지게 한다.
 
-- [ ] 3-1. `ingest-post` 스킬: 트리거 문구, `ingest.py` 사용법, 단건/일괄 모드, 실패 시 대응 순서(tier 재시도 → 사용자 수동 저장 요청), 수집 후 점검 항목(본문 누락, 이미지 누락, 게시일), 다음 단계로 write-wiki 연결
+- [x] 3-1. `ingest-post` 스킬: 트리거 문구, `ingest.py` 사용법, 단건/일괄 모드, 실패 시 대응 순서(tier 재시도 → 사용자 수동 저장 요청), 수집 후 점검 항목(본문 누락, 이미지 누락, 게시일), 다음 단계로 write-wiki 연결 (완료 2026-12-09, `.claude/skills/ingest-post/SKILL.md` 146줄. 추가(사용자 승인): `ingest.py --batch FILE.jsonl`(줄마다 `{url, notion_meta}`, 이미 수집된 건은 skip하고 한도에서 제외, `--limit` 기본 10, `InstaBlocked`·인스타 3건 연속 실패 시 즉시 중단, 종료 코드 0/1/3(2는 argparse 인자 오류), 다시 실행하면 이어서 진행), 테스트 18개 추가(전체 172개). 실제 동작 확인: 폴백은 한 번 실행 안에서 자동(블로그 requests→Playwright, 인스타 `/p/` gallery-dl→yt-dlp, `/reel/` yt-dlp→gallery-dl, Playwright 3차는 미구현)이고, fetch·media 실패 시 raw 폴더가 남지 않으므로 `_failed.md` 안내를 `--force` 대신 "그대로 재실행"으로 수정. 블로그 이미지 하나라도 실패하면 게시물 전체 실패. `process_media.py`를 raw 폴더에 직접 돌리면 meta.json이 갱신되지 않으므로 미디어 보충은 사용자 승인 `--force` 재수집으로만. 수동 저장 자료를 raw에 넣는 절차는 없어 레포 밖 저장 후 사용자와 처리 방법을 정함)
 - [ ] 3-2. `write-wiki` 스킬: 작성 순서(meta.json → content/caption → OCR·전사 → 컨택트 시트·이미지 열람 → 페이지 작성), 분류 판단 기준, 재활용 포인트 작성 기준, 허브 갱신, 완료 게이트
 - [ ] 3-3. `build_index.py`: posts frontmatter → `index.md` 생성 + 인플루언서/제품 허브의 auto 구역 갱신
 - [ ] 3-4. `lint_wiki.py`: 필수 frontmatter 키, `content_type`/`products` 값 유효성, `raw` 경로 실재, 임베드 이미지 경로 실재, index 최신 여부 검사

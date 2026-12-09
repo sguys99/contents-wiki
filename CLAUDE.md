@@ -9,7 +9,7 @@
 
 ```
 Notion DB(큐) / 사용자 URL
-  → [ingest-post] scripts/ingest.py (fetch_blog / fetch_insta / process_media)
+  → [ingest-post] scripts/ingest.py URL | --batch FILE (fetch_blog / fetch_insta / process_media)
   → raw/{blog|insta}/{stem}/            불변 아카이브
   → [write-wiki] Claude가 raw 텍스트·이미지·컨택트 시트를 읽고 작성
   → wiki/posts/{stem}.md + 인플루언서·제품 허브 갱신
@@ -117,12 +117,12 @@ contents-wiki/              # 레포 루트 = Obsidian Vault
 - 게시물 본문 골격, 허브 골격, 재활용 포인트 표: `.claude/skills/write-wiki/references/templates.md` (Phase 1-3 작성 예정)
 - 위 파일이 생기기 전에는 `docs/plan.md` 5.5~5.7을 따른다.
 
-## 스킬 (Phase 3 작성 예정, 현재 없음)
+## 스킬 (`.claude/skills/`)
 
-| 스킬 | 역할 | 트리거 예시 |
-|---|---|---|
-| `ingest-post` | URL 또는 Notion 큐를 받아 `ingest.py`로 `raw/{platform}/{stem}/` 생성, 수집 결과 점검 후 write-wiki로 연결 | "이 링크 ingest 해줘 https://blog.naver.com/xxx/123", "Notion에서 미수집 건 10개 처리해줘" |
-| `write-wiki` | raw를 읽고 `wiki/posts/{stem}.md` 작성, 허브 갱신, index 재생성, lint 통과 확인, Notion 상태 기록 | "이 stem 위키 써줘", "수집된 것 위키로 정리해줘" |
+| 스킬 | 역할 | 트리거 예시 | 상태 |
+|---|---|---|---|
+| `ingest-post` | URL 또는 Notion 큐를 받아 `ingest.py`로 `raw/{platform}/{stem}/` 생성, 수집 결과 점검 후 write-wiki로 연결 | "이 링크 ingest 해줘 https://blog.naver.com/xxx/123", "Notion에서 미수집 건 10개 처리해줘" | 작성됨 (3-1) |
+| `write-wiki` | raw를 읽고 `wiki/posts/{stem}.md` 작성, 허브 갱신, index 재생성, lint 통과 확인, Notion 상태 기록 | "이 stem 위키 써줘", "수집된 것 위키로 정리해줘" | Phase 3-2 예정 |
 
 ## Notion
 
@@ -146,6 +146,7 @@ contents-wiki/              # 레포 루트 = Obsidian Vault
 - 계정 제한 징후(로그인 요구, 연속 실패)가 보이면 중단하고 사용자에게 보고한다.
 - 쿠키는 Chrome Default 프로필(sguys99@gmail.com)에서 읽는다. `fetch_insta.check_session()`이 sessionid가 없으면 요청 전에 중단한다. 로그인 직후에는 Chrome이 쿠키를 디스크에 쓸 때까지(종료하거나 잠시 대기) 세션이 안 보일 수 있다.
 - `InstaBlocked` 실패(`_failed.md` "계정 제한 의심")가 나오면 일괄 처리를 멈춘다.
+- `ingest.py --batch`는 `InstaBlocked` 또는 인스타 3건 연속 실패에서 스스로 멈춘다(종료 코드 3). 재실행 전 사용자에게 보고하고 확인받는다.
 
 ## 주요 명령
 
@@ -153,8 +154,9 @@ contents-wiki/              # 레포 루트 = Obsidian Vault
 |---|---|---|
 | `uv sync` | 의존성 설치 | 사용 가능 |
 | `uv run pytest` | 단위 테스트 (`scripts/tests`) | 사용 가능 |
-| `uv run python scripts/ingest.py <url>` | 단건 수집 (`--force`, `--notion-meta`, `--skip-media`) | 사용 가능 |
-| `uv run python scripts/process_media.py <dir>` | 폴더 단위 미디어 재처리 확인용 (`--no-whisper`, `--no-ocr`) | 사용 가능 |
+| `uv run python scripts/ingest.py <url>` | 단건 수집 (`--force`, `--notion-meta`, `--skip-media`). 종료 코드 0 수집·skip / 1 실패 | 사용 가능 |
+| `uv run python scripts/ingest.py --batch <FILE> [--limit N]` | 일괄 수집 (JSONL 줄마다 `{"url", "notion_meta"}`, 새 시도 10건 단위). 종료 코드 0 성공 / 1 실패 있음 / 3 계정 제한 의심 중단 | 사용 가능 |
+| `uv run python scripts/process_media.py <dir>` | 폴더 단위 미디어 재처리 확인용 (`--no-whisper`, `--no-ocr`). raw 폴더에 직접 돌리지 않는다(meta.json 미갱신) | 사용 가능 |
 | `uv run python scripts/build_index.py` | `index.md`와 허브 auto 구역 재생성 | Phase 3 예정 |
 | `uv run python scripts/lint_wiki.py` | 위키 완료 게이트 | Phase 3 예정 |
 

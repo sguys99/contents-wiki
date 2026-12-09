@@ -246,7 +246,9 @@ def record_failure(raw_root, url: str, stage: str, err: Exception) -> None:
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(FAILED_HEADER, encoding="utf-8")
     reason = " ".join(f"{type(err).__name__}: {err}".split()).replace("|", "\\|")[:200]
-    hint = FAILED_HINTS.get(stage, "--force 재시도")
+    # fetch_insta.InstaBlocked: 이름으로 본다(ingest가 플랫폼 모듈을 import하지 않게)
+    blocked = type(err).__name__ == "InstaBlocked"
+    hint = "계정 제한 의심: 중단 후 사용자 확인" if blocked else FAILED_HINTS.get(stage, "--force 재시도")
     now = datetime.now(KST)
     with path.open("a", encoding="utf-8") as f:
         f.write(f"| {now:%Y-%m-%d %H:%M} | {url.replace('|', '%7C')} | {stage} | {reason} | {hint} |\n")

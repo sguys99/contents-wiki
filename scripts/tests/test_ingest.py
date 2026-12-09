@@ -267,3 +267,14 @@ def test_ingest_failure_appends_rows(tmp_path, fetcher):
     assert "| fetch |" in lines[-1]
     assert lines[0] == "# 수집 실패 기록"
     assert not (tmp_path / "insta").exists() or not list((tmp_path / "insta").iterdir())
+
+
+def test_failure_hint_for_insta_blocked(tmp_path):
+    class InstaBlocked(RuntimeError):
+        pass
+
+    ingest.record_failure(tmp_path, URL, "fetch", InstaBlocked("401 unauthorized"))
+    ingest.record_failure(tmp_path, URL, "fetch", RuntimeError("x"))
+    rows = (tmp_path / "_failed.md").read_text(encoding="utf-8").strip().splitlines()
+    assert rows[-2].endswith("| 계정 제한 의심: 중단 후 사용자 확인 |")
+    assert rows[-1].endswith(f"| {ingest.FAILED_HINTS['fetch']} |")

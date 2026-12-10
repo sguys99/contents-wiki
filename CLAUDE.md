@@ -56,6 +56,7 @@ contents-wiki/              # 레포 루트 = Obsidian Vault
 
 - 릴스는 음성 없이 음악 + 화면 자막인 경우가 많다. 영상 내용은 `contact-sheet.jpg` → `ocr.json` → `keyframes/` 전부(자막 프레임 `scene-NN-t*.jpg` 포함) 순으로 파악하고, 빠진 자막이 의심되면 `video.mp4`에서 프레임을 확인한다.
 - `raw/`의 jpg/png/webp/gif/mp4/m4a는 Git LFS로 추적된다 (`.gitattributes`).
+- 장면 클립(`raw/**/clips/`)은 `.gitignore` 대상이다(원본 `video.mp4`에서 만든 파생 파일, 사용자 결정 2026-12-10). 다른 PC에서는 위키의 클립 링크가 깨지는 것이 정상이다. 필요하면 사용자 승인을 받아 `ingest.py --reprocess-media STEM`으로 다시 만든다.
 - `references/`는 `.gitignore` 대상이다(약 600MB, IR 자료 포함). 다른 PC에서는 제품 페이지의 references 임베드가 깨지는 것이 정상이다. 새 자료를 받으면 이 폴더에 넣고 제품·회사 페이지를 갱신한다.
 
 ## 외부 참고 자료 (사용자 지정, 2026-12-09)

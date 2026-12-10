@@ -18,6 +18,7 @@ _(게시물 누적 후 작성)_
 
 ## 게시물과 레시피
 <!-- auto:start -->
+
 | 게시일 | 플랫폼/포맷 | 인플루언서 | 유형 | 요리/주제 | 위키 |
 |---|---|---|---|---|---|
 | 2025-10-20 | blog/blog-post | [[wiki/influencers/samplecook]] | recipe | 토마토 카프레제 | [[wiki/posts/20251020-blog-samplecook-224000000001]] |

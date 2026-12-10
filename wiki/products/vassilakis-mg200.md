@@ -82,6 +82,7 @@ _(게시물 누적 후 작성)_
 
 ## 게시물과 레시피
 <!-- auto:start -->
+
 | 게시일 | 플랫폼/포맷 | 인플루언서 | 유형 | 요리/주제 | 위키 |
 |---|---|---|---|---|---|
 | 2026-03-06 | insta/reel | [[wiki/influencers/seryun4fun]] | promo | 그리스 올리브오일 🫒 맛있어서 소개드림 | [[wiki/posts/20260306-insta-seryun4fun-DVjAB4bkXI8]] |

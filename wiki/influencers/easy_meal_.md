@@ -6,7 +6,7 @@ handles: {blog: null, insta: easy_meal_}
 ---
 
 ## 소개
-인스타 계정 easy_meal_. 확인된 게시물은 올리브오일 협찬 캐러셀 1건이라 주로 다루는 주제는 아직 알 수 없다. ([[wiki/posts/20260109-insta-easy_meal_-DTR3GVDk1C7]])
+인스타 계정 `easy_meal_`. 확인된 게시물은 올리브오일 협찬 캐러셀 1건이라 주로 다루는 주제는 아직 알 수 없다. ([[wiki/posts/20260109-insta-easy_meal_-DTR3GVDk1C7]])
 
 ## 스타일 메모
 - 톤: ~요체 존댓말로 짧게 권한다. 이모지 없이 느낌표만 쓴다. "하루에 한스푼으로 건강 챙기세요!" (캡션 1줄, [[wiki/posts/20260109-insta-easy_meal_-DTR3GVDk1C7]])

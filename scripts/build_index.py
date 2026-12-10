@@ -277,7 +277,8 @@ def render_product_block(slug: str, posts: list[Post]) -> str:
     mine = [p for p in posts if slug in p.products]
     if not mine:
         return NO_POSTS + "\n"
-    out = table(
+    # 앞의 빈 줄: auto 마커(HTML 주석) 바로 다음 줄의 표는 Obsidian 편집 모드에서 렌더링되지 않는다.
+    out = [""] + table(
         ["게시일", "플랫폼/포맷", "인플루언서", "유형", "요리/주제", "위키"],
         [[cell(p.published), cell(p.platform_format), cell(p.influencer_link), cell(p.content_type),
           cell(no_tag(p.topic)), p.wiki_link] for p in mine],

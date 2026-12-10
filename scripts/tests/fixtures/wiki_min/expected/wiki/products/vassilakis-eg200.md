@@ -18,6 +18,7 @@ _(게시물 누적 후 작성)_
 
 ## 게시물과 레시피
 <!-- auto:start -->
+
 | 게시일 | 플랫폼/포맷 | 인플루언서 | 유형 | 요리/주제 | 위키 |
 |---|---|---|---|---|---|
 | 2026-01-05 | insta/reel | [[wiki/influencers/dailyoil.kim]] | review | EG200 하나로 끝나는 아침 루틴 | [[wiki/posts/20260105-insta-dailyoil.kim-C0aBcDeFgHi]] |

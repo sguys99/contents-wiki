@@ -223,7 +223,8 @@ def test_product_hub_block_preserves_outside(repo):
     assert after[blk2.inner_end:] == before[blk.inner_end:]
     assert after.endswith(f"{AUTO_END}\n\n{FOOTNOTE}")
     inner = inner_of(after)
-    assert inner.startswith("| 게시일 | 플랫폼/포맷 | 인플루언서 | 유형 | 요리/주제 | 위키 |")
+    # 마커 다음 빈 줄이 있어야 Obsidian 편집 모드에서 표로 보인다
+    assert inner.startswith("\n| 게시일 | 플랫폼/포맷 | 인플루언서 | 유형 | 요리/주제 | 위키 |")
     assert inner.index(REEL) < inner.index(BLOG)
     assert f"### 레시피\n\n- 올리브오일 샐러드 — [[wiki/posts/{BLOG}]]\n" in inner
     assert inner_of(files["wiki/products/vassilakis-mg200.md"]) == "_(게시물 없음)_\n"

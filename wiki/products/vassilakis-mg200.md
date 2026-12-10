@@ -82,7 +82,9 @@ _(게시물 누적 후 작성)_
 
 ## 게시물과 레시피
 <!-- auto:start -->
-_(게시물 없음)_
+| 게시일 | 플랫폼/포맷 | 인플루언서 | 유형 | 요리/주제 | 위키 |
+|---|---|---|---|---|---|
+| 2026-03-06 | insta/reel | [[wiki/influencers/seryun4fun]] | promo | 그리스 올리브오일 🫒 맛있어서 소개드림 | [[wiki/posts/20260306-insta-seryun4fun-DVjAB4bkXI8]] |
 <!-- auto:end -->
 
 [^1]: 상세페이지 05는 MG200을 "산·해안 블렌드"라고 적었다. 반면 소개서는 전 제품을 "Single Origin, 크레타섬 단일 산지", "화학첨가물·지역 혼합 無"로 소개하고, 상세페이지 04·06도 "미라벨로 단일 산지", "싱글 산지 관리"라고 쓴다. 블렌드가 무엇을 섞는다는 뜻인지는 자료에 없다. ([[references/바실라키스 소개서.pdf#page=15]], [[references/img/Vassilakis/04_상세페이지_바실라키스.jpg]], [[references/img/Vassilakis/06_상세페이지_바실라키스.jpg]])

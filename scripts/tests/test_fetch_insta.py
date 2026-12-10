@@ -213,3 +213,23 @@ def test_run_tool_benign_and_blocked(monkeypatch):
 def test_dump_source_refuses_leftover_secret():
     with pytest.raises(RuntimeError):
         fi.dump_source([{"note": "sessionid=abc"}])
+
+
+def test_cookies_pinned_to_default_profile(tmp_path, monkeypatch):
+    """프로필을 빼면 도구가 가장 최근에 쓴 프로필(다른 계정일 수 있음)의 쿠키를 고른다."""
+    import yt_dlp.cookies
+
+    calls, seen = [], []
+    monkeypatch.setattr(fi, "run_tool", lambda cmd, benign=None: calls.append(cmd))
+    fi.run_gallery_dl("https://www.instagram.com/p/A/", tmp_path)
+    fi.run_ytdlp("https://www.instagram.com/p/A/", tmp_path)
+    for cmd in calls:
+        assert cmd[cmd.index("--cookies-from-browser") + 1] == f"chrome:{fi.CHROME_PROFILE}"
+    assert len(calls) == 2 and fi.CHROME_PROFILE.endswith("/Chrome/Default")
+
+    monkeypatch.delenv("INSTA_SKIP_SESSION_CHECK", raising=False)
+    monkeypatch.setattr(fi, "_session_ok", False)
+    monkeypatch.setattr(yt_dlp.cookies, "extract_cookies_from_browser", lambda *a: seen.append(a) or [])
+    with pytest.raises(fi.InstaBlocked):
+        fi.check_session()
+    assert seen == [("chrome", fi.CHROME_PROFILE)]

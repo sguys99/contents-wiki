@@ -145,7 +145,7 @@ contents-wiki/              # 레포 루트 = Obsidian Vault
 
 - 건당 3~8초 랜덤 대기, 일괄 처리는 10건 단위로 끊는다.
 - 계정 제한 징후(로그인 요구, 연속 실패)가 보이면 중단하고 사용자에게 보고한다.
-- 쿠키는 Chrome Default 프로필(sguys99@gmail.com)에서 읽는다. `fetch_insta.check_session()`이 sessionid가 없으면 요청 전에 중단한다. 로그인 직후에는 Chrome이 쿠키를 디스크에 쓸 때까지(종료하거나 잠시 대기) 세션이 안 보일 수 있다.
+- 쿠키는 Chrome Default 프로필(sguys99@gmail.com)에서 읽는다. 프로필이 여러 개면 도구가 최근에 쓴 프로필을 고르므로 `fetch_insta.CHROME_PROFILE`로 Default에 고정했다. `fetch_insta.check_session()`이 sessionid가 없으면 요청 전에 중단한다. 로그인 직후에는 Chrome이 쿠키를 디스크에 쓸 때까지(종료하거나 잠시 대기) 세션이 안 보일 수 있다.
 - `InstaBlocked` 실패(`_failed.md` "계정 제한 의심")가 나오면 일괄 처리를 멈춘다.
 - `ingest.py --batch`는 `InstaBlocked` 또는 인스타 3건 연속 실패에서 스스로 멈춘다(종료 코드 3). 재실행 전 사용자에게 보고하고 확인받는다.
 

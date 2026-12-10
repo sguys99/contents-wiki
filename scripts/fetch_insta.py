@@ -73,6 +73,10 @@ def blocked_reason(text: str) -> str | None:
     return None
 
 
+# 프로필을 빼면 yt-dlp·gallery-dl이 "가장 최근에 쓴 프로필"의 쿠키를 골라 다른 계정으로 수집할 수 있다.
+# gallery-dl은 이름을 표시 이름과 먼저 대조하므로 경로로 준다.
+CHROME_PROFILE = str(Path.home() / "Library/Application Support/Google/Chrome/Default")
+
 _session_ok = False
 
 
@@ -85,7 +89,7 @@ def check_session() -> None:
     from yt_dlp.cookies import extract_cookies_from_browser
 
     # shortcut: 키체인 승인 창이 안 닫히면 여기서 멈춘다(타임아웃 없음). 문제 되면 서브프로세스로 옮긴다
-    jar = extract_cookies_from_browser("chrome")
+    jar = extract_cookies_from_browser("chrome", CHROME_PROFILE)
     if not any(c.name == "sessionid" and c.domain.endswith("instagram.com") for c in jar):
         raise InstaBlocked("Chrome Default 프로필에 인스타그램 로그인(sessionid 쿠키)이 없음: 로그인 후 다시 시도")
     _session_ok = True
@@ -108,14 +112,14 @@ def run_tool(cmd: list[str], benign: str | None = None) -> None:
 
 
 def run_gallery_dl(url: str, work: Path) -> list[dict]:
-    run_tool([sys.executable, "-m", "gallery_dl", "--config-ignore", "--cookies-from-browser", "chrome",
+    run_tool([sys.executable, "-m", "gallery_dl", "--config-ignore", "--cookies-from-browser", f"chrome:{CHROME_PROFILE}",
               "-D", str(work), "-f", "{num:>02}.{extension}", "--write-metadata",
               "-o", "previews=video", url])  # previews=video: 영상 슬라이드의 포스터 이미지도 받는다
     return [json.loads(p.read_text(encoding="utf-8")) for p in sorted(work.glob("*.json"))]
 
 
 def run_ytdlp(url: str, work: Path) -> list[dict]:
-    run_tool([sys.executable, "-m", "yt_dlp", "--ignore-config", "--cookies-from-browser", "chrome",
+    run_tool([sys.executable, "-m", "yt_dlp", "--ignore-config", "--cookies-from-browser", f"chrome:{CHROME_PROFILE}",
               "--no-progress", "--ignore-errors", "-P", str(work),
               "-o", "%(playlist_index&{:02d}|01)s.%(ext)s", "-o", "infojson:%(playlist_index&{:02d}|post)s",
               "--write-info-json", "--write-thumbnail", "--ignore-no-formats-error",

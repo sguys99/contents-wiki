@@ -1,0 +1,123 @@
+{
+  "stem": "20260112-blog-isu2399-224144108699",
+  "platform": "blog",
+  "format": "blog-post",
+  "url": "https://m.blog.naver.com/PostView.naver?blogId=isu2399&logNo=224144108699",
+  "source_url": "https://m.blog.naver.com/isu2399/224144108699",
+  "handle": "isu2399",
+  "postid": "224144108699",
+  "title": "TROFICO 4DROPS 엑스트라버진 올리브오일 추천 요리",
+  "published_at": "2026-01-12",
+  "collected_at": "2026-12-10T10:53:49+09:00",
+  "date_source": "published",
+  "metrics": {
+    "likes": 4,
+    "comments": 1,
+    "views": null
+  },
+  "notion": {
+    "name": "tourrye",
+    "campaign_no": 17,
+    "post_type": "블로그",
+    "route": "쇼핑커넥트",
+    "sponsored_qty": 2,
+    "product_tags": [
+      "트로피코"
+    ],
+    "notion_url": "https://app.notion.com/p/4316150bf13c811d9158c086b5c2295f",
+    "product_slugs": [
+      "trofico-4drops"
+    ]
+  },
+  "disclosure_hint": [],
+  "extraction": {
+    "tool": "requests",
+    "tier": 1,
+    "notes": []
+  },
+  "hashtags": [
+    "엑스트라올리브오일",
+    "올리브오일",
+    "4DROPS"
+  ],
+  "image_count": 11,
+  "paragraph_count": 22,
+  "images": [
+    {
+      "file": "images/001.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNjAxMTJfMjM5/MDAxNzY4MTc0MzI4ODQ0.YQP4zV1HYPGCjrka4ANAQlMxZRwrJ_dLXn6MAiwuGQ0g.enrWGQxVucV40LAmwu8bD-K1VJbitF0wYQhVds6vrJUg.JPEG/IMG%EF%BC%BF5474.jpg"
+    },
+    {
+      "file": "images/002.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNjAxMTJfNTgg/MDAxNzY4MTc0MzI2Njky.xAUbfWjhMK4zGSpfxzOK5JXeJBfo4OcpuukPYBmTacAg.Yi5gpTymIjf0gFkNjmIJ_UjNhb-NVE8T26WsBWV-JfEg.JPEG/IMG%EF%BC%BF5464.jpg"
+    },
+    {
+      "file": "images/003.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNjAxMTJfNTkg/MDAxNzY4MTc0MzI2NDI5.wSvBFp-R2aXs6unRPSEmGRiIrOZQj8QgvUhEUEMGqskg.ECCHtSeGT3-dxmXIkPWD8iGaQUOkhDmgGtCg2YH4UTIg.JPEG/IMG%EF%BC%BF5465.jpg"
+    },
+    {
+      "file": "images/004.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNjAxMTJfMjg0/MDAxNzY4MTc0MzI5NzIz.kphHZ-C_PS0Q5bRT_KmoxAtwUpLujRqxxUhalshQwtUg.aHBjC6PnK17PUL7ORvZBUojpTLlqDsKBBM2M7vyRNM4g.JPEG/IMG%EF%BC%BF5467.jpg"
+    },
+    {
+      "file": "images/005.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNjAxMTJfMjg2/MDAxNzY4MTc1NTYyODg2.arshO2cVr8ijuNe-Pzq74ySzUcpXP8b_1peQbtRmWogg.UtsapjxPzDjEov9AckNAs5jBrHNKLMMQW2nIIVK9N4Ug.JPEG/IMG%EF%BC%BF5468.jpg"
+    },
+    {
+      "file": "images/006.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNjAxMTJfMTA2/MDAxNzY4MTc0MzI5MTgw.AlZbOOpopyLQAgS7vnfwop2-VxVlSulCUIDByheUTWsg.I2_MvSxhnvBDRq-gjHkjJdP0mHQsSHgkYBtjkKMVoZUg.JPEG/IMG%EF%BC%BF5470.jpg"
+    },
+    {
+      "file": "images/007.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNjAxMTJfOTUg/MDAxNzY4MTc0MzI2MTM5.Ae6p4SunZhVd3lFxxJDCn80m8Tz-EFwqSEXXeD_9uw8g.3N-kHWH_N9wZkqwCUTPw2gCv_2jGGUqqJmSTuaH12fUg.JPEG/IMG%EF%BC%BF5471.jpg"
+    },
+    {
+      "file": "images/008.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNjAxMTJfMTQ5/MDAxNzY4MjIwMDc4MTg3.Nw-Nb-6DjZku8ueqFpub19YReCkluOVXehwGBcXL2Ocg.rpYlvH1Q-cZHLc10WCabGHGYoZJVcqq-lV7zxzn02MUg.JPEG/IMG%EF%BC%BF5603.jpg"
+    },
+    {
+      "file": "images/009.png",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNjAxMTJfMjk2/MDAxNzY4MjIwNDc5ODk3.ojB1lKlPYsT1r4lZAsz6wNPgyUwxNto874lynFS-UPYg.OpvhFHDOBxDhmgiijPbJ2AMGYzxmIwVWfkmtc3I57CUg.PNG/A1B41229%EF%BC%8D5CFC%EF%BC%8D4401%EF%BC%8DAFFF%EF%BC%8DD4046F1D3FC7.png"
+    },
+    {
+      "file": "images/010.png",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNjAxMTJfNzgg/MDAxNzY4MjE5NzMzOTA1.o7y1oQ-3FpdWJL-uXGxvkCCbSHorR3GHPNvwd20j1uQg.sUpCgaFIm4tSoNPjd9DiyCzQ1gxoBKu1WNuux8KcTkwg.PNG/4E3548F9%EF%BC%8DE2FC%EF%BC%8D499B%EF%BC%8DBB82%EF%BC%8D78DBEBB3B9E6.png"
+    },
+    {
+      "file": "images/011.png",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNjAxMTJfMjU3/MDAxNzY4MjE5NzE4NzY3.rnQirbAC1zvPHKzeOvXUOgJGs-6Be1X-osH4HsxbtJ0g.hrLlseGGgZ3aRuHXouSpD2I00R4UCEMhSMoBueCb9Wgg.PNG/9E096699%EF%BC%8DA5D7%EF%BC%8D4D57%EF%BC%8DA0BE%EF%BC%8D0E6A57614E5F.png"
+    }
+  ],
+  "videos": [
+    {
+      "index": 1,
+      "marker": "[video 01]",
+      "dir": "video-01",
+      "vid": "D5275EE83F1DC4B5C8E78FE3117B6520652E",
+      "title": "TROFICO 4DROPS 엑스트라버진 올리브오일 추천 요리",
+      "thumbnail": "https://phinf.pstatic.net/image.nmv/blog_2026_01_12_2056/MQsToijt2T_03.jpg",
+      "status": "downloaded",
+      "source": "naver-vod-api",
+      "width": 1440,
+      "height": 1080,
+      "duration": 7.456
+    }
+  ],
+  "media": [
+    {
+      "dir": "video-01",
+      "duration": 7.41,
+      "width": 1440,
+      "height": 1080,
+      "has_audio": true,
+      "speech": false,
+      "scene_count": 1
+    }
+  ],
+  "duration": 7.41,
+  "speech": false,
+  "ocr": {
+    "count": 12,
+    "with_text": 11
+  }
+}

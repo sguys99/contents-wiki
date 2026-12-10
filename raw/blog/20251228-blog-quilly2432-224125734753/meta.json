@@ -1,0 +1,158 @@
+{
+  "stem": "20251228-blog-quilly2432-224125734753",
+  "platform": "blog",
+  "format": "blog-post",
+  "url": "https://m.blog.naver.com/PostView.naver?blogId=quilly2432&logNo=224125734753",
+  "source_url": "https://blog.naver.com/quilly2432/224125734753",
+  "handle": "quilly2432",
+  "postid": "224125734753",
+  "title": "공복에 먹기 좋은 엑스트라버진 올리브오일 추천 바실라키스",
+  "published_at": "2025-12-28",
+  "collected_at": "2026-12-10T10:49:15+09:00",
+  "date_source": "published",
+  "metrics": {
+    "likes": 23,
+    "comments": 3,
+    "views": null
+  },
+  "notion": {
+    "name": "허브타임",
+    "campaign_no": 12,
+    "post_type": "블로그",
+    "route": "쇼핑커넥트",
+    "sponsored_qty": null,
+    "product_tags": [
+      "EG200",
+      "MG200"
+    ],
+    "notion_url": "https://app.notion.com/p/4316150bf13c8118be2ce87f5330099e",
+    "product_slugs": [
+      "vassilakis-eg200",
+      "vassilakis-mg200"
+    ]
+  },
+  "disclosure_hint": [
+    {
+      "keyword": "제공을 받아",
+      "source": "text"
+    }
+  ],
+  "extraction": {
+    "tool": "requests",
+    "tier": 1,
+    "notes": []
+  },
+  "hashtags": [
+    "Vassilakis",
+    "바실라키스",
+    "EG200",
+    "MG200",
+    "그리스올리브오일",
+    "엑스트라버진",
+    "크레타",
+    "미라벨로",
+    "피니싱오일",
+    "데일리오일",
+    "지속가능농업"
+  ],
+  "image_count": 16,
+  "paragraph_count": 27,
+  "images": [
+    {
+      "file": "images/001.png",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNTEyMjhfMTIy/MDAxNzY2OTI4MjMzMjk1.69PnhZlARdePbdX7mhTjE6QLpc4rswChQ0nC4MRAZA4g.M9d7qj2esJhqr0IVJ2oOdSOrH-U7bxA4WervEja5wncg.PNG/SE-6957149f-d9e8-4eec-abec-3b9c475483f4.png"
+    },
+    {
+      "file": "images/002.png",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNTEyMjhfMjg0/MDAxNzY2OTI4MjQyODIy.QL2lJf-SKOoF6PvwLM2rig-P5pbS2YmaEcV425Hu3ecg.3COWFF50JLxYye7Cwu_W6N-gG5dsCPcrmclts7h6IAwg.PNG/image.png"
+    },
+    {
+      "file": "images/003.png",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNTEyMjhfMTIx/MDAxNzY2OTI4MjQ5OTEz.JOoDNBqh2eGqcHjbcMIxvwdFlTj5YP7LemIsq9Tegq8g._Gk5lsxlEJNLL2dPF87Pfd305pz-YjdqAzZN6rnVkWMg.PNG/image.png"
+    },
+    {
+      "file": "images/004.png",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNTEyMjhfMTY5/MDAxNzY2OTI4NTI0NTk2.xRqRlbzQVUMHHv3hMvUPjdTm4IgkUNekws6o44LLa0Ug.50F_LDIfPmDYVCKZ5QmGb-CnyQe49Uuo5tDUaN_R0WAg.PNG/SE-afa29e8e-5154-405a-a0a6-9dfc1af6d362.png"
+    },
+    {
+      "file": "images/005.png",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNTEyMjhfMjA3/MDAxNzY2OTI4MjcwNzk1.YFdr92cdhXggp4-GDaR1t2EIKFQs06ZD-q5075Bysp4g.wVpGaxCHXrxNnq37mZuVXn0NnJLMr_XCM00ZouVCJREg.PNG/image.png"
+    },
+    {
+      "file": "images/006.png",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNTEyMjhfMTU1/MDAxNzY2OTI4Mjc2Nzgx.GW9nanvaek0qV26QW0dld5F1iFxD6H_EcQUb7VUkcTYg.Z8OHoTZ6LpdZSzTQ8MJElNbpq60ukX0MbsRtY2stypog.PNG/image.png"
+    },
+    {
+      "file": "images/007.png",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNTEyMjhfNTUg/MDAxNzY2OTI4MzM3ODA1.Gfr9t0fYPDqev1G6TAJu1b_JbALMaK368E5dpva_S-Yg.8ngUX5tEojhvj11SEnMJ0JrfzXnKXJxFwm0K0bnTa1Yg.PNG/image.png"
+    },
+    {
+      "file": "images/008.png",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNTEyMjhfNDYg/MDAxNzY2OTI4MzI4MTMx.FauLQqYb5YLWI8P3ut7FcfUKeeGODka-RQso8laQ9vQg.84T-Y5G3_I5cg0awtBGt329TehHbFYqS-G8yjpwV2lgg.PNG/image.png"
+    },
+    {
+      "file": "images/009.png",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNTEyMjhfMjQ5/MDAxNzY2OTI4MzQ2ODA1.oddxHPE3OC8a0iTvJ8S6xaCe2f6h3OaWTtka-HLufRkg.O3pzlwfUDbCrMAzBL7cLrPAG1tKkuLQK3rtqCpulhrgg.PNG/image.png"
+    },
+    {
+      "file": "images/010.png",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNTEyMjhfMjM1/MDAxNzY2OTI4Mjk0MDk1.g5KI18GwNjbARmxFKzm-rHDZXoPeDkkAwgU3XTZoKCIg.dpRbadAxbuGVUwUC7TqBi8n2xdKOFrFhZXXiGwbWRU8g.PNG/image.png"
+    },
+    {
+      "file": "images/011.png",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNTEyMjhfNzYg/MDAxNzY2OTI4NDQ0MTcy.a9--tXmzmOr5rSSmaW9sgzQVhwJ-Meknqi6lppmei_gg.igmfNVxqBkDKK6SXX7HJoqWBad8NZQ3Ar_wqdxyadB0g.PNG/SE-3218731b-fdb2-427d-9102-87cc7faf9a07.png"
+    },
+    {
+      "file": "images/012.png",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNTEyMjhfMTA4/MDAxNzY2OTI4MzYyNTcz.uzAGjXAe-HH29Di41nsXpsnoBPWsFtJQmw9xikPiHfMg.kdcnzT-qBPL-UmE1aemin-64FQDk1c_5LvJ7zByJqmwg.PNG/image.png"
+    },
+    {
+      "file": "images/013.png",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNTEyMjhfMjA5/MDAxNzY2OTI4NDE5MTIw.mcRu-518qjIYZL6lnzTdGQgEl7o3tHmrsMhD7GPlhy0g.QzFvvJ7VApM2w_uc5afYgPmsBXhrxlL1oT762_UCaFog.PNG/SE-a64f49ab-78fc-479d-a1a0-2dca8ae0258a.png"
+    },
+    {
+      "file": "images/014.gif",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNTEyMjhfMjY0/MDAxNzY2OTI4NTg0ODU2.bf4BQId7C6AVFkmlTa8F6Viq59nds2e6TKftaGmIAz0g.FlPMo2YjQ9QKfb01AZ_3-jMOPCpkFxNTWYojILHviuEg.GIF/KakaoTalk_20251228_214106260.gif"
+    },
+    {
+      "file": "images/015.png",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNTEyMjhfMzUg/MDAxNzY2OTI4Mzg2NTQ1.OQauVySt_FpOjShkGCD3gmMC5QoYCHla6NpI3bcbasAg.0KG3oJgxZC0KkpR6yhg6EqDUkvLTyJAyZYSNQm5WFsog.PNG/image.png"
+    },
+    {
+      "file": "images/016.png",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNTEyMjhfOTAg/MDAxNzY2OTI4NDA4Njgw.oW_Jov7sBlZwNf7r_p53T1bWFjkqEEnyH9YwoWiHUzEg.PDN9SMHWw9skVHMLTfX-6KRw0epOpkmx1kkxlH5PARgg.PNG/SE-eb20a0dd-93e0-441f-89e6-7b67c43fa96a.png"
+    }
+  ],
+  "videos": [
+    {
+      "index": 1,
+      "marker": "[video 01]",
+      "dir": "video-01",
+      "vid": "FCBB945D90721AB43019630F380AF8BF2726",
+      "title": "바실라키스 올리브오일 체험 후기 그리스 엑스트라버진",
+      "thumbnail": "https://phinf.pstatic.net/image.nmv/blog_2025_12_28_2125/plfgEkbACs_01.jpg",
+      "status": "downloaded",
+      "source": "naver-vod-api",
+      "width": 1920,
+      "height": 1080,
+      "duration": 8.056
+    }
+  ],
+  "media": [
+    {
+      "dir": "video-01",
+      "duration": 8.01,
+      "width": 1920,
+      "height": 1080,
+      "has_audio": true,
+      "speech": true,
+      "scene_count": 2
+    }
+  ],
+  "duration": 8.01,
+  "speech": true,
+  "ocr": {
+    "count": 18,
+    "with_text": 13
+  }
+}

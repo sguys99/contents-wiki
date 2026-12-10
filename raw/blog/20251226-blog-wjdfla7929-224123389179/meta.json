@@ -1,0 +1,173 @@
+{
+  "stem": "20251226-blog-wjdfla7929-224123389179",
+  "platform": "blog",
+  "format": "blog-post",
+  "url": "https://m.blog.naver.com/PostView.naver?blogId=wjdfla7929&logNo=224123389179",
+  "source_url": "https://blog.naver.com/wjdfla7929/224123389179",
+  "handle": "wjdfla7929",
+  "postid": "224123389179",
+  "title": "샐러드용 올리브오일 추천 바실라키스 엑스트라버진 프리미엄 올리브오일",
+  "published_at": "2025-12-26",
+  "collected_at": "2026-12-10T10:45:15+09:00",
+  "date_source": "published",
+  "metrics": {
+    "likes": 23,
+    "comments": 2,
+    "views": null
+  },
+  "notion": {
+    "name": "요리주머니의 레시피 하우스",
+    "campaign_no": 11,
+    "post_type": "블로그",
+    "route": "쇼핑커넥트",
+    "sponsored_qty": null,
+    "product_tags": [
+      "EG200",
+      "MG200"
+    ],
+    "notion_url": "https://app.notion.com/p/4316150bf13c81a5a124c7ffc50f3568",
+    "product_slugs": [
+      "vassilakis-eg200",
+      "vassilakis-mg200"
+    ]
+  },
+  "disclosure_hint": [],
+  "extraction": {
+    "tool": "requests",
+    "tier": 1,
+    "notes": []
+  },
+  "hashtags": [
+    "바실라키스",
+    "그리스올리브오일",
+    "엑스트라버진",
+    "크레타",
+    "미라벨로",
+    "데일리올리브오일",
+    "피니싱오일"
+  ],
+  "image_count": 22,
+  "paragraph_count": 44,
+  "images": [
+    {
+      "file": "images/001.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNTEyMjZfMTkw/MDAxNzY2NzI5Nzc0Mjgx.FYoWpCGq2cwlvR88fJ6ICyNRUv5vArXgkdwDalOh7WUg.2yn_co3lZyMh0kFaH40R7IF3H65jgrmp2iiTBHR_q0Ug.JPEG/%EC%98%AC%EB%A6%AC%EB%B8%8C%EC%98%A4%EC%9D%BC%EC%B6%94%EC%B2%9C_(9).jpg"
+    },
+    {
+      "file": "images/002.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNTEyMjZfMTg4/MDAxNzY2NzI5Nzk4MTA5.9kcOv8kCpLZqMTcVA60s6BHPy3bTKWMof7TJhHalpTMg.JoLrZPdmuX7qYfV5YZsn0Nlx4UlkxsV5pEeZTVWxVywg.JPEG/%EC%98%AC%EB%A6%AC%EB%B8%8C%EC%98%A4%EC%9D%BC%EC%B6%94%EC%B2%9C_(17).jpg"
+    },
+    {
+      "file": "images/003.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNTEyMjZfMTc5/MDAxNzY2NzI5ODM1Mzkx.tPv0N2PaGZ5_2qxAVbhKbHgc0M8gkoMZtdSAUmwkBo4g.eB6OiGndqjsdkwDGnlAsRJ2tB02WpPf9Q2lvW31lU54g.JPEG/%EC%98%AC%EB%A6%AC%EB%B8%8C%EC%98%A4%EC%9D%BC%EC%B6%94%EC%B2%9C_(18).jpg"
+    },
+    {
+      "file": "images/004.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNTEyMjZfODgg/MDAxNzY2NzI5ODU4Mzg1.K_-Kuanaa-wK7TPzAwC2udooDptXWdn5VuVvpU_g3y0g.JxToIHtxBw1smlyHv4P1FpYpc9GbEi7bbF_WkqMWCy4g.JPEG/%EC%98%AC%EB%A6%AC%EB%B8%8C%EC%98%A4%EC%9D%BC%EC%B6%94%EC%B2%9C_(20).jpg"
+    },
+    {
+      "file": "images/005.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNTEyMjZfMjUw/MDAxNzY2NzI5OTM2Mzc0.fTygzlpDyZVFUefLFeOu70bfTCK3NJqqcbAgX363PLsg.bWcu7P2qFhwbOzYtJxb6ZMiMAKIx44gF4rXseN2DaAEg.JPEG/%EC%98%AC%EB%A6%AC%EB%B8%8C%EC%98%A4%EC%9D%BC%EC%B6%94%EC%B2%9C_(11).jpg"
+    },
+    {
+      "file": "images/006.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNTEyMjZfMjYz/MDAxNzY2NzMwMDkwNzg2.0zoGzsftR4371iZXowJGnGmajJaU5uh2G8HE6A47eP0g.PbkLb-N76Zs-SFa4VLR35v6H90zybW3ktBr-c_dKNFgg.JPEG/%EC%98%AC%EB%A6%AC%EB%B8%8C%EC%98%A4%EC%9D%BC%EC%B6%94%EC%B2%9C_(10).jpg"
+    },
+    {
+      "file": "images/007.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNTEyMjZfMTI3/MDAxNzY2NzMwMTEzNjEw.koFJbwEvhicBXyxbhG6PUh43hRSY7kFKMsZa3rNuCsog.qgeRO23XeDqUl-JjAJAK1kEEwl1LxFGmeLTkfShoO48g.JPEG/%EC%98%AC%EB%A6%AC%EB%B8%8C%EC%98%A4%EC%9D%BC%EC%B6%94%EC%B2%9C_(12).jpg"
+    },
+    {
+      "file": "images/008.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNTEyMjZfMTUx/MDAxNzY2NzMwMTQ0OTU5.WjoHhDDVeG5OWxVU649Ccl4RdhJpKo7BSAvG9mjT0Wog.PRoSSzB6u-ruF-DHYxWs8gGcS13KXXClb5gsJWl5VIgg.JPEG/%EC%98%AC%EB%A6%AC%EB%B8%8C%EC%98%A4%EC%9D%BC%EC%B6%94%EC%B2%9C_(5).jpg"
+    },
+    {
+      "file": "images/009.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNTEyMjZfMTEx/MDAxNzY2NzMwMTc0MzM2.l5om5OgdMQJqgbcPslZHGOozb-0zvD_Uqlvvd01g7aIg.SKrQswPXLJ5anA7ZeZ-5eRiywpsDPqp9Lnn83lBH2Esg.JPEG/%EC%98%AC%EB%A6%AC%EB%B8%8C%EC%98%A4%EC%9D%BC%EC%B6%94%EC%B2%9C_(13).jpg"
+    },
+    {
+      "file": "images/010.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNTEyMjZfMTEx/MDAxNzY2NzMwMTQ0NzQx.oyGR0Ao8zJ1fnSzFR125M4eQ01eBqBozdn0NC107Plkg.uYPaMLzAeKqjLRnZ7MbtuJTsTqj_pH5XLT74H2HRBKIg.JPEG/%EC%98%AC%EB%A6%AC%EB%B8%8C%EC%98%A4%EC%9D%BC%EC%B6%94%EC%B2%9C_(6).jpg"
+    },
+    {
+      "file": "images/011.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNTEyMjZfMTU4/MDAxNzY2NzMwNDIxMjEx.2iHkn6qa83T733ChcdkQ4i2xHJqI2m0F_Bnr8ptqzPAg.a7B5l6J0IBYAkyP3qIREa5Gq-e3kN70vxG54me6S6t0g.JPEG/%EC%98%AC%EB%A6%AC%EB%B8%8C%EC%98%A4%EC%9D%BC%EC%B6%94%EC%B2%9C_(19).jpg"
+    },
+    {
+      "file": "images/012.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNTEyMjZfMTk1/MDAxNzY2NzMwNTM1NTU3.hUaU2tfvY1jqVTeoIChRXgKN6_iQcCp4ENBPiqaAWFwg.wb6HS86dEiQnD6fOUoQG1ymxwPukJ57hkxHxY1Z0QNwg.JPEG/%EC%98%AC%EB%A6%AC%EB%B8%8C%EC%98%A4%EC%9D%BC%EC%B6%94%EC%B2%9C_(3).jpg"
+    },
+    {
+      "file": "images/013.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNTEyMjZfMjE4/MDAxNzY2NzMwNTM1NzA4.j-rrhnOR-fC_4_KqB1O4t6wsxH1zJBpUUuGsj-G7xzUg.x5OHK91ko0DeDiRm60H9hx0T2VlsWenW2-u27V3t04Eg.JPEG/%EC%98%AC%EB%A6%AC%EB%B8%8C%EC%98%A4%EC%9D%BC%EC%B6%94%EC%B2%9C_(4).jpg"
+    },
+    {
+      "file": "images/014.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNTEyMjZfMTY3/MDAxNzY2NzMwNTQ5NzQ3.2Sg6rp23yst67lPVwuqx0HIVCeu7fOc_UKHllFsROPAg.u7vGs-tdbkUUKOPMK9KmYIeZooWk4TF9w3vh2BSn5ncg.JPEG/%EC%98%AC%EB%A6%AC%EB%B8%8C%EC%98%A4%EC%9D%BC%EC%B6%94%EC%B2%9C_(1).jpg"
+    },
+    {
+      "file": "images/015.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNTEyMjZfMjc0/MDAxNzY2NzMwNTQ5Njgy.UIP_6LpqbyYVLjvXCdDP7qjIMTr9_7ztw1edFwp0O9Ag.x9f81BdWCvt0SixBhsNtp3w4Uh52Abh80JiekiLhrTMg.JPEG/%EC%98%AC%EB%A6%AC%EB%B8%8C%EC%98%A4%EC%9D%BC%EC%B6%94%EC%B2%9C_(2).jpg"
+    },
+    {
+      "file": "images/016.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNTEyMjZfMTEw/MDAxNzY2NzMwNTU4OTkz.CsP8mhn6M2SVRJZLaH0heovqgIolDi2TsvZzogWqGqwg.9ngxm7SMP3Lt_ICfbwX8g4nKQJYZ9ysdtk_HnKzXmhIg.JPEG/%ED%91%B8%EB%93%9C_KakaoTalk_20251226_125801035_11.jpg"
+    },
+    {
+      "file": "images/017.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNTEyMjZfMjY3/MDAxNzY2NzMwNTU4OTcy.1efIXzrAx-F9iYTOgYd41Zc9vKrNx4FAOHB72yQrEhsg.oUJ3YSI2u4L06JKXR5rGM6FrAM2sLVICdyfG98RXjYgg.JPEG/%EC%98%AC%EB%A6%AC%EB%B8%8C%EC%98%A4%EC%9D%BC%EC%B6%94%EC%B2%9C_(16).jpg"
+    },
+    {
+      "file": "images/018.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNTEyMjZfMTEx/MDAxNzY2NzMwNTY0MzEz.8d0yiq4F5jUDLc0c-fsEibSznCbnxv06f1lYF_Bp3j8g.Kh4uZ3CQnVkuOvkn0hi5w-mowa_ZJWFzJWitS78kirUg.JPEG/%EC%98%AC%EB%A6%AC%EB%B8%8C%EC%98%A4%EC%9D%BC%EC%B6%94%EC%B2%9C_(22).jpg"
+    },
+    {
+      "file": "images/019.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNTEyMjZfMjE4/MDAxNzY2NzMwMzc2MTA2.ILJJuApPib45bZmAYn2U-Gwki7RZcrDoYPZACqz0pGEg.iBoFncP6LnE_hr7LO8Q9EX1MwKqqogCK6wgytv10VgEg.JPEG/%EC%98%AC%EB%A6%AC%EB%B8%8C%EC%98%A4%EC%9D%BC%EC%B6%94%EC%B2%9C_(21).jpg"
+    },
+    {
+      "file": "images/020.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNTEyMjZfNCAg/MDAxNzY2NzMwMjMzNjUw.NAQZqajEjAXBUTtJ_Epvdq2W3jQorB0Z0wSM3fNyV0sg.Qwvyhfy8xWGQ8RYti0bBCu0dZEtRl2xXNlNFwDq7nDIg.JPEG/%EC%98%AC%EB%A6%AC%EB%B8%8C%EC%98%A4%EC%9D%BC%EC%B6%94%EC%B2%9C_(8).jpg"
+    },
+    {
+      "file": "images/021.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNTEyMjZfMTEy/MDAxNzY2NzMwMjQxNzM4.YJRM4vR0BUhrXefBs0DkVkPpMmjOU7l9DXvUmtuxfTAg.baFzExmcWwpLAFLE9aMGJyHInvt6txGSKu_-zv4hWdsg.JPEG/%EC%98%AC%EB%A6%AC%EB%B8%8C%EC%98%A4%EC%9D%BC%EC%B6%94%EC%B2%9C_(7).jpg"
+    },
+    {
+      "file": "images/022.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNTEyMjZfMTU4/MDAxNzY2NzMwMjczMTk0.uKi5AKoFbm0WhXaoCHKgMKNH5OLF04XTMm9CSd3KrQUg.5CAm4MIqmvBibqrn3XQhlrWuI4cJZgz8G1_m6kpjY9Mg.JPEG/%EC%98%AC%EB%A6%AC%EB%B8%8C%EC%98%A4%EC%9D%BC%EC%B6%94%EC%B2%9C_(14).jpg"
+    }
+  ],
+  "videos": [
+    {
+      "index": 1,
+      "marker": "[video 01]",
+      "dir": "video-01",
+      "vid": "B4A3EAFE4825011AFA5C84E49B65315D787C",
+      "title": "샐러드용 올리브오일 추천 바실라키스 엑스트라버진 올리브오일",
+      "thumbnail": "https://phinf.pstatic.net/image.nmv/blog_2025_12_26_1995/s6Qt33R1JI_01.jpg",
+      "status": "downloaded",
+      "source": "naver-vod-api",
+      "width": 1080,
+      "height": 1920,
+      "duration": 15.068
+    }
+  ],
+  "media": [
+    {
+      "dir": "video-01",
+      "duration": 15.03,
+      "width": 1080,
+      "height": 1920,
+      "has_audio": true,
+      "speech": false,
+      "scene_count": 2
+    }
+  ],
+  "duration": 15.03,
+  "speech": false,
+  "ocr": {
+    "count": 24,
+    "with_text": 18
+  }
+}

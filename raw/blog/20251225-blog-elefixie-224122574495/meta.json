@@ -1,0 +1,182 @@
+{
+  "stem": "20251225-blog-elefixie-224122574495",
+  "platform": "blog",
+  "format": "blog-post",
+  "url": "https://m.blog.naver.com/PostView.naver?blogId=elefixie&logNo=224122574495",
+  "source_url": "https://blog.naver.com/elefixie/224122574495",
+  "handle": "elefixie",
+  "postid": "224122574495",
+  "title": "그리스 크레타섬의 햇살을 담은 바실라키스 올리브오일 2종 추천",
+  "published_at": "2025-12-25",
+  "collected_at": "2026-12-10T10:44:01+09:00",
+  "date_source": "published",
+  "metrics": {
+    "likes": 11,
+    "comments": 1,
+    "views": null
+  },
+  "notion": {
+    "name": "엘리펀트 엘여사",
+    "campaign_no": 10,
+    "post_type": "블로그",
+    "route": "쇼핑커넥트",
+    "sponsored_qty": null,
+    "product_tags": [
+      "EG200",
+      "MG200"
+    ],
+    "notion_url": "https://app.notion.com/p/4316150bf13c8125a083f18b36bf842a",
+    "product_slugs": [
+      "vassilakis-eg200",
+      "vassilakis-mg200"
+    ]
+  },
+  "disclosure_hint": [
+    {
+      "keyword": "제공을 받아",
+      "source": "text"
+    }
+  ],
+  "extraction": {
+    "tool": "requests",
+    "tier": 1,
+    "notes": []
+  },
+  "hashtags": [
+    "Vassilakis",
+    "바실라키스",
+    "EG200",
+    "MG200",
+    "그리스올리브오일",
+    "엑스트라버진",
+    "크레타",
+    "미라벨로",
+    "피니싱오일",
+    "데일리오일",
+    "지속가능농업"
+  ],
+  "image_count": 22,
+  "paragraph_count": 23,
+  "images": [
+    {
+      "file": "images/001.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNTEyMjRfMTk3/MDAxNzY2NTQ1NTMwNzc4._F16xyNuvwnni6HucMIcu-1PPKOL9ePQIpmYWSUNGX8g.SJTqfAqQq7ufLXzZyfdI0i7n0njT6Ba5zrwjbd3pUrwg.JPEG/SE-ec56c7a4-ab9a-42f5-b633-bb7c62c2465e.jpg"
+    },
+    {
+      "file": "images/002.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNTEyMjRfMjI2/MDAxNzY2NTQ1NTMyNTE5.ijrA9cZeiJvWoJjaabyQIh9TXlQbdtkhS6OkqhKMKOIg.viqndeE0YJaFozpZ6LLZDWB67F2DJLq8p1H40nD1KwQg.JPEG/SE-3179bb5b-2ccb-4cde-95c3-73e36ffae3b9.jpg"
+    },
+    {
+      "file": "images/003.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNTEyMjRfMTQw/MDAxNzY2NTQ1NTMzNTkw.qcZ0AQaSg0cToRMRYEdQAHM9FgQHnnigPRZRijF76Jog.uHT6FOJNvpV-gcqfaQdTvoAY7bFE-geirphfnzFAL6Ig.JPEG/SE-8c4ff993-4b28-467d-91da-0c026b6fe693.jpg"
+    },
+    {
+      "file": "images/004.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNTEyMjRfMjMg/MDAxNzY2NTQ1NTM1MTc5.V82YEp-SofYfXP0c54sM2o0b_i0LZwBxstKigHgSpbEg.5idYsak-K2emzsJypY9fToXhlP9poGV2WKMXWuMTQScg.JPEG/SE-bdd5a09c-4703-4095-aeeb-87bd1f642051.jpg"
+    },
+    {
+      "file": "images/005.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNTEyMjRfMjk2/MDAxNzY2NTQ1NTM3Mjk3.w43Ks_gTu1qU7sHQCcZkKs5-B9aNLSoYloLCD07S7Lkg.psZzwCCtG8bB5Czr83pzRQrr7r4Nw4a6zXi_N3nxJKgg.JPEG/SE-5915d14b-2543-4118-9e6d-6d5391e242c1.jpg"
+    },
+    {
+      "file": "images/006.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNTEyMjRfNDQg/MDAxNzY2NTQ1NTM5MzM0.5KabVinqo1aYC9iBQZX-p60oq8ipd3yAEOGcT0p6IDAg.4E9iCoQ-ZO5S-_gk9Bv1tHX9prRd1KlR7jtYtq5w1TEg.JPEG/SE-6d10514f-1a13-4bc4-9b14-49acd181c09c.jpg"
+    },
+    {
+      "file": "images/007.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNTEyMjRfMjI0/MDAxNzY2NTQ1NTQwOTEz.rta0ZuVd09NLZEwPOw4oOZCutMhtPMbm16Jhsp74D98g.J2RW7mE1d2fxMGn8Jaxi2vpv821lK7T48xnMtQH-C8og.JPEG/SE-91b39712-75db-4702-957d-7a44e74f6b72.jpg"
+    },
+    {
+      "file": "images/008.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNTEyMjRfMTI1/MDAxNzY2NTQ1NTQxOTMx.tk7-uvqSoV_tfL3mA1RA9CDialnm7wOiU9hWoFdgUO0g.vTIXl3iYdMhGaeSKuOzS4IEF9YlHBj5lsOqaHR5M0Bcg.JPEG/SE-a8eaced7-1dc6-4581-af61-6176527f8eb7.jpg"
+    },
+    {
+      "file": "images/009.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNTEyMjRfMTIz/MDAxNzY2NTQ1NTQzMDA5.xJ6gp3l1neyTzn-hlr5F5ap0NfR0GSN4rapsJtAbcvMg.P19RLUSwsSPeahZyvsQgz4IfkjHB00ERUDeGXhqKN4Ig.JPEG/SE-0ba57e20-bafe-4250-b78a-e697cb4a86b8.jpg"
+    },
+    {
+      "file": "images/010.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNTEyMjRfNTgg/MDAxNzY2NTQ1NTQ0MzA2.y8KqPQ8yx9RduJUVSWv2BnzZLdSshk96o-QGao7L3Bkg.KfiZ5s_-nxHlP06UORJIdly4U92MSOgRPYpQE0vll78g.JPEG/SE-9f754cf6-6402-487f-a61c-50d4c8d9cbcb.jpg"
+    },
+    {
+      "file": "images/011.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNTEyMjRfMjY1/MDAxNzY2NTQ1NTQ1NjEy.cMcQymYgqoUaNq8nWBe71PygwWyJRhICVcV8STtEizIg.W-UVUw8xJncrnD0j50TpMxuB2j0EAO-KT8mxdgCcrfIg.JPEG/SE-4dc88f1b-8952-46e2-8367-f014d25c9148.jpg"
+    },
+    {
+      "file": "images/012.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNTEyMjRfMjM5/MDAxNzY2NTQ1NTQ2OTk3.k9NpHupRgUspOGEG7BzKi4qVnpjn7T2ogbj0ZWeKLuog.cOvHfSBSRtKxlJ2l2U75RvxkhK5uFDMsbFgHDxlKKjIg.JPEG/SE-a02e9f81-737f-496b-8830-10c6b7765283.jpg"
+    },
+    {
+      "file": "images/013.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNTEyMjRfMTQz/MDAxNzY2NTQ1NTUxMjIy.0-uds8k-V-BFXgEp_3sSsPYAaSMDnmeQq9-augplHTog.CNWSNEY5uA1qIYtwYX0fpXxVWo_HV3lZlTl8N9iBrvYg.JPEG/SE-c9562509-9c12-4e68-909c-06c2db80e81a.jpg"
+    },
+    {
+      "file": "images/014.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNTEyMjRfNzIg/MDAxNzY2NTQ1NTUyOTUy.XABME2Ex87l6Nncq9L26myRa7cW1G_aHJZ1m2cvB1YUg.lseWXFY8UJH9xM8n7iBjMbsz_F78V9loNbPPsna9gEwg.JPEG/SE-509bf6ee-03ee-4c7f-8976-515466cb9554.jpg"
+    },
+    {
+      "file": "images/015.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNTEyMjRfMjE4/MDAxNzY2NTQ1NTU0NDY0.j2dKFFXCAUpN6rNIGXdqD0BGJM54QKmKhyai7FG4Ejgg.mMvy2B0x1NFdaZM9NFi0S0UyB0H2-bn2UwDOc8yUPggg.JPEG/SE-c7b908c0-5a88-44b7-b13d-a3486538ede4.jpg"
+    },
+    {
+      "file": "images/016.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNTEyMjRfMjY1/MDAxNzY2NTQ1NTU2MzU5.bBRwb96aUZmygwtQg_VnOJKQZqRSSq9XldhQB1V6Azcg.2GRMHCZUdiv320n-l1EOxI7IyWBeFZQhJ3X4TGQH2G8g.JPEG/SE-4529d815-e29b-466c-833d-9afb52e30d23.jpg"
+    },
+    {
+      "file": "images/017.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNTEyMjRfMTg5/MDAxNzY2NTQ1NTU4Mjgy.pr_sYFphiS52w0wrKzof5YEVmrkq067e1nIymhwr96Qg.UcXN-h79U5wqmAEOS5FpxdeUP7Px0bN2j9UCxSVjsBcg.JPEG/SE-bb5735ed-8350-49a9-ae05-cfbdd6d1a603.jpg"
+    },
+    {
+      "file": "images/018.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNTEyMjRfNzYg/MDAxNzY2NTQ1NTU5ODk3.N3rJtzqzkzlkCM7cbbklWoxFCTuM1WjCQ3RBMq2bfsog.J7eRJQ6JItjy3RPo2oPMYZMoLza3yZ2dFK6tWss2RAIg.JPEG/SE-ea8c584a-54c9-4071-abab-c50f123160db.jpg"
+    },
+    {
+      "file": "images/019.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNTEyMjRfMjM3/MDAxNzY2NTQ1NTYxOTU4.ksVcT4BneHIgTv4MB6CIfUK1pD3_oRbqawl4xyoswCog.5aKekGSUULEMuNOX2CBkk2wC7r82I5v-siXafqr-b4Ig.JPEG/SE-fd159c9b-7d1a-4238-96aa-1ce2ef0d3de4.jpg"
+    },
+    {
+      "file": "images/020.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNTEyMjRfNzYg/MDAxNzY2NTQ1NTYzMjYz.xHP5r-BEe012TUs5cYGwacnI-2v9jhLBmu8sHGsBEf8g.rPy0nZwhF-zFikVBQ0ZrWg6IPPskALXupK3HfC9tpF0g.JPEG/SE-1b0a1d30-b442-4b1e-a411-f5e080f37cfa.jpg"
+    },
+    {
+      "file": "images/021.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNTEyMjRfMTAx/MDAxNzY2NTQ1NTY0NjY1.e1JLv6d5seXwp76dLbFcCvTd43qpYnq_R2WlkJgZNy8g.5lMAzDdPVGwjDpi5RU9SYTD9v-NZVNjRVBn7ZmeL6twg.JPEG/SE-ee8a6644-0c78-499c-a866-2cdf0336214e.jpg"
+    },
+    {
+      "file": "images/022.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNTEyMjRfMTgz/MDAxNzY2NTQ1NTI5NjEz._Jx4gg4Hig2Vt08rcQ_3fn--mfeh_HTaamwusR4oJnMg.Nw6MGwaBmt43WiNE2jIJCjsn-bSl5eStiL7iQqelUh0g.JPEG/SE-1410cc6a-d885-42c1-a9bf-c3beba141730.jpg"
+    }
+  ],
+  "videos": [
+    {
+      "index": 1,
+      "marker": "[video 01]",
+      "dir": "video-01",
+      "vid": "7D2D0674228C236140ED36F39D3CA3BF89B3",
+      "title": "그리스 크레타섬의 햇살을 담은 바실라키스 올리브오일 2종 추천",
+      "thumbnail": "https://phinf.pstatic.net/image.nmv/blog_2025_12_25_2146/yruSsvhjOB_01.jpg",
+      "status": "downloaded",
+      "source": "naver-vod-api",
+      "width": 1080,
+      "height": 1920,
+      "duration": 36.595
+    }
+  ],
+  "media": [
+    {
+      "dir": "video-01",
+      "duration": 36.55,
+      "width": 1080,
+      "height": 1920,
+      "has_audio": true,
+      "speech": true,
+      "scene_count": 9
+    }
+  ],
+  "duration": 36.55,
+  "speech": true,
+  "ocr": {
+    "count": 31,
+    "with_text": 31
+  }
+}

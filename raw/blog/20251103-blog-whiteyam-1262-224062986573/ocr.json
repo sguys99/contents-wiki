@@ -1,0 +1,8934 @@
+{
+  "engine": "ocrmac vision ko-KR,en-US",
+  "items": {
+    "images/001.jpg": {
+      "text": "",
+      "lines": []
+    },
+    "images/002.jpg": {
+      "text": "grass howers\nand\nand\nVassilakis\nFatate\ntants towers allc\nwily Sury yos suEd pur sianoy uh",
+      "lines": [
+        {
+          "text": "grass howers",
+          "confidence": 1.0,
+          "bbox": [
+            0.1088,
+            0.5463,
+            0.1698,
+            0.1422
+          ]
+        },
+        {
+          "text": "and",
+          "confidence": 0.5,
+          "bbox": [
+            0.276,
+            0.5441,
+            0.0616,
+            0.0273
+          ]
+        },
+        {
+          "text": "and",
+          "confidence": 1.0,
+          "bbox": [
+            0.6608,
+            0.5462,
+            0.0628,
+            0.0257
+          ]
+        },
+        {
+          "text": "Vassilakis",
+          "confidence": 0.5,
+          "bbox": [
+            0.4933,
+            0.6367,
+            0.0578,
+            0.01
+          ]
+        },
+        {
+          "text": "Fatate",
+          "confidence": 0.5,
+          "bbox": [
+            0.4933,
+            0.6467,
+            0.0422,
+            0.0083
+          ]
+        },
+        {
+          "text": "tants towers allc",
+          "confidence": 1.0,
+          "bbox": [
+            0.7335,
+            0.5605,
+            0.1567,
+            0.2075
+          ]
+        },
+        {
+          "text": "wily Sury yos suEd pur sianoy uh",
+          "confidence": 0.5,
+          "bbox": [
+            0.1289,
+            0.7683,
+            0.7089,
+            0.1183
+          ]
+        }
+      ]
+    },
+    "images/003.jpg": {
+      "text": "and\nS\nTo\nVassilakis\nEstate\nEST CRETE 1865\nula ue .",
+      "lines": [
+        {
+          "text": "and",
+          "confidence": 0.5,
+          "bbox": [
+            0.86,
+            0.2067,
+            0.1089,
+            0.04
+          ]
+        },
+        {
+          "text": "S",
+          "confidence": 0.5,
+          "bbox": [
+            0.0089,
+            0.26,
+            0.0222,
+            0.02
+          ]
+        },
+        {
+          "text": "To",
+          "confidence": 0.5,
+          "bbox": [
+            0.3489,
+            0.4317,
+            0.1022,
+            0.0633
+          ]
+        },
+        {
+          "text": "Vassilakis",
+          "confidence": 1.0,
+          "bbox": [
+            0.4664,
+            0.4307,
+            0.1428,
+            0.0254
+          ]
+        },
+        {
+          "text": "Estate",
+          "confidence": 1.0,
+          "bbox": [
+            0.4665,
+            0.4579,
+            0.0892,
+            0.0209
+          ]
+        },
+        {
+          "text": "EST CRETE 1865",
+          "confidence": 1.0,
+          "bbox": [
+            0.4667,
+            0.4817,
+            0.1178,
+            0.01
+          ]
+        },
+        {
+          "text": "ula ue .",
+          "confidence": 0.5,
+          "bbox": [
+            0.3522,
+            0.8231,
+            0.648,
+            0.0829
+          ]
+        }
+      ]
+    },
+    "images/004.jpg": {
+      "text": "2n\netta vrgin pllve oil\ntapenci mapbero\nkoroneici var\n15g\n1kr\nmay\nmonath ropo iRt\nWinnd\nexTra Vign\n1\nolive oil\nkoroneili variety\nCOLD BYTRAGTION\nempeuro naolew\n8A0101000\nmoualla kopoven\nVassilakis Estate\nBEATOTH EN WOXRA\nEL 40125 IPRODUCT OF GRUICE\nEARLY HARVEST\nBAARNIKO IPOION\nBEST BERORE SUEO PAL!\nBEBCE/EAAHWIKO IPOION / BLAO1S\nrooyns ouyrourons\nPODUCTORI\nAMNOCHEATA MPONAMHCH PIN AITO BL ERK ODER\n/TAG, IKOWOTHTA 200ml e\n%\niRstate\n1assian:\nEST CBUST66\nSNOL CUANTEEY IKAO LOLOFAL\n200mle\n8901ays stuerd pue sia!",
+      "lines": [
+        {
+          "text": "2n",
+          "confidence": 1.0,
+          "bbox": [
+            0.0067,
+            0.205,
+            0.0689,
+            0.035
+          ]
+        },
+        {
+          "text": "etta vrgin pllve oil",
+          "confidence": 0.5,
+          "bbox": [
+            0.1954,
+            0.4193,
+            0.2314,
+            0.028
+          ]
+        },
+        {
+          "text": "tapenci mapbero",
+          "confidence": 0.5,
+          "bbox": [
+            0.2089,
+            0.455,
+            0.1244,
+            0.0183
+          ]
+        },
+        {
+          "text": "koroneici var",
+          "confidence": 0.5,
+          "bbox": [
+            0.2309,
+            0.4409,
+            0.107,
+            0.0165
+          ]
+        },
+        {
+          "text": "15g",
+          "confidence": 1.0,
+          "bbox": [
+            0.44,
+            0.4367,
+            0.0222,
+            0.015
+          ]
+        },
+        {
+          "text": "1kr",
+          "confidence": 0.5,
+          "bbox": [
+            0.4422,
+            0.4517,
+            0.02,
+            0.0083
+          ]
+        },
+        {
+          "text": "may",
+          "confidence": 0.5,
+          "bbox": [
+            0.5978,
+            0.4333,
+            0.1156,
+            0.0467
+          ]
+        },
+        {
+          "text": "monath ropo iRt",
+          "confidence": 0.5,
+          "bbox": [
+            0.2356,
+            0.4683,
+            0.1311,
+            0.015
+          ]
+        },
+        {
+          "text": "Winnd",
+          "confidence": 0.5,
+          "bbox": [
+            0.4356,
+            0.49,
+            0.0267,
+            0.01
+          ]
+        },
+        {
+          "text": "exTra Vign",
+          "confidence": 0.5,
+          "bbox": [
+            0.7089,
+            0.5317,
+            0.1333,
+            0.0217
+          ]
+        },
+        {
+          "text": "1",
+          "confidence": 0.5,
+          "bbox": [
+            0.6689,
+            0.545,
+            0.0289,
+            0.0333
+          ]
+        },
+        {
+          "text": "olive oil",
+          "confidence": 1.0,
+          "bbox": [
+            0.7089,
+            0.5433,
+            0.1044,
+            0.0217
+          ]
+        },
+        {
+          "text": "koroneili variety",
+          "confidence": 1.0,
+          "bbox": [
+            0.7111,
+            0.5648,
+            0.109,
+            0.0137
+          ]
+        },
+        {
+          "text": "COLD BYTRAGTION",
+          "confidence": 1.0,
+          "bbox": [
+            0.7111,
+            0.5783,
+            0.1067,
+            0.01
+          ]
+        },
+        {
+          "text": "empeuro naolew",
+          "confidence": 0.5,
+          "bbox": [
+            0.7133,
+            0.5933,
+            0.1444,
+            0.0133
+          ]
+        },
+        {
+          "text": "8A0101000",
+          "confidence": 1.0,
+          "bbox": [
+            0.7133,
+            0.6083,
+            0.0889,
+            0.0117
+          ]
+        },
+        {
+          "text": "moualla kopoven",
+          "confidence": 0.5,
+          "bbox": [
+            0.7156,
+            0.62,
+            0.1111,
+            0.01
+          ]
+        },
+        {
+          "text": "Vassilakis Estate",
+          "confidence": 1.0,
+          "bbox": [
+            0.1867,
+            0.6317,
+            0.2244,
+            0.0233
+          ]
+        },
+        {
+          "text": "BEATOTH EN WOXRA",
+          "confidence": 0.5,
+          "bbox": [
+            0.7155,
+            0.6279,
+            0.1068,
+            0.0108
+          ]
+        },
+        {
+          "text": "EL 40125 IPRODUCT OF GRUICE",
+          "confidence": 1.0,
+          "bbox": [
+            0.7156,
+            0.6417,
+            0.1467,
+            0.01
+          ]
+        },
+        {
+          "text": "EARLY HARVEST",
+          "confidence": 1.0,
+          "bbox": [
+            0.2267,
+            0.655,
+            0.1422,
+            0.015
+          ]
+        },
+        {
+          "text": "BAARNIKO IPOION",
+          "confidence": 0.5,
+          "bbox": [
+            0.7156,
+            0.6517,
+            0.1044,
+            0.0083
+          ]
+        },
+        {
+          "text": "BEST BERORE SUEO PAL!",
+          "confidence": 0.5,
+          "bbox": [
+            0.72,
+            0.6617,
+            0.12,
+            0.01
+          ]
+        },
+        {
+          "text": "BEBCE/EAAHWIKO IPOION / BLAO1S",
+          "confidence": 0.5,
+          "bbox": [
+            0.2219,
+            0.6748,
+            0.2208,
+            0.0187
+          ]
+        },
+        {
+          "text": "rooyns ouyrourons",
+          "confidence": 0.5,
+          "bbox": [
+            0.2333,
+            0.6683,
+            0.1244,
+            0.0133
+          ]
+        },
+        {
+          "text": "PODUCTORI",
+          "confidence": 0.5,
+          "bbox": [
+            0.1622,
+            0.6783,
+            0.0556,
+            0.01
+          ]
+        },
+        {
+          "text": "AMNOCHEATA MPONAMHCH PIN AITO BL ERK ODER",
+          "confidence": 0.5,
+          "bbox": [
+            0.2284,
+            0.6829,
+            0.2359,
+            0.0199
+          ]
+        },
+        {
+          "text": "/TAG, IKOWOTHTA 200ml e",
+          "confidence": 0.5,
+          "bbox": [
+            0.2289,
+            0.6983,
+            0.1756,
+            0.0133
+          ]
+        },
+        {
+          "text": "%",
+          "confidence": 0.5,
+          "bbox": [
+            0.7067,
+            0.685,
+            0.0711,
+            0.0433
+          ]
+        },
+        {
+          "text": "iRstate",
+          "confidence": 0.5,
+          "bbox": [
+            0.7867,
+            0.7033,
+            0.0489,
+            0.0117
+          ]
+        },
+        {
+          "text": "1assian:",
+          "confidence": 0.5,
+          "bbox": [
+            0.7911,
+            0.6867,
+            0.0667,
+            0.0133
+          ]
+        },
+        {
+          "text": "EST CBUST66",
+          "confidence": 0.5,
+          "bbox": [
+            0.7844,
+            0.715,
+            0.0633,
+            0.01
+          ]
+        },
+        {
+          "text": "SNOL CUANTEEY IKAO LOLOFAL",
+          "confidence": 0.5,
+          "bbox": [
+            0.7173,
+            0.7223,
+            0.1502,
+            0.0159
+          ]
+        },
+        {
+          "text": "200mle",
+          "confidence": 1.0,
+          "bbox": [
+            0.7178,
+            0.7367,
+            0.0667,
+            0.0117
+          ]
+        },
+        {
+          "text": "8901ays stuerd pue sia!",
+          "confidence": 0.5,
+          "bbox": [
+            0.0,
+            0.8833,
+            1.0222,
+            0.0667
+          ]
+        }
+      ]
+    },
+    "images/005.jpg": {
+      "text": "extra virgin olive oil\n15\nkoroneiki variety\nChapenko uaplevo Butonio\nJoiKtiu Kopovea\nTe\nFlo\nVassilakis Estate\nOF CREECF TAATIED TPOON/FA\nLARLY HARVESI\nts\nLGING ANA OH RATA DROTAURECSSAM\n0ml",
+      "lines": [
+        {
+          "text": "extra virgin olive oil",
+          "confidence": 1.0,
+          "bbox": [
+            0.3266,
+            0.5711,
+            0.2536,
+            0.0327
+          ]
+        },
+        {
+          "text": "15",
+          "confidence": 1.0,
+          "bbox": [
+            0.5889,
+            0.5683,
+            0.02,
+            0.0133
+          ]
+        },
+        {
+          "text": "koroneiki variety",
+          "confidence": 1.0,
+          "bbox": [
+            0.3679,
+            0.6,
+            0.1481,
+            0.0223
+          ]
+        },
+        {
+          "text": "Chapenko uaplevo Butonio",
+          "confidence": 0.5,
+          "bbox": [
+            0.3422,
+            0.6117,
+            0.2067,
+            0.0233
+          ]
+        },
+        {
+          "text": "JoiKtiu Kopovea",
+          "confidence": 0.5,
+          "bbox": [
+            0.3778,
+            0.6317,
+            0.1356,
+            0.0133
+          ]
+        },
+        {
+          "text": "Te",
+          "confidence": 0.5,
+          "bbox": [
+            0.3556,
+            0.675,
+            0.1511,
+            0.0833
+          ]
+        },
+        {
+          "text": "Flo",
+          "confidence": 0.5,
+          "bbox": [
+            0.1822,
+            0.76,
+            0.0978,
+            0.035
+          ]
+        },
+        {
+          "text": "Vassilakis Estate",
+          "confidence": 1.0,
+          "bbox": [
+            0.3328,
+            0.7695,
+            0.2165,
+            0.0342
+          ]
+        },
+        {
+          "text": "OF CREECF TAATIED TPOON/FA",
+          "confidence": 0.5,
+          "bbox": [
+            0.3489,
+            0.7967,
+            0.2222,
+            0.0317
+          ]
+        },
+        {
+          "text": "LARLY HARVESI",
+          "confidence": 0.5,
+          "bbox": [
+            0.3778,
+            0.7983,
+            0.1311,
+            0.0117
+          ]
+        },
+        {
+          "text": "ts",
+          "confidence": 0.5,
+          "bbox": [
+            0.5778,
+            0.795,
+            0.0733,
+            0.0317
+          ]
+        },
+        {
+          "text": "LGING ANA OH RATA DROTAURECSSAM",
+          "confidence": 0.5,
+          "bbox": [
+            0.3467,
+            0.8117,
+            0.2044,
+            0.0233
+          ]
+        },
+        {
+          "text": "0ml",
+          "confidence": 0.5,
+          "bbox": [
+            0.5082,
+            0.8229,
+            0.0297,
+            0.0218
+          ]
+        }
+      ]
+    },
+    "images/006.jpg": {
+      "text": "바실라키스 에스테이트 엑스트라 버진 올리브유\n제품명\n[압착올리브유 100% 함유]\n식품유형\n저온압착 올리브유\n내용량\n200ml(1,656kcal)\n제조사명\nVASSILAKIS EMM. S.A. | 그리스\n및 원산지\n포장재질\n용기-유리, 뚜껑, 속마개-PP, 필름-PET\n(주) 바나플레이스\n수입업소명/\n서울특별시 중구 남대문로 117(다동, 동아빌딩),\n소재지\n11층 1146호\n원료명 및 함량\n압착올리브유 100%\n소비기한\n포장 별도표시일까지(읽는법:일.월,년순)\n보관방법\n*직사광선이 없는 건조하고 서늘한 곳에 실온보관\n반품 및 교환\n수입업소 및 구입처\n기타\n• 부정•불량식품 신고는 국번없이 1399\n(주의사항\n• 본 제품은 공정거래위원회고시 소비자 분쟁 해결\n기준에 의거 교환 또는 보상을 받으실 수 있습니다.\n영양정보\n내용량 200ml\n나트륨 0mg\n100ml당 828kcal\n지방 92g\n0%\n탄수화물 0g\n당류 09\n0%\n0%\n콜레스비톨 000오\n170%\n트랜스지방 0g\n포화지방 13g\n87%\n57\n10 영양쌀복, 기스\n0%\n단백질\n0g\n0%\n기준치에\n1요 대한에 비율(%)을 수 0080다\n있습니다!",
+      "lines": [
+        {
+          "text": "바실라키스 에스테이트 엑스트라 버진 올리브유",
+          "confidence": 1.0,
+          "bbox": [
+            0.38,
+            0.255,
+            0.3111,
+            0.0267
+          ]
+        },
+        {
+          "text": "제품명",
+          "confidence": 0.5,
+          "bbox": [
+            0.3156,
+            0.2783,
+            0.0356,
+            0.0217
+          ]
+        },
+        {
+          "text": "[압착올리브유 100% 함유]",
+          "confidence": 0.5,
+          "bbox": [
+            0.4267,
+            0.2767,
+            0.2156,
+            0.025
+          ]
+        },
+        {
+          "text": "식품유형",
+          "confidence": 0.5,
+          "bbox": [
+            0.3111,
+            0.3167,
+            0.0467,
+            0.0233
+          ]
+        },
+        {
+          "text": "저온압착 올리브유",
+          "confidence": 0.5,
+          "bbox": [
+            0.3794,
+            0.3092,
+            0.1276,
+            0.0245
+          ]
+        },
+        {
+          "text": "내용량",
+          "confidence": 0.5,
+          "bbox": [
+            0.3111,
+            0.3467,
+            0.04,
+            0.025
+          ]
+        },
+        {
+          "text": "200ml(1,656kcal)",
+          "confidence": 1.0,
+          "bbox": [
+            0.38,
+            0.3383,
+            0.1467,
+            0.0233
+          ]
+        },
+        {
+          "text": "제조사명",
+          "confidence": 0.5,
+          "bbox": [
+            0.3111,
+            0.3767,
+            0.0489,
+            0.0217
+          ]
+        },
+        {
+          "text": "VASSILAKIS EMM. S.A. | 그리스",
+          "confidence": 0.5,
+          "bbox": [
+            0.3778,
+            0.3833,
+            0.2778,
+            0.0233
+          ]
+        },
+        {
+          "text": "및 원산지",
+          "confidence": 0.5,
+          "bbox": [
+            0.3089,
+            0.3967,
+            0.0533,
+            0.0217
+          ]
+        },
+        {
+          "text": "포장재질",
+          "confidence": 0.5,
+          "bbox": [
+            0.3111,
+            0.4283,
+            0.0489,
+            0.0217
+          ]
+        },
+        {
+          "text": "용기-유리, 뚜껑, 속마개-PP, 필름-PET",
+          "confidence": 0.5,
+          "bbox": [
+            0.38,
+            0.425,
+            0.3022,
+            0.0233
+          ]
+        },
+        {
+          "text": "(주) 바나플레이스",
+          "confidence": 0.5,
+          "bbox": [
+            0.3799,
+            0.4529,
+            0.118,
+            0.0225
+          ]
+        },
+        {
+          "text": "수입업소명/",
+          "confidence": 0.5,
+          "bbox": [
+            0.3067,
+            0.4667,
+            0.0622,
+            0.02
+          ]
+        },
+        {
+          "text": "서울특별시 중구 남대문로 117(다동, 동아빌딩),",
+          "confidence": 1.0,
+          "bbox": [
+            0.3822,
+            0.475,
+            0.3089,
+            0.025
+          ]
+        },
+        {
+          "text": "소재지",
+          "confidence": 0.5,
+          "bbox": [
+            0.3156,
+            0.4867,
+            0.0356,
+            0.02
+          ]
+        },
+        {
+          "text": "11층 1146호",
+          "confidence": 1.0,
+          "bbox": [
+            0.3822,
+            0.4983,
+            0.0933,
+            0.0217
+          ]
+        },
+        {
+          "text": "원료명 및 함량",
+          "confidence": 0.5,
+          "bbox": [
+            0.3,
+            0.5217,
+            0.0756,
+            0.0233
+          ]
+        },
+        {
+          "text": "압착올리브유 100%",
+          "confidence": 1.0,
+          "bbox": [
+            0.3844,
+            0.5248,
+            0.1468,
+            0.0238
+          ]
+        },
+        {
+          "text": "소비기한",
+          "confidence": 0.5,
+          "bbox": [
+            0.3133,
+            0.5517,
+            0.0489,
+            0.02
+          ]
+        },
+        {
+          "text": "포장 별도표시일까지(읽는법:일.월,년순)",
+          "confidence": 0.5,
+          "bbox": [
+            0.3844,
+            0.5533,
+            0.2778,
+            0.0233
+          ]
+        },
+        {
+          "text": "보관방법",
+          "confidence": 0.5,
+          "bbox": [
+            0.3133,
+            0.5767,
+            0.0489,
+            0.0233
+          ]
+        },
+        {
+          "text": "*직사광선이 없는 건조하고 서늘한 곳에 실온보관",
+          "confidence": 1.0,
+          "bbox": [
+            0.3844,
+            0.58,
+            0.3044,
+            0.025
+          ]
+        },
+        {
+          "text": "반품 및 교환",
+          "confidence": 0.5,
+          "bbox": [
+            0.3041,
+            0.6008,
+            0.0696,
+            0.027
+          ]
+        },
+        {
+          "text": "수입업소 및 구입처",
+          "confidence": 0.5,
+          "bbox": [
+            0.3844,
+            0.6083,
+            0.1222,
+            0.025
+          ]
+        },
+        {
+          "text": "기타",
+          "confidence": 0.5,
+          "bbox": [
+            0.3222,
+            0.6383,
+            0.0289,
+            0.02
+          ]
+        },
+        {
+          "text": "• 부정•불량식품 신고는 국번없이 1399",
+          "confidence": 0.5,
+          "bbox": [
+            0.38,
+            0.635,
+            0.2467,
+            0.025
+          ]
+        },
+        {
+          "text": "(주의사항",
+          "confidence": 0.5,
+          "bbox": [
+            0.3133,
+            0.6567,
+            0.0542,
+            0.025
+          ]
+        },
+        {
+          "text": "• 본 제품은 공정거래위원회고시 소비자 분쟁 해결",
+          "confidence": 1.0,
+          "bbox": [
+            0.38,
+            0.6567,
+            0.3067,
+            0.0283
+          ]
+        },
+        {
+          "text": "기준에 의거 교환 또는 보상을 받으실 수 있습니다.",
+          "confidence": 1.0,
+          "bbox": [
+            0.3889,
+            0.68,
+            0.3022,
+            0.0283
+          ]
+        },
+        {
+          "text": "영양정보",
+          "confidence": 0.5,
+          "bbox": [
+            0.3067,
+            0.7017,
+            0.0956,
+            0.0383
+          ]
+        },
+        {
+          "text": "내용량 200ml",
+          "confidence": 1.0,
+          "bbox": [
+            0.5667,
+            0.7083,
+            0.12,
+            0.0233
+          ]
+        },
+        {
+          "text": "나트륨 0mg",
+          "confidence": 1.0,
+          "bbox": [
+            0.3031,
+            0.734,
+            0.0846,
+            0.0336
+          ]
+        },
+        {
+          "text": "100ml당 828kcal",
+          "confidence": 1.0,
+          "bbox": [
+            0.5311,
+            0.7267,
+            0.1578,
+            0.025
+          ]
+        },
+        {
+          "text": "지방 92g",
+          "confidence": 1.0,
+          "bbox": [
+            0.3027,
+            0.7537,
+            0.0627,
+            0.0289
+          ]
+        },
+        {
+          "text": "0%",
+          "confidence": 1.0,
+          "bbox": [
+            0.3933,
+            0.75,
+            0.0311,
+            0.0183
+          ]
+        },
+        {
+          "text": "탄수화물 0g",
+          "confidence": 1.0,
+          "bbox": [
+            0.4467,
+            0.755,
+            0.0889,
+            0.02
+          ]
+        },
+        {
+          "text": "당류 09",
+          "confidence": 0.5,
+          "bbox": [
+            0.5889,
+            0.7533,
+            0.06,
+            0.0183
+          ]
+        },
+        {
+          "text": "0%",
+          "confidence": 1.0,
+          "bbox": [
+            0.6578,
+            0.7483,
+            0.0267,
+            0.0167
+          ]
+        },
+        {
+          "text": "0%",
+          "confidence": 1.0,
+          "bbox": [
+            0.5444,
+            0.7567,
+            0.0289,
+            0.015
+          ]
+        },
+        {
+          "text": "콜레스비톨 000오",
+          "confidence": 0.5,
+          "bbox": [
+            0.3033,
+            0.7733,
+            0.0998,
+            0.0405
+          ]
+        },
+        {
+          "text": "170%",
+          "confidence": 1.0,
+          "bbox": [
+            0.3667,
+            0.7683,
+            0.0422,
+            0.0183
+          ]
+        },
+        {
+          "text": "트랜스지방 0g",
+          "confidence": 1.0,
+          "bbox": [
+            0.4229,
+            0.7736,
+            0.1051,
+            0.0228
+          ]
+        },
+        {
+          "text": "포화지방 13g",
+          "confidence": 1.0,
+          "bbox": [
+            0.5443,
+            0.7747,
+            0.0958,
+            0.019
+          ]
+        },
+        {
+          "text": "87%",
+          "confidence": 1.0,
+          "bbox": [
+            0.6467,
+            0.7683,
+            0.0378,
+            0.0183
+          ]
+        },
+        {
+          "text": "57",
+          "confidence": 0.5,
+          "bbox": [
+            0.2711,
+            0.7833,
+            0.02,
+            0.015
+          ]
+        },
+        {
+          "text": "10 영양쌀복, 기스",
+          "confidence": 0.5,
+          "bbox": [
+            0.2997,
+            0.7902,
+            0.1295,
+            0.0531
+          ]
+        },
+        {
+          "text": "0%",
+          "confidence": 1.0,
+          "bbox": [
+            0.4089,
+            0.795,
+            0.0244,
+            0.015
+          ]
+        },
+        {
+          "text": "단백질",
+          "confidence": 0.5,
+          "bbox": [
+            0.4889,
+            0.7983,
+            0.0533,
+            0.0183
+          ]
+        },
+        {
+          "text": "0g",
+          "confidence": 1.0,
+          "bbox": [
+            0.5356,
+            0.8017,
+            0.0289,
+            0.0167
+          ]
+        },
+        {
+          "text": "0%",
+          "confidence": 1.0,
+          "bbox": [
+            0.5778,
+            0.7983,
+            0.0244,
+            0.015
+          ]
+        },
+        {
+          "text": "기준치에",
+          "confidence": 0.5,
+          "bbox": [
+            0.3957,
+            0.8124,
+            0.0704,
+            0.0194
+          ]
+        },
+        {
+          "text": "1요 대한에 비율(%)을 수 0080다",
+          "confidence": 0.5,
+          "bbox": [
+            0.4258,
+            0.8109,
+            0.2636,
+            0.036
+          ]
+        },
+        {
+          "text": "있습니다!",
+          "confidence": 1.0,
+          "bbox": [
+            0.6183,
+            0.8184,
+            0.0728,
+            0.0236
+          ]
+        }
+      ]
+    },
+    "images/007.jpg": {
+      "text": "AATFOOIKH AHADDH 100ml\nNITONAL DECLARATION/\n10ml 98\nDLNCY/NAPTBIA 3389KT/824Kcal 339Ky 82.4kcal\nRTAITAPA\n92g\ngiwhichlex Tuv omolov\n13g\n13g\nSaturaltes/Kopeopera\nHou unsaturates Movoaropeora 13g\nPorunsaturates/Ilokuoxopeora\n06g\nCRROHYDRATES/YAATANOPAKBL 0g\noiwhich/ek Tuv onolav\n}\nWTENS/IPOITENEE\nlg\nSALAAATI\n2lis approrimately 20 portions / Tlepidxel 20 yepies Tepirou me\nEatrl isosa= 2 rout urov= 10ml Al Kccommented dal mas\nptoou evhilxa 2,000Kcal.\n3\nCOLD EXTRACTION / BEATOTH BE WYXPS\nSeor category olive oil obtai n thect fon\n770081\nailes.& golely by\nmeck anical\ncool, dty Place?\nawA from.\neatnyopias nou\nHoreal aneuefas and elle kal wore bo.\nwhybe wet660us. Alaunpech\napodepd uepos xopis va ertiterad aueod oto pos\nSEROMENTS: EXTRA VIRGIN OLIVPON\nSECATIKK ROALPETIKO LAPOENO DAMOLAA\nL.250809217",
+      "lines": [
+        {
+          "text": "AATFOOIKH AHADDH 100ml",
+          "confidence": 0.5,
+          "bbox": [
+            0.2502,
+            0.2909,
+            0.3232,
+            0.0504
+          ]
+        },
+        {
+          "text": "NITONAL DECLARATION/",
+          "confidence": 1.0,
+          "bbox": [
+            0.2521,
+            0.2674,
+            0.3388,
+            0.0558
+          ]
+        },
+        {
+          "text": "10ml 98",
+          "confidence": 1.0,
+          "bbox": [
+            0.645,
+            0.2752,
+            0.0903,
+            0.0256
+          ]
+        },
+        {
+          "text": "DLNCY/NAPTBIA 3389KT/824Kcal 339Ky 82.4kcal",
+          "confidence": 0.5,
+          "bbox": [
+            0.2533,
+            0.3135,
+            0.4488,
+            0.0507
+          ]
+        },
+        {
+          "text": "RTAITAPA",
+          "confidence": 0.5,
+          "bbox": [
+            0.2525,
+            0.3562,
+            0.0946,
+            0.0302
+          ]
+        },
+        {
+          "text": "92g",
+          "confidence": 1.0,
+          "bbox": [
+            0.66,
+            0.345,
+            0.0378,
+            0.0233
+          ]
+        },
+        {
+          "text": "giwhichlex Tuv omolov",
+          "confidence": 0.5,
+          "bbox": [
+            0.2559,
+            0.3707,
+            0.1784,
+            0.0356
+          ]
+        },
+        {
+          "text": "13g",
+          "confidence": 1.0,
+          "bbox": [
+            0.5356,
+            0.385,
+            0.04,
+            0.0267
+          ]
+        },
+        {
+          "text": "13g",
+          "confidence": 1.0,
+          "bbox": [
+            0.6622,
+            0.3833,
+            0.0378,
+            0.025
+          ]
+        },
+        {
+          "text": "Saturaltes/Kopeopera",
+          "confidence": 0.5,
+          "bbox": [
+            0.2642,
+            0.3958,
+            0.1676,
+            0.025
+          ]
+        },
+        {
+          "text": "Hou unsaturates Movoaropeora 13g",
+          "confidence": 0.5,
+          "bbox": [
+            0.2657,
+            0.4056,
+            0.3151,
+            0.0319
+          ]
+        },
+        {
+          "text": "Porunsaturates/Ilokuoxopeora",
+          "confidence": 0.5,
+          "bbox": [
+            0.2654,
+            0.4243,
+            0.2711,
+            0.0336
+          ]
+        },
+        {
+          "text": "06g",
+          "confidence": 1.0,
+          "bbox": [
+            0.6644,
+            0.4183,
+            0.0356,
+            0.025
+          ]
+        },
+        {
+          "text": "CRROHYDRATES/YAATANOPAKBL 0g",
+          "confidence": 0.5,
+          "bbox": [
+            0.266,
+            0.4443,
+            0.3146,
+            0.0309
+          ]
+        },
+        {
+          "text": "oiwhich/ek Tuv onolav",
+          "confidence": 0.5,
+          "bbox": [
+            0.2686,
+            0.4722,
+            0.1716,
+            0.0222
+          ]
+        },
+        {
+          "text": "}",
+          "confidence": 0.3,
+          "bbox": [
+            0.7311,
+            0.495,
+            0.0133,
+            0.0133
+          ]
+        },
+        {
+          "text": "WTENS/IPOITENEE",
+          "confidence": 0.5,
+          "bbox": [
+            0.2708,
+            0.5079,
+            0.1933,
+            0.0248
+          ]
+        },
+        {
+          "text": "lg",
+          "confidence": 0.5,
+          "bbox": [
+            0.5533,
+            0.5083,
+            0.0311,
+            0.0217
+          ]
+        },
+        {
+          "text": "SALAAATI",
+          "confidence": 0.5,
+          "bbox": [
+            0.273,
+            0.5325,
+            0.0923,
+            0.0201
+          ]
+        },
+        {
+          "text": "2lis approrimately 20 portions / Tlepidxel 20 yepies Tepirou me",
+          "confidence": 0.5,
+          "bbox": [
+            0.2793,
+            0.5373,
+            0.474,
+            0.0434
+          ]
+        },
+        {
+          "text": "Eatrl isosa= 2 rout urov= 10ml Al Kccommented dal mas",
+          "confidence": 0.5,
+          "bbox": [
+            0.2772,
+            0.5486,
+            0.4776,
+            0.0421
+          ]
+        },
+        {
+          "text": "ptoou evhilxa 2,000Kcal.",
+          "confidence": 0.5,
+          "bbox": [
+            0.2793,
+            0.5896,
+            0.1703,
+            0.0197
+          ]
+        },
+        {
+          "text": "3",
+          "confidence": 1.0,
+          "bbox": [
+            0.72,
+            0.5967,
+            0.0156,
+            0.0117
+          ]
+        },
+        {
+          "text": "COLD EXTRACTION / BEATOTH BE WYXPS",
+          "confidence": 0.5,
+          "bbox": [
+            0.2799,
+            0.6032,
+            0.3314,
+            0.0212
+          ]
+        },
+        {
+          "text": "Seor category olive oil obtai n thect fon",
+          "confidence": 0.5,
+          "bbox": [
+            0.2819,
+            0.611,
+            0.3957,
+            0.0357
+          ]
+        },
+        {
+          "text": "770081",
+          "confidence": 1.0,
+          "bbox": [
+            0.72,
+            0.6117,
+            0.0178,
+            0.07
+          ]
+        },
+        {
+          "text": "ailes.& golely by",
+          "confidence": 0.5,
+          "bbox": [
+            0.2854,
+            0.6345,
+            0.1799,
+            0.0249
+          ]
+        },
+        {
+          "text": "meck anical",
+          "confidence": 1.0,
+          "bbox": [
+            0.4641,
+            0.6351,
+            0.132,
+            0.0221
+          ]
+        },
+        {
+          "text": "cool, dty Place?",
+          "confidence": 0.5,
+          "bbox": [
+            0.3433,
+            0.6505,
+            0.158,
+            0.0282
+          ]
+        },
+        {
+          "text": "awA from.",
+          "confidence": 0.5,
+          "bbox": [
+            0.5013,
+            0.6493,
+            0.1242,
+            0.0216
+          ]
+        },
+        {
+          "text": "eatnyopias nou",
+          "confidence": 0.5,
+          "bbox": [
+            0.5386,
+            0.6585,
+            0.1365,
+            0.0287
+          ]
+        },
+        {
+          "text": "Horeal aneuefas and elle kal wore bo.",
+          "confidence": 0.5,
+          "bbox": [
+            0.2866,
+            0.6748,
+            0.3991,
+            0.0285
+          ]
+        },
+        {
+          "text": "whybe wet660us. Alaunpech",
+          "confidence": 0.5,
+          "bbox": [
+            0.29,
+            0.6927,
+            0.2942,
+            0.0298
+          ]
+        },
+        {
+          "text": "apodepd uepos xopis va ertiterad aueod oto pos",
+          "confidence": 0.5,
+          "bbox": [
+            0.2933,
+            0.7049,
+            0.3825,
+            0.0277
+          ]
+        },
+        {
+          "text": "SEROMENTS: EXTRA VIRGIN OLIVPON",
+          "confidence": 1.0,
+          "bbox": [
+            0.2992,
+            0.7279,
+            0.3146,
+            0.028
+          ]
+        },
+        {
+          "text": "SECATIKK ROALPETIKO LAPOENO DAMOLAA",
+          "confidence": 0.5,
+          "bbox": [
+            0.2998,
+            0.7383,
+            0.3647,
+            0.0279
+          ]
+        },
+        {
+          "text": "L.250809217",
+          "confidence": 1.0,
+          "bbox": [
+            0.3459,
+            0.7931,
+            0.2543,
+            0.0287
+          ]
+        }
+      ]
+    },
+    "images/008.jpg": {
+      "text": "WE\nana\netch\nflow\n1%.\n1\nextra virgin\nolive oil\nkoroneili variety\nCOLD BXTRACTION\nesapeuro naobero\ne062a80\nJolakla kopovekn\nREATOTH EN WYXPO\nBL 40125/ PRODUCT OF GRAECE\nBAAHNKO IPOION\nANMAOTH IPIN ANO. BA TYAEYAZA\nBAST BEFORE SER ON PACY\n155\nVassilakis\nTEATS\nEstate\nSET OUANTITY KAO TODOTHIN\nEST CRETE 1865\n200mle",
+      "lines": [
+        {
+          "text": "WE",
+          "confidence": 0.5,
+          "bbox": [
+            0.0647,
+            0.1933,
+            0.0749,
+            0.0234
+          ]
+        },
+        {
+          "text": "ana",
+          "confidence": 0.5,
+          "bbox": [
+            0.2184,
+            0.1849,
+            0.1189,
+            0.03
+          ]
+        },
+        {
+          "text": "etch",
+          "confidence": 0.5,
+          "bbox": [
+            0.6124,
+            0.2809,
+            0.1655,
+            0.0687
+          ]
+        },
+        {
+          "text": "flow",
+          "confidence": 0.5,
+          "bbox": [
+            0.7783,
+            0.3248,
+            0.1598,
+            0.0738
+          ]
+        },
+        {
+          "text": "1%.",
+          "confidence": 0.5,
+          "bbox": [
+            0.3133,
+            0.4317,
+            0.1769,
+            0.0817
+          ]
+        },
+        {
+          "text": "1",
+          "confidence": 0.5,
+          "bbox": [
+            0.4289,
+            0.5133,
+            0.0444,
+            0.0417
+          ]
+        },
+        {
+          "text": "extra virgin",
+          "confidence": 1.0,
+          "bbox": [
+            0.4442,
+            0.5539,
+            0.2073,
+            0.0346
+          ]
+        },
+        {
+          "text": "olive oil",
+          "confidence": 1.0,
+          "bbox": [
+            0.4461,
+            0.5835,
+            0.1522,
+            0.0292
+          ]
+        },
+        {
+          "text": "koroneili variety",
+          "confidence": 1.0,
+          "bbox": [
+            0.4487,
+            0.6124,
+            0.1604,
+            0.0189
+          ]
+        },
+        {
+          "text": "COLD BXTRACTION",
+          "confidence": 1.0,
+          "bbox": [
+            0.4482,
+            0.6296,
+            0.157,
+            0.0198
+          ]
+        },
+        {
+          "text": "esapeuro naobero",
+          "confidence": 0.5,
+          "bbox": [
+            0.4519,
+            0.6445,
+            0.2275,
+            0.034
+          ]
+        },
+        {
+          "text": "e062a80",
+          "confidence": 1.0,
+          "bbox": [
+            0.4526,
+            0.6695,
+            0.1299,
+            0.022
+          ]
+        },
+        {
+          "text": "Jolakla kopovekn",
+          "confidence": 0.5,
+          "bbox": [
+            0.45,
+            0.6862,
+            0.1733,
+            0.0283
+          ]
+        },
+        {
+          "text": "REATOTH EN WYXPO",
+          "confidence": 0.5,
+          "bbox": [
+            0.4505,
+            0.7041,
+            0.1635,
+            0.0202
+          ]
+        },
+        {
+          "text": "BL 40125/ PRODUCT OF GRAECE",
+          "confidence": 1.0,
+          "bbox": [
+            0.4519,
+            0.7125,
+            0.2298,
+            0.0338
+          ]
+        },
+        {
+          "text": "BAAHNKO IPOION",
+          "confidence": 0.5,
+          "bbox": [
+            0.4523,
+            0.7336,
+            0.1554,
+            0.0234
+          ]
+        },
+        {
+          "text": "ANMAOTH IPIN ANO. BA TYAEYAZA",
+          "confidence": 0.5,
+          "bbox": [
+            0.4543,
+            0.7499,
+            0.2317,
+            0.034
+          ]
+        },
+        {
+          "text": "BAST BEFORE SER ON PACY",
+          "confidence": 1.0,
+          "bbox": [
+            0.4546,
+            0.747,
+            0.1799,
+            0.0234
+          ]
+        },
+        {
+          "text": "155",
+          "confidence": 1.0,
+          "bbox": [
+            0.38,
+            0.7867,
+            0.0511,
+            0.0217
+          ]
+        },
+        {
+          "text": "Vassilakis",
+          "confidence": 1.0,
+          "bbox": [
+            0.5484,
+            0.7748,
+            0.1215,
+            0.0375
+          ]
+        },
+        {
+          "text": "TEATS",
+          "confidence": 0.5,
+          "bbox": [
+            0.3768,
+            0.8071,
+            0.051,
+            0.0169
+          ]
+        },
+        {
+          "text": "Estate",
+          "confidence": 1.0,
+          "bbox": [
+            0.5521,
+            0.8057,
+            0.0802,
+            0.0254
+          ]
+        },
+        {
+          "text": "SET OUANTITY KAO TODOTHIN",
+          "confidence": 0.5,
+          "bbox": [
+            0.454,
+            0.8234,
+            0.2431,
+            0.0482
+          ]
+        },
+        {
+          "text": "EST CRETE 1865",
+          "confidence": 1.0,
+          "bbox": [
+            0.5509,
+            0.8201,
+            0.1026,
+            0.0266
+          ]
+        },
+        {
+          "text": "200mle",
+          "confidence": 1.0,
+          "bbox": [
+            0.4575,
+            0.856,
+            0.096,
+            0.0213
+          ]
+        }
+      ]
+    },
+    "images/009.jpg": {
+      "text": "C\nT스\nSketch flow\ndive own is part o\na range of Acidit/Ofamiy\n8Wrr-WIDDIng\neXtrA\nvirgin 0lve\nnepokadturit\nmoduced by Vassilakis lEstate. It is ideal for\n1252.945 kiall\nruiple uses: salads, pasta, cooging and\nSupenor caleon ael\nphling poulty, teat and fich, For over 155\ndhes & solort\nyears te rassuams family has cultivated\ndiny plee, arap in\noiresin Mirabelo Bay, in Orete. Cur Olve olls\novatepac 10\nue exported to 25 countries and hare won\nwy mnternational qualhty awards in just the last\ndeade Wealso welcome thousands of visttors\nTrace ot\nnen rear to our Eriendly Olive Tour™\nMTRITION EACIS\n10ml 8RV\nLATROOIKH AHAODH 100mL\n(25p25) IIAO\nBoonlitns Bpl\nT: + 302841030\nAPT EETAIKA ATTARA 92g\n40G EANSHELA 3389K 824kcal 3394182.46cal\n4\nD: sales Gramil\ngasatexToy orolon\n13\nwww.resit\nPRODTICTONGIN\nbrmsturted Tonanbcon\n13g\n13g\n6.5\nCREONDRATENEANTANGRAKEY OS\n73g\n06g\nPOTENIPOTTENE\nBaya hanapa\nSALTAAATL\n0g\ng\n0\nwhineArnach 20 porions/leoke 20 pepibe me fe\n0g\n22008\nhote ipme posg ralirl (8100472000kcal)\n2l pc2x a10ml/ Alt Recommerided dauy\n5",
+      "lines": [
+        {
+          "text": "C",
+          "confidence": 0.5,
+          "bbox": [
+            0.2133,
+            0.2083,
+            0.0267,
+            0.015
+          ]
+        },
+        {
+          "text": "T스",
+          "confidence": 0.5,
+          "bbox": [
+            0.2399,
+            0.1982,
+            0.0532,
+            0.0219
+          ]
+        },
+        {
+          "text": "Sketch flow",
+          "confidence": 1.0,
+          "bbox": [
+            0.6216,
+            0.2425,
+            0.3844,
+            0.1279
+          ]
+        },
+        {
+          "text": "dive own is part o",
+          "confidence": 0.5,
+          "bbox": [
+            0.3438,
+            0.4265,
+            0.1813,
+            0.026
+          ]
+        },
+        {
+          "text": "a range of Acidit/Ofamiy",
+          "confidence": 0.5,
+          "bbox": [
+            0.5236,
+            0.4329,
+            0.182,
+            0.0243
+          ]
+        },
+        {
+          "text": "8Wrr-WIDDIng",
+          "confidence": 0.5,
+          "bbox": [
+            0.3178,
+            0.45,
+            0.0844,
+            0.01
+          ]
+        },
+        {
+          "text": "eXtrA",
+          "confidence": 0.5,
+          "bbox": [
+            0.4156,
+            0.45,
+            0.0422,
+            0.0117
+          ]
+        },
+        {
+          "text": "virgin 0lve",
+          "confidence": 0.5,
+          "bbox": [
+            0.4711,
+            0.45,
+            0.1075,
+            0.015
+          ]
+        },
+        {
+          "text": "nepokadturit",
+          "confidence": 0.5,
+          "bbox": [
+            0.6081,
+            0.447,
+            0.0974,
+            0.0197
+          ]
+        },
+        {
+          "text": "moduced by Vassilakis lEstate. It is ideal for",
+          "confidence": 1.0,
+          "bbox": [
+            0.3198,
+            0.4606,
+            0.2954,
+            0.0184
+          ]
+        },
+        {
+          "text": "1252.945 kiall",
+          "confidence": 0.5,
+          "bbox": [
+            0.615,
+            0.4628,
+            0.0944,
+            0.0144
+          ]
+        },
+        {
+          "text": "ruiple uses: salads, pasta, cooging and",
+          "confidence": 0.5,
+          "bbox": [
+            0.3107,
+            0.4746,
+            0.303,
+            0.0246
+          ]
+        },
+        {
+          "text": "Supenor caleon ael",
+          "confidence": 0.5,
+          "bbox": [
+            0.6123,
+            0.4761,
+            0.091,
+            0.0185
+          ]
+        },
+        {
+          "text": "phling poulty, teat and fich, For over 155",
+          "confidence": 1.0,
+          "bbox": [
+            0.3156,
+            0.49,
+            0.2956,
+            0.02
+          ]
+        },
+        {
+          "text": "dhes & solort",
+          "confidence": 0.5,
+          "bbox": [
+            0.6133,
+            0.4882,
+            0.089,
+            0.017
+          ]
+        },
+        {
+          "text": "years te rassuams family has cultivated",
+          "confidence": 1.0,
+          "bbox": [
+            0.3156,
+            0.5083,
+            0.2975,
+            0.015
+          ]
+        },
+        {
+          "text": "diny plee, arap in",
+          "confidence": 0.5,
+          "bbox": [
+            0.6133,
+            0.5033,
+            0.0875,
+            0.015
+          ]
+        },
+        {
+          "text": "oiresin Mirabelo Bay, in Orete. Cur Olve olls",
+          "confidence": 0.5,
+          "bbox": [
+            0.315,
+            0.5202,
+            0.2984,
+            0.0216
+          ]
+        },
+        {
+          "text": "ovatepac 10",
+          "confidence": 0.5,
+          "bbox": [
+            0.6155,
+            0.5165,
+            0.0823,
+            0.0121
+          ]
+        },
+        {
+          "text": "ue exported to 25 countries and hare won",
+          "confidence": 1.0,
+          "bbox": [
+            0.3133,
+            0.5367,
+            0.2978,
+            0.0183
+          ]
+        },
+        {
+          "text": "wy mnternational qualhty awards in just the last",
+          "confidence": 1.0,
+          "bbox": [
+            0.3125,
+            0.5494,
+            0.3004,
+            0.0244
+          ]
+        },
+        {
+          "text": "deade Wealso welcome thousands of visttors",
+          "confidence": 1.0,
+          "bbox": [
+            0.3126,
+            0.5639,
+            0.2983,
+            0.024
+          ]
+        },
+        {
+          "text": "Trace ot",
+          "confidence": 0.5,
+          "bbox": [
+            0.6689,
+            0.57,
+            0.0289,
+            0.01
+          ]
+        },
+        {
+          "text": "nen rear to our Eriendly Olive Tour™",
+          "confidence": 0.5,
+          "bbox": [
+            0.3127,
+            0.5796,
+            0.2543,
+            0.0236
+          ]
+        },
+        {
+          "text": "MTRITION EACIS",
+          "confidence": 0.5,
+          "bbox": [
+            0.3089,
+            0.5921,
+            0.1217,
+            0.0274
+          ]
+        },
+        {
+          "text": "10ml 8RV",
+          "confidence": 1.0,
+          "bbox": [
+            0.5356,
+            0.605,
+            0.0689,
+            0.015
+          ]
+        },
+        {
+          "text": "LATROOIKH AHAODH 100mL",
+          "confidence": 0.5,
+          "bbox": [
+            0.3091,
+            0.6058,
+            0.1834,
+            0.0315
+          ]
+        },
+        {
+          "text": "(25p25) IIAO",
+          "confidence": 0.5,
+          "bbox": [
+            0.5132,
+            0.6179,
+            0.0914,
+            0.0174
+          ]
+        },
+        {
+          "text": "Boonlitns Bpl",
+          "confidence": 0.5,
+          "bbox": [
+            0.6009,
+            0.6091,
+            0.0962,
+            0.0212
+          ]
+        },
+        {
+          "text": "T: + 302841030",
+          "confidence": 1.0,
+          "bbox": [
+            0.6068,
+            0.6197,
+            0.0963,
+            0.0282
+          ]
+        },
+        {
+          "text": "APT EETAIKA ATTARA 92g",
+          "confidence": 0.5,
+          "bbox": [
+            0.3067,
+            0.6355,
+            0.186,
+            0.0329
+          ]
+        },
+        {
+          "text": "40G EANSHELA 3389K 824kcal 3394182.46cal",
+          "confidence": 0.5,
+          "bbox": [
+            0.3071,
+            0.6225,
+            0.268,
+            0.0353
+          ]
+        },
+        {
+          "text": "4",
+          "confidence": 1.0,
+          "bbox": [
+            0.5911,
+            0.635,
+            0.0133,
+            0.0117
+          ]
+        },
+        {
+          "text": "D: sales Gramil",
+          "confidence": 0.5,
+          "bbox": [
+            0.6086,
+            0.6331,
+            0.0879,
+            0.0265
+          ]
+        },
+        {
+          "text": "gasatexToy orolon",
+          "confidence": 0.5,
+          "bbox": [
+            0.3058,
+            0.6452,
+            0.1039,
+            0.0313
+          ]
+        },
+        {
+          "text": "13",
+          "confidence": 1.0,
+          "bbox": [
+            0.5844,
+            0.65,
+            0.0178,
+            0.0133
+          ]
+        },
+        {
+          "text": "www.resit",
+          "confidence": 0.5,
+          "bbox": [
+            0.6026,
+            0.6445,
+            0.0948,
+            0.0343
+          ]
+        },
+        {
+          "text": "PRODTICTONGIN",
+          "confidence": 0.5,
+          "bbox": [
+            0.6058,
+            0.6607,
+            0.0927,
+            0.0295
+          ]
+        },
+        {
+          "text": "brmsturted Tonanbcon",
+          "confidence": 0.5,
+          "bbox": [
+            0.3055,
+            0.6815,
+            0.1548,
+            0.0389
+          ]
+        },
+        {
+          "text": "13g",
+          "confidence": 0.5,
+          "bbox": [
+            0.4622,
+            0.6767,
+            0.0267,
+            0.0167
+          ]
+        },
+        {
+          "text": "13g",
+          "confidence": 1.0,
+          "bbox": [
+            0.54,
+            0.6767,
+            0.0267,
+            0.0167
+          ]
+        },
+        {
+          "text": "6.5",
+          "confidence": 1.0,
+          "bbox": [
+            0.58,
+            0.675,
+            0.0222,
+            0.0133
+          ]
+        },
+        {
+          "text": "CREONDRATENEANTANGRAKEY OS",
+          "confidence": 0.5,
+          "bbox": [
+            0.3032,
+            0.6941,
+            0.187,
+            0.043
+          ]
+        },
+        {
+          "text": "73g",
+          "confidence": 1.0,
+          "bbox": [
+            0.54,
+            0.6883,
+            0.0267,
+            0.0167
+          ]
+        },
+        {
+          "text": "06g",
+          "confidence": 1.0,
+          "bbox": [
+            0.5378,
+            0.7017,
+            0.0289,
+            0.015
+          ]
+        },
+        {
+          "text": "POTENIPOTTENE",
+          "confidence": 0.5,
+          "bbox": [
+            0.3022,
+            0.7332,
+            0.1057,
+            0.0337
+          ]
+        },
+        {
+          "text": "Baya hanapa",
+          "confidence": 0.5,
+          "bbox": [
+            0.3036,
+            0.7187,
+            0.0778,
+            0.0328
+          ]
+        },
+        {
+          "text": "SALTAAATL",
+          "confidence": 0.5,
+          "bbox": [
+            0.3013,
+            0.7458,
+            0.0634,
+            0.0287
+          ]
+        },
+        {
+          "text": "0g",
+          "confidence": 1.0,
+          "bbox": [
+            0.4644,
+            0.7417,
+            0.0222,
+            0.0183
+          ]
+        },
+        {
+          "text": "g",
+          "confidence": 0.5,
+          "bbox": [
+            0.5444,
+            0.7417,
+            0.02,
+            0.015
+          ]
+        },
+        {
+          "text": "0",
+          "confidence": 1.0,
+          "bbox": [
+            0.5889,
+            0.7533,
+            0.0111,
+            0.0133
+          ]
+        },
+        {
+          "text": "whineArnach 20 porions/leoke 20 pepibe me fe",
+          "confidence": 0.5,
+          "bbox": [
+            0.3103,
+            0.7746,
+            0.2834,
+            0.0252
+          ]
+        },
+        {
+          "text": "0g",
+          "confidence": 1.0,
+          "bbox": [
+            0.4644,
+            0.7717,
+            0.02,
+            0.015
+          ]
+        },
+        {
+          "text": "22008",
+          "confidence": 1.0,
+          "bbox": [
+            0.6311,
+            0.7782,
+            0.0603,
+            0.0351
+          ]
+        },
+        {
+          "text": "hote ipme posg ralirl (8100472000kcal)",
+          "confidence": 0.5,
+          "bbox": [
+            0.3028,
+            0.7904,
+            0.2414,
+            0.0471
+          ]
+        },
+        {
+          "text": "2l pc2x a10ml/ Alt Recommerided dauy",
+          "confidence": 0.5,
+          "bbox": [
+            0.3412,
+            0.7845,
+            0.2593,
+            0.0254
+          ]
+        },
+        {
+          "text": "5",
+          "confidence": 1.0,
+          "bbox": [
+            0.6222,
+            0.7983,
+            0.0133,
+            0.0133
+          ]
+        }
+      ]
+    },
+    "images/010.jpg": {
+      "text": "and plan\netch flow\nnepoferbay (megO/kg) S20,4200 302\n232 2.5, 4. 50.01\nVaxes/Knoof SIal\nthi ieal for\nSuperior category olive ail obtained directy\nt oling and\nty pars, avey fum trect sunight f Brdo dic\nalives & solely by mechanical means. Store ma\nIit har oner 155\nths cultivated\nayorepus Katnyopinc. hopayeral aneubefoc an6\ntalmahne oils\neler a porowe vnxowiKes welbbouc. Augeral\nto al bare won\nne aKep6, bpodepo vepac xapi wo\nestruthe last\nEKideTal dueod oto par\nTrace the origin of this\nproduct at: vassilakisestate.gr\nTasilakis Emm. S.A, Neapoli, Lasithi- Crete\nBooGins Ewp. AB. Netmohn Aao kpin\n1l:+ 3028410-33653\nI; sales@vassilakisestate gr\nwww.vassilakisestate.gr\nPRODUCIOT CRDSGE BAAFNKO TIPOION\nL.250809219\n5\n200327\n800351",
+      "lines": [
+        {
+          "text": "and plan",
+          "confidence": 1.0,
+          "bbox": [
+            0.0116,
+            0.1322,
+            0.3674,
+            0.066
+          ]
+        },
+        {
+          "text": "etch flow",
+          "confidence": 1.0,
+          "bbox": [
+            0.5863,
+            0.188,
+            0.3961,
+            0.0935
+          ]
+        },
+        {
+          "text": "nepoferbay (megO/kg) S20,4200 302",
+          "confidence": 0.5,
+          "bbox": [
+            0.3178,
+            0.4333,
+            0.3325,
+            0.015
+          ]
+        },
+        {
+          "text": "232 2.5, 4. 50.01",
+          "confidence": 0.5,
+          "bbox": [
+            0.3111,
+            0.4483,
+            0.1778,
+            0.0167
+          ]
+        },
+        {
+          "text": "Vaxes/Knoof SIal",
+          "confidence": 0.5,
+          "bbox": [
+            0.4956,
+            0.4467,
+            0.1444,
+            0.0133
+          ]
+        },
+        {
+          "text": "thi ieal for",
+          "confidence": 0.5,
+          "bbox": [
+            0.2356,
+            0.455,
+            0.0733,
+            0.0183
+          ]
+        },
+        {
+          "text": "Superior category olive ail obtained directy",
+          "confidence": 1.0,
+          "bbox": [
+            0.3111,
+            0.4617,
+            0.3267,
+            0.02
+          ]
+        },
+        {
+          "text": "t oling and",
+          "confidence": 0.5,
+          "bbox": [
+            0.2356,
+            0.4717,
+            0.0767,
+            0.02
+          ]
+        },
+        {
+          "text": "ty pars, avey fum trect sunight f Brdo dic",
+          "confidence": 0.5,
+          "bbox": [
+            0.3105,
+            0.4796,
+            0.3596,
+            0.0342
+          ]
+        },
+        {
+          "text": "alives & solely by mechanical means. Store ma",
+          "confidence": 1.0,
+          "bbox": [
+            0.3111,
+            0.4783,
+            0.3239,
+            0.0183
+          ]
+        },
+        {
+          "text": "Iit har oner 155",
+          "confidence": 0.5,
+          "bbox": [
+            0.2356,
+            0.4883,
+            0.0733,
+            0.0167
+          ]
+        },
+        {
+          "text": "ths cultivated",
+          "confidence": 0.5,
+          "bbox": [
+            0.2356,
+            0.505,
+            0.0733,
+            0.015
+          ]
+        },
+        {
+          "text": "ayorepus Katnyopinc. hopayeral aneubefoc an6",
+          "confidence": 0.5,
+          "bbox": [
+            0.3106,
+            0.5042,
+            0.3478,
+            0.0276
+          ]
+        },
+        {
+          "text": "talmahne oils",
+          "confidence": 0.5,
+          "bbox": [
+            0.2355,
+            0.5182,
+            0.0795,
+            0.0185
+          ]
+        },
+        {
+          "text": "eler a porowe vnxowiKes welbbouc. Augeral",
+          "confidence": 0.5,
+          "bbox": [
+            0.3111,
+            0.5233,
+            0.3358,
+            0.0217
+          ]
+        },
+        {
+          "text": "to al bare won",
+          "confidence": 0.5,
+          "bbox": [
+            0.2356,
+            0.5367,
+            0.0778,
+            0.0167
+          ]
+        },
+        {
+          "text": "ne aKep6, bpodepo vepac xapi wo",
+          "confidence": 0.5,
+          "bbox": [
+            0.3889,
+            0.5383,
+            0.2444,
+            0.02
+          ]
+        },
+        {
+          "text": "estruthe last",
+          "confidence": 0.5,
+          "bbox": [
+            0.2356,
+            0.5517,
+            0.0756,
+            0.0183
+          ]
+        },
+        {
+          "text": "EKideTal dueod oto par",
+          "confidence": 0.5,
+          "bbox": [
+            0.3911,
+            0.5567,
+            0.1833,
+            0.0167
+          ]
+        },
+        {
+          "text": "Trace the origin of this",
+          "confidence": 1.0,
+          "bbox": [
+            0.3911,
+            0.5717,
+            0.22,
+            0.0217
+          ]
+        },
+        {
+          "text": "product at: vassilakisestate.gr",
+          "confidence": 1.0,
+          "bbox": [
+            0.3925,
+            0.5844,
+            0.266,
+            0.0261
+          ]
+        },
+        {
+          "text": "Tasilakis Emm. S.A, Neapoli, Lasithi- Crete",
+          "confidence": 0.5,
+          "bbox": [
+            0.3133,
+            0.6067,
+            0.3289,
+            0.02
+          ]
+        },
+        {
+          "text": "BooGins Ewp. AB. Netmohn Aao kpin",
+          "confidence": 0.5,
+          "bbox": [
+            0.3128,
+            0.617,
+            0.3411,
+            0.0305
+          ]
+        },
+        {
+          "text": "1l:+ 3028410-33653",
+          "confidence": 1.0,
+          "bbox": [
+            0.2978,
+            0.6433,
+            0.2111,
+            0.0167
+          ]
+        },
+        {
+          "text": "I; sales@vassilakisestate gr",
+          "confidence": 1.0,
+          "bbox": [
+            0.3089,
+            0.655,
+            0.2511,
+            0.02
+          ]
+        },
+        {
+          "text": "www.vassilakisestate.gr",
+          "confidence": 1.0,
+          "bbox": [
+            0.3156,
+            0.675,
+            0.2689,
+            0.0183
+          ]
+        },
+        {
+          "text": "PRODUCIOT CRDSGE BAAFNKO TIPOION",
+          "confidence": 0.5,
+          "bbox": [
+            0.3111,
+            0.685,
+            0.3542,
+            0.025
+          ]
+        },
+        {
+          "text": "L.250809219",
+          "confidence": 1.0,
+          "bbox": [
+            0.3667,
+            0.7417,
+            0.2178,
+            0.0233
+          ]
+        },
+        {
+          "text": "5",
+          "confidence": 1.0,
+          "bbox": [
+            0.34,
+            0.835,
+            0.0156,
+            0.0183
+          ]
+        },
+        {
+          "text": "200327",
+          "confidence": 1.0,
+          "bbox": [
+            0.3578,
+            0.8367,
+            0.1378,
+            0.0233
+          ]
+        },
+        {
+          "text": "800351",
+          "confidence": 1.0,
+          "bbox": [
+            0.4899,
+            0.8304,
+            0.1377,
+            0.0323
+          ]
+        }
+      ]
+    },
+    "images/011.jpg": {
+      "text": "S\nW\n바실라키스 마이 올리\n제품명\n[압착올리브유 100%3)\n식품유형\n저온압착 올리브유\nproduced hri\n내용량\n200ml(1,656kcal)\n유리\n제조사명\nVASSILAKIS EMM. SA.\nYeans the ail\n그리스\n및 원산지\n포장재질\n용기-유리, 뚜껑, 속마지 2%\n필름-PET\nare expoter o\n20 intereational\n(주) 바나플레이스\ndecade Weaw\n수입업소명\n서울특별시 중구 남대문로 117(다동, 동아빌딩),\n소지지 :\nevery year toot\n11층 1146호\nNOWNL\nupdevo\n원료명 및 함량) 압착올리브유 100%\nATATPOOKH\n소비기한\n포장 별도표시일까지(읽는법:일,월/변순)\nTOTAL RATEMOLA\n•직사광선이 없는 건조하고 서늘한 곳에 실온보관!\nofwhidhawu\nSEOE\nWTOR GRERCE\n반품 및 교화\n수입업소 및 구입체\n기타\n1-부정 • 불량식품 신고는 국번없이 1399\n(주의사항 본 제품은 공정거래위원회고시 소비자 분쟁 해결\naiwhitharwan\n기준에 의거 교환 또는 보상을 받으실 수 있습니다.\n영양정보\n총 내용량 200ml\nPROTEINDAILIN\nMAG TORODELLA\n100ml당 828kcal\nSAITALAT\n나트륨 0mg\n0%\n탄수화물 0g\n10%\n당류 0g\n0%\nContains sparcen\n지방 92g 170%\n트랜스지방 0g\n포화지방 13g 87%\n콜레스테롤 0mg\n0%\n단백질 0g\n0%",
+      "lines": [
+        {
+          "text": "S",
+          "confidence": 0.5,
+          "bbox": [
+            0.2422,
+            0.035,
+            0.0378,
+            0.0333
+          ]
+        },
+        {
+          "text": "W",
+          "confidence": 0.5,
+          "bbox": [
+            0.8822,
+            0.1317,
+            0.0756,
+            0.0367
+          ]
+        },
+        {
+          "text": "바실라키스 마이 올리",
+          "confidence": 0.5,
+          "bbox": [
+            0.4333,
+            0.2298,
+            0.169,
+            0.0254
+          ]
+        },
+        {
+          "text": "제품명",
+          "confidence": 0.5,
+          "bbox": [
+            0.3622,
+            0.2467,
+            0.0511,
+            0.0267
+          ]
+        },
+        {
+          "text": "[압착올리브유 100%3)",
+          "confidence": 0.5,
+          "bbox": [
+            0.4354,
+            0.2546,
+            0.1749,
+            0.0291
+          ]
+        },
+        {
+          "text": "식품유형",
+          "confidence": 0.5,
+          "bbox": [
+            0.3596,
+            0.2929,
+            0.0607,
+            0.0276
+          ]
+        },
+        {
+          "text": "저온압착 올리브유",
+          "confidence": 0.5,
+          "bbox": [
+            0.4332,
+            0.2914,
+            0.1269,
+            0.0272
+          ]
+        },
+        {
+          "text": "produced hri",
+          "confidence": 0.5,
+          "bbox": [
+            0.74,
+            0.285,
+            0.1022,
+            0.0267
+          ]
+        },
+        {
+          "text": "내용량",
+          "confidence": 0.5,
+          "bbox": [
+            0.3733,
+            0.3283,
+            0.0378,
+            0.0233
+          ]
+        },
+        {
+          "text": "200ml(1,656kcal)",
+          "confidence": 1.0,
+          "bbox": [
+            0.4331,
+            0.3226,
+            0.1449,
+            0.0265
+          ]
+        },
+        {
+          "text": "유리",
+          "confidence": 0.5,
+          "bbox": [
+            0.6244,
+            0.3283,
+            0.0378,
+            0.02
+          ]
+        },
+        {
+          "text": "제조사명",
+          "confidence": 0.5,
+          "bbox": [
+            0.36,
+            0.3633,
+            0.06,
+            0.0267
+          ]
+        },
+        {
+          "text": "VASSILAKIS EMM. SA.",
+          "confidence": 0.5,
+          "bbox": [
+            0.4355,
+            0.373,
+            0.1824,
+            0.024
+          ]
+        },
+        {
+          "text": "Yeans the ail",
+          "confidence": 0.5,
+          "bbox": [
+            0.7378,
+            0.3617,
+            0.12,
+            0.0233
+          ]
+        },
+        {
+          "text": "그리스",
+          "confidence": 0.5,
+          "bbox": [
+            0.6311,
+            0.375,
+            0.0511,
+            0.0217
+          ]
+        },
+        {
+          "text": "및 원산지",
+          "confidence": 0.5,
+          "bbox": [
+            0.3552,
+            0.3861,
+            0.0718,
+            0.026
+          ]
+        },
+        {
+          "text": "포장재질",
+          "confidence": 0.5,
+          "bbox": [
+            0.36,
+            0.4217,
+            0.06,
+            0.0267
+          ]
+        },
+        {
+          "text": "용기-유리, 뚜껑, 속마지 2%",
+          "confidence": 0.5,
+          "bbox": [
+            0.4333,
+            0.4214,
+            0.1957,
+            0.0272
+          ]
+        },
+        {
+          "text": "필름-PET",
+          "confidence": 0.5,
+          "bbox": [
+            0.6289,
+            0.4217,
+            0.0644,
+            0.025
+          ]
+        },
+        {
+          "text": "are expoter o",
+          "confidence": 0.5,
+          "bbox": [
+            0.7378,
+            0.4117,
+            0.1089,
+            0.0217
+          ]
+        },
+        {
+          "text": "20 intereational",
+          "confidence": 0.5,
+          "bbox": [
+            0.7376,
+            0.4294,
+            0.121,
+            0.0246
+          ]
+        },
+        {
+          "text": "(주) 바나플레이스",
+          "confidence": 0.5,
+          "bbox": [
+            0.4356,
+            0.455,
+            0.1022,
+            0.0233
+          ]
+        },
+        {
+          "text": "decade Weaw",
+          "confidence": 0.5,
+          "bbox": [
+            0.7376,
+            0.4546,
+            0.1231,
+            0.0226
+          ]
+        },
+        {
+          "text": "수입업소명",
+          "confidence": 0.5,
+          "bbox": [
+            0.3511,
+            0.4667,
+            0.0733,
+            0.025
+          ]
+        },
+        {
+          "text": "서울특별시 중구 남대문로 117(다동, 동아빌딩),",
+          "confidence": 0.5,
+          "bbox": [
+            0.4333,
+            0.4783,
+            0.2622,
+            0.0267
+          ]
+        },
+        {
+          "text": "소지지 :",
+          "confidence": 0.5,
+          "bbox": [
+            0.3667,
+            0.4917,
+            0.0644,
+            0.0217
+          ]
+        },
+        {
+          "text": "every year toot",
+          "confidence": 0.5,
+          "bbox": [
+            0.7356,
+            0.4833,
+            0.12,
+            0.02
+          ]
+        },
+        {
+          "text": "11층 1146호",
+          "confidence": 1.0,
+          "bbox": [
+            0.4356,
+            0.5033,
+            0.0844,
+            0.025
+          ]
+        },
+        {
+          "text": "NOWNL",
+          "confidence": 0.5,
+          "bbox": [
+            0.7378,
+            0.5133,
+            0.0611,
+            0.0167
+          ]
+        },
+        {
+          "text": "updevo",
+          "confidence": 0.5,
+          "bbox": [
+            0.1956,
+            0.5417,
+            0.08,
+            0.03
+          ]
+        },
+        {
+          "text": "원료명 및 함량) 압착올리브유 100%",
+          "confidence": 0.5,
+          "bbox": [
+            0.3511,
+            0.5331,
+            0.2201,
+            0.0288
+          ]
+        },
+        {
+          "text": "ATATPOOKH",
+          "confidence": 0.5,
+          "bbox": [
+            0.7356,
+            0.5317,
+            0.0956,
+            0.0217
+          ]
+        },
+        {
+          "text": "소비기한",
+          "confidence": 0.5,
+          "bbox": [
+            0.3621,
+            0.5666,
+            0.0601,
+            0.0252
+          ]
+        },
+        {
+          "text": "포장 별도표시일까지(읽는법:일,월/변순)",
+          "confidence": 0.5,
+          "bbox": [
+            0.4378,
+            0.565,
+            0.24,
+            0.0267
+          ]
+        },
+        {
+          "text": "TOTAL RATEMOLA",
+          "confidence": 0.5,
+          "bbox": [
+            0.7305,
+            0.5728,
+            0.1275,
+            0.0326
+          ]
+        },
+        {
+          "text": "•직사광선이 없는 건조하고 서늘한 곳에 실온보관!",
+          "confidence": 0.5,
+          "bbox": [
+            0.4356,
+            0.5967,
+            0.275,
+            0.03
+          ]
+        },
+        {
+          "text": "ofwhidhawu",
+          "confidence": 0.5,
+          "bbox": [
+            0.7284,
+            0.5949,
+            0.1209,
+            0.0314
+          ]
+        },
+        {
+          "text": "SEOE",
+          "confidence": 0.5,
+          "bbox": [
+            0.3733,
+            0.6117,
+            0.04,
+            0.0067
+          ]
+        },
+        {
+          "text": "WTOR GRERCE",
+          "confidence": 0.5,
+          "bbox": [
+            0.181,
+            0.6314,
+            0.0984,
+            0.0321
+          ]
+        },
+        {
+          "text": "반품 및 교화",
+          "confidence": 0.5,
+          "bbox": [
+            0.3554,
+            0.628,
+            0.0759,
+            0.0256
+          ]
+        },
+        {
+          "text": "수입업소 및 구입체",
+          "confidence": 0.5,
+          "bbox": [
+            0.4354,
+            0.6296,
+            0.1137,
+            0.0307
+          ]
+        },
+        {
+          "text": "기타",
+          "confidence": 0.5,
+          "bbox": [
+            0.3733,
+            0.6717,
+            0.0378,
+            0.0217
+          ]
+        },
+        {
+          "text": "1-부정 • 불량식품 신고는 국번없이 1399",
+          "confidence": 0.5,
+          "bbox": [
+            0.4311,
+            0.6617,
+            0.2111,
+            0.0283
+          ]
+        },
+        {
+          "text": "(주의사항 본 제품은 공정거래위원회고시 소비자 분쟁 해결",
+          "confidence": 0.5,
+          "bbox": [
+            0.3571,
+            0.6829,
+            0.3449,
+            0.0372
+          ]
+        },
+        {
+          "text": "aiwhitharwan",
+          "confidence": 0.5,
+          "bbox": [
+            0.7237,
+            0.6893,
+            0.1231,
+            0.0444
+          ]
+        },
+        {
+          "text": "기준에 의거 교환 또는 보상을 받으실 수 있습니다.",
+          "confidence": 1.0,
+          "bbox": [
+            0.44,
+            0.7117,
+            0.2556,
+            0.0317
+          ]
+        },
+        {
+          "text": "영양정보",
+          "confidence": 0.5,
+          "bbox": [
+            0.3577,
+            0.7481,
+            0.098,
+            0.0338
+          ]
+        },
+        {
+          "text": "총 내용량 200ml",
+          "confidence": 1.0,
+          "bbox": [
+            0.5655,
+            0.7418,
+            0.1271,
+            0.0272
+          ]
+        },
+        {
+          "text": "PROTEINDAILIN",
+          "confidence": 0.5,
+          "bbox": [
+            0.7244,
+            0.7284,
+            0.1211,
+            0.0463
+          ]
+        },
+        {
+          "text": "MAG TORODELLA",
+          "confidence": 0.5,
+          "bbox": [
+            0.166,
+            0.7745,
+            0.117,
+            0.0528
+          ]
+        },
+        {
+          "text": "100ml당 828kcal",
+          "confidence": 1.0,
+          "bbox": [
+            0.5622,
+            0.7667,
+            0.1267,
+            0.0233
+          ]
+        },
+        {
+          "text": "SAITALAT",
+          "confidence": 0.5,
+          "bbox": [
+            0.7207,
+            0.7598,
+            0.0914,
+            0.0389
+          ]
+        },
+        {
+          "text": "나트륨 0mg",
+          "confidence": 1.0,
+          "bbox": [
+            0.3551,
+            0.7869,
+            0.0875,
+            0.0288
+          ]
+        },
+        {
+          "text": "0%",
+          "confidence": 1.0,
+          "bbox": [
+            0.4422,
+            0.795,
+            0.0333,
+            0.02
+          ]
+        },
+        {
+          "text": "탄수화물 0g",
+          "confidence": 1.0,
+          "bbox": [
+            0.4933,
+            0.7949,
+            0.0779,
+            0.0219
+          ]
+        },
+        {
+          "text": "10%",
+          "confidence": 1.0,
+          "bbox": [
+            0.5644,
+            0.795,
+            0.0356,
+            0.0183
+          ]
+        },
+        {
+          "text": "당류 0g",
+          "confidence": 0.5,
+          "bbox": [
+            0.6044,
+            0.7917,
+            0.0578,
+            0.02
+          ]
+        },
+        {
+          "text": "0%",
+          "confidence": 1.0,
+          "bbox": [
+            0.66,
+            0.7883,
+            0.0289,
+            0.0167
+          ]
+        },
+        {
+          "text": "Contains sparcen",
+          "confidence": 0.5,
+          "bbox": [
+            0.7212,
+            0.7845,
+            0.1016,
+            0.0355
+          ]
+        },
+        {
+          "text": "지방 92g 170%",
+          "confidence": 1.0,
+          "bbox": [
+            0.3535,
+            0.8112,
+            0.1111,
+            0.028
+          ]
+        },
+        {
+          "text": "트랜스지방 0g",
+          "confidence": 1.0,
+          "bbox": [
+            0.4729,
+            0.8171,
+            0.0921,
+            0.0241
+          ]
+        },
+        {
+          "text": "포화지방 13g 87%",
+          "confidence": 1.0,
+          "bbox": [
+            0.5733,
+            0.8133,
+            0.1156,
+            0.025
+          ]
+        },
+        {
+          "text": "콜레스테롤 0mg",
+          "confidence": 1.0,
+          "bbox": [
+            0.3547,
+            0.8331,
+            0.1022,
+            0.0317
+          ]
+        },
+        {
+          "text": "0%",
+          "confidence": 1.0,
+          "bbox": [
+            0.4489,
+            0.8467,
+            0.0333,
+            0.0167
+          ]
+        },
+        {
+          "text": "단백질 0g",
+          "confidence": 1.0,
+          "bbox": [
+            0.5267,
+            0.8433,
+            0.0667,
+            0.0217
+          ]
+        },
+        {
+          "text": "0%",
+          "confidence": 1.0,
+          "bbox": [
+            0.5978,
+            0.8433,
+            0.0244,
+            0.0167
+          ]
+        }
+      ]
+    },
+    "images/012.jpg": {
+      "text": "Vaciht Pute\nEG200 (PREMIUM EVOO)\nMG200 (BALANCED EVOO)\nEARLY HARVEST (초기 수확)\n수확시기\nMID HARVEST (중기 수확)\n선명한 과일향과 은은한 알싸함\n풍미특징\n부드럽고 균형잡힌 마무리\n피니싱 오일\n추천용도\n조리 & 데일리 올라운더\n(샐러드, 카르파초,브루스케타 등)\n(구이, 수프, 마리네이드 등)\nFRUITY•PEPPERY • BOLD\n특징키워드\nSMOOTH • MILD • VERSATILE\n높음(항산화 효과 뛰어남)\n폴리페놀\n적당함(균형잡힌 영양)\n*원료적 특성에 한함",
+      "lines": [
+        {
+          "text": "Vaciht Pute",
+          "confidence": 0.5,
+          "bbox": [
+            0.2156,
+            0.3951,
+            0.0822,
+            0.0122
+          ]
+        },
+        {
+          "text": "EG200 (PREMIUM EVOO)",
+          "confidence": 1.0,
+          "bbox": [
+            0.1222,
+            0.4902,
+            0.2844,
+            0.0317
+          ]
+        },
+        {
+          "text": "MG200 (BALANCED EVOO)",
+          "confidence": 1.0,
+          "bbox": [
+            0.5822,
+            0.4902,
+            0.3067,
+            0.0317
+          ]
+        },
+        {
+          "text": "EARLY HARVEST (초기 수확)",
+          "confidence": 0.5,
+          "bbox": [
+            0.12,
+            0.5634,
+            0.2756,
+            0.0317
+          ]
+        },
+        {
+          "text": "수확시기",
+          "confidence": 0.5,
+          "bbox": [
+            0.4533,
+            0.5634,
+            0.0844,
+            0.0293
+          ]
+        },
+        {
+          "text": "MID HARVEST (중기 수확)",
+          "confidence": 0.5,
+          "bbox": [
+            0.5844,
+            0.5659,
+            0.2489,
+            0.0293
+          ]
+        },
+        {
+          "text": "선명한 과일향과 은은한 알싸함",
+          "confidence": 0.5,
+          "bbox": [
+            0.12,
+            0.6293,
+            0.2689,
+            0.0317
+          ]
+        },
+        {
+          "text": "풍미특징",
+          "confidence": 0.5,
+          "bbox": [
+            0.4533,
+            0.6291,
+            0.0845,
+            0.0296
+          ]
+        },
+        {
+          "text": "부드럽고 균형잡힌 마무리",
+          "confidence": 1.0,
+          "bbox": [
+            0.5844,
+            0.6293,
+            0.2267,
+            0.0317
+          ]
+        },
+        {
+          "text": "피니싱 오일",
+          "confidence": 0.5,
+          "bbox": [
+            0.1243,
+            0.7068,
+            0.1047,
+            0.0303
+          ]
+        },
+        {
+          "text": "추천용도",
+          "confidence": 0.5,
+          "bbox": [
+            0.4533,
+            0.6949,
+            0.0845,
+            0.0296
+          ]
+        },
+        {
+          "text": "조리 & 데일리 올라운더",
+          "confidence": 0.5,
+          "bbox": [
+            0.5867,
+            0.7098,
+            0.2022,
+            0.0268
+          ]
+        },
+        {
+          "text": "(샐러드, 카르파초,브루스케타 등)",
+          "confidence": 0.5,
+          "bbox": [
+            0.1222,
+            0.7415,
+            0.2933,
+            0.0366
+          ]
+        },
+        {
+          "text": "(구이, 수프, 마리네이드 등)",
+          "confidence": 0.5,
+          "bbox": [
+            0.5844,
+            0.7415,
+            0.2378,
+            0.0366
+          ]
+        },
+        {
+          "text": "FRUITY•PEPPERY • BOLD",
+          "confidence": 0.5,
+          "bbox": [
+            0.12,
+            0.8317,
+            0.2578,
+            0.0244
+          ]
+        },
+        {
+          "text": "특징키워드",
+          "confidence": 0.5,
+          "bbox": [
+            0.4444,
+            0.8244,
+            0.0978,
+            0.0293
+          ]
+        },
+        {
+          "text": "SMOOTH • MILD • VERSATILE",
+          "confidence": 0.5,
+          "bbox": [
+            0.5844,
+            0.8317,
+            0.2978,
+            0.0244
+          ]
+        },
+        {
+          "text": "높음(항산화 효과 뛰어남)",
+          "confidence": 0.5,
+          "bbox": [
+            0.12,
+            0.8951,
+            0.2222,
+            0.0293
+          ]
+        },
+        {
+          "text": "폴리페놀",
+          "confidence": 0.5,
+          "bbox": [
+            0.4552,
+            0.8892,
+            0.0828,
+            0.0314
+          ]
+        },
+        {
+          "text": "적당함(균형잡힌 영양)",
+          "confidence": 0.5,
+          "bbox": [
+            0.5844,
+            0.8951,
+            0.1978,
+            0.0293
+          ]
+        },
+        {
+          "text": "*원료적 특성에 한함",
+          "confidence": 0.5,
+          "bbox": [
+            0.4267,
+            0.9585,
+            0.1333,
+            0.0244
+          ]
+        }
+      ]
+    },
+    "images/013.jpg": {
+      "text": "en wrgin olife oil\nreti arey\nhasilakis Bstate\n155\n200mle",
+      "lines": [
+        {
+          "text": "en wrgin olife oil",
+          "confidence": 0.5,
+          "bbox": [
+            0.3185,
+            0.3368,
+            0.1022,
+            0.0835
+          ]
+        },
+        {
+          "text": "reti arey",
+          "confidence": 0.5,
+          "bbox": [
+            0.3358,
+            0.3602,
+            0.0481,
+            0.044
+          ]
+        },
+        {
+          "text": "hasilakis Bstate",
+          "confidence": 1.0,
+          "bbox": [
+            0.1921,
+            0.4044,
+            0.1001,
+            0.0848
+          ]
+        },
+        {
+          "text": "155",
+          "confidence": 1.0,
+          "bbox": [
+            0.6578,
+            0.6867,
+            0.0222,
+            0.0117
+          ]
+        },
+        {
+          "text": "200mle",
+          "confidence": 1.0,
+          "bbox": [
+            0.6996,
+            0.7043,
+            0.0456,
+            0.0192
+          ]
+        }
+      ]
+    },
+    "images/014.jpg": {
+      "text": "fl o w\nextra rigin olve 에\nloneiki variety\na 17¢ 5\n8,\n1O We\nana\nwty qaays slurld pue sianut",
+      "lines": [
+        {
+          "text": "fl o w",
+          "confidence": 0.5,
+          "bbox": [
+            0.5933,
+            0.5333,
+            0.0556,
+            0.01
+          ]
+        },
+        {
+          "text": "extra rigin olve 에",
+          "confidence": 0.5,
+          "bbox": [
+            0.6978,
+            0.5283,
+            0.1244,
+            0.0167
+          ]
+        },
+        {
+          "text": "loneiki variety",
+          "confidence": 0.5,
+          "bbox": [
+            0.7267,
+            0.545,
+            0.0667,
+            0.0083
+          ]
+        },
+        {
+          "text": "a 17¢ 5",
+          "confidence": 0.5,
+          "bbox": [
+            0.8204,
+            0.5591,
+            0.0822,
+            0.0407
+          ]
+        },
+        {
+          "text": "8,",
+          "confidence": 0.5,
+          "bbox": [
+            0.0844,
+            0.6108,
+            0.0311,
+            0.0292
+          ]
+        },
+        {
+          "text": "1O We",
+          "confidence": 0.5,
+          "bbox": [
+            0.901,
+            0.5925,
+            0.0951,
+            0.0688
+          ]
+        },
+        {
+          "text": "ana",
+          "confidence": 0.5,
+          "bbox": [
+            0.0088,
+            0.6393,
+            0.0719,
+            0.0643
+          ]
+        },
+        {
+          "text": "wty qaays slurld pue sianut",
+          "confidence": 0.5,
+          "bbox": [
+            -0.0051,
+            0.8193,
+            1.0048,
+            0.135
+          ]
+        }
+      ]
+    },
+    "images/015.jpg": {
+      "text": "stuBls 421a5\nfowers\nVassilalis Bstate\nPue SIaMOU\ngrass\ncargirein ohe\nwaricy\nAowers and\nS",
+      "lines": [
+        {
+          "text": "stuBls 421a5",
+          "confidence": 0.5,
+          "bbox": [
+            0.1234,
+            0.2604,
+            0.1465,
+            0.2029
+          ]
+        },
+        {
+          "text": "fowers",
+          "confidence": 0.5,
+          "bbox": [
+            0.1133,
+            0.6672,
+            0.0665,
+            0.1325
+          ]
+        },
+        {
+          "text": "Vassilalis Bstate",
+          "confidence": 0.5,
+          "bbox": [
+            0.3795,
+            0.6659,
+            0.1265,
+            0.0895
+          ]
+        },
+        {
+          "text": "Pue SIaMOU",
+          "confidence": 0.5,
+          "bbox": [
+            0.674,
+            0.6204,
+            0.0874,
+            0.1915
+          ]
+        },
+        {
+          "text": "grass",
+          "confidence": 1.0,
+          "bbox": [
+            0.1581,
+            0.799,
+            0.124,
+            0.0872
+          ]
+        },
+        {
+          "text": "cargirein ohe",
+          "confidence": 0.5,
+          "bbox": [
+            0.4993,
+            0.752,
+            0.106,
+            0.0951
+          ]
+        },
+        {
+          "text": "waricy",
+          "confidence": 0.5,
+          "bbox": [
+            0.5004,
+            0.7977,
+            0.0414,
+            0.0262
+          ]
+        },
+        {
+          "text": "Aowers and",
+          "confidence": 1.0,
+          "bbox": [
+            0.2734,
+            0.8791,
+            0.2724,
+            0.0475
+          ]
+        },
+        {
+          "text": "S",
+          "confidence": 0.5,
+          "bbox": [
+            0.56,
+            0.8767,
+            0.0178,
+            0.015
+          ]
+        }
+      ]
+    },
+    "images/016.jpg": {
+      "text": "ch fowers\nan d\nextra virgin olive oi\n814E8 423015\nSIa\n3",
+      "lines": [
+        {
+          "text": "ch fowers",
+          "confidence": 1.0,
+          "bbox": [
+            0.5374,
+            0.4671,
+            0.1716,
+            0.0198
+          ]
+        },
+        {
+          "text": "an d",
+          "confidence": 0.5,
+          "bbox": [
+            0.7153,
+            0.4751,
+            0.0753,
+            0.0318
+          ]
+        },
+        {
+          "text": "extra virgin olive oi",
+          "confidence": 1.0,
+          "bbox": [
+            0.7164,
+            0.5523,
+            0.095,
+            0.0642
+          ]
+        },
+        {
+          "text": "814E8 423015",
+          "confidence": 1.0,
+          "bbox": [
+            0.1742,
+            0.7913,
+            0.2468,
+            0.1079
+          ]
+        },
+        {
+          "text": "SIa",
+          "confidence": 0.5,
+          "bbox": [
+            0.6773,
+            0.8739,
+            0.0633,
+            0.0196
+          ]
+        },
+        {
+          "text": "3",
+          "confidence": 0.5,
+          "bbox": [
+            0.7467,
+            0.865,
+            0.0311,
+            0.0233
+          ]
+        }
+      ]
+    },
+    "images/017.jpg": {
+      "text": "Finivers\ncatra virgin,or\nan\nowers\nVassilakis Estate",
+      "lines": [
+        {
+          "text": "Finivers",
+          "confidence": 1.0,
+          "bbox": [
+            0.4171,
+            0.4842,
+            0.1012,
+            0.0295
+          ]
+        },
+        {
+          "text": "catra virgin,or",
+          "confidence": 0.5,
+          "bbox": [
+            0.5401,
+            0.4877,
+            0.0755,
+            0.0899
+          ]
+        },
+        {
+          "text": "an",
+          "confidence": 0.5,
+          "bbox": [
+            0.16,
+            0.5266,
+            0.0178,
+            0.0473
+          ]
+        },
+        {
+          "text": "owers",
+          "confidence": 0.5,
+          "bbox": [
+            0.1492,
+            0.5838,
+            0.0525,
+            0.1301
+          ]
+        },
+        {
+          "text": "Vassilakis Estate",
+          "confidence": 1.0,
+          "bbox": [
+            0.6236,
+            0.6033,
+            0.1036,
+            0.1162
+          ]
+        }
+      ]
+    },
+    "images/018.jpg": {
+      "text": "extra virgin olive oil\nkoronelli rariety\nnolaUla sopanGan\nVassilakis Fatate\nSARE HANYEET",
+      "lines": [
+        {
+          "text": "extra virgin olive oil",
+          "confidence": 1.0,
+          "bbox": [
+            0.8026,
+            0.4727,
+            0.1628,
+            0.0278
+          ]
+        },
+        {
+          "text": "koronelli rariety",
+          "confidence": 0.5,
+          "bbox": [
+            0.8251,
+            0.4892,
+            0.101,
+            0.021
+          ]
+        },
+        {
+          "text": "nolaUla sopanGan",
+          "confidence": 0.5,
+          "bbox": [
+            0.8277,
+            0.5074,
+            0.0932,
+            0.0181
+          ]
+        },
+        {
+          "text": "Vassilakis Fatate",
+          "confidence": 1.0,
+          "bbox": [
+            0.7824,
+            0.5805,
+            0.1481,
+            0.0384
+          ]
+        },
+        {
+          "text": "SARE HANYEET",
+          "confidence": 0.5,
+          "bbox": [
+            0.8113,
+            0.6021,
+            0.0897,
+            0.0215
+          ]
+        }
+      ]
+    },
+    "images/019.jpg": {
+      "text": "virgin olive\norint yand\nEstate\nMckhwa Berry\niilakig",
+      "lines": [
+        {
+          "text": "virgin olive",
+          "confidence": 1.0,
+          "bbox": [
+            0.0968,
+            0.6791,
+            0.0863,
+            0.0544
+          ]
+        },
+        {
+          "text": "orint yand",
+          "confidence": 0.5,
+          "bbox": [
+            0.119,
+            0.6959,
+            0.0595,
+            0.0364
+          ]
+        },
+        {
+          "text": "Estate",
+          "confidence": 1.0,
+          "bbox": [
+            0.2249,
+            0.764,
+            0.0631,
+            0.0347
+          ]
+        },
+        {
+          "text": "Mckhwa Berry",
+          "confidence": 0.5,
+          "bbox": [
+            0.6622,
+            0.7755,
+            0.0574,
+            0.0635
+          ]
+        },
+        {
+          "text": "iilakig",
+          "confidence": 0.5,
+          "bbox": [
+            0.1788,
+            0.7832,
+            0.0651,
+            0.0455
+          ]
+        }
+      ]
+    },
+    "images/020.jpg": {
+      "text": "No.1 I TAIN",
+      "lines": [
+        {
+          "text": "No.1 I TAIN",
+          "confidence": 0.5,
+          "bbox": [
+            0.1986,
+            0.5267,
+            0.075,
+            0.0377
+          ]
+        }
+      ]
+    },
+    "images/021.jpg": {
+      "text": "Cxtra virgin olive oil\ncoroneiki werlety\nVassilakis Estate\nBARS HAREET",
+      "lines": [
+        {
+          "text": "Cxtra virgin olive oil",
+          "confidence": 1.0,
+          "bbox": [
+            0.1258,
+            0.5112,
+            0.2407,
+            0.0533
+          ]
+        },
+        {
+          "text": "coroneiki werlety",
+          "confidence": 0.5,
+          "bbox": [
+            0.1803,
+            0.5461,
+            0.1351,
+            0.0272
+          ]
+        },
+        {
+          "text": "Vassilakis Estate",
+          "confidence": 1.0,
+          "bbox": [
+            0.166,
+            0.7145,
+            0.2324,
+            0.056
+          ]
+        },
+        {
+          "text": "BARS HAREET",
+          "confidence": 0.5,
+          "bbox": [
+            0.2154,
+            0.7429,
+            0.1417,
+            0.0366
+          ]
+        }
+      ]
+    },
+    "images/022.jpg": {
+      "text": "exira virgin olive oil\n155\ncoro tividety\nwtivo conanoo\nis Bstate\nMokhwa",
+      "lines": [
+        {
+          "text": "exira virgin olive oil",
+          "confidence": 1.0,
+          "bbox": [
+            0.7497,
+            0.3359,
+            0.1334,
+            0.0239
+          ]
+        },
+        {
+          "text": "155",
+          "confidence": 0.5,
+          "bbox": [
+            0.8956,
+            0.34,
+            0.02,
+            0.015
+          ]
+        },
+        {
+          "text": "coro tividety",
+          "confidence": 0.5,
+          "bbox": [
+            0.7723,
+            0.3529,
+            0.075,
+            0.0138
+          ]
+        },
+        {
+          "text": "wtivo conanoo",
+          "confidence": 0.5,
+          "bbox": [
+            0.8,
+            0.365,
+            0.0644,
+            0.005
+          ]
+        },
+        {
+          "text": "is Bstate",
+          "confidence": 0.5,
+          "bbox": [
+            0.7889,
+            0.4433,
+            0.0622,
+            0.0083
+          ]
+        },
+        {
+          "text": "Mokhwa",
+          "confidence": 0.5,
+          "bbox": [
+            0.6208,
+            0.9259,
+            0.0236,
+            0.0733
+          ]
+        }
+      ]
+    },
+    "images/023.jpg": {
+      "text": "Mokhwa Berry",
+      "lines": [
+        {
+          "text": "Mokhwa Berry",
+          "confidence": 0.5,
+          "bbox": [
+            0.0023,
+            0.8608,
+            0.0969,
+            0.0828
+          ]
+        }
+      ]
+    },
+    "images/024.jpg": {
+      "text": "",
+      "lines": []
+    },
+    "images/025.jpg": {
+      "text": "Olive oil\neEtra Vrgin\nCiadese\ncapeand moplh\nBotate",
+      "lines": [
+        {
+          "text": "Olive oil",
+          "confidence": 1.0,
+          "bbox": [
+            0.6244,
+            0.5489,
+            0.071,
+            0.0229
+          ]
+        },
+        {
+          "text": "eEtra Vrgin",
+          "confidence": 0.5,
+          "bbox": [
+            0.6267,
+            0.5398,
+            0.0974,
+            0.0255
+          ]
+        },
+        {
+          "text": "Ciadese",
+          "confidence": 0.5,
+          "bbox": [
+            0.6155,
+            0.5831,
+            0.0622,
+            0.0195
+          ]
+        },
+        {
+          "text": "capeand moplh",
+          "confidence": 0.5,
+          "bbox": [
+            0.6199,
+            0.5753,
+            0.0948,
+            0.0232
+          ]
+        },
+        {
+          "text": "Botate",
+          "confidence": 0.5,
+          "bbox": [
+            0.64,
+            0.6433,
+            0.0356,
+            0.0117
+          ]
+        }
+      ]
+    },
+    "images/026.jpg": {
+      "text": "Spaghell\nmium pasta\n프리미엄스파게티\n100 % 듀럽밀 세울리나\n정통 이탈라인 피스타\nSTT\nBREMICE\n31319:Sn\n500g (3,825 kcal)\n이탈리아산 OEM",
+      "lines": [
+        {
+          "text": "Spaghell",
+          "confidence": 0.5,
+          "bbox": [
+            0.6279,
+            0.4712,
+            0.1814,
+            0.0765
+          ]
+        },
+        {
+          "text": "mium pasta",
+          "confidence": 1.0,
+          "bbox": [
+            0.6727,
+            0.4685,
+            0.0703,
+            0.0331
+          ]
+        },
+        {
+          "text": "프리미엄스파게티",
+          "confidence": 1.0,
+          "bbox": [
+            0.6341,
+            0.507,
+            0.1214,
+            0.0568
+          ]
+        },
+        {
+          "text": "100 % 듀럽밀 세울리나",
+          "confidence": 0.5,
+          "bbox": [
+            0.6089,
+            0.5366,
+            0.1245,
+            0.0538
+          ]
+        },
+        {
+          "text": "정통 이탈라인 피스타",
+          "confidence": 0.5,
+          "bbox": [
+            0.6146,
+            0.5534,
+            0.103,
+            0.0434
+          ]
+        },
+        {
+          "text": "STT",
+          "confidence": 0.5,
+          "bbox": [
+            0.8689,
+            0.5717,
+            0.02,
+            0.01
+          ]
+        },
+        {
+          "text": "BREMICE",
+          "confidence": 0.5,
+          "bbox": [
+            0.5804,
+            0.5772,
+            0.0557,
+            0.0302
+          ]
+        },
+        {
+          "text": "31319:Sn",
+          "confidence": 0.5,
+          "bbox": [
+            0.8544,
+            0.5814,
+            0.0561,
+            0.0436
+          ]
+        },
+        {
+          "text": "500g (3,825 kcal)",
+          "confidence": 1.0,
+          "bbox": [
+            0.5182,
+            0.6495,
+            0.086,
+            0.0409
+          ]
+        },
+        {
+          "text": "이탈리아산 OEM",
+          "confidence": 0.5,
+          "bbox": [
+            0.4914,
+            0.682,
+            0.1025,
+            0.0453
+          ]
+        }
+      ]
+    },
+    "images/027.jpg": {
+      "text": "spaghen\n#3백설",
+      "lines": [
+        {
+          "text": "spaghen",
+          "confidence": 0.5,
+          "bbox": [
+            0.5778,
+            0.579,
+            0.0899,
+            0.0502
+          ]
+        },
+        {
+          "text": "#3백설",
+          "confidence": 0.5,
+          "bbox": [
+            0.6198,
+            0.5634,
+            0.0547,
+            0.0395
+          ]
+        }
+      ]
+    },
+    "images/028.jpg": {
+      "text": "Fab Slabs",
+      "lines": [
+        {
+          "text": "Fab Slabs",
+          "confidence": 0.5,
+          "bbox": [
+            0.8761,
+            0.7068,
+            0.0575,
+            0.1064
+          ]
+        }
+      ]
+    },
+    "images/029.jpg": {
+      "text": "159",
+      "lines": [
+        {
+          "text": "159",
+          "confidence": 1.0,
+          "bbox": [
+            0.1978,
+            0.74,
+            0.0267,
+            0.0117
+          ]
+        }
+      ]
+    },
+    "images/030.jpg": {
+      "text": "",
+      "lines": []
+    },
+    "images/031.jpg": {
+      "text": "Vrgin olive of",
+      "lines": [
+        {
+          "text": "Vrgin olive of",
+          "confidence": 0.5,
+          "bbox": [
+            0.4568,
+            0.0254,
+            0.0681,
+            0.0365
+          ]
+        }
+      ]
+    },
+    "images/032.jpg": {
+      "text": "PARSLEY RU\n파\ners Mrein\n100% 듀럼밀 세몰리나\n프리미엄 스파게티\nspagheri\npremium pasto\nITALY\nProdudt of\nCEMIUL\n정통 이탈리안 파스타\n제품명: 백\n500g 11,825 kcal)",
+      "lines": [
+        {
+          "text": "PARSLEY RU",
+          "confidence": 1.0,
+          "bbox": [
+            0.3578,
+            0.2215,
+            0.0729,
+            0.0293
+          ]
+        },
+        {
+          "text": "파",
+          "confidence": 0.5,
+          "bbox": [
+            0.3822,
+            0.245,
+            0.0156,
+            0.0117
+          ]
+        },
+        {
+          "text": "ers Mrein",
+          "confidence": 0.5,
+          "bbox": [
+            0.4178,
+            0.5616,
+            0.071,
+            0.0217
+          ]
+        },
+        {
+          "text": "100% 듀럼밀 세몰리나",
+          "confidence": 0.5,
+          "bbox": [
+            0.4955,
+            0.7326,
+            0.1331,
+            0.1356
+          ]
+        },
+        {
+          "text": "프리미엄 스파게티",
+          "confidence": 1.0,
+          "bbox": [
+            0.5429,
+            0.7116,
+            0.1302,
+            0.1248
+          ]
+        },
+        {
+          "text": "spagheri",
+          "confidence": 0.5,
+          "bbox": [
+            0.5459,
+            0.6662,
+            0.2055,
+            0.1662
+          ]
+        },
+        {
+          "text": "premium pasto",
+          "confidence": 1.0,
+          "bbox": [
+            0.598,
+            0.6675,
+            0.0941,
+            0.085
+          ]
+        },
+        {
+          "text": "ITALY",
+          "confidence": 1.0,
+          "bbox": [
+            0.4025,
+            0.8003,
+            0.0431,
+            0.0365
+          ]
+        },
+        {
+          "text": "Produdt of",
+          "confidence": 0.5,
+          "bbox": [
+            0.4141,
+            0.791,
+            0.0431,
+            0.0422
+          ]
+        },
+        {
+          "text": "CEMIUL",
+          "confidence": 0.5,
+          "bbox": [
+            0.4332,
+            0.7773,
+            0.0521,
+            0.0538
+          ]
+        },
+        {
+          "text": "정통 이탈리안 파스타",
+          "confidence": 1.0,
+          "bbox": [
+            0.4871,
+            0.7544,
+            0.1134,
+            0.113
+          ]
+        },
+        {
+          "text": "제품명: 백",
+          "confidence": 0.5,
+          "bbox": [
+            0.2275,
+            0.8777,
+            0.0421,
+            0.0449
+          ]
+        },
+        {
+          "text": "500g 11,825 kcal)",
+          "confidence": 1.0,
+          "bbox": [
+            0.2754,
+            0.843,
+            0.0908,
+            0.1041
+          ]
+        }
+      ]
+    },
+    "images/033.jpg": {
+      "text": "",
+      "lines": []
+    },
+    "images/034.jpg": {
+      "text": "PARSEEY RURSEDR\n파슬리\n\"\nBiresin",
+      "lines": [
+        {
+          "text": "PARSEEY RURSEDR",
+          "confidence": 0.5,
+          "bbox": [
+            0.3232,
+            0.3332,
+            0.1063,
+            0.0425
+          ]
+        },
+        {
+          "text": "파슬리",
+          "confidence": 0.5,
+          "bbox": [
+            0.3467,
+            0.3552,
+            0.0667,
+            0.0313
+          ]
+        },
+        {
+          "text": "\"",
+          "confidence": 0.3,
+          "bbox": [
+            0.7756,
+            0.5233,
+            0.0267,
+            0.0233
+          ]
+        },
+        {
+          "text": "Biresin",
+          "confidence": 0.5,
+          "bbox": [
+            0.8044,
+            0.5567,
+            0.0511,
+            0.0167
+          ]
+        }
+      ]
+    },
+    "images/035.jpg": {
+      "text": "10\nKninai",
+      "lines": [
+        {
+          "text": "10",
+          "confidence": 0.5,
+          "bbox": [
+            0.1044,
+            0.4483,
+            0.0733,
+            0.0417
+          ]
+        },
+        {
+          "text": "Kninai",
+          "confidence": 0.5,
+          "bbox": [
+            0.215,
+            0.9365,
+            0.1449,
+            0.0499
+          ]
+        }
+      ]
+    },
+    "images/036.jpg": {
+      "text": "swa tery",
+      "lines": [
+        {
+          "text": "swa tery",
+          "confidence": 0.5,
+          "bbox": [
+            0.8687,
+            0.5313,
+            0.0287,
+            0.0392
+          ]
+        }
+      ]
+    },
+    "images/037.jpg": {
+      "text": "bas\n219800\nHomeLe suq bisur& 2KGICK\nbnb eTSWon\n2261\n8is22\n219 W 07\n619u2\nsug bis",
+      "lines": [
+        {
+          "text": "bas",
+          "confidence": 0.5,
+          "bbox": [
+            0.4736,
+            0.3015,
+            0.0201,
+            0.0251
+          ]
+        },
+        {
+          "text": "219800",
+          "confidence": 1.0,
+          "bbox": [
+            0.4898,
+            0.3576,
+            0.0635,
+            0.0428
+          ]
+        },
+        {
+          "text": "HomeLe suq bisur& 2KGICK",
+          "confidence": 0.5,
+          "bbox": [
+            0.5592,
+            0.6222,
+            0.3033,
+            0.0421
+          ]
+        },
+        {
+          "text": "bnb eTSWon",
+          "confidence": 0.5,
+          "bbox": [
+            0.4141,
+            0.6568,
+            0.0862,
+            0.1149
+          ]
+        },
+        {
+          "text": "2261",
+          "confidence": 1.0,
+          "bbox": [
+            0.8599,
+            0.6604,
+            0.0502,
+            0.0349
+          ]
+        },
+        {
+          "text": "8is22",
+          "confidence": 0.5,
+          "bbox": [
+            0.4289,
+            0.7769,
+            0.0311,
+            0.0614
+          ]
+        },
+        {
+          "text": "219 W 07",
+          "confidence": 0.5,
+          "bbox": [
+            0.9408,
+            0.7453,
+            0.03,
+            0.0711
+          ]
+        },
+        {
+          "text": "619u2",
+          "confidence": 1.0,
+          "bbox": [
+            0.9098,
+            0.8156,
+            0.0571,
+            0.0712
+          ]
+        },
+        {
+          "text": "sug bis",
+          "confidence": 0.5,
+          "bbox": [
+            0.5313,
+            0.8999,
+            0.1088,
+            0.0344
+          ]
+        }
+      ]
+    },
+    "images/038.jpg": {
+      "text": "and plant\nhowers and plants sketch\nhants\nfowers\nfowers\nPHOT SSEIS DU\nSJu B1d\npuB",
+      "lines": [
+        {
+          "text": "and plant",
+          "confidence": 0.5,
+          "bbox": [
+            0.1929,
+            0.2057,
+            0.0704,
+            0.0836
+          ]
+        },
+        {
+          "text": "howers and plants sketch",
+          "confidence": 1.0,
+          "bbox": [
+            0.2207,
+            0.5878,
+            0.2355,
+            0.0521
+          ]
+        },
+        {
+          "text": "hants",
+          "confidence": 0.5,
+          "bbox": [
+            0.4563,
+            0.5989,
+            0.0576,
+            0.0563
+          ]
+        },
+        {
+          "text": "fowers",
+          "confidence": 0.5,
+          "bbox": [
+            0.5078,
+            0.638,
+            0.0578,
+            0.1061
+          ]
+        },
+        {
+          "text": "fowers",
+          "confidence": 0.5,
+          "bbox": [
+            0.1416,
+            0.7502,
+            0.019,
+            0.097
+          ]
+        },
+        {
+          "text": "PHOT SSEIS DU",
+          "confidence": 0.5,
+          "bbox": [
+            0.5015,
+            0.7334,
+            0.0809,
+            0.2217
+          ]
+        },
+        {
+          "text": "SJu B1d",
+          "confidence": 0.5,
+          "bbox": [
+            0.1387,
+            0.8475,
+            0.0546,
+            0.091
+          ]
+        },
+        {
+          "text": "puB",
+          "confidence": 0.5,
+          "bbox": [
+            0.4444,
+            0.9556,
+            0.0378,
+            0.0325
+          ]
+        }
+      ]
+    },
+    "images/039.jpg": {
+      "text": "grassl\nT;\nPlants Sherch\nana",
+      "lines": [
+        {
+          "text": "grassl",
+          "confidence": 0.5,
+          "bbox": [
+            0.3654,
+            0.7131,
+            0.0796,
+            0.0996
+          ]
+        },
+        {
+          "text": "T;",
+          "confidence": 0.5,
+          "bbox": [
+            0.4067,
+            0.7308,
+            0.0267,
+            0.0355
+          ]
+        },
+        {
+          "text": "Plants Sherch",
+          "confidence": 0.5,
+          "bbox": [
+            -0.0037,
+            0.7785,
+            0.1629,
+            0.1011
+          ]
+        },
+        {
+          "text": "ana",
+          "confidence": 0.5,
+          "bbox": [
+            0.1578,
+            0.8521,
+            0.0644,
+            0.0296
+          ]
+        }
+      ]
+    },
+    "images/040.jpg": {
+      "text": "",
+      "lines": []
+    },
+    "video-01/keyframes/scene-01.jpg": {
+      "text": "",
+      "lines": []
+    },
+    "video-01/keyframes/scene-02.jpg": {
+      "text": "그",
+      "lines": [
+        {
+          "text": "그",
+          "confidence": 0.5,
+          "bbox": [
+            0.0956,
+            0.3474,
+            0.0465,
+            0.0334
+          ]
+        }
+      ]
+    },
+    "video-01/keyframes/scene-03.jpg": {
+      "text": "ITONAL DECLARATION\nKOIKHARAOAHIO\nNOTLNEPTEA SOMOAY BAka Som\nTUTIAN\nhichex Ty onoly\nwoosopena T\nofatichex tuN OnolN\nhwprs Tiste\n03:02:\n4027\nL.250803217",
+      "lines": [
+        {
+          "text": "ITONAL DECLARATION",
+          "confidence": 1.0,
+          "bbox": [
+            0.3276,
+            0.3811,
+            0.2753,
+            0.0224
+          ]
+        },
+        {
+          "text": "KOIKHARAOAHIO",
+          "confidence": 0.5,
+          "bbox": [
+            0.3221,
+            0.3926,
+            0.2555,
+            0.0236
+          ]
+        },
+        {
+          "text": "NOTLNEPTEA SOMOAY BAka Som",
+          "confidence": 0.5,
+          "bbox": [
+            0.3067,
+            0.4092,
+            0.3224,
+            0.0276
+          ]
+        },
+        {
+          "text": "TUTIAN",
+          "confidence": 0.5,
+          "bbox": [
+            0.2867,
+            0.4273,
+            0.091,
+            0.017
+          ]
+        },
+        {
+          "text": "hichex Ty onoly",
+          "confidence": 0.5,
+          "bbox": [
+            0.2992,
+            0.4443,
+            0.1663,
+            0.0181
+          ]
+        },
+        {
+          "text": "woosopena T",
+          "confidence": 0.5,
+          "bbox": [
+            0.4548,
+            0.4753,
+            0.1163,
+            0.0133
+          ]
+        },
+        {
+          "text": "ofatichex tuN OnolN",
+          "confidence": 0.5,
+          "bbox": [
+            0.268,
+            0.5134,
+            0.1951,
+            0.0196
+          ]
+        },
+        {
+          "text": "hwprs Tiste",
+          "confidence": 0.5,
+          "bbox": [
+            0.2765,
+            0.5276,
+            0.1137,
+            0.0146
+          ]
+        },
+        {
+          "text": "03:02:",
+          "confidence": 1.0,
+          "bbox": [
+            0.3228,
+            0.7439,
+            0.1502,
+            0.0267
+          ]
+        },
+        {
+          "text": "4027",
+          "confidence": 1.0,
+          "bbox": [
+            0.4584,
+            0.7349,
+            0.1219,
+            0.0388
+          ]
+        },
+        {
+          "text": "L.250803217",
+          "confidence": 1.0,
+          "bbox": [
+            0.3192,
+            0.761,
+            0.2692,
+            0.0297
+          ]
+        }
+      ]
+    },
+    "video-01/keyframes/scene-03-t22.46.jpg": {
+      "text": "TLAKIS EVM\n1가-유리\n바나블레이\n특별시 중구 남대문로 117대\n영양정보",
+      "lines": [
+        {
+          "text": "TLAKIS EVM",
+          "confidence": 0.5,
+          "bbox": [
+            0.4393,
+            0.4331,
+            0.0827,
+            0.0117
+          ]
+        },
+        {
+          "text": "1가-유리",
+          "confidence": 0.5,
+          "bbox": [
+            0.4134,
+            0.4562,
+            0.051,
+            0.012
+          ]
+        },
+        {
+          "text": "바나블레이",
+          "confidence": 0.5,
+          "bbox": [
+            0.4264,
+            0.4724,
+            0.0568,
+            0.0116
+          ]
+        },
+        {
+          "text": "특별시 중구 남대문로 117대",
+          "confidence": 0.5,
+          "bbox": [
+            0.4315,
+            0.4854,
+            0.1447,
+            0.0104
+          ]
+        },
+        {
+          "text": "영양정보",
+          "confidence": 0.5,
+          "bbox": [
+            0.3437,
+            0.6161,
+            0.0827,
+            0.0193
+          ]
+        }
+      ]
+    },
+    "video-01/keyframes/scene-04.jpg": {
+      "text": "",
+      "lines": []
+    },
+    "video-01/keyframes/scene-04-t22.97.jpg": {
+      "text": "VASSILAKIS EWM SA\n1 32스\n1가-유리\n뚜\n401-09\n바나블레이스\n중구 남대보호 10003\n*무정\n신고는 국민\n• 본 제품\n중대 의거 고화 또는 보상을 5보\n영양정보\n1193\n트랜스",
+      "lines": [
+        {
+          "text": "VASSILAKIS EWM SA",
+          "confidence": 0.5,
+          "bbox": [
+            0.4134,
+            0.4214,
+            0.1757,
+            0.012
+          ]
+        },
+        {
+          "text": "1 32스",
+          "confidence": 0.5,
+          "bbox": [
+            0.584,
+            0.4214,
+            0.0517,
+            0.012
+          ]
+        },
+        {
+          "text": "1가-유리",
+          "confidence": 0.5,
+          "bbox": [
+            0.4264,
+            0.4462,
+            0.0543,
+            0.0116
+          ]
+        },
+        {
+          "text": "뚜",
+          "confidence": 0.3,
+          "bbox": [
+            0.491,
+            0.4462,
+            0.0336,
+            0.0131
+          ]
+        },
+        {
+          "text": "401-09",
+          "confidence": 1.0,
+          "bbox": [
+            0.5245,
+            0.4462,
+            0.0724,
+            0.0102
+          ]
+        },
+        {
+          "text": "바나블레이스",
+          "confidence": 0.5,
+          "bbox": [
+            0.4419,
+            0.4651,
+            0.0724,
+            0.0116
+          ]
+        },
+        {
+          "text": "중구 남대보호 10003",
+          "confidence": 0.5,
+          "bbox": [
+            0.4832,
+            0.4781,
+            0.1292,
+            0.0104
+          ]
+        },
+        {
+          "text": "*무정",
+          "confidence": 0.3,
+          "bbox": [
+            0.4212,
+            0.577,
+            0.031,
+            0.0089
+          ]
+        },
+        {
+          "text": "신고는 국민",
+          "confidence": 0.5,
+          "bbox": [
+            0.5039,
+            0.5755,
+            0.062,
+            0.0131
+          ]
+        },
+        {
+          "text": "• 본 제품",
+          "confidence": 0.5,
+          "bbox": [
+            0.4212,
+            0.5901,
+            0.0491,
+            0.0104
+          ]
+        },
+        {
+          "text": "중대 의거 고화 또는 보상을 5보",
+          "confidence": 0.5,
+          "bbox": [
+            0.4393,
+            0.6031,
+            0.1654,
+            0.0132
+          ]
+        },
+        {
+          "text": "영양정보",
+          "confidence": 0.5,
+          "bbox": [
+            0.3487,
+            0.6168,
+            0.0929,
+            0.0237
+          ]
+        },
+        {
+          "text": "1193",
+          "confidence": 1.0,
+          "bbox": [
+            0.4134,
+            0.6568,
+            0.031,
+            0.012
+          ]
+        },
+        {
+          "text": "트랜스",
+          "confidence": 0.5,
+          "bbox": [
+            0.4574,
+            0.6583,
+            0.0413,
+            0.0089
+          ]
+        }
+      ]
+    },
+    "video-01/keyframes/scene-04-t23.47.jpg": {
+      "text": "VASSLM\n포기-유리\n4가 1-20\n1\n87\n식사용산이\n2\n1소 및 구간개\n불량식품 신고는 2연승)\n• 본 제품은\n2술대 의가 2표는 82\n영양정보",
+      "lines": [
+        {
+          "text": "VASSLM",
+          "confidence": 0.5,
+          "bbox": [
+            0.4496,
+            0.3983,
+            0.093,
+            0.0148
+          ]
+        },
+        {
+          "text": "포기-유리",
+          "confidence": 0.3,
+          "bbox": [
+            0.4496,
+            0.4317,
+            0.0827,
+            0.0147
+          ]
+        },
+        {
+          "text": "4가 1-20",
+          "confidence": 0.5,
+          "bbox": [
+            0.5891,
+            0.4317,
+            0.0904,
+            0.0131
+          ]
+        },
+        {
+          "text": "1",
+          "confidence": 0.5,
+          "bbox": [
+            0.4548,
+            0.4549,
+            0.0233,
+            0.0131
+          ]
+        },
+        {
+          "text": "87",
+          "confidence": 0.5,
+          "bbox": [
+            0.5271,
+            0.4724,
+            0.0439,
+            0.0146
+          ]
+        },
+        {
+          "text": "식사용산이",
+          "confidence": 0.5,
+          "bbox": [
+            0.4548,
+            0.5536,
+            0.0775,
+            0.0161
+          ]
+        },
+        {
+          "text": "2",
+          "confidence": 0.5,
+          "bbox": [
+            0.4083,
+            0.5741,
+            0.0284,
+            0.0131
+          ]
+        },
+        {
+          "text": "1소 및 구간개",
+          "confidence": 0.5,
+          "bbox": [
+            0.4987,
+            0.577,
+            0.0879,
+            0.0146
+          ]
+        },
+        {
+          "text": "불량식품 신고는 2연승)",
+          "confidence": 0.5,
+          "bbox": [
+            0.5013,
+            0.5958,
+            0.1628,
+            0.0177
+          ]
+        },
+        {
+          "text": "• 본 제품은",
+          "confidence": 0.5,
+          "bbox": [
+            0.4495,
+            0.6146,
+            0.0804,
+            0.0164
+          ]
+        },
+        {
+          "text": "2술대 의가 2표는 82",
+          "confidence": 0.5,
+          "bbox": [
+            0.4651,
+            0.6337,
+            0.1835,
+            0.0147
+          ]
+        },
+        {
+          "text": "영양정보",
+          "confidence": 0.5,
+          "bbox": [
+            0.3581,
+            0.6466,
+            0.1233,
+            0.0312
+          ]
+        }
+      ]
+    },
+    "video-01/keyframes/scene-04-t24.99.jpg": {
+      "text": "VASSILAKIS EMM\n뚜껑. 4마 1~카\n레이스\n출구\n영대문로 1120월 8년\n영\n보",
+      "lines": [
+        {
+          "text": "VASSILAKIS EMM",
+          "confidence": 0.5,
+          "bbox": [
+            0.4212,
+            0.4563,
+            0.1137,
+            0.0104
+          ]
+        },
+        {
+          "text": "뚜껑. 4마 1~카",
+          "confidence": 0.5,
+          "bbox": [
+            0.491,
+            0.4797,
+            0.0853,
+            0.0102
+          ]
+        },
+        {
+          "text": "레이스",
+          "confidence": 0.5,
+          "bbox": [
+            0.478,
+            0.4956,
+            0.031,
+            0.0087
+          ]
+        },
+        {
+          "text": "출구",
+          "confidence": 0.5,
+          "bbox": [
+            0.478,
+            0.5073,
+            0.0284,
+            0.0089
+          ]
+        },
+        {
+          "text": "영대문로 1120월 8년",
+          "confidence": 0.5,
+          "bbox": [
+            0.5055,
+            0.502,
+            0.1286,
+            0.0164
+          ]
+        },
+        {
+          "text": "영",
+          "confidence": 0.5,
+          "bbox": [
+            0.3695,
+            0.6265,
+            0.0181,
+            0.0116
+          ]
+        },
+        {
+          "text": "보",
+          "confidence": 0.5,
+          "bbox": [
+            0.4212,
+            0.6323,
+            0.0207,
+            0.0131
+          ]
+        }
+      ]
+    },
+    "video-01/keyframes/scene-04-t25.49.jpg": {
+      "text": "이트\n맥스토리 생이 올\n00%19\n영양정보",
+      "lines": [
+        {
+          "text": "이트",
+          "confidence": 0.5,
+          "bbox": [
+            0.5039,
+            0.3922,
+            0.0233,
+            0.009
+          ]
+        },
+        {
+          "text": "맥스토리 생이 올",
+          "confidence": 0.5,
+          "bbox": [
+            0.5297,
+            0.3922,
+            0.0827,
+            0.0104
+          ]
+        },
+        {
+          "text": "00%19",
+          "confidence": 0.5,
+          "bbox": [
+            0.5478,
+            0.4041,
+            0.0517,
+            0.0116
+          ]
+        },
+        {
+          "text": "영양정보",
+          "confidence": 0.5,
+          "bbox": [
+            0.3604,
+            0.6252,
+            0.0824,
+            0.0232
+          ]
+        }
+      ]
+    },
+    "video-01/keyframes/scene-05.jpg": {
+      "text": "Vassilakis Estalc",
+      "lines": [
+        {
+          "text": "Vassilakis Estalc",
+          "confidence": 0.5,
+          "bbox": [
+            0.2171,
+            0.5682,
+            0.1318,
+            0.0161
+          ]
+        }
+      ]
+    },
+    "video-01/keyframes/scene-06.jpg": {
+      "text": "",
+      "lines": []
+    },
+    "video-02/keyframes/scene-01.jpg": {
+      "text": "",
+      "lines": []
+    },
+    "video-02/keyframes/scene-02.jpg": {
+      "text": "",
+      "lines": []
+    },
+    "video-02/keyframes/scene-03.jpg": {
+      "text": "",
+      "lines": []
+    },
+    "video-02/keyframes/scene-04.jpg": {
+      "text": "",
+      "lines": []
+    },
+    "video-02/keyframes/scene-05.jpg": {
+      "text": "",
+      "lines": []
+    },
+    "video-02/keyframes/scene-06.jpg": {
+      "text": "ain virgin olive ol\n155\nwitelk\nHatalt",
+      "lines": [
+        {
+          "text": "ain virgin olive ol",
+          "confidence": 0.5,
+          "bbox": [
+            0.0944,
+            0.6013,
+            0.4009,
+            0.0415
+          ]
+        },
+        {
+          "text": "155",
+          "confidence": 1.0,
+          "bbox": [
+            0.5375,
+            0.6061,
+            0.0517,
+            0.022
+          ]
+        },
+        {
+          "text": "witelk",
+          "confidence": 0.5,
+          "bbox": [
+            0.1602,
+            0.6422,
+            0.1034,
+            0.0177
+          ]
+        },
+        {
+          "text": "Hatalt",
+          "confidence": 0.5,
+          "bbox": [
+            0.3075,
+            0.9244,
+            0.186,
+            0.035
+          ]
+        }
+      ]
+    },
+    "video-02/keyframes/scene-07.jpg": {
+      "text": "extra virgin olive oil\nRapeasd taptino tatou\nLoroneill warilety\nVassilakis Botate\nEARLY HAINEST",
+      "lines": [
+        {
+          "text": "extra virgin olive oil",
+          "confidence": 1.0,
+          "bbox": [
+            0.0151,
+            0.4691,
+            0.2989,
+            0.0826
+          ]
+        },
+        {
+          "text": "Rapeasd taptino tatou",
+          "confidence": 0.5,
+          "bbox": [
+            0.0601,
+            0.5048,
+            0.2552,
+            0.0727
+          ]
+        },
+        {
+          "text": "Loroneill warilety",
+          "confidence": 0.5,
+          "bbox": [
+            0.0789,
+            0.5002,
+            0.1897,
+            0.0558
+          ]
+        },
+        {
+          "text": "Vassilakis Botate",
+          "confidence": 1.0,
+          "bbox": [
+            0.1493,
+            0.6482,
+            0.3015,
+            0.1002
+          ]
+        },
+        {
+          "text": "EARLY HAINEST",
+          "confidence": 0.5,
+          "bbox": [
+            0.2282,
+            0.6796,
+            0.1826,
+            0.066
+          ]
+        }
+      ]
+    },
+    "video-02/keyframes/scene-08.jpg": {
+      "text": "",
+      "lines": []
+    },
+    "video-03/keyframes/scene-01.jpg": {
+      "text": "",
+      "lines": []
+    },
+    "video-03/keyframes/scene-01-t00.26.jpg": {
+      "text": "pagherti\n☆백설\n20% 듀럽일 서울러나\n프리미엄스피게티",
+      "lines": [
+        {
+          "text": "pagherti",
+          "confidence": 0.5,
+          "bbox": [
+            0.2159,
+            0.3841,
+            0.1421,
+            0.0607
+          ]
+        },
+        {
+          "text": "☆백설",
+          "confidence": 0.5,
+          "bbox": [
+            0.2749,
+            0.3657,
+            0.0806,
+            0.0375
+          ]
+        },
+        {
+          "text": "20% 듀럽일 서울러나",
+          "confidence": 0.5,
+          "bbox": [
+            0.1723,
+            0.4205,
+            0.1065,
+            0.0487
+          ]
+        },
+        {
+          "text": "프리미엄스피게티",
+          "confidence": 0.5,
+          "bbox": [
+            0.2011,
+            0.4056,
+            0.1021,
+            0.046
+          ]
+        }
+      ]
+    },
+    "video-03/keyframes/scene-01-t00.76.jpg": {
+      "text": "paghetti\n¾백설\n프리미엄스파게티\n3매 이블라인 퍼스티",
+      "lines": [
+        {
+          "text": "paghetti",
+          "confidence": 0.5,
+          "bbox": [
+            0.2268,
+            0.3856,
+            0.1781,
+            0.0746
+          ]
+        },
+        {
+          "text": "¾백설",
+          "confidence": 0.5,
+          "bbox": [
+            0.3016,
+            0.3614,
+            0.1046,
+            0.0497
+          ]
+        },
+        {
+          "text": "프리미엄스파게티",
+          "confidence": 0.5,
+          "bbox": [
+            0.2147,
+            0.41,
+            0.1267,
+            0.0594
+          ]
+        },
+        {
+          "text": "3매 이블라인 퍼스티",
+          "confidence": 0.5,
+          "bbox": [
+            0.1774,
+            0.4455,
+            0.104,
+            0.049
+          ]
+        }
+      ]
+    },
+    "video-03/keyframes/scene-01-t01.27.jpg": {
+      "text": "ipagheri\n43백설\n100 % 듀형일 서울리나\n프리미엄스파게티\n경품 이탈리와 피스티",
+      "lines": [
+        {
+          "text": "ipagheri",
+          "confidence": 0.5,
+          "bbox": [
+            0.3395,
+            0.3748,
+            0.2333,
+            0.0989
+          ]
+        },
+        {
+          "text": "43백설",
+          "confidence": 0.5,
+          "bbox": [
+            0.4368,
+            0.3513,
+            0.1268,
+            0.0599
+          ]
+        },
+        {
+          "text": "100 % 듀형일 서울리나",
+          "confidence": 0.5,
+          "bbox": [
+            0.2944,
+            0.4356,
+            0.1591,
+            0.0747
+          ]
+        },
+        {
+          "text": "프리미엄스파게티",
+          "confidence": 1.0,
+          "bbox": [
+            0.3343,
+            0.4105,
+            0.1527,
+            0.0712
+          ]
+        },
+        {
+          "text": "경품 이탈리와 피스티",
+          "confidence": 0.5,
+          "bbox": [
+            0.291,
+            0.45,
+            0.1283,
+            0.0626
+          ]
+        }
+      ]
+    },
+    "video-03/keyframes/scene-01-t01.78.jpg": {
+      "text": "프리미엄스파게티\nspaghetti\n정말 세몰리나\n파스타",
+      "lines": [
+        {
+          "text": "프리미엄스파게티",
+          "confidence": 0.5,
+          "bbox": [
+            0.2261,
+            0.4566,
+            0.1703,
+            0.0824
+          ]
+        },
+        {
+          "text": "spaghetti",
+          "confidence": 0.5,
+          "bbox": [
+            0.2351,
+            0.4194,
+            0.2603,
+            0.106
+          ]
+        },
+        {
+          "text": "정말 세몰리나",
+          "confidence": 0.5,
+          "bbox": [
+            0.2392,
+            0.5127,
+            0.1164,
+            0.0562
+          ]
+        },
+        {
+          "text": "파스타",
+          "confidence": 0.5,
+          "bbox": [
+            0.2493,
+            0.5375,
+            0.0724,
+            0.0348
+          ]
+        }
+      ]
+    },
+    "video-03/keyframes/scene-01-t02.29.jpg": {
+      "text": "포a0 검스파게티\npaghetti\n100 % 유첨일 세울리나\n총 이달리한 파스타",
+      "lines": [
+        {
+          "text": "포a0 검스파게티",
+          "confidence": 0.5,
+          "bbox": [
+            0.0521,
+            0.4896,
+            0.1957,
+            0.0935
+          ]
+        },
+        {
+          "text": "paghetti",
+          "confidence": 0.5,
+          "bbox": [
+            0.0651,
+            0.4489,
+            0.274,
+            0.1098
+          ]
+        },
+        {
+          "text": "100 % 유첨일 세울리나",
+          "confidence": 0.5,
+          "bbox": [
+            0.0058,
+            0.5219,
+            0.2051,
+            0.098
+          ]
+        },
+        {
+          "text": "총 이달리한 파스타",
+          "confidence": 0.5,
+          "bbox": [
+            0.0185,
+            0.5499,
+            0.1456,
+            0.0723
+          ]
+        }
+      ]
+    },
+    "video-03/keyframes/scene-01-t03.31.jpg": {
+      "text": "2\n베이 국내산",
+      "lines": [
+        {
+          "text": "2",
+          "confidence": 0.5,
+          "bbox": [
+            0.5736,
+            0.5625,
+            0.0233,
+            0.0131
+          ]
+        },
+        {
+          "text": "베이 국내산",
+          "confidence": 0.5,
+          "bbox": [
+            0.4921,
+            0.6175,
+            0.1228,
+            0.0382
+          ]
+        }
+      ]
+    },
+    "video-03/keyframes/scene-02.jpg": {
+      "text": "",
+      "lines": []
+    },
+    "video-03/keyframes/scene-02-t08.40.jpg": {
+      "text": "bogheri\n백설\n100 % 듀림밀 세몰리나\n프리미엄스파게티\n정통 이탈리인 파스타\n.",
+      "lines": [
+        {
+          "text": "bogheri",
+          "confidence": 0.5,
+          "bbox": [
+            0.3835,
+            0.0987,
+            0.3083,
+            0.136
+          ]
+        },
+        {
+          "text": "백설",
+          "confidence": 0.5,
+          "bbox": [
+            0.5594,
+            0.0901,
+            0.1028,
+            0.0529
+          ]
+        },
+        {
+          "text": "100 % 듀림밀 세몰리나",
+          "confidence": 0.5,
+          "bbox": [
+            0.3162,
+            0.1846,
+            0.2105,
+            0.0918
+          ]
+        },
+        {
+          "text": "프리미엄스파게티",
+          "confidence": 1.0,
+          "bbox": [
+            0.3654,
+            0.1536,
+            0.203,
+            0.0842
+          ]
+        },
+        {
+          "text": "정통 이탈리인 파스타",
+          "confidence": 0.5,
+          "bbox": [
+            0.3151,
+            0.2055,
+            0.1633,
+            0.0688
+          ]
+        },
+        {
+          "text": ".",
+          "confidence": 0.5,
+          "bbox": [
+            0.2326,
+            0.282,
+            0.0155,
+            0.0102
+          ]
+        }
+      ]
+    },
+    "video-03/keyframes/scene-02-t08.91.jpg": {
+      "text": "프리미엄 스피게티\npogheti\n140 % 듀리필\n#스다\n서울리나",
+      "lines": [
+        {
+          "text": "프리미엄 스피게티",
+          "confidence": 0.5,
+          "bbox": [
+            0.309,
+            0.2808,
+            0.2153,
+            0.0935
+          ]
+        },
+        {
+          "text": "pogheti",
+          "confidence": 0.5,
+          "bbox": [
+            0.3315,
+            0.2338,
+            0.2798,
+            0.1278
+          ]
+        },
+        {
+          "text": "140 % 듀리필",
+          "confidence": 0.5,
+          "bbox": [
+            0.2586,
+            0.317,
+            0.129,
+            0.0599
+          ]
+        },
+        {
+          "text": "#스다",
+          "confidence": 0.5,
+          "bbox": [
+            0.346,
+            0.3716,
+            0.078,
+            0.0373
+          ]
+        },
+        {
+          "text": "서울리나",
+          "confidence": 0.5,
+          "bbox": [
+            0.3571,
+            0.3529,
+            0.1132,
+            0.0564
+          ]
+        }
+      ]
+    },
+    "video-03/keyframes/scene-02-t09.42.jpg": {
+      "text": "pagheri\n원\n100 % 동일한 세틀러나\n프리미엄 스파게티\n이달콤한 파스타",
+      "lines": [
+        {
+          "text": "pagheri",
+          "confidence": 0.5,
+          "bbox": [
+            0.1922,
+            0.3593,
+            0.292,
+            0.1192
+          ]
+        },
+        {
+          "text": "원",
+          "confidence": 0.5,
+          "bbox": [
+            0.3928,
+            0.3532,
+            0.0749,
+            0.0363
+          ]
+        },
+        {
+          "text": "100 % 동일한 세틀러나",
+          "confidence": 0.5,
+          "bbox": [
+            0.1255,
+            0.4403,
+            0.2165,
+            0.0977
+          ]
+        },
+        {
+          "text": "프리미엄 스파게티",
+          "confidence": 1.0,
+          "bbox": [
+            0.1824,
+            0.407,
+            0.2028,
+            0.0915
+          ]
+        },
+        {
+          "text": "이달콤한 파스타",
+          "confidence": 0.5,
+          "bbox": [
+            0.1549,
+            0.4744,
+            0.139,
+            0.0659
+          ]
+        }
+      ]
+    },
+    "video-03/keyframes/scene-02-t11.45.jpg": {
+      "text": "150\nM30분지 (226)1 국내산)",
+      "lines": [
+        {
+          "text": "150",
+          "confidence": 1.0,
+          "bbox": [
+            0.23,
+            0.5509,
+            0.0388,
+            0.0174
+          ]
+        },
+        {
+          "text": "M30분지 (226)1 국내산)",
+          "confidence": 0.5,
+          "bbox": [
+            0.2449,
+            0.5422,
+            0.1979,
+            0.063
+          ]
+        }
+      ]
+    },
+    "video-03/keyframes/scene-02-t11.96.jpg": {
+      "text": "세계 포이트\n사송이봉지 (4006)1국내산호",
+      "lines": [
+        {
+          "text": "세계 포이트",
+          "confidence": 0.5,
+          "bbox": [
+            0.2367,
+            0.5,
+            0.0775,
+            0.0297
+          ]
+        },
+        {
+          "text": "사송이봉지 (4006)1국내산호",
+          "confidence": 0.5,
+          "bbox": [
+            0.2172,
+            0.5292,
+            0.2056,
+            0.0617
+          ]
+        }
+      ]
+    },
+    "video-03/keyframes/scene-02-t12.47.jpg": {
+      "text": "슬 세계로마트\n1500\n새송이봉지(400G)[국내산)",
+      "lines": [
+        {
+          "text": "슬 세계로마트",
+          "confidence": 0.5,
+          "bbox": [
+            0.3577,
+            0.5038,
+            0.0978,
+            0.0319
+          ]
+        },
+        {
+          "text": "1500",
+          "confidence": 1.0,
+          "bbox": [
+            0.323,
+            0.5407,
+            0.0388,
+            0.0174
+          ]
+        },
+        {
+          "text": "새송이봉지(400G)[국내산)",
+          "confidence": 0.5,
+          "bbox": [
+            0.3371,
+            0.5369,
+            0.1989,
+            0.0565
+          ]
+        }
+      ]
+    },
+    "video-03/keyframes/scene-02-t14.00.jpg": {
+      "text": "0C\n100% 듀행일\n정통 미블라인\nmV\nwirgu",
+      "lines": [
+        {
+          "text": "0C",
+          "confidence": 0.5,
+          "bbox": [
+            0.4496,
+            0.4172,
+            0.0336,
+            0.0174
+          ]
+        },
+        {
+          "text": "100% 듀행일",
+          "confidence": 0.5,
+          "bbox": [
+            0.3937,
+            0.4461,
+            0.0699,
+            0.0313
+          ]
+        },
+        {
+          "text": "정통 미블라인",
+          "confidence": 0.5,
+          "bbox": [
+            0.3955,
+            0.4571,
+            0.0573,
+            0.0236
+          ]
+        },
+        {
+          "text": "mV",
+          "confidence": 0.3,
+          "bbox": [
+            0.4031,
+            0.5464,
+            0.1447,
+            0.0438
+          ]
+        },
+        {
+          "text": "wirgu",
+          "confidence": 0.5,
+          "bbox": [
+            0.6434,
+            0.6483,
+            0.0904,
+            0.0233
+          ]
+        }
+      ]
+    },
+    "video-03/keyframes/scene-03.jpg": {
+      "text": "¼3백설\nchetti\n611\n1\nextra virgin\nolive oil\nkoroneiki variety\nCOLD EXTRACTION\nY\nChanoaa6o\nempeund naplho\nINUTH EY PEURO\nAZJJ FRODUCT OF CRERCE\nLAUDIND BPOION\nOT B TORE SEKON PM\n55\n9%\n200mle",
+      "lines": [
+        {
+          "text": "¼3백설",
+          "confidence": 0.5,
+          "bbox": [
+            0.2532,
+            0.3465,
+            0.0677,
+            0.0317
+          ]
+        },
+        {
+          "text": "chetti",
+          "confidence": 0.5,
+          "bbox": [
+            0.2379,
+            0.3668,
+            0.0821,
+            0.0407
+          ]
+        },
+        {
+          "text": "611",
+          "confidence": 1.0,
+          "bbox": [
+            0.3721,
+            0.3823,
+            0.1344,
+            0.061
+          ]
+        },
+        {
+          "text": "1",
+          "confidence": 0.5,
+          "bbox": [
+            0.3669,
+            0.4462,
+            0.0672,
+            0.048
+          ]
+        },
+        {
+          "text": "extra virgin",
+          "confidence": 1.0,
+          "bbox": [
+            0.4389,
+            0.4348,
+            0.1975,
+            0.0245
+          ]
+        },
+        {
+          "text": "olive oil",
+          "confidence": 1.0,
+          "bbox": [
+            0.4393,
+            0.452,
+            0.1421,
+            0.0219
+          ]
+        },
+        {
+          "text": "koroneiki variety",
+          "confidence": 1.0,
+          "bbox": [
+            0.4361,
+            0.472,
+            0.1539,
+            0.0168
+          ]
+        },
+        {
+          "text": "COLD EXTRACTION",
+          "confidence": 1.0,
+          "bbox": [
+            0.4364,
+            0.4853,
+            0.1479,
+            0.0131
+          ]
+        },
+        {
+          "text": "Y",
+          "confidence": 0.3,
+          "bbox": [
+            0.3773,
+            0.5,
+            0.0517,
+            0.032
+          ]
+        },
+        {
+          "text": "Chanoaa6o",
+          "confidence": 0.5,
+          "bbox": [
+            0.434,
+            0.5128,
+            0.1268,
+            0.0151
+          ]
+        },
+        {
+          "text": "empeund naplho",
+          "confidence": 0.5,
+          "bbox": [
+            0.4367,
+            0.5,
+            0.2196,
+            0.0174
+          ]
+        },
+        {
+          "text": "INUTH EY PEURO",
+          "confidence": 0.5,
+          "bbox": [
+            0.4522,
+            0.5378,
+            0.137,
+            0.0087
+          ]
+        },
+        {
+          "text": "AZJJ FRODUCT OF CRERCE",
+          "confidence": 0.5,
+          "bbox": [
+            0.4701,
+            0.5479,
+            0.1814,
+            0.0128
+          ]
+        },
+        {
+          "text": "LAUDIND BPOION",
+          "confidence": 0.5,
+          "bbox": [
+            0.4337,
+            0.5563,
+            0.1429,
+            0.0128
+          ]
+        },
+        {
+          "text": "OT B TORE SEKON PM",
+          "confidence": 0.5,
+          "bbox": [
+            0.4467,
+            0.5668,
+            0.1479,
+            0.0104
+          ]
+        },
+        {
+          "text": "55",
+          "confidence": 1.0,
+          "bbox": [
+            0.3798,
+            0.587,
+            0.0336,
+            0.0162
+          ]
+        },
+        {
+          "text": "9%",
+          "confidence": 0.5,
+          "bbox": [
+            0.4264,
+            0.5916,
+            0.0702,
+            0.032
+          ]
+        },
+        {
+          "text": "200mle",
+          "confidence": 1.0,
+          "bbox": [
+            0.4354,
+            0.6338,
+            0.0828,
+            0.0165
+          ]
+        }
+      ]
+    },
+    "video-03/keyframes/scene-03-t19.09.jpg": {
+      "text": "프리미엄스파게티\nFDoghe\n방정보",
+      "lines": [
+        {
+          "text": "프리미엄스파게티",
+          "confidence": 0.5,
+          "bbox": [
+            0.2481,
+            0.3797,
+            0.0807,
+            0.0355
+          ]
+        },
+        {
+          "text": "FDoghe",
+          "confidence": 0.5,
+          "bbox": [
+            0.2561,
+            0.3688,
+            0.0864,
+            0.0304
+          ]
+        },
+        {
+          "text": "방정보",
+          "confidence": 0.3,
+          "bbox": [
+            0.4315,
+            0.5828,
+            0.0439,
+            0.0117
+          ]
+        }
+      ]
+    },
+    "video-03/keyframes/scene-03-t19.60.jpg": {
+      "text": "Mbacheth)\n{국백설",
+      "lines": [
+        {
+          "text": "Mbacheth)",
+          "confidence": 0.5,
+          "bbox": [
+            0.2688,
+            0.358,
+            0.1133,
+            0.0477
+          ]
+        },
+        {
+          "text": "{국백설",
+          "confidence": 0.3,
+          "bbox": [
+            0.3178,
+            0.3485,
+            0.0641,
+            0.0289
+          ]
+        }
+      ]
+    },
+    "video-03/keyframes/scene-03-t21.12.jpg": {
+      "text": "53백설\n영양정보",
+      "lines": [
+        {
+          "text": "53백설",
+          "confidence": 0.5,
+          "bbox": [
+            0.2274,
+            0.3128,
+            0.0734,
+            0.0346
+          ]
+        },
+        {
+          "text": "영양정보",
+          "confidence": 0.5,
+          "bbox": [
+            0.3864,
+            0.6482,
+            0.0795,
+            0.0235
+          ]
+        }
+      ]
+    },
+    "video-03/keyframes/scene-04.jpg": {
+      "text": "프리미엄스파게티\na Crele Our obeao\n1 25\natries and hame\nty awarde inguatt\ne thousand ol rile\nOle Toura",
+      "lines": [
+        {
+          "text": "프리미엄스파게티",
+          "confidence": 0.5,
+          "bbox": [
+            0.1797,
+            0.3413,
+            0.0875,
+            0.0391
+          ]
+        },
+        {
+          "text": "a Crele Our obeao",
+          "confidence": 0.5,
+          "bbox": [
+            0.4492,
+            0.4277,
+            0.1751,
+            0.0173
+          ]
+        },
+        {
+          "text": "1 25",
+          "confidence": 1.0,
+          "bbox": [
+            0.3721,
+            0.4448,
+            0.0543,
+            0.0116
+          ]
+        },
+        {
+          "text": "atries and hame",
+          "confidence": 0.5,
+          "bbox": [
+            0.4522,
+            0.4432,
+            0.1525,
+            0.0132
+          ]
+        },
+        {
+          "text": "ty awarde inguatt",
+          "confidence": 0.5,
+          "bbox": [
+            0.4341,
+            0.4578,
+            0.1628,
+            0.0131
+          ]
+        },
+        {
+          "text": "e thousand ol rile",
+          "confidence": 0.5,
+          "bbox": [
+            0.4522,
+            0.4693,
+            0.1747,
+            0.0147
+          ]
+        },
+        {
+          "text": "Ole Toura",
+          "confidence": 0.5,
+          "bbox": [
+            0.4625,
+            0.4826,
+            0.124,
+            0.016
+          ]
+        }
+      ]
+    },
+    "video-03/keyframes/scene-04-t22.14.jpg": {
+      "text": "프리미엄스피게티\nDoghe,\n20% 듀종일 서울리나",
+      "lines": [
+        {
+          "text": "프리미엄스피게티",
+          "confidence": 0.5,
+          "bbox": [
+            0.1559,
+            0.3417,
+            0.0896,
+            0.0383
+          ]
+        },
+        {
+          "text": "Doghe,",
+          "confidence": 0.5,
+          "bbox": [
+            0.1627,
+            0.3238,
+            0.1171,
+            0.0453
+          ]
+        },
+        {
+          "text": "20% 듀종일 서울리나",
+          "confidence": 0.5,
+          "bbox": [
+            0.1367,
+            0.3558,
+            0.0895,
+            0.0387
+          ]
+        }
+      ]
+    },
+    "video-03/keyframes/scene-04-t23.67.jpg": {
+      "text": "프리미엄스파게티\nnoaghetti\n10% 듀감일 서울리나\nfin For oner 15\nPoking\n25 countries sod be won\n2hrsin Crete Ouroleats\nrrendly Olive Toural\nwdome thousanda of rittoe\n10ml\n3",
+      "lines": [
+        {
+          "text": "프리미엄스파게티",
+          "confidence": 0.5,
+          "bbox": [
+            0.1816,
+            0.3404,
+            0.0882,
+            0.0386
+          ]
+        },
+        {
+          "text": "noaghetti",
+          "confidence": 0.5,
+          "bbox": [
+            0.1855,
+            0.3201,
+            0.1287,
+            0.0536
+          ]
+        },
+        {
+          "text": "10% 듀감일 서울리나",
+          "confidence": 0.5,
+          "bbox": [
+            0.165,
+            0.355,
+            0.0848,
+            0.036
+          ]
+        },
+        {
+          "text": "fin For oner 15",
+          "confidence": 0.5,
+          "bbox": [
+            0.489,
+            0.3831,
+            0.1674,
+            0.0281
+          ]
+        },
+        {
+          "text": "Poking",
+          "confidence": 0.5,
+          "bbox": [
+            0.5426,
+            0.3779,
+            0.0801,
+            0.0174
+          ]
+        },
+        {
+          "text": "25 countries sod be won",
+          "confidence": 0.5,
+          "bbox": [
+            0.4041,
+            0.4213,
+            0.2528,
+            0.031
+          ]
+        },
+        {
+          "text": "2hrsin Crete Ouroleats",
+          "confidence": 0.5,
+          "bbox": [
+            0.4069,
+            0.4117,
+            0.2566,
+            0.0259
+          ]
+        },
+        {
+          "text": "rrendly Olive Toural",
+          "confidence": 0.5,
+          "bbox": [
+            0.3912,
+            0.4636,
+            0.21,
+            0.0259
+          ]
+        },
+        {
+          "text": "wdome thousanda of rittoe",
+          "confidence": 0.5,
+          "bbox": [
+            0.3916,
+            0.4508,
+            0.2562,
+            0.0264
+          ]
+        },
+        {
+          "text": "10ml",
+          "confidence": 0.5,
+          "bbox": [
+            0.553,
+            0.4927,
+            0.0405,
+            0.0117
+          ]
+        },
+        {
+          "text": "3",
+          "confidence": 1.0,
+          "bbox": [
+            0.6382,
+            0.6759,
+            0.0181,
+            0.0145
+          ]
+        }
+      ]
+    },
+    "video-03/keyframes/scene-04-t25.71.jpg": {
+      "text": "프리미엄스파게티)\nPoghe\n20% 동형 서울리나\norileis ducoe oro gur\nProduct att vasaink\nLace the ongin of ca\n10m SA. Ncopoll LoillOm\n3028410-33683\nww.vassilakisestateg\nclathiestate e\nHORGERRO YEAKINISO TE\n19.02\n1.25\nL. 250809 19\n5\n200327 800351",
+      "lines": [
+        {
+          "text": "프리미엄스파게티)",
+          "confidence": 0.5,
+          "bbox": [
+            0.1938,
+            0.3447,
+            0.0881,
+            0.0394
+          ]
+        },
+        {
+          "text": "Poghe",
+          "confidence": 0.5,
+          "bbox": [
+            0.2075,
+            0.3308,
+            0.0957,
+            0.038
+          ]
+        },
+        {
+          "text": "20% 동형 서울리나",
+          "confidence": 0.5,
+          "bbox": [
+            0.1736,
+            0.359,
+            0.09,
+            0.0389
+          ]
+        },
+        {
+          "text": "orileis ducoe oro gur",
+          "confidence": 0.5,
+          "bbox": [
+            0.4035,
+            0.4564,
+            0.1965,
+            0.0272
+          ]
+        },
+        {
+          "text": "Product att vasaink",
+          "confidence": 0.5,
+          "bbox": [
+            0.4018,
+            0.4863,
+            0.1962,
+            0.0212
+          ]
+        },
+        {
+          "text": "Lace the ongin of ca",
+          "confidence": 0.5,
+          "bbox": [
+            0.4036,
+            0.4738,
+            0.2283,
+            0.0258
+          ]
+        },
+        {
+          "text": "10m SA. Ncopoll LoillOm",
+          "confidence": 0.5,
+          "bbox": [
+            0.373,
+            0.5004,
+            0.2745,
+            0.0254
+          ]
+        },
+        {
+          "text": "3028410-33683",
+          "confidence": 1.0,
+          "bbox": [
+            0.3466,
+            0.5232,
+            0.1721,
+            0.0249
+          ]
+        },
+        {
+          "text": "ww.vassilakisestateg",
+          "confidence": 1.0,
+          "bbox": [
+            0.3206,
+            0.5443,
+            0.2709,
+            0.0347
+          ]
+        },
+        {
+          "text": "clathiestate e",
+          "confidence": 0.5,
+          "bbox": [
+            0.4059,
+            0.5378,
+            0.1648,
+            0.0264
+          ]
+        },
+        {
+          "text": "HORGERRO YEAKINISO TE",
+          "confidence": 0.5,
+          "bbox": [
+            0.3495,
+            0.5645,
+            0.2788,
+            0.0266
+          ]
+        },
+        {
+          "text": "19.02",
+          "confidence": 1.0,
+          "bbox": [
+            0.3637,
+            0.5845,
+            0.0984,
+            0.0252
+          ]
+        },
+        {
+          "text": "1.25",
+          "confidence": 0.5,
+          "bbox": [
+            0.4522,
+            0.5858,
+            0.0813,
+            0.0247
+          ]
+        },
+        {
+          "text": "L. 250809 19",
+          "confidence": 1.0,
+          "bbox": [
+            0.3431,
+            0.5996,
+            0.2361,
+            0.0342
+          ]
+        },
+        {
+          "text": "5",
+          "confidence": 1.0,
+          "bbox": [
+            0.3023,
+            0.6715,
+            0.0181,
+            0.016
+          ]
+        },
+        {
+          "text": "200327 800351",
+          "confidence": 1.0,
+          "bbox": [
+            0.3338,
+            0.6752,
+            0.2794,
+            0.0326
+          ]
+        }
+      ]
+    },
+    "video-03/keyframes/scene-05.jpg": {
+      "text": "'gheni\n프리미엄스파게티\n100 % 듀럽일 세몰리나\n정통 이탈리인 파스타",
+      "lines": [
+        {
+          "text": "'gheni",
+          "confidence": 0.5,
+          "bbox": [
+            0.0698,
+            0.4344,
+            0.1501,
+            0.0339
+          ]
+        },
+        {
+          "text": "프리미엄스파게티",
+          "confidence": 1.0,
+          "bbox": [
+            0.03,
+            0.4515,
+            0.1372,
+            0.0388
+          ]
+        },
+        {
+          "text": "100 % 듀럽일 세몰리나",
+          "confidence": 0.5,
+          "bbox": [
+            0.0089,
+            0.4777,
+            0.1456,
+            0.0393
+          ]
+        },
+        {
+          "text": "정통 이탈리인 파스타",
+          "confidence": 0.5,
+          "bbox": [
+            0.0112,
+            0.4902,
+            0.1158,
+            0.0318
+          ]
+        }
+      ]
+    },
+    "video-03/keyframes/scene-05-t29.27.jpg": {
+      "text": "01\nCXirAVE\nOlive of\n1이라인 마스터\n듀럽밀 세울리나",
+      "lines": [
+        {
+          "text": "01",
+          "confidence": 1.0,
+          "bbox": [
+            0.4729,
+            0.3852,
+            0.062,
+            0.0233
+          ]
+        },
+        {
+          "text": "CXirAVE",
+          "confidence": 0.5,
+          "bbox": [
+            0.5245,
+            0.4068,
+            0.0672,
+            0.0089
+          ]
+        },
+        {
+          "text": "Olive of",
+          "confidence": 0.5,
+          "bbox": [
+            0.5271,
+            0.4156,
+            0.0668,
+            0.0104
+          ]
+        },
+        {
+          "text": "1이라인 마스터",
+          "confidence": 0.5,
+          "bbox": [
+            0.2287,
+            0.4294,
+            0.0723,
+            0.0296
+          ]
+        },
+        {
+          "text": "듀럽밀 세울리나",
+          "confidence": 0.5,
+          "bbox": [
+            0.2372,
+            0.4225,
+            0.0893,
+            0.0373
+          ]
+        }
+      ]
+    },
+    "video-03/keyframes/scene-05-t29.78.jpg": {
+      "text": "프리미엄스파게티\npaghetti\ntrn는J30tgR\n100 % 듀럼일 세몰리나\n정통 0 :\n라인 파스트",
+      "lines": [
+        {
+          "text": "프리미엄스파게티",
+          "confidence": 1.0,
+          "bbox": [
+            0.1845,
+            0.4078,
+            0.123,
+            0.0451
+          ]
+        },
+        {
+          "text": "paghetti",
+          "confidence": 0.5,
+          "bbox": [
+            0.1899,
+            0.3813,
+            0.1641,
+            0.0581
+          ]
+        },
+        {
+          "text": "trn는J30tgR",
+          "confidence": 0.3,
+          "bbox": [
+            0.7525,
+            0.4102,
+            0.1121,
+            0.0381
+          ]
+        },
+        {
+          "text": "100 % 듀럼일 세몰리나",
+          "confidence": 0.5,
+          "bbox": [
+            0.1595,
+            0.4278,
+            0.1261,
+            0.0463
+          ]
+        },
+        {
+          "text": "정통 0 :",
+          "confidence": 0.5,
+          "bbox": [
+            0.1661,
+            0.4425,
+            0.0453,
+            0.0173
+          ]
+        },
+        {
+          "text": "라인 파스트",
+          "confidence": 0.5,
+          "bbox": [
+            0.1998,
+            0.451,
+            0.058,
+            0.0235
+          ]
+        }
+      ]
+    },
+    "video-03/keyframes/scene-05-t30.29.jpg": {
+      "text": "☆백설\n프리미엄스파게티\npaghetti\nTRIEISONTRISN\n정통 아플라인 피스티\n100 % 듀림일 세울리나",
+      "lines": [
+        {
+          "text": "☆백설",
+          "confidence": 0.5,
+          "bbox": [
+            0.1957,
+            0.3761,
+            0.089,
+            0.0304
+          ]
+        },
+        {
+          "text": "프리미엄스파게티",
+          "confidence": 1.0,
+          "bbox": [
+            0.1237,
+            0.4247,
+            0.1305,
+            0.0441
+          ]
+        },
+        {
+          "text": "paghetti",
+          "confidence": 0.5,
+          "bbox": [
+            0.13,
+            0.3958,
+            0.1736,
+            0.0581
+          ]
+        },
+        {
+          "text": "TRIEISONTRISN",
+          "confidence": 0.5,
+          "bbox": [
+            0.7258,
+            0.4029,
+            0.1148,
+            0.0449
+          ]
+        },
+        {
+          "text": "정통 아플라인 피스티",
+          "confidence": 0.5,
+          "bbox": [
+            0.0996,
+            0.4594,
+            0.1106,
+            0.0381
+          ]
+        },
+        {
+          "text": "100 % 듀림일 세울리나",
+          "confidence": 0.5,
+          "bbox": [
+            0.1,
+            0.4469,
+            0.1361,
+            0.0462
+          ]
+        }
+      ]
+    },
+    "video-03/keyframes/scene-05-t32.32.jpg": {
+      "text": "aghetti\nnas\n프리미엄스파게티\n100 % 듀령일 세몰리나\n정통 이탈리안 피스타",
+      "lines": [
+        {
+          "text": "aghetti",
+          "confidence": 0.5,
+          "bbox": [
+            0.0801,
+            0.4306,
+            0.1429,
+            0.0381
+          ]
+        },
+        {
+          "text": "nas",
+          "confidence": 0.5,
+          "bbox": [
+            0.4264,
+            0.4331,
+            0.0491,
+            0.0148
+          ]
+        },
+        {
+          "text": "프리미엄스파게티",
+          "confidence": 1.0,
+          "bbox": [
+            0.0429,
+            0.4506,
+            0.1367,
+            0.0388
+          ]
+        },
+        {
+          "text": "100 % 듀령일 세몰리나",
+          "confidence": 0.5,
+          "bbox": [
+            0.0224,
+            0.4743,
+            0.1408,
+            0.0419
+          ]
+        },
+        {
+          "text": "정통 이탈리안 피스타",
+          "confidence": 0.5,
+          "bbox": [
+            0.0234,
+            0.4874,
+            0.1141,
+            0.0342
+          ]
+        }
+      ]
+    },
+    "video-03/keyframes/scene-05-t32.83.jpg": {
+      "text": "cognetti\n이 국내산1",
+      "lines": [
+        {
+          "text": "cognetti",
+          "confidence": 0.5,
+          "bbox": [
+            0.0585,
+            0.3963,
+            0.1727,
+            0.0527
+          ]
+        },
+        {
+          "text": "이 국내산1",
+          "confidence": 0.5,
+          "bbox": [
+            0.6848,
+            0.3965,
+            0.062,
+            0.0283
+          ]
+        }
+      ]
+    },
+    "video-03/keyframes/scene-05-t33.34.jpg": {
+      "text": "paghemi\n프리미엄 스프레서\n130 % 5평일 세\n{1",
+      "lines": [
+        {
+          "text": "paghemi",
+          "confidence": 0.5,
+          "bbox": [
+            0.2036,
+            0.3118,
+            0.1902,
+            0.0669
+          ]
+        },
+        {
+          "text": "프리미엄 스프레서",
+          "confidence": 0.5,
+          "bbox": [
+            0.2082,
+            0.3438,
+            0.1284,
+            0.0454
+          ]
+        },
+        {
+          "text": "130 % 5평일 세",
+          "confidence": 0.5,
+          "bbox": [
+            0.1788,
+            0.3663,
+            0.0951,
+            0.0372
+          ]
+        },
+        {
+          "text": "{1",
+          "confidence": 0.5,
+          "bbox": [
+            0.6486,
+            0.3719,
+            0.0284,
+            0.0177
+          ]
+        }
+      ]
+    },
+    "video-03/keyframes/scene-05-t34.87.jpg": {
+      "text": "320S 스파게티!\noogherti",
+      "lines": [
+        {
+          "text": "320S 스파게티!",
+          "confidence": 0.5,
+          "bbox": [
+            0.1625,
+            0.4194,
+            0.0803,
+            0.0345
+          ]
+        },
+        {
+          "text": "oogherti",
+          "confidence": 0.5,
+          "bbox": [
+            0.1737,
+            0.4031,
+            0.1133,
+            0.0454
+          ]
+        }
+      ]
+    },
+    "video-03/keyframes/scene-05-t35.38.jpg": {
+      "text": "'꽃백살\n크리미엄스파게티\n0oghetti\n10SFW 서울리니",
+      "lines": [
+        {
+          "text": "'꽃백살",
+          "confidence": 0.3,
+          "bbox": [
+            0.2309,
+            0.4113,
+            0.0614,
+            0.0282
+          ]
+        },
+        {
+          "text": "크리미엄스파게티",
+          "confidence": 0.5,
+          "bbox": [
+            0.1747,
+            0.4386,
+            0.08,
+            0.0337
+          ]
+        },
+        {
+          "text": "0oghetti",
+          "confidence": 0.5,
+          "bbox": [
+            0.1903,
+            0.4268,
+            0.102,
+            0.0399
+          ]
+        },
+        {
+          "text": "10SFW 서울리니",
+          "confidence": 0.5,
+          "bbox": [
+            0.161,
+            0.4527,
+            0.0763,
+            0.0316
+          ]
+        }
+      ]
+    },
+    "video-04/keyframes/scene-01.jpg": {
+      "text": "",
+      "lines": []
+    },
+    "video-04/keyframes/scene-02.jpg": {
+      "text": "",
+      "lines": []
+    },
+    "video-04/keyframes/scene-03.jpg": {
+      "text": "Slabe\nfab",
+      "lines": [
+        {
+          "text": "Slabe",
+          "confidence": 0.5,
+          "bbox": [
+            0.9638,
+            0.5887,
+            0.0336,
+            0.0465
+          ]
+        },
+        {
+          "text": "fab",
+          "confidence": 0.5,
+          "bbox": [
+            0.9519,
+            0.6367,
+            0.0467,
+            0.0388
+          ]
+        }
+      ]
+    },
+    "video-04/keyframes/scene-04.jpg": {
+      "text": "",
+      "lines": []
+    },
+    "video-04/keyframes/scene-05.jpg": {
+      "text": "",
+      "lines": []
+    },
+    "video-04/keyframes/scene-06.jpg": {
+      "text": "Fab Slabs",
+      "lines": [
+        {
+          "text": "Fab Slabs",
+          "confidence": 1.0,
+          "bbox": [
+            0.7965,
+            0.3794,
+            0.0466,
+            0.0741
+          ]
+        }
+      ]
+    },
+    "video-04/keyframes/scene-07.jpg": {
+      "text": "Fab Slabs",
+      "lines": [
+        {
+          "text": "Fab Slabs",
+          "confidence": 0.5,
+          "bbox": [
+            0.8322,
+            0.3452,
+            0.0569,
+            0.0815
+          ]
+        }
+      ]
+    },
+    "video-04/keyframes/scene-08.jpg": {
+      "text": "Fab Slabs",
+      "lines": [
+        {
+          "text": "Fab Slabs",
+          "confidence": 0.5,
+          "bbox": [
+            0.8241,
+            0.3559,
+            0.0382,
+            0.0833
+          ]
+        }
+      ]
+    },
+    "video-04/keyframes/scene-09.jpg": {
+      "text": "1\nextra virgin\nolive oil\nkoroneill variety\nCOLD EXTEACTION\nehapeund waplee\nPaGia6o\nHoistla sopasisa\nBEATOPSEY OYXRD\nEAUNIKO LPOION\nVasailaki\nSlabs\n15%\nBetate\n1e\nFac",
+      "lines": [
+        {
+          "text": "1",
+          "confidence": 0.5,
+          "bbox": [
+            0.4444,
+            0.439,
+            0.0413,
+            0.032
+          ]
+        },
+        {
+          "text": "extra virgin",
+          "confidence": 1.0,
+          "bbox": [
+            0.472,
+            0.4501,
+            0.2077,
+            0.043
+          ]
+        },
+        {
+          "text": "olive oil",
+          "confidence": 1.0,
+          "bbox": [
+            0.4806,
+            0.4741,
+            0.1552,
+            0.0362
+          ]
+        },
+        {
+          "text": "koroneill variety",
+          "confidence": 0.5,
+          "bbox": [
+            0.4884,
+            0.495,
+            0.1553,
+            0.0269
+          ]
+        },
+        {
+          "text": "COLD EXTEACTION",
+          "confidence": 1.0,
+          "bbox": [
+            0.4907,
+            0.5056,
+            0.1509,
+            0.0268
+          ]
+        },
+        {
+          "text": "ehapeund waplee",
+          "confidence": 0.5,
+          "bbox": [
+            0.4981,
+            0.5103,
+            0.2126,
+            0.0412
+          ]
+        },
+        {
+          "text": "PaGia6o",
+          "confidence": 0.5,
+          "bbox": [
+            0.5038,
+            0.5364,
+            0.122,
+            0.0245
+          ]
+        },
+        {
+          "text": "Hoistla sopasisa",
+          "confidence": 0.5,
+          "bbox": [
+            0.5072,
+            0.5437,
+            0.1546,
+            0.0264
+          ]
+        },
+        {
+          "text": "BEATOPSEY OYXRD",
+          "confidence": 0.5,
+          "bbox": [
+            0.5096,
+            0.5528,
+            0.1471,
+            0.0264
+          ]
+        },
+        {
+          "text": "EAUNIKO LPOION",
+          "confidence": 0.5,
+          "bbox": [
+            0.5172,
+            0.5729,
+            0.1338,
+            0.0234
+          ]
+        },
+        {
+          "text": "Vasailaki",
+          "confidence": 0.5,
+          "bbox": [
+            0.6001,
+            0.5928,
+            0.1135,
+            0.0329
+          ]
+        },
+        {
+          "text": "Slabs",
+          "confidence": 0.5,
+          "bbox": [
+            0.9612,
+            0.6076,
+            0.031,
+            0.0363
+          ]
+        },
+        {
+          "text": "15%",
+          "confidence": 1.0,
+          "bbox": [
+            0.4548,
+            0.6161,
+            0.0517,
+            0.0234
+          ]
+        },
+        {
+          "text": "Betate",
+          "confidence": 0.5,
+          "bbox": [
+            0.6108,
+            0.6143,
+            0.0748,
+            0.021
+          ]
+        },
+        {
+          "text": "1e",
+          "confidence": 1.0,
+          "bbox": [
+            0.584,
+            0.651,
+            0.0388,
+            0.012
+          ]
+        },
+        {
+          "text": "Fac",
+          "confidence": 0.5,
+          "bbox": [
+            0.9587,
+            0.6453,
+            0.0336,
+            0.0262
+          ]
+        }
+      ]
+    },
+    "video-05/keyframes/scene-01.jpg": {
+      "text": "",
+      "lines": []
+    },
+    "video-05/keyframes/scene-02.jpg": {
+      "text": "",
+      "lines": []
+    },
+    "video-05/keyframes/scene-03.jpg": {
+      "text": "",
+      "lines": []
+    },
+    "video-05/keyframes/scene-04.jpg": {
+      "text": "",
+      "lines": []
+    },
+    "video-06/keyframes/scene-01.jpg": {
+      "text": "10081",
+      "lines": [
+        {
+          "text": "10081",
+          "confidence": 0.5,
+          "bbox": [
+            0.4572,
+            0.9546,
+            0.1708,
+            0.0282
+          ]
+        }
+      ]
+    },
+    "video-06/keyframes/scene-02.jpg": {
+      "text": "",
+      "lines": []
+    },
+    "video-06/keyframes/scene-02-t09.24.jpg": {
+      "text": "01.\nextra Virgin\nolive oil\nKoroneiki vanet\nCOLD EXTRACHION\nefapenro nepbey\nehaI6ha6o\nIOUKD(a KopONEIND\nBEATOTH EN DYXPO\nEL 40125/ PRODUCT OF GREECE\nEAAHINIKO EPOiON\n(주의사업\nBEST BEFORE: SER ON PACK\nANAAODE TIPIN AITO: BA ZYXKEYATA\n155\nVassilakis\nVears\nEstate\nNET QUANTITY/KAOTOZOTHIA\nEST CRETE 865\n200ml e",
+      "lines": [
+        {
+          "text": "01.",
+          "confidence": 1.0,
+          "bbox": [
+            0.2016,
+            0.3719,
+            0.1886,
+            0.0773
+          ]
+        },
+        {
+          "text": "extra Virgin",
+          "confidence": 0.5,
+          "bbox": [
+            0.3048,
+            0.4328,
+            0.3,
+            0.0371
+          ]
+        },
+        {
+          "text": "olive oil",
+          "confidence": 1.0,
+          "bbox": [
+            0.3126,
+            0.4614,
+            0.2117,
+            0.0365
+          ]
+        },
+        {
+          "text": "Koroneiki vanet",
+          "confidence": 0.5,
+          "bbox": [
+            0.3204,
+            0.4956,
+            0.2171,
+            0.0189
+          ]
+        },
+        {
+          "text": "COLD EXTRACHION",
+          "confidence": 1.0,
+          "bbox": [
+            0.3193,
+            0.5102,
+            0.2148,
+            0.0214
+          ]
+        },
+        {
+          "text": "efapenro nepbey",
+          "confidence": 0.5,
+          "bbox": [
+            0.323,
+            0.5225,
+            0.3237,
+            0.0434
+          ]
+        },
+        {
+          "text": "ehaI6ha6o",
+          "confidence": 0.5,
+          "bbox": [
+            0.3269,
+            0.5532,
+            0.1803,
+            0.0216
+          ]
+        },
+        {
+          "text": "IOUKD(a KopONEIND",
+          "confidence": 0.5,
+          "bbox": [
+            0.3307,
+            0.5712,
+            0.23,
+            0.0204
+          ]
+        },
+        {
+          "text": "BEATOTH EN DYXPO",
+          "confidence": 0.5,
+          "bbox": [
+            0.3293,
+            0.5844,
+            0.2226,
+            0.0232
+          ]
+        },
+        {
+          "text": "EL 40125/ PRODUCT OF GREECE",
+          "confidence": 1.0,
+          "bbox": [
+            0.3315,
+            0.5949,
+            0.3167,
+            0.0326
+          ]
+        },
+        {
+          "text": "EAAHINIKO EPOiON",
+          "confidence": 0.5,
+          "bbox": [
+            0.3343,
+            0.6157,
+            0.2048,
+            0.0232
+          ]
+        },
+        {
+          "text": "(주의사업",
+          "confidence": 0.5,
+          "bbox": [
+            0.708,
+            0.6119,
+            0.0336,
+            0.0131
+          ]
+        },
+        {
+          "text": "BEST BEFORE: SER ON PACK",
+          "confidence": 1.0,
+          "bbox": [
+            0.3344,
+            0.6259,
+            0.2541,
+            0.0283
+          ]
+        },
+        {
+          "text": "ANAAODE TIPIN AITO: BA ZYXKEYATA",
+          "confidence": 0.5,
+          "bbox": [
+            0.3366,
+            0.6306,
+            0.3201,
+            0.0364
+          ]
+        },
+        {
+          "text": "155",
+          "confidence": 1.0,
+          "bbox": [
+            0.2377,
+            0.6729,
+            0.0698,
+            0.0234
+          ]
+        },
+        {
+          "text": "Vassilakis",
+          "confidence": 1.0,
+          "bbox": [
+            0.4626,
+            0.656,
+            0.1694,
+            0.0377
+          ]
+        },
+        {
+          "text": "Vears",
+          "confidence": 0.5,
+          "bbox": [
+            0.2429,
+            0.6948,
+            0.062,
+            0.0131
+          ]
+        },
+        {
+          "text": "Estate",
+          "confidence": 1.0,
+          "bbox": [
+            0.4729,
+            0.6859,
+            0.1111,
+            0.0234
+          ]
+        },
+        {
+          "text": "NET QUANTITY/KAOTOZOTHIA",
+          "confidence": 0.5,
+          "bbox": [
+            0.3432,
+            0.7062,
+            0.3247,
+            0.0418
+          ]
+        },
+        {
+          "text": "EST CRETE 865",
+          "confidence": 1.0,
+          "bbox": [
+            0.4705,
+            0.7005,
+            0.1394,
+            0.0261
+          ]
+        },
+        {
+          "text": "200ml e",
+          "confidence": 1.0,
+          "bbox": [
+            0.3513,
+            0.7382,
+            0.1216,
+            0.0192
+          ]
+        }
+      ]
+    },
+    "video-06/keyframes/scene-03.jpg": {
+      "text": "",
+      "lines": []
+    },
+    "video-06/keyframes/scene-04.jpg": {
+      "text": "",
+      "lines": []
+    },
+    "video-06/keyframes/scene-05.jpg": {
+      "text": "",
+      "lines": []
+    },
+    "video-06/keyframes/scene-06.jpg": {
+      "text": "",
+      "lines": []
+    },
+    "video-06/keyframes/scene-07.jpg": {
+      "text": "",
+      "lines": []
+    },
+    "video-07/keyframes/scene-01.jpg": {
+      "text": "",
+      "lines": []
+    },
+    "video-07/keyframes/scene-02.jpg": {
+      "text": "3\nJEMATO",
+      "lines": [
+        {
+          "text": "3",
+          "confidence": 1.0,
+          "bbox": [
+            0.1318,
+            0.5015,
+            0.0672,
+            0.0451
+          ]
+        },
+        {
+          "text": "JEMATO",
+          "confidence": 0.5,
+          "bbox": [
+            0.028,
+            0.6261,
+            0.0735,
+            0.047
+          ]
+        }
+      ]
+    },
+    "video-08/keyframes/scene-01.jpg": {
+      "text": "nts\nPar\nfowers\nsketch\nPrass\nhowers\nand\nlowers\nSketch\nplants\nPue\n0M0",
+      "lines": [
+        {
+          "text": "nts",
+          "confidence": 0.5,
+          "bbox": [
+            0.6537,
+            0.0872,
+            0.0207,
+            0.0203
+          ]
+        },
+        {
+          "text": "Par",
+          "confidence": 0.5,
+          "bbox": [
+            0.6774,
+            0.1231,
+            0.063,
+            0.0307
+          ]
+        },
+        {
+          "text": "fowers",
+          "confidence": 0.5,
+          "bbox": [
+            0.7371,
+            0.1448,
+            0.1246,
+            0.0329
+          ]
+        },
+        {
+          "text": "sketch",
+          "confidence": 0.5,
+          "bbox": [
+            0.8684,
+            0.1683,
+            0.1289,
+            0.0322
+          ]
+        },
+        {
+          "text": "Prass",
+          "confidence": 0.5,
+          "bbox": [
+            0.2611,
+            0.3865,
+            0.1327,
+            0.044
+          ]
+        },
+        {
+          "text": "howers",
+          "confidence": 1.0,
+          "bbox": [
+            0.3954,
+            0.387,
+            0.1617,
+            0.0321
+          ]
+        },
+        {
+          "text": "and",
+          "confidence": 0.5,
+          "bbox": [
+            0.1715,
+            0.41,
+            0.1,
+            0.0449
+          ]
+        },
+        {
+          "text": "lowers",
+          "confidence": 0.5,
+          "bbox": [
+            0.0556,
+            0.4442,
+            0.1294,
+            0.0917
+          ]
+        },
+        {
+          "text": "Sketch",
+          "confidence": 1.0,
+          "bbox": [
+            0.8124,
+            0.4655,
+            0.1842,
+            0.064
+          ]
+        },
+        {
+          "text": "plants",
+          "confidence": 1.0,
+          "bbox": [
+            0.0353,
+            0.5407,
+            0.0489,
+            0.0859
+          ]
+        },
+        {
+          "text": "Pue",
+          "confidence": 0.5,
+          "bbox": [
+            0.6517,
+            0.906,
+            0.1344,
+            0.0395
+          ]
+        },
+        {
+          "text": "0M0",
+          "confidence": 0.5,
+          "bbox": [
+            0.8706,
+            0.9049,
+            0.1367,
+            0.047
+          ]
+        }
+      ]
+    },
+    "video-08/keyframes/scene-02.jpg": {
+      "text": "Tas s\nSIaMOU\nassilakie Estate\nang\nand, grass fowcts,\nand\nPlant",
+      "lines": [
+        {
+          "text": "Tas s",
+          "confidence": 0.5,
+          "bbox": [
+            0.8275,
+            0.1056,
+            0.0914,
+            0.0247
+          ]
+        },
+        {
+          "text": "SIaMOU",
+          "confidence": 0.5,
+          "bbox": [
+            0.8046,
+            0.3251,
+            0.1886,
+            0.0573
+          ]
+        },
+        {
+          "text": "assilakie Estate",
+          "confidence": 0.5,
+          "bbox": [
+            0.0701,
+            0.5904,
+            0.3119,
+            0.1182
+          ]
+        },
+        {
+          "text": "ang",
+          "confidence": 0.5,
+          "bbox": [
+            -0.0317,
+            0.8502,
+            0.19,
+            0.1
+          ]
+        },
+        {
+          "text": "and, grass fowcts,",
+          "confidence": 0.5,
+          "bbox": [
+            -0.0238,
+            0.7722,
+            0.6602,
+            0.1653
+          ]
+        },
+        {
+          "text": "and",
+          "confidence": 1.0,
+          "bbox": [
+            0.6104,
+            0.8481,
+            0.1708,
+            0.0645
+          ]
+        },
+        {
+          "text": "Plant",
+          "confidence": 1.0,
+          "bbox": [
+            0.7627,
+            0.8913,
+            0.2611,
+            0.1026
+          ]
+        }
+      ]
+    },
+    "video-08/keyframes/scene-03.jpg": {
+      "text": "a s s\nfl a n t s\nOwers and\nHOH\nSSEI8\nplants Sketch\ndower s\nPUB\nara\nLive\nch lants",
+      "lines": [
+        {
+          "text": "a s s",
+          "confidence": 0.5,
+          "bbox": [
+            0.1675,
+            0.1045,
+            0.06,
+            0.0171
+          ]
+        },
+        {
+          "text": "fl a n t s",
+          "confidence": 0.5,
+          "bbox": [
+            0.733,
+            0.1455,
+            0.1052,
+            0.042
+          ]
+        },
+        {
+          "text": "Owers and",
+          "confidence": 1.0,
+          "bbox": [
+            0.8453,
+            0.1878,
+            0.0892,
+            0.0984
+          ]
+        },
+        {
+          "text": "HOH",
+          "confidence": 0.5,
+          "bbox": [
+            0.1439,
+            0.3061,
+            0.0961,
+            0.0309
+          ]
+        },
+        {
+          "text": "SSEI8",
+          "confidence": 0.5,
+          "bbox": [
+            0.8343,
+            0.2802,
+            0.0838,
+            0.0605
+          ]
+        },
+        {
+          "text": "plants Sketch",
+          "confidence": 1.0,
+          "bbox": [
+            0.2406,
+            0.3205,
+            0.3321,
+            0.0598
+          ]
+        },
+        {
+          "text": "dower s",
+          "confidence": 0.5,
+          "bbox": [
+            0.6843,
+            0.3311,
+            0.1627,
+            0.0495
+          ]
+        },
+        {
+          "text": "PUB",
+          "confidence": 0.5,
+          "bbox": [
+            0.568,
+            0.3657,
+            0.1021,
+            0.0172
+          ]
+        },
+        {
+          "text": "ara",
+          "confidence": 0.5,
+          "bbox": [
+            0.0,
+            0.5654,
+            0.0827,
+            0.0218
+          ]
+        },
+        {
+          "text": "Live",
+          "confidence": 0.5,
+          "bbox": [
+            -0.0,
+            0.587,
+            0.093,
+            0.022
+          ]
+        },
+        {
+          "text": "ch lants",
+          "confidence": 1.0,
+          "bbox": [
+            0.2894,
+            0.8364,
+            0.3189,
+            0.1696
+          ]
+        }
+      ]
+    },
+    "video-08/keyframes/scene-03-t19.77.jpg": {
+      "text": "wer\na\noil\nextra virgin\nolive oil\nLomooniki hiety\nCOLD BETRACTION\netapeuxo mapteve\nEat6abe\nCRAFONI ENCTURE\n그에이트\nELASESTE\nZAUDIAM\nBatate\n200ml e\ntS stueid pue",
+      "lines": [
+        {
+          "text": "wer",
+          "confidence": 0.5,
+          "bbox": [
+            0.3782,
+            0.3053,
+            0.0829,
+            0.0166
+          ]
+        },
+        {
+          "text": "a",
+          "confidence": 0.5,
+          "bbox": [
+            0.9716,
+            0.3895,
+            0.0207,
+            0.0116
+          ]
+        },
+        {
+          "text": "oil",
+          "confidence": 0.5,
+          "bbox": [
+            0.0537,
+            0.4086,
+            0.2013,
+            0.0939
+          ]
+        },
+        {
+          "text": "extra virgin",
+          "confidence": 1.0,
+          "bbox": [
+            0.1667,
+            0.4681,
+            0.2258,
+            0.0375
+          ]
+        },
+        {
+          "text": "olive oil",
+          "confidence": 1.0,
+          "bbox": [
+            0.171,
+            0.4914,
+            0.1718,
+            0.0361
+          ]
+        },
+        {
+          "text": "Lomooniki hiety",
+          "confidence": 0.5,
+          "bbox": [
+            0.1829,
+            0.5115,
+            0.1766,
+            0.0298
+          ]
+        },
+        {
+          "text": "COLD BETRACTION",
+          "confidence": 1.0,
+          "bbox": [
+            0.1834,
+            0.5256,
+            0.1706,
+            0.0287
+          ]
+        },
+        {
+          "text": "etapeuxo mapteve",
+          "confidence": 0.5,
+          "bbox": [
+            0.1882,
+            0.5369,
+            0.2417,
+            0.038
+          ]
+        },
+        {
+          "text": "Eat6abe",
+          "confidence": 0.5,
+          "bbox": [
+            0.1928,
+            0.5591,
+            0.146,
+            0.028
+          ]
+        },
+        {
+          "text": "CRAFONI ENCTURE",
+          "confidence": 0.5,
+          "bbox": [
+            0.2032,
+            0.579,
+            0.1714,
+            0.0314
+          ]
+        },
+        {
+          "text": "그에이트",
+          "confidence": 0.5,
+          "bbox": [
+            0.3365,
+            0.5828,
+            0.1055,
+            0.0291
+          ]
+        },
+        {
+          "text": "ELASESTE",
+          "confidence": 0.5,
+          "bbox": [
+            0.2038,
+            0.602,
+            0.1114,
+            0.0226
+          ]
+        },
+        {
+          "text": "ZAUDIAM",
+          "confidence": 0.5,
+          "bbox": [
+            0.2063,
+            0.6132,
+            0.0994,
+            0.0219
+          ]
+        },
+        {
+          "text": "Batate",
+          "confidence": 0.5,
+          "bbox": [
+            0.3211,
+            0.6556,
+            0.0923,
+            0.0281
+          ]
+        },
+        {
+          "text": "200ml e",
+          "confidence": 1.0,
+          "bbox": [
+            0.2336,
+            0.701,
+            0.1032,
+            0.0261
+          ]
+        },
+        {
+          "text": "tS stueid pue",
+          "confidence": 0.5,
+          "bbox": [
+            0.5178,
+            0.6923,
+            0.436,
+            0.0808
+          ]
+        }
+      ]
+    },
+    "video-08/keyframes/scene-04.jpg": {
+      "text": "iers.\nlants llowe\ngrass\nand\nPUt\nJJ MOD\nSketch lowers\nPlants\nPU\n10\nwers\nand\nSketch llants\nBrass\nand\nplants towers\nKOV\nS13 M\naMOT\nTd pue",
+      "lines": [
+        {
+          "text": "iers.",
+          "confidence": 0.5,
+          "bbox": [
+            0.9177,
+            0.1948,
+            0.0588,
+            0.0354
+          ]
+        },
+        {
+          "text": "lants llowe",
+          "confidence": 0.5,
+          "bbox": [
+            0.3603,
+            0.223,
+            0.0504,
+            0.0604
+          ]
+        },
+        {
+          "text": "grass",
+          "confidence": 1.0,
+          "bbox": [
+            0.9334,
+            0.2449,
+            0.0448,
+            0.0363
+          ]
+        },
+        {
+          "text": "and",
+          "confidence": 0.5,
+          "bbox": [
+            0.9541,
+            0.2236,
+            0.0246,
+            0.0224
+          ]
+        },
+        {
+          "text": "PUt",
+          "confidence": 0.5,
+          "bbox": [
+            0.4109,
+            0.2799,
+            0.0527,
+            0.0218
+          ]
+        },
+        {
+          "text": "JJ MOD",
+          "confidence": 0.5,
+          "bbox": [
+            0.8658,
+            0.275,
+            0.0822,
+            0.0342
+          ]
+        },
+        {
+          "text": "Sketch lowers",
+          "confidence": 1.0,
+          "bbox": [
+            0.4664,
+            0.2945,
+            0.2142,
+            0.0191
+          ]
+        },
+        {
+          "text": "Plants",
+          "confidence": 1.0,
+          "bbox": [
+            0.6822,
+            0.3052,
+            0.093,
+            0.0087
+          ]
+        },
+        {
+          "text": "PU",
+          "confidence": 0.5,
+          "bbox": [
+            0.7933,
+            0.3067,
+            0.0336,
+            0.0089
+          ]
+        },
+        {
+          "text": "10",
+          "confidence": 1.0,
+          "bbox": [
+            0.3256,
+            0.526,
+            0.0491,
+            0.0132
+          ]
+        },
+        {
+          "text": "wers",
+          "confidence": 1.0,
+          "bbox": [
+            0.3693,
+            0.5212,
+            0.0935,
+            0.0128
+          ]
+        },
+        {
+          "text": "and",
+          "confidence": 1.0,
+          "bbox": [
+            0.4599,
+            0.5245,
+            0.0775,
+            0.0148
+          ]
+        },
+        {
+          "text": "Sketch llants",
+          "confidence": 1.0,
+          "bbox": [
+            0.6696,
+            0.524,
+            0.2692,
+            0.0756
+          ]
+        },
+        {
+          "text": "Brass",
+          "confidence": 1.0,
+          "bbox": [
+            0.2234,
+            0.529,
+            0.1,
+            0.0488
+          ]
+        },
+        {
+          "text": "and",
+          "confidence": 0.5,
+          "bbox": [
+            0.1662,
+            0.5679,
+            0.0628,
+            0.0439
+          ]
+        },
+        {
+          "text": "plants towers",
+          "confidence": 1.0,
+          "bbox": [
+            0.1098,
+            0.6131,
+            0.0718,
+            0.1582
+          ]
+        },
+        {
+          "text": "KOV",
+          "confidence": 0.5,
+          "bbox": [
+            0.9328,
+            0.5901,
+            0.0646,
+            0.0494
+          ]
+        },
+        {
+          "text": "S13 M",
+          "confidence": 0.5,
+          "bbox": [
+            0.2383,
+            0.8079,
+            0.1023,
+            0.0365
+          ]
+        },
+        {
+          "text": "aMOT",
+          "confidence": 0.5,
+          "bbox": [
+            0.8966,
+            0.8132,
+            0.1209,
+            0.0667
+          ]
+        },
+        {
+          "text": "Td pue",
+          "confidence": 0.5,
+          "bbox": [
+            0.6815,
+            0.8709,
+            0.1668,
+            0.033
+          ]
+        }
+      ]
+    },
+    "video-08/keyframes/scene-05.jpg": {
+      "text": "4u7\nand\nPARES LOWEA\n0OWel\nhowers\nPlants Sketch\nan d\nss e 1월\nSIaMOU\nSyuey yiniss siurra pue\nPue\nㅙㅇㅐ\nplaids howers\nel\nass\nerg\nAOWer\nand pla",
+      "lines": [
+        {
+          "text": "4u7",
+          "confidence": 0.5,
+          "bbox": [
+            0.8381,
+            0.1843,
+            0.053,
+            0.0137
+          ]
+        },
+        {
+          "text": "and",
+          "confidence": 0.5,
+          "bbox": [
+            0.96,
+            0.2299,
+            0.0232,
+            0.0214
+          ]
+        },
+        {
+          "text": "PARES LOWEA",
+          "confidence": 0.5,
+          "bbox": [
+            0.3923,
+            0.2476,
+            0.0573,
+            0.0641
+          ]
+        },
+        {
+          "text": "0OWel",
+          "confidence": 0.5,
+          "bbox": [
+            0.8728,
+            0.2826,
+            0.076,
+            0.0308
+          ]
+        },
+        {
+          "text": "howers",
+          "confidence": 1.0,
+          "bbox": [
+            0.4901,
+            0.3158,
+            0.097,
+            0.012
+          ]
+        },
+        {
+          "text": "Plants Sketch",
+          "confidence": 1.0,
+          "bbox": [
+            0.5891,
+            0.3169,
+            0.1886,
+            0.0102
+          ]
+        },
+        {
+          "text": "an d",
+          "confidence": 0.5,
+          "bbox": [
+            0.7913,
+            0.3126,
+            0.0562,
+            0.0144
+          ]
+        },
+        {
+          "text": "ss e 1월",
+          "confidence": 0.5,
+          "bbox": [
+            0.2651,
+            0.5369,
+            0.0878,
+            0.0439
+          ]
+        },
+        {
+          "text": "SIaMOU",
+          "confidence": 0.5,
+          "bbox": [
+            0.3566,
+            0.5291,
+            0.1111,
+            0.0174
+          ]
+        },
+        {
+          "text": "Syuey yiniss siurra pue",
+          "confidence": 0.5,
+          "bbox": [
+            0.4746,
+            0.508,
+            0.4339,
+            0.0872
+          ]
+        },
+        {
+          "text": "Pue",
+          "confidence": 0.5,
+          "bbox": [
+            0.214,
+            0.5697,
+            0.0609,
+            0.0425
+          ]
+        },
+        {
+          "text": "ㅙㅇㅐ",
+          "confidence": 0.3,
+          "bbox": [
+            0.8976,
+            0.5887,
+            0.0791,
+            0.0504
+          ]
+        },
+        {
+          "text": "plaids howers",
+          "confidence": 0.5,
+          "bbox": [
+            0.1704,
+            0.6117,
+            0.0601,
+            0.1389
+          ]
+        },
+        {
+          "text": "el",
+          "confidence": 0.5,
+          "bbox": [
+            0.9535,
+            0.6323,
+            0.031,
+            0.0236
+          ]
+        },
+        {
+          "text": "ass",
+          "confidence": 0.5,
+          "bbox": [
+            0.9444,
+            0.7524,
+            0.0574,
+            0.0432
+          ]
+        },
+        {
+          "text": "erg",
+          "confidence": 0.5,
+          "bbox": [
+            0.2765,
+            0.7834,
+            0.0543,
+            0.0218
+          ]
+        },
+        {
+          "text": "AOWer",
+          "confidence": 0.5,
+          "bbox": [
+            0.8297,
+            0.7908,
+            0.1422,
+            0.0664
+          ]
+        },
+        {
+          "text": "and pla",
+          "confidence": 1.0,
+          "bbox": [
+            0.6299,
+            0.8404,
+            0.1729,
+            0.0333
+          ]
+        }
+      ]
+    },
+    "video-08/keyframes/scene-05-t31.97.jpg": {
+      "text": "<코트크\n1am\ns1087d\n$1aMO\nhue\nSmou 41ays shubld pue\nto w\nand\nDlants Sketch\ngrass\nfants\nand\nnowers and\nplard, towers\n9HO S5E18\n513\nPUB",
+      "lines": [
+        {
+          "text": "<코트크",
+          "confidence": 0.3,
+          "bbox": [
+            0.383,
+            0.1345,
+            0.2851,
+            0.0774
+          ]
+        },
+        {
+          "text": "1am",
+          "confidence": 0.5,
+          "bbox": [
+            0.7494,
+            0.218,
+            0.0413,
+            0.0102
+          ]
+        },
+        {
+          "text": "s1087d",
+          "confidence": 1.0,
+          "bbox": [
+            0.3327,
+            0.3059,
+            0.0524,
+            0.0335
+          ]
+        },
+        {
+          "text": "$1aMO",
+          "confidence": 0.5,
+          "bbox": [
+            0.7577,
+            0.3135,
+            0.0783,
+            0.0329
+          ]
+        },
+        {
+          "text": "hue",
+          "confidence": 0.5,
+          "bbox": [
+            0.3798,
+            0.3358,
+            0.0362,
+            0.0116
+          ]
+        },
+        {
+          "text": "Smou 41ays shubld pue",
+          "confidence": 0.5,
+          "bbox": [
+            0.4186,
+            0.3385,
+            0.3408,
+            0.0161
+          ]
+        },
+        {
+          "text": "to w",
+          "confidence": 0.5,
+          "bbox": [
+            0.2945,
+            0.5486,
+            0.0591,
+            0.015
+          ]
+        },
+        {
+          "text": "and",
+          "confidence": 1.0,
+          "bbox": [
+            0.4109,
+            0.5479,
+            0.0646,
+            0.0104
+          ]
+        },
+        {
+          "text": "Dlants Sketch",
+          "confidence": 1.0,
+          "bbox": [
+            0.4791,
+            0.5488,
+            0.2284,
+            0.0263
+          ]
+        },
+        {
+          "text": "grass",
+          "confidence": 0.5,
+          "bbox": [
+            0.2117,
+            0.5574,
+            0.0809,
+            0.0391
+          ]
+        },
+        {
+          "text": "fants",
+          "confidence": 1.0,
+          "bbox": [
+            0.701,
+            0.5584,
+            0.116,
+            0.0471
+          ]
+        },
+        {
+          "text": "and",
+          "confidence": 0.5,
+          "bbox": [
+            0.1557,
+            0.5934,
+            0.0547,
+            0.0377
+          ]
+        },
+        {
+          "text": "nowers and",
+          "confidence": 1.0,
+          "bbox": [
+            0.8078,
+            0.5954,
+            0.1297,
+            0.1292
+          ]
+        },
+        {
+          "text": "plard, towers",
+          "confidence": 0.5,
+          "bbox": [
+            0.1109,
+            0.6321,
+            0.0575,
+            0.1345
+          ]
+        },
+        {
+          "text": "9HO S5E18",
+          "confidence": 0.5,
+          "bbox": [
+            0.7565,
+            0.7219,
+            0.1896,
+            0.144
+          ]
+        },
+        {
+          "text": "513",
+          "confidence": 1.0,
+          "bbox": [
+            0.2171,
+            0.7979,
+            0.0517,
+            0.0204
+          ]
+        },
+        {
+          "text": "PUB",
+          "confidence": 0.5,
+          "bbox": [
+            0.6358,
+            0.8469,
+            0.0914,
+            0.0262
+          ]
+        }
+      ]
+    },
+    "video-08/keyframes/scene-06.jpg": {
+      "text": "ana Virgin oliy\nWinonelLi variecy\nHopliva Fantoyani\nwiica\nVarailakis Betale",
+      "lines": [
+        {
+          "text": "ana Virgin oliy",
+          "confidence": 0.5,
+          "bbox": [
+            0.124,
+            0.4826,
+            0.2351,
+            0.0263
+          ]
+        },
+        {
+          "text": "WinonelLi variecy",
+          "confidence": 0.5,
+          "bbox": [
+            0.1705,
+            0.5015,
+            0.1894,
+            0.0204
+          ]
+        },
+        {
+          "text": "Hopliva Fantoyani",
+          "confidence": 0.5,
+          "bbox": [
+            0.2204,
+            0.5053,
+            0.1814,
+            0.0329
+          ]
+        },
+        {
+          "text": "wiica",
+          "confidence": 0.5,
+          "bbox": [
+            0.305,
+            0.5231,
+            0.0591,
+            0.016
+          ]
+        },
+        {
+          "text": "Varailakis Betale",
+          "confidence": 0.5,
+          "bbox": [
+            0.2158,
+            0.6224,
+            0.2618,
+            0.0385
+          ]
+        }
+      ]
+    }
+  }
+}

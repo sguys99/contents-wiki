@@ -1,0 +1,153 @@
+{
+  "stem": "20251025-blog-ccma243-224053701909",
+  "platform": "blog",
+  "format": "blog-post",
+  "url": "https://m.blog.naver.com/PostView.naver?blogId=ccma243&logNo=224053701909",
+  "source_url": "https://m.blog.naver.com/ccma243/224053701909",
+  "handle": "ccma243",
+  "postid": "224053701909",
+  "title": "그리스의 햇살을 담은 한 병, 바실라키스 올리브유",
+  "published_at": "2025-10-25",
+  "collected_at": "2026-12-10T10:38:54+09:00",
+  "date_source": "published",
+  "metrics": {
+    "likes": 38,
+    "comments": 8,
+    "views": null
+  },
+  "notion": {
+    "name": "박지영",
+    "campaign_no": 4,
+    "post_type": "블로그",
+    "route": "네이버 카페",
+    "sponsored_qty": null,
+    "product_tags": [
+      "EG200",
+      "MG200"
+    ],
+    "notion_url": "https://app.notion.com/p/4316150bf13c81ba9b24fccc21952d53",
+    "product_slugs": [
+      "vassilakis-eg200",
+      "vassilakis-mg200"
+    ]
+  },
+  "disclosure_hint": [
+    {
+      "keyword": "광고",
+      "source": "text"
+    },
+    {
+      "keyword": "협찬",
+      "source": "text"
+    },
+    {
+      "keyword": "제공을 받아",
+      "source": "text"
+    }
+  ],
+  "extraction": {
+    "tool": "requests",
+    "tier": 1,
+    "notes": []
+  },
+  "hashtags": [
+    "올리브오일",
+    "바실라키스올리브유",
+    "엑스트라버진",
+    "바실라키스",
+    "Vassilaki",
+    "EG200",
+    "MG200",
+    "데일리올리브오일",
+    "피니싱오일",
+    "크레타",
+    "미라벨로",
+    "그리스올리브오일",
+    "지속가능농업"
+  ],
+  "image_count": 19,
+  "paragraph_count": 26,
+  "images": [
+    {
+      "file": "images/001.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNTEwMjVfMzMg/MDAxNzYxMzk0NjcwMTAw.EbbnCPi-dI9GmRrdWa7nh-8xst2A7WECSl6-SZD37Y4g.wA1md0kZSiZTKSHgojwwj06E8VwOQSsGRDF9xms1UAMg.JPEG/SE-39aea324-c714-4453-a140-4c3556588698.jpg"
+    },
+    {
+      "file": "images/002.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNTEwMjVfMTA3/MDAxNzYxMzk0Njc0MTE2.9Mua4La5dvdGw9jFXIxekXN2-XizAeRJX7qySe1EDigg.aZREfx4JD-v6jTmRPzVQzOnKOaeU8W7Si9wlsw4nQs0g.JPEG/SE-206b093d-a4c8-42df-950b-0f06870322cc.jpg"
+    },
+    {
+      "file": "images/003.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNTEwMjVfMTMy/MDAxNzYxMzk0Njc4NjI1.suZXO7u7Tfl1lNBHnLSt5EKJP86WEOyv00-LkzJ6Jkog.qaQIgvLyO7YBzkrL1e8XnIGoc4MbcFSYvULVJi3E7eAg.JPEG/SE-f56e1127-bb54-4300-80c8-e29034e7bf22.jpg"
+    },
+    {
+      "file": "images/004.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNTEwMjVfMjE4/MDAxNzYxMzk0NjgzMjUy.oTTss6mRpeXAFj7EFCp6e251lwV0ztFa9_S7OSqqXjIg.d8GlHC6-Ax5KnPY4ZkHzGXWhdl5IBqV6O5Qgx0nGLmIg.JPEG/SE-c2c1f4b5-55cc-4f7c-978b-5e09fccd554f.jpg"
+    },
+    {
+      "file": "images/005.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNTEwMjVfMjAy/MDAxNzYxMzk0NjY2MDk5.bgxvhcjZKQkBWWjOAkcqVZyCG0svGJJaJkEaQ9v0O-Ag.EjY9Ro4w93MZnB-eZwSZAGQET0KiyvlNd4AQqB9Ut7og.JPEG/SE-ff210cf6-c5de-4e58-b6d4-3fb66d99aa2b.jpg"
+    },
+    {
+      "file": "images/006.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNTEwMjdfMTAx/MDAxNzYxNTMwMjYzODE3.2pYDIFJkmUYa8meP5F5_VTHtGYrwMqqDFoO99d0eWx8g.I3hI631kL3RKXMDbmSm1Y7bNQGJxHt4wFfsWD2XEFNcg.JPEG/KakaoTalk_20251027_105626429.jpg"
+    },
+    {
+      "file": "images/007.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNTEwMjVfMTcx/MDAxNzYxMzk0Njg3Mjc0.ffoNVwwUDUWFStHVMKVupUWc480r4ITc4pQSRUQ5lEQg.T7HEGEA9SDCI58In4-q5M_yXbczUzYVRNmzJDVHNdgsg.JPEG/SE-d7d3da28-2ab7-4f1c-aa69-b6b03abb9d7e.jpg"
+    },
+    {
+      "file": "images/008.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNTEwMjVfMzkg/MDAxNzYxMzk0NjkwODYz.tAhOH8KCybh9oN3AH_fX0mRWHcRMX6n9SlE7YWHt_14g.AEqYzkEitJeYF_5nUlEqGWSobsEn95ruaboKVdXBlk8g.JPEG/SE-b7040f0d-f3aa-4930-a9a8-1e79880b6923.jpg"
+    },
+    {
+      "file": "images/009.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNTEwMjVfMjcg/MDAxNzYxMzk0Njk0NzQ5.S_bKxzQS-DnhBxnfuDQ3SZQA6-ljdn0laOkHXI0OWr0g.bVeyenUzeT7jG9OX8N8sJVJYlAQcnVxVRBBLw2FAl2gg.JPEG/SE-22425ecd-1f70-4d6b-871b-472e8b8cd85b.jpg"
+    },
+    {
+      "file": "images/010.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNTEwMjVfMTQ2/MDAxNzYxMzk0Njk3NjM2.zIpEaUQ81ayvHuVKLyo1RtbCPg7RlKUflLryOB2hTFQg.ly64ZxIkQvSu6vrEfBtatdtV5o82bHZ9eUF1gEDmZQsg.JPEG/SE-e2ee6058-909f-4872-9e38-799b10d32dae.jpg"
+    },
+    {
+      "file": "images/011.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNTEwMjVfNDMg/MDAxNzYxMzk1MDgyNjUz.9kE_93nDncICcI3oF1PqEW5gKJ8iI5L2HKjEBvowCq4g.1LBTlbjF1lCEkIzbQMEhgsOkXCfcxhrgLkc5vISANWMg.JPEG/KakaoTalk_20251025_201226216_19.jpg"
+    },
+    {
+      "file": "images/012.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNTEwMjVfMTYx/MDAxNzYxMzk0NzAxNjQ5.ZASVVSMEMHa6wPENVf_Vl2HbNuTWNJJ1kE43oYUkFKgg.7YaNO89fstYR3jOwl9YfrI_WTWt9bGtzFPchljaxmhcg.JPEG/SE-dc33073e-9d97-4e31-b040-71763b8dd9b5.jpg"
+    },
+    {
+      "file": "images/013.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNTEwMjVfNTUg/MDAxNzYxMzk0NzA1Mzk2.TH-2c0Vx2Z0kj4bUb_Q7hoR7KSwrtKl_5gIZ9lnkRxkg.k1cjc2QdbzrSdEThc1J2hDjaxGiduGzkZRQnYUTQchcg.JPEG/SE-d3ede60a-b04d-4960-b7ac-1856e0f06f2d.jpg"
+    },
+    {
+      "file": "images/014.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNTEwMjVfOTEg/MDAxNzYxMzk0NzA4ODI2.In5vPyRBwGFivRBUhTZDG2RMHgFxRyfHAbzVbUVz_ksg.piBh5X4fvC2LkI6f46-3X5uXyKx21kpdH8hNzk_PDsAg.JPEG/SE-97d0605b-e1e3-4537-a126-d045996a83bb.jpg"
+    },
+    {
+      "file": "images/015.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNTEwMjVfMjAx/MDAxNzYxMzk0NzEyNjQ3.URIMFPhy5Tm3xq-miCLjYraGquxUxE_ZwtBeSMQLb2gg.YVmmcrVWHeqgU825vV0edukTapC_5ag9kmMH7zWoADIg.JPEG/SE-8f758311-66a1-480f-b955-0e27b9d30f55.jpg"
+    },
+    {
+      "file": "images/016.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNTEwMjVfMjUg/MDAxNzYxMzk0NzE2MjYx.QVh-1Tmw9hUdqSjZ8m5NepKIX5Zf9ZpCgdu2HSl2kMgg.2fExiTh_J8VuPJSFx_i96jqfkospvlFZsPjIrWx7l1Ig.JPEG/SE-514986e6-02ea-4e64-9ccd-59f5853ce308.jpg"
+    },
+    {
+      "file": "images/017.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNTEwMjdfMjQ5/MDAxNzYxNTI5ODU4OTAz.DpluNvQF7RyiU08JBcX42pyyXOK_7AlVNSR5BRbKRh4g.JxkoYpjZqQmSfv0_c5QQEEKT4hd1bdyzqdMEJNNEtAgg.JPEG/KakaoTalk_20251025_201226216_16.jpg"
+    },
+    {
+      "file": "images/018.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNTEwMjVfMTk0/MDAxNzYxMzk1MTMyMjA3.RrkowTjf-Vy3nj5WXg3N_cCHWZS6mtlFL7H1ayUgN48g.ySlfGX_iG69pn91uQK85WvdBu83MlGCcWx5GMl0GY9Ug.JPEG/KakaoTalk_20251025_201226216_20.jpg"
+    },
+    {
+      "file": "images/019.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNTEwMjdfMjM4/MDAxNzYxNTI5ODc0Njkx.ukKGbOyWMKPlYPwBr-62mWBKrhAggDvcLol1vCyt2WMg.nQmsO75h9U7zXga6-8wxo7r_AFJFPuHXQ_RdeNQA-0wg.JPEG/KakaoTalk_20251025_201226216_18.jpg"
+    }
+  ],
+  "videos": [],
+  "ocr": {
+    "count": 19,
+    "with_text": 14
+  }
+}

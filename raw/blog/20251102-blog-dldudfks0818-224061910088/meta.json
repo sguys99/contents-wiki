@@ -1,0 +1,160 @@
+{
+  "stem": "20251102-blog-dldudfks0818-224061910088",
+  "platform": "blog",
+  "format": "blog-post",
+  "url": "https://m.blog.naver.com/PostView.naver?blogId=dldudfks0818&logNo=224061910088",
+  "source_url": "https://m.blog.naver.com/dldudfks0818/224061910088",
+  "handle": "dldudfks0818",
+  "postid": "224061910088",
+  "title": "그리스 올리브오일 바실라키스 공복 섭취 효과 추천 이유",
+  "published_at": "2025-11-02",
+  "collected_at": "2026-12-10T10:39:29+09:00",
+  "date_source": "published",
+  "metrics": {
+    "likes": 13,
+    "comments": 3,
+    "views": null
+  },
+  "notion": {
+    "name": "이영란",
+    "campaign_no": 5,
+    "post_type": "블로그",
+    "route": "네이버 카페",
+    "sponsored_qty": null,
+    "product_tags": [
+      "EG200",
+      "MG200"
+    ],
+    "notion_url": "https://app.notion.com/p/4316150bf13c81688c57d6a7336627fb",
+    "product_slugs": [
+      "vassilakis-eg200",
+      "vassilakis-mg200"
+    ]
+  },
+  "disclosure_hint": [
+    {
+      "keyword": "협찬",
+      "source": "text"
+    },
+    {
+      "keyword": "체험단",
+      "source": "text"
+    }
+  ],
+  "extraction": {
+    "tool": "requests",
+    "tier": 1,
+    "notes": []
+  },
+  "hashtags": [
+    "Vassilakis",
+    "바실라키스",
+    "EG200",
+    "MG200",
+    "그리스올리브오일",
+    "엑스트라버진",
+    "크레타",
+    "미라벨로",
+    "피니싱오일",
+    "데일리오일",
+    "공복섭취",
+    "건강루틴",
+    "지속가능농업"
+  ],
+  "image_count": 15,
+  "paragraph_count": 35,
+  "images": [
+    {
+      "file": "images/001.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNTExMDJfMjU4/MDAxNzYyMDU4ODg1NzE1.0e561TElzIn9GdnOHUw_EQGTeQYvvFLLBhUe_gdxH6Ug.ECo_S2Q_Di6aZVXw8fVkYi_VUEVRxwSmr8mSrmwCFhwg.JPEG/900%EF%BC%BF20251102%EF%BC%BF134717%EF%BC%BF816.jpg"
+    },
+    {
+      "file": "images/002.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNTExMDJfMTM2/MDAxNzYyMDU4ODk2Nzcx.IcIJ76dFofcjzUrVuAdUeP33Nauk9FcrSlCj1MJcz5Ag.bOcIr0OCXEAnt_6vpyG6nP7UUYBMP69mB5x31QRPKFEg.JPEG/900%EF%BC%BF20251101%EF%BC%BF210240.jpg"
+    },
+    {
+      "file": "images/003.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNTExMDJfMTYy/MDAxNzYyMDU4ODk2NzE2.BYTgd20bKz4lT3hne6WaOOEkG5ugqdKOFClt92Cmh4gg.ei5RWol4LSBIh3w0CHx7kyc-WJe1CXmLpDHvCChyifYg.JPEG/900%EF%BC%BF20251101%EF%BC%BF210334.jpg"
+    },
+    {
+      "file": "images/004.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNTExMDJfMjIg/MDAxNzYyMDU4OTIwMTMx.M24XaJ1dEHN9-d8scLGgsRRz6ePF6f3vw6j992w4zB0g.c7kvZDNQ9WzYCTpE2oRd9rO-IYX88AJcy6kAbVfbWv0g.JPEG/900%EF%BC%BF20251101%EF%BC%BF210711.jpg"
+    },
+    {
+      "file": "images/005.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNTExMDJfMjQ3/MDAxNzYyMDU5MDYxMTkz.yQf4jgyL6i3gSZYXH2OqYr0MGPAPFXmqNy8AJJIcRWYg.l3XYq6QLopZioiDCAQQJzR3Ni_uysZS6KmnBRcg1Lo4g.JPEG/900%EF%BC%BF20251102%EF%BC%BF134755%EF%BC%BF532.jpg"
+    },
+    {
+      "file": "images/006.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNTExMDJfMjEy/MDAxNzYyMDU5MDkxODc2.nujH0QKHncYWzYutlV7k_neup3VL6VjcvrFv0N_CjWog.-Drdv-1rwHg0DhQ0XSckxCMMw_kpuwAF6EnPu95waKYg.JPEG/900%EF%BC%BF20251031%EF%BC%BF210640.jpg"
+    },
+    {
+      "file": "images/007.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNTExMDJfMTQ3/MDAxNzYyMDU5MDkxOTI4.6Md-emgsGfoid-DFXtT3_pcS3SPOdX1ZZUPjAnZp8Rwg._3-6iri9TQ5llpFrti-XDQqqJYoutWoUQuEGgCIc4jcg.JPEG/900%EF%BC%BF20251031%EF%BC%BF210800.jpg"
+    },
+    {
+      "file": "images/008.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNTExMDJfMjEw/MDAxNzYyMDU4OTU0NDY2.lcU06tFutzqz-_OqbnwELVwdN9dwCTjQ1tquv-R_ASQg.Hz2JPLYfU4ak53XHYByivygAhED_WTBLvoXzSJmFgzMg.JPEG/900%EF%BC%BF20251101%EF%BC%BF210814.jpg"
+    },
+    {
+      "file": "images/009.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNTExMDJfMTc1/MDAxNzYyMDU4OTU0NTA4.UU4dyNh9eZE9tCv7vc61tH0jK-uj65u9RTelEql-tC0g.-KFeV0N7LS3o51fEk4Ci1X3Uel1pSBYOX8Ra03GdWVQg.JPEG/900%EF%BC%BF20251101%EF%BC%BF210823.jpg"
+    },
+    {
+      "file": "images/010.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNTExMDJfNjAg/MDAxNzYyMDU4OTU0NTk3.CyWR3qXpGHvL1PvdAKfjurodZbtTWHqtoCZh7vZcVrMg.3Z7Qn0FFK9xoy1Iv872vHsQThKhTB2tOCmq46wsY5BYg.JPEG/900%EF%BC%BF20251101%EF%BC%BF210739.jpg"
+    },
+    {
+      "file": "images/011.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNTExMDJfMTE1/MDAxNzYyMDU4OTU0NjM0.FXFsc80PI1EXh-_NQxLPaNTCYZdG9olobN98r66CTlIg.QBgTPKzVb27baXVck_MFxxLzpNp_iWS6K1sNNC1lGnYg.JPEG/900%EF%BC%BF20251101%EF%BC%BF210759.jpg"
+    },
+    {
+      "file": "images/012.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNTExMDJfMTU4/MDAxNzYyMDU4OTczNjkz.AcJc8kIR99X0qskNvAiKVLpBd_ZTq8U_pa-GWDhIs04g.FyKB6LTPUQJqlpHU990lb17VwMQFrDeGPcPpv2G4UOog.JPEG/900%EF%BC%BF20251101%EF%BC%BF211518.jpg"
+    },
+    {
+      "file": "images/013.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNTExMDJfMjIg/MDAxNzYyMDU4OTczNjg5.MA-C76ZN0t7-4XQsSHHJjaQQdVm-p-S8At-SVj3cL_Ig.5ZJPLs5EK_tUtv0qk88mT82Du1VZ3eQNFBGlrV1XfRIg.JPEG/900%EF%BC%BF20251101%EF%BC%BF211419.jpg"
+    },
+    {
+      "file": "images/014.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNTExMDJfMTA2/MDAxNzYyMDU4OTg4OTI2.l9q9R3mjz4bI8RYxew6pz2a-jALJ8mcWSO2CvHMk54Ag.tCxfGjnILLPDO_ztnNB5XDkeKhRKUjqJUkoqKKmlaBsg.JPEG/900%EF%BC%BF20251101%EF%BC%BF211604.jpg"
+    },
+    {
+      "file": "images/015.jpg",
+      "src": "https://blogfiles.pstatic.net/MjAyNTA3MTJfNTMg/MDAxNzUyMzI2NzQwOTky.FZnhJO1aC9_E0GUPLievYE88roSFRVhtFFvIe6ctHcIg.E9ybSbJYh4f3IdmeBfEziQa81oGG5BT3u8du1jnPdoUg.JPEG/900%EF%BC%BFScreenshot%EF%BC%BF20250320%EF%BC%BF212737%EF%BC%BFSamsung_Notes.jpg?type=w1"
+    }
+  ],
+  "videos": [
+    {
+      "index": 1,
+      "marker": "[video 01]",
+      "dir": "video-01",
+      "vid": "B7B84B58ABA019969623D3B32D2F617EC61B",
+      "title": "그리스 올리브오일 바실라키스 공복 섭취 효과 추천 이유",
+      "thumbnail": "https://phinf.pstatic.net/image.nmv/blog_2025_11_02_2569/CB389Gn1pp_03.jpg",
+      "status": "downloaded",
+      "source": "naver-vod-api",
+      "width": 1080,
+      "height": 1920,
+      "duration": 14.827
+    }
+  ],
+  "media": [
+    {
+      "dir": "video-01",
+      "duration": 14.8,
+      "width": 1080,
+      "height": 1920,
+      "has_audio": true,
+      "speech": false,
+      "scene_count": 2
+    }
+  ],
+  "duration": 14.8,
+  "speech": false,
+  "ocr": {
+    "count": 17,
+    "with_text": 14
+  }
+}

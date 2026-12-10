@@ -1,0 +1,873 @@
+{
+  "engine": "ocrmac vision ko-KR,en-US",
+  "items": {
+    "images/001.jpg": {
+      "text": "TRORICO®",
+      "lines": [
+        {
+          "text": "TRORICO®",
+          "confidence": 0.5,
+          "bbox": [
+            0.3934,
+            0.4661,
+            0.1936,
+            0.036
+          ]
+        }
+      ]
+    },
+    "images/002.jpg": {
+      "text": "TROFICO\nSINCE 1952",
+      "lines": [
+        {
+          "text": "TROFICO",
+          "confidence": 0.5,
+          "bbox": [
+            0.341,
+            0.5323,
+            0.2365,
+            0.0334
+          ]
+        },
+        {
+          "text": "SINCE 1952",
+          "confidence": 1.0,
+          "bbox": [
+            0.4149,
+            0.555,
+            0.075,
+            0.0135
+          ]
+        }
+      ]
+    },
+    "images/003.jpg": {
+      "text": "DROPS®\ngreek\nultra premium\nextra virgin\nolive oil\n100mL/ 338f",
+      "lines": [
+        {
+          "text": "DROPS®",
+          "confidence": 0.5,
+          "bbox": [
+            0.2861,
+            0.3374,
+            0.1336,
+            0.0305
+          ]
+        },
+        {
+          "text": "greek",
+          "confidence": 1.0,
+          "bbox": [
+            0.3748,
+            0.5046,
+            0.0515,
+            0.0142
+          ]
+        },
+        {
+          "text": "ultra premium",
+          "confidence": 1.0,
+          "bbox": [
+            0.3757,
+            0.5101,
+            0.1253,
+            0.0202
+          ]
+        },
+        {
+          "text": "extra virgin",
+          "confidence": 1.0,
+          "bbox": [
+            0.3809,
+            0.5238,
+            0.0958,
+            0.0149
+          ]
+        },
+        {
+          "text": "olive oil",
+          "confidence": 1.0,
+          "bbox": [
+            0.3826,
+            0.5351,
+            0.0698,
+            0.0166
+          ]
+        },
+        {
+          "text": "100mL/ 338f",
+          "confidence": 1.0,
+          "bbox": [
+            0.266,
+            0.7153,
+            0.1206,
+            0.0268
+          ]
+        }
+      ]
+    },
+    "images/004.jpg": {
+      "text": "extra ritgin\noiNe oil\ngreek\nultra premium\nextra virgin\nolive ol\nFL-40.839\n700mL/3.38fl oze",
+      "lines": [
+        {
+          "text": "extra ritgin",
+          "confidence": 0.5,
+          "bbox": [
+            0.7813,
+            0.3745,
+            0.0864,
+            0.0391
+          ]
+        },
+        {
+          "text": "oiNe oil",
+          "confidence": 0.5,
+          "bbox": [
+            0.796,
+            0.3877,
+            0.0696,
+            0.0329
+          ]
+        },
+        {
+          "text": "greek",
+          "confidence": 1.0,
+          "bbox": [
+            0.3902,
+            0.5102,
+            0.0646,
+            0.0363
+          ]
+        },
+        {
+          "text": "ultra premium",
+          "confidence": 1.0,
+          "bbox": [
+            0.4025,
+            0.4898,
+            0.1392,
+            0.0649
+          ]
+        },
+        {
+          "text": "extra virgin",
+          "confidence": 1.0,
+          "bbox": [
+            0.4199,
+            0.5095,
+            0.1114,
+            0.0521
+          ]
+        },
+        {
+          "text": "olive ol",
+          "confidence": 1.0,
+          "bbox": [
+            0.4349,
+            0.527,
+            0.0869,
+            0.0433
+          ]
+        },
+        {
+          "text": "FL-40.839",
+          "confidence": 0.5,
+          "bbox": [
+            0.5503,
+            0.7633,
+            0.0866,
+            0.0503
+          ]
+        },
+        {
+          "text": "700mL/3.38fl oze",
+          "confidence": 1.0,
+          "bbox": [
+            0.5646,
+            0.7173,
+            0.2054,
+            0.1156
+          ]
+        }
+      ]
+    },
+    "images/005.jpg": {
+      "text": "TRORICO®",
+      "lines": [
+        {
+          "text": "TRORICO®",
+          "confidence": 0.5,
+          "bbox": [
+            0.3934,
+            0.4661,
+            0.1936,
+            0.036
+          ]
+        }
+      ]
+    },
+    "images/006.jpg": {
+      "text": "TROFICO\nSINCE 1952",
+      "lines": [
+        {
+          "text": "TROFICO",
+          "confidence": 0.5,
+          "bbox": [
+            0.341,
+            0.5323,
+            0.2365,
+            0.0334
+          ]
+        },
+        {
+          "text": "SINCE 1952",
+          "confidence": 1.0,
+          "bbox": [
+            0.4149,
+            0.555,
+            0.075,
+            0.0135
+          ]
+        }
+      ]
+    },
+    "images/007.jpg": {
+      "text": "DROPS®\ngreek\nuitra premium\nextral Virgis\nOlive OAl",
+      "lines": [
+        {
+          "text": "DROPS®",
+          "confidence": 0.5,
+          "bbox": [
+            0.5891,
+            0.5331,
+            0.137,
+            0.0221
+          ]
+        },
+        {
+          "text": "greek",
+          "confidence": 1.0,
+          "bbox": [
+            0.6253,
+            0.68,
+            0.0465,
+            0.0075
+          ]
+        },
+        {
+          "text": "uitra premium",
+          "confidence": 1.0,
+          "bbox": [
+            0.622,
+            0.6865,
+            0.1256,
+            0.0134
+          ]
+        },
+        {
+          "text": "extral Virgis",
+          "confidence": 0.5,
+          "bbox": [
+            0.6217,
+            0.695,
+            0.0974,
+            0.0127
+          ]
+        },
+        {
+          "text": "Olive OAl",
+          "confidence": 0.5,
+          "bbox": [
+            0.6219,
+            0.7041,
+            0.0662,
+            0.0103
+          ]
+        }
+      ]
+    },
+    "images/008.jpg": {
+      "text": "DROPS\ngreek\nultra premium\nextra virgin\nolive oil\nEL-40.839\n100mL\n3.38floz e",
+      "lines": [
+        {
+          "text": "DROPS",
+          "confidence": 0.5,
+          "bbox": [
+            0.1716,
+            0.5879,
+            0.1449,
+            0.0786
+          ]
+        },
+        {
+          "text": "greek",
+          "confidence": 1.0,
+          "bbox": [
+            0.4187,
+            0.7092,
+            0.0835,
+            0.0488
+          ]
+        },
+        {
+          "text": "ultra premium",
+          "confidence": 1.0,
+          "bbox": [
+            0.4341,
+            0.6773,
+            0.1667,
+            0.0937
+          ]
+        },
+        {
+          "text": "extra virgin",
+          "confidence": 1.0,
+          "bbox": [
+            0.4561,
+            0.7071,
+            0.1341,
+            0.077
+          ]
+        },
+        {
+          "text": "olive oil",
+          "confidence": 1.0,
+          "bbox": [
+            0.4729,
+            0.7355,
+            0.1047,
+            0.0589
+          ]
+        },
+        {
+          "text": "EL-40.839",
+          "confidence": 1.0,
+          "bbox": [
+            0.4147,
+            0.923,
+            0.0814,
+            0.0458
+          ]
+        },
+        {
+          "text": "100mL",
+          "confidence": 1.0,
+          "bbox": [
+            0.4269,
+            0.9343,
+            0.0943,
+            0.0514
+          ]
+        },
+        {
+          "text": "3.38floz e",
+          "confidence": 0.5,
+          "bbox": [
+            0.4496,
+            0.9273,
+            0.1305,
+            0.0734
+          ]
+        }
+      ]
+    },
+    "images/009.jpg": {
+      "text": "",
+      "lines": []
+    },
+    "images/010.jpg": {
+      "text": "^\nIDROPS®\ngreek\nultra premium\nextra virgin\nolive oil",
+      "lines": [
+        {
+          "text": "^",
+          "confidence": 0.3,
+          "bbox": [
+            0.3023,
+            0.3852,
+            0.0827,
+            0.0523
+          ]
+        },
+        {
+          "text": "IDROPS®",
+          "confidence": 0.5,
+          "bbox": [
+            0.3422,
+            0.401,
+            0.2027,
+            0.0734
+          ]
+        },
+        {
+          "text": "greek",
+          "confidence": 1.0,
+          "bbox": [
+            0.5834,
+            0.6598,
+            0.0998,
+            0.0399
+          ]
+        },
+        {
+          "text": "ultra premium",
+          "confidence": 1.0,
+          "bbox": [
+            0.5958,
+            0.6519,
+            0.2165,
+            0.0665
+          ]
+        },
+        {
+          "text": "extra virgin",
+          "confidence": 1.0,
+          "bbox": [
+            0.6085,
+            0.6833,
+            0.172,
+            0.0501
+          ]
+        },
+        {
+          "text": "olive oil",
+          "confidence": 1.0,
+          "bbox": [
+            0.6216,
+            0.7098,
+            0.1299,
+            0.0448
+          ]
+        }
+      ]
+    },
+    "images/011.jpg": {
+      "text": "Nutrition Facts\n7 servings per container\nServing size 1 tbsp (15mL)\nAmount Per Serving\nCalories 120\n%Dally Values\n22%0\n10%\nTotal Fat 14g\nSaturated Fat 2g\n0%\n%%\nCholesterol 0mg\nTrans fat 0g\nTotal Cabohydrate 0g\n0%\nSodium Omg\nDietary fiber 0g]\nInaludes og Added sugars 0%\nTotal sugars 0g\nVtaminD 0mgs 0% • Calcium 0mg 0%\nIron 0mg 0% Potasslium 0mg 0%\nProtein 0g\n*The ss Daly Value (Dy) tells you for\ncoreibutes to a culy clet 2.000 calonies\nornit in a sering of food\nA dley ia uned for gereral nusiton adyce.",
+      "lines": [
+        {
+          "text": "Nutrition Facts",
+          "confidence": 1.0,
+          "bbox": [
+            0.0179,
+            0.5194,
+            0.2769,
+            0.0718
+          ]
+        },
+        {
+          "text": "7 servings per container",
+          "confidence": 1.0,
+          "bbox": [
+            0.0372,
+            0.5496,
+            0.2418,
+            0.0594
+          ]
+        },
+        {
+          "text": "Serving size 1 tbsp (15mL)",
+          "confidence": 1.0,
+          "bbox": [
+            0.0427,
+            0.5538,
+            0.2768,
+            0.0703
+          ]
+        },
+        {
+          "text": "Amount Per Serving",
+          "confidence": 1.0,
+          "bbox": [
+            0.0648,
+            0.6036,
+            0.1509,
+            0.0398
+          ]
+        },
+        {
+          "text": "Calories 120",
+          "confidence": 1.0,
+          "bbox": [
+            0.0672,
+            0.5787,
+            0.2808,
+            0.0872
+          ]
+        },
+        {
+          "text": "%Dally Values",
+          "confidence": 1.0,
+          "bbox": [
+            0.2671,
+            0.6092,
+            0.0947,
+            0.0302
+          ]
+        },
+        {
+          "text": "22%0",
+          "confidence": 1.0,
+          "bbox": [
+            0.3282,
+            0.6219,
+            0.0413,
+            0.0163
+          ]
+        },
+        {
+          "text": "10%",
+          "confidence": 1.0,
+          "bbox": [
+            0.3411,
+            0.6323,
+            0.0388,
+            0.016
+          ]
+        },
+        {
+          "text": "Total Fat 14g",
+          "confidence": 1.0,
+          "bbox": [
+            0.0941,
+            0.655,
+            0.1342,
+            0.041
+          ]
+        },
+        {
+          "text": "Saturated Fat 2g",
+          "confidence": 1.0,
+          "bbox": [
+            0.1154,
+            0.6561,
+            0.1593,
+            0.0491
+          ]
+        },
+        {
+          "text": "0%",
+          "confidence": 0.5,
+          "bbox": [
+            0.3669,
+            0.6569,
+            0.0336,
+            0.0132
+          ]
+        },
+        {
+          "text": "%%",
+          "confidence": 0.5,
+          "bbox": [
+            0.3773,
+            0.6656,
+            0.0362,
+            0.0162
+          ]
+        },
+        {
+          "text": "Cholesterol 0mg",
+          "confidence": 1.0,
+          "bbox": [
+            0.1232,
+            0.6826,
+            0.1651,
+            0.0512
+          ]
+        },
+        {
+          "text": "Trans fat 0g",
+          "confidence": 1.0,
+          "bbox": [
+            0.125,
+            0.6783,
+            0.1227,
+            0.0408
+          ]
+        },
+        {
+          "text": "Total Cabohydrate 0g",
+          "confidence": 1.0,
+          "bbox": [
+            0.1409,
+            0.6958,
+            0.2105,
+            0.0651
+          ]
+        },
+        {
+          "text": "0%",
+          "confidence": 1.0,
+          "bbox": [
+            0.3876,
+            0.6787,
+            0.0336,
+            0.0146
+          ]
+        },
+        {
+          "text": "Sodium Omg",
+          "confidence": 0.5,
+          "bbox": [
+            0.1307,
+            0.7036,
+            0.1368,
+            0.0438
+          ]
+        },
+        {
+          "text": "Dietary fiber 0g]",
+          "confidence": 1.0,
+          "bbox": [
+            0.1631,
+            0.7212,
+            0.1497,
+            0.0508
+          ]
+        },
+        {
+          "text": "Inaludes og Added sugars 0%",
+          "confidence": 1.0,
+          "bbox": [
+            0.1994,
+            0.7099,
+            0.2597,
+            0.0857
+          ]
+        },
+        {
+          "text": "Total sugars 0g",
+          "confidence": 1.0,
+          "bbox": [
+            0.173,
+            0.7328,
+            0.1536,
+            0.0529
+          ]
+        },
+        {
+          "text": "VtaminD 0mgs 0% • Calcium 0mg 0%",
+          "confidence": 0.5,
+          "bbox": [
+            0.1973,
+            0.746,
+            0.2896,
+            0.0958
+          ]
+        },
+        {
+          "text": "Iron 0mg 0% Potasslium 0mg 0%",
+          "confidence": 1.0,
+          "bbox": [
+            0.2081,
+            0.7563,
+            0.2899,
+            0.0971
+          ]
+        },
+        {
+          "text": "Protein 0g",
+          "confidence": 1.0,
+          "bbox": [
+            0.1796,
+            0.7723,
+            0.1161,
+            0.042
+          ]
+        },
+        {
+          "text": "*The ss Daly Value (Dy) tells you for",
+          "confidence": 0.5,
+          "bbox": [
+            0.2274,
+            0.7831,
+            0.2612,
+            0.0866
+          ]
+        },
+        {
+          "text": "coreibutes to a culy clet 2.000 calonies",
+          "confidence": 1.0,
+          "bbox": [
+            0.241,
+            0.7926,
+            0.2767,
+            0.0984
+          ]
+        },
+        {
+          "text": "ornit in a sering of food",
+          "confidence": 1.0,
+          "bbox": [
+            0.3258,
+            0.7928,
+            0.1577,
+            0.0598
+          ]
+        },
+        {
+          "text": "A dley ia uned for gereral nusiton adyce.",
+          "confidence": 0.5,
+          "bbox": [
+            0.2452,
+            0.7982,
+            0.2925,
+            0.1051
+          ]
+        }
+      ]
+    },
+    "images/012.jpg": {
+      "text": "DROPS\ngreek\nuiltra premium\nextra virgin\nolive oil\nFL-40.839\n100mL\n3.38floze",
+      "lines": [
+        {
+          "text": "DROPS",
+          "confidence": 1.0,
+          "bbox": [
+            0.1719,
+            0.5886,
+            0.1449,
+            0.0773
+          ]
+        },
+        {
+          "text": "greek",
+          "confidence": 0.5,
+          "bbox": [
+            0.4198,
+            0.7093,
+            0.0824,
+            0.0478
+          ]
+        },
+        {
+          "text": "uiltra premium",
+          "confidence": 1.0,
+          "bbox": [
+            0.4354,
+            0.6773,
+            0.1654,
+            0.093
+          ]
+        },
+        {
+          "text": "extra virgin",
+          "confidence": 1.0,
+          "bbox": [
+            0.4573,
+            0.7071,
+            0.1342,
+            0.077
+          ]
+        },
+        {
+          "text": "olive oil",
+          "confidence": 1.0,
+          "bbox": [
+            0.4727,
+            0.7362,
+            0.1063,
+            0.0582
+          ]
+        },
+        {
+          "text": "FL-40.839",
+          "confidence": 1.0,
+          "bbox": [
+            0.416,
+            0.9237,
+            0.0801,
+            0.0451
+          ]
+        },
+        {
+          "text": "100mL",
+          "confidence": 1.0,
+          "bbox": [
+            0.4309,
+            0.935,
+            0.0888,
+            0.0484
+          ]
+        },
+        {
+          "text": "3.38floze",
+          "confidence": 0.5,
+          "bbox": [
+            0.4509,
+            0.9281,
+            0.1292,
+            0.0727
+          ]
+        }
+      ]
+    },
+    "images/013.jpg": {
+      "text": "DROPS®\ngreek\nultra premium\nextra virgin\nolive oil\n100mL/ 338f",
+      "lines": [
+        {
+          "text": "DROPS®",
+          "confidence": 0.5,
+          "bbox": [
+            0.2861,
+            0.3374,
+            0.1336,
+            0.0305
+          ]
+        },
+        {
+          "text": "greek",
+          "confidence": 1.0,
+          "bbox": [
+            0.3748,
+            0.5046,
+            0.0515,
+            0.0142
+          ]
+        },
+        {
+          "text": "ultra premium",
+          "confidence": 1.0,
+          "bbox": [
+            0.3757,
+            0.5101,
+            0.1253,
+            0.0202
+          ]
+        },
+        {
+          "text": "extra virgin",
+          "confidence": 1.0,
+          "bbox": [
+            0.3809,
+            0.5238,
+            0.0958,
+            0.0149
+          ]
+        },
+        {
+          "text": "olive oil",
+          "confidence": 1.0,
+          "bbox": [
+            0.3826,
+            0.5351,
+            0.0698,
+            0.0166
+          ]
+        },
+        {
+          "text": "100mL/ 338f",
+          "confidence": 1.0,
+          "bbox": [
+            0.266,
+            0.7153,
+            0.1206,
+            0.0268
+          ]
+        }
+      ]
+    },
+    "images/014.jpg": {
+      "text": "",
+      "lines": []
+    }
+  }
+}

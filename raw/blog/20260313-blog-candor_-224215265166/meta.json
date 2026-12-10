@@ -1,0 +1,154 @@
+{
+  "stem": "20260313-blog-candor_-224215265166",
+  "platform": "blog",
+  "format": "blog-post",
+  "url": "https://m.blog.naver.com/PostView.naver?blogId=candor_&logNo=224215265166",
+  "source_url": "https://blog.naver.com/candor_/224215265166",
+  "handle": "candor_",
+  "postid": "224215265166",
+  "title": "엑스트라버진 올리브오일 TROFICO 그리스산 트로피코 올리브유 세트로 만든 봄동전",
+  "published_at": "2026-03-13",
+  "collected_at": "2026-12-10T11:06:40+09:00",
+  "date_source": "published",
+  "metrics": {
+    "likes": 10,
+    "comments": 6,
+    "views": null
+  },
+  "notion": {
+    "name": "주리링의 건강한 의미부여",
+    "campaign_no": 28,
+    "post_type": "블로그",
+    "route": "쇼핑커넥트",
+    "sponsored_qty": 2,
+    "product_tags": [
+      "트로피코"
+    ],
+    "notion_url": "https://app.notion.com/p/4316150bf13c812ab7eee7f13c43017a",
+    "product_slugs": [
+      "trofico-4drops"
+    ]
+  },
+  "disclosure_hint": [],
+  "extraction": {
+    "tool": "requests",
+    "tier": 1,
+    "notes": [
+      "알 수 없는 컴포넌트 se-table: 텍스트로 저장"
+    ]
+  },
+  "hashtags": [
+    "엑스트라버진올리브오일",
+    "엑스트라버진올리브오일효능",
+    "올리브오일추천",
+    "올리브오일보관",
+    "올리브오일요리",
+    "올리브오일공복",
+    "트로피코",
+    "그리스올리브오일"
+  ],
+  "image_count": 17,
+  "paragraph_count": 37,
+  "images": [
+    {
+      "file": "images/001.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNjAzMTNfMjUw/MDAxNzczMzgxOTkyOTMy.1OWQriAntFLYgMNqZ5lkK9LtEllvUock8co1QXL66Zgg.MkJ_D9bFPgtw0k4_yevF7JPguGo5-PNFet7R95mcoeMg.JPEG/SE-81F9AE65-58A6-4466-9095-B3C7C7022619.jpg"
+    },
+    {
+      "file": "images/002.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNjAzMTNfMjkz/MDAxNzczMzgxOTk0MTAx.CZEheBU7zSBGg51QrY0JJGb9iS3KhXLOuE0sOkGlrSQg.9QwEQxx2gDszqN2F4NV28S06-KzcOMnvOSxfUQ1h2NAg.JPEG/SE-F3CE4DBC-416B-4E2D-AD97-B62FF07256E6.jpg"
+    },
+    {
+      "file": "images/003.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNjAzMTNfMTU2/MDAxNzczMzgxOTk1MDQ3.-I1m9V_lFvH6qoGC34eQLpoFkXmS88V9i86vklBZaMsg.rQhH_CWQexteAOc0Fdu9KiNKgt6__zQeWYOM99k0raYg.JPEG/SE-C393A461-4782-4F30-9D7A-185544E790AF.jpg"
+    },
+    {
+      "file": "images/004.gif",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNjAzMDZfMTIy/MDAxNzcyNzg0ODY1NTk3.T9emipn6EfW_W7E9jU2vZEm6mQM7ECzVfpINuri6im0g.pmX_3VyHT_Bu0ibWOzYfdwLOOHbkTbTpl0-4Qp9PyqEg.GIF/680567488.gif"
+    },
+    {
+      "file": "images/005.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNjAzMTNfMTcz/MDAxNzczMzgxOTk2Mzky.ztqFs5iZBf79CKQ_LjYK92SuCJ8anu02QvwcR4ZzuNog.MN152noGeCE4-FcgHtPZIy5WMw9o1UbyA-pQQsprMq0g.JPEG/SE-55655DCE-AE3F-4D43-B9CC-2C66F213C41F.jpg"
+    },
+    {
+      "file": "images/006.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNjAzMTNfMTk4/MDAxNzczMzgxOTk3MjAx.i1TIUzihjYeyEldZdfeaKfao5q-PMf-d-qhz-RT_0oAg.hcKZyj3p_nOLN5WHd6xV0lksuClelUa0hC_l0t0trW4g.JPEG/SE-E3E9715B-18B9-4653-8FAD-BAA36ABA85EF.jpg"
+    },
+    {
+      "file": "images/007.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNjAzMTNfMjA5/MDAxNzczMzgxOTk4MDQy.6FrIy7QHt9-dwPIfKED-GVNFhQzpmBvACOb2uhnaNhEg.EP8m672fun5lkFM2Kkw0c3F3EzrrIyxBBDKUUIB6638g.JPEG/SE-8D0E2DDC-EB23-4B8F-A892-0A9BDEA9365D.jpg"
+    },
+    {
+      "file": "images/008.gif",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNjAzMDZfMjAx/MDAxNzcyNzg0OTAwMzUw.goltd0VoSU3qSTsIy8E_8945c0CFJULpzihzfymFovIg.C6Cc9Rzr0trFIXtV4rM6vTXHTsStUZ--q0zMqriFM7cg.GIF/3146828121.gif"
+    },
+    {
+      "file": "images/009.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNjAzMTNfMjYx/MDAxNzczMzgxOTk5MDU2._NY5pvGjY3vMqZlCQnQED0ZWOQvFZ5VhcXrCxtv_bEwg.l0YJ6Hr97sFKRjv1D9GeASV5xy4OQD4UZ1dvv-S2FQIg.JPEG/SE-4F878E92-7644-4577-A1C4-ED9789FC852F.jpg"
+    },
+    {
+      "file": "images/010.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNjAzMTNfMjMx/MDAxNzczMzgyMDAyMTk5.Zbcas22sT0yBELHK0NHk-qfNAHEi6RzKeexdoqCNWScg.9mVC9F1eZx_nap_jkCoL8laCg0JPr5lZehD_XH1Rqosg.JPEG/SE-BEDF346C-F45E-445C-835C-532F2994CC43.jpg"
+    },
+    {
+      "file": "images/011.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNjAzMTNfMjkg/MDAxNzczMzg0NzA1MjQz.grg7X498iYrTE28DHlaXFNsaJRbvVbhNWmPi5yP5LXcg.ZNkQXDex7s2uV-w0Tlv7JkEfHE4gTZIiak0oppWyazIg.JPEG/SE-D26F2A49-2D8A-4E01-BFFC-50C709D6CE7F.jpg"
+    },
+    {
+      "file": "images/012.gif",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNjAzMTNfMjg5/MDAxNzczMzgxNjU4NDM3.xTzBFZNyHnoDFLRdsmRTBTKXfMgw0JgfNfPoNGnwAUAg.Rt_S1OPDJ-CWs8LgKVigIbNGfgiVHndbyF95oBvEFCIg.GIF/2389556806.gif"
+    },
+    {
+      "file": "images/013.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNjAzMTNfMTAy/MDAxNzczMzgyMDA1NTI0.I_0cJg5tJBuKsMyJP9HDUlx2oEfAGIcdv5b8KGNMvI4g.HxYYhm7-lJgARdVq8DHdTV3ZFjrYJ9V9YuC26ds5LCMg.JPEG/SE-F8FB5CB5-9C0C-4B91-9058-41FB1A9A730A.jpg"
+    },
+    {
+      "file": "images/014.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNjAzMTNfMjU2/MDAxNzczMzgyMDAxNDEw.s1TPZlRAutkdN9efujDVSMqRXK-TS4mc-Wj7MkW5x54g.B80-z4ysxwlYCv-kKtP_05EmOwjXwhMtc6DJa0Nx2sIg.JPEG/SE-D944B4EE-6552-4CE6-ABB5-AC173C0C1539.jpg"
+    },
+    {
+      "file": "images/015.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNjAzMTNfMTY2/MDAxNzczMzgyMDAzMTEx.bacU1-iNmppFWqNutUyqpqVpFf9Ux5czO3r9nKspurYg.Zclm0liRKrlp2B0Yy94IQ3KcbPKOwo5VqqkC6PJPmzQg.JPEG/SE-98E8CB03-9AA7-4C8D-83E2-5BDB53FA0266.jpg"
+    },
+    {
+      "file": "images/016.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNjAzMTNfMjg5/MDAxNzczMzgyMDA0Mjgx.mkmSkfx1sUXCzqLsty9i-BCriwsBAhGRCz5Txd_wBJkg.fYgClR_ldq9_swcn5iXMOqhB1sfGXIhEmq96hVl_Tykg.JPEG/SE-A0A852D2-3870-4D83-88F0-2FF66594789F.jpg"
+    },
+    {
+      "file": "images/017.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNjAzMTNfMTg0/MDAxNzczMzgxOTkxMzg2.d5DyQFIBxc5153XFqxQ61DTXLvkm9D1J4x9CzkVX-DEg.h-y_byShbameMQ_R098ST8zoeEb_yR3Q2j6wB02Y_zYg.JPEG/SE-DA9888F4-4817-4819-BA99-ACF35D0080D3.jpg"
+    }
+  ],
+  "videos": [
+    {
+      "index": 1,
+      "marker": "[video 01]",
+      "dir": "video-01",
+      "vid": "CCAB4ED7D5952B9010FF94CA60009112692A",
+      "title": "엑스트라버진 올리브오일 TROFICO 그리스산 트로피코 올리브유 세트로 ",
+      "thumbnail": "https://phinf.pstatic.net/image.nmv/blog_2026_03_06_3715/7gIiD8jnb2_03.jpg",
+      "status": "downloaded",
+      "source": "naver-vod-api",
+      "width": 1080,
+      "height": 1920,
+      "duration": 8.033
+    }
+  ],
+  "media": [
+    {
+      "dir": "video-01",
+      "duration": 7.99,
+      "width": 1080,
+      "height": 1920,
+      "has_audio": true,
+      "speech": false,
+      "scene_count": 3
+    }
+  ],
+  "duration": 7.99,
+  "speech": false,
+  "ocr": {
+    "count": 20,
+    "with_text": 17
+  }
+}

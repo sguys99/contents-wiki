@@ -1,0 +1,84 @@
+{
+  "stem": "20260307-blog-jun880512-224208227199",
+  "platform": "blog",
+  "format": "blog-post",
+  "url": "https://m.blog.naver.com/PostView.naver?blogId=jun880512&logNo=224208227199",
+  "source_url": "https://blog.naver.com/jun880512/224208227199",
+  "handle": "jun880512",
+  "postid": "224208227199",
+  "title": "올리브오일추천 매일 먹어도 질리지 않는 TROFICO 엑스트라버진 올리브유",
+  "published_at": "2026-03-07",
+  "collected_at": "2026-12-10T11:06:08+09:00",
+  "date_source": "published",
+  "metrics": {
+    "likes": 0,
+    "comments": 0,
+    "views": null
+  },
+  "notion": {
+    "name": "먹부림일기",
+    "campaign_no": 27,
+    "post_type": "블로그",
+    "route": "쇼핑커넥트",
+    "sponsored_qty": 2,
+    "product_tags": [
+      "트로피코"
+    ],
+    "notion_url": "https://app.notion.com/p/4316150bf13c8179b902ce4d12473111",
+    "product_slugs": [
+      "trofico-4drops"
+    ]
+  },
+  "disclosure_hint": [],
+  "extraction": {
+    "tool": "requests",
+    "tier": 1,
+    "notes": []
+  },
+  "hashtags": [],
+  "image_count": 9,
+  "paragraph_count": 39,
+  "images": [
+    {
+      "file": "images/001.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNjAzMDdfMjY2/MDAxNzcyODc3MzU2Mjc3.gUos4Hwv0MMje6itT-ww92SbeYalMcAgREKKOmxy3cYg.LlUi2aMFjTCM1WJMbES6pdFJkmfizRMVhAYbds5qqk8g.JPEG/IMG%EF%BC%BF6724.jpg"
+    },
+    {
+      "file": "images/002.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNjAzMDdfMTc3/MDAxNzcyODc3MzU2MTAw.A-P6sssEQpO1hJPB5RVhDJGDW58AeLcBMI5LtOs25zgg.UvwoYD-4_r17uIDK9KSvo0qBIZ2znccnwxMs79qGURog.JPEG/IMG%EF%BC%BF6725.jpg"
+    },
+    {
+      "file": "images/003.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNjAzMDdfMjkx/MDAxNzcyODc3MzU2MDc4.fF1KzJQP-R74yjQzXB2yy5qcQZQqiIS_MKRxh12sUjUg.ZjYxakGHZVm-gfH5NymUCTk19vpHzcby1Tt-b689v9Ig.JPEG/IMG%EF%BC%BF6732.jpg"
+    },
+    {
+      "file": "images/004.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNjAzMDdfMjMg/MDAxNzcyODc3MzU3NzYw.g3jn6JyilRKeUfMesaOirCN4hkbGxEIH9RaBxonFUp0g.j7wfNbzVvv2_Dw5r_qZvmYm_liqQfjieX3xyNhLJsUog.JPEG/IMG%EF%BC%BF6730.jpg"
+    },
+    {
+      "file": "images/005.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNjAzMDdfMTAy/MDAxNzcyODc3MzU4Nzcz.53S6A_xgGgWDy0jTEfR9X71q5Rr8zNYc0H3ycq3Z1jkg.71ytq4z64Z1Vu_Vab1WqhZKAzjQzBFGLHiOChH5GHyEg.JPEG/IMG%EF%BC%BF6729.jpg"
+    },
+    {
+      "file": "images/006.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNjAzMDdfMTEy/MDAxNzcyODc3MzU2MDkz.3bDpjEfBaPk60Nf6dVEKnKiOxJoS8dAWHT5NLCPaN3Ag.jXxUN6zdOFXbijpXaXAIXu8Nk_mwA0TqqYRRgXV9jeUg.JPEG/IMG%EF%BC%BF6727.jpg"
+    },
+    {
+      "file": "images/007.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNjAzMDdfMjE0/MDAxNzcyODc3MzU3ODY3.iNn64to3-QJadN7BCHnclAniU9p7kG0LHcoc3m_2OQ0g.RHOj--5P_z51wYY0PtFOsPDz3rd4aMdRDanoCjMQdZwg.JPEG/IMG%EF%BC%BF6726.jpg"
+    },
+    {
+      "file": "images/008.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNjAzMDdfMjMz/MDAxNzcyODc3MzU2MTg3.IV2lut8mamiv4nDvUy0xG32e1iZ1FBttd4r8NQ2bjWMg.mjJomg6E-tTykiM6B5Ps_jJvKIYFRbeX010blr3AR0Ig.JPEG/IMG%EF%BC%BF6733.jpg"
+    },
+    {
+      "file": "images/009.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNjAzMDdfMTY3/MDAxNzcyODc3MzU2MTUx.KL2ByxbnLp3ea-gtyuZGpuHRYCPuGorCBkkjUkC_E9Yg.x2a3C_DFbYeQSZl-j1WcFeE_j_KlcqPgT72b1mW3k54g.JPEG/IMG%EF%BC%BF6731.jpg"
+    }
+  ],
+  "videos": [],
+  "ocr": {
+    "count": 9,
+    "with_text": 8
+  }
+}

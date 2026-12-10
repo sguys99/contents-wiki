@@ -1,0 +1,134 @@
+{
+  "stem": "20260628-blog-damibyeol-224329612817",
+  "platform": "blog",
+  "format": "blog-post",
+  "url": "https://m.blog.naver.com/PostView.naver?blogId=damibyeol&logNo=224329612817",
+  "source_url": "https://blog.naver.com/damibyeol/224329612817",
+  "handle": "damibyeol",
+  "postid": "224329612817",
+  "title": "올리브오일 추천! 아침엔 올레샷, 저녁엔 샐러드 드레싱으로 건강을 챙기는 바실라키스 올리브 오일",
+  "published_at": "2026-06-28",
+  "collected_at": "2026-12-10T11:07:48+09:00",
+  "date_source": "published",
+  "metrics": {
+    "likes": 3,
+    "comments": 2,
+    "views": null
+  },
+  "notion": {
+    "name": "damibyeol",
+    "campaign_no": 31,
+    "post_type": "블로그",
+    "route": "쇼핑커넥트",
+    "sponsored_qty": null,
+    "product_tags": [
+      "EG200",
+      "MG200"
+    ],
+    "notion_url": "https://app.notion.com/p/4316150bf13c8199bc93dababd83c8db",
+    "product_slugs": [
+      "vassilakis-eg200",
+      "vassilakis-mg200"
+    ]
+  },
+  "disclosure_hint": [
+    {
+      "keyword": "제공받아",
+      "source": "text"
+    },
+    {
+      "keyword": "업체로부터",
+      "source": "text"
+    }
+  ],
+  "extraction": {
+    "tool": "requests",
+    "tier": 1,
+    "notes": []
+  },
+  "hashtags": [
+    "엑스트라버진올리브오일",
+    "엑스트라버진올리브오일효능",
+    "올리브오일추천",
+    "올리브오일보관",
+    "올리브오일요리",
+    "그리스올리브오일",
+    "올레샷"
+  ],
+  "image_count": 10,
+  "paragraph_count": 17,
+  "images": [
+    {
+      "file": "images/001.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNjA2MjhfMTQ1/MDAxNzgyNjI0MDAyMDgz.yALSHJ4PbvXhbkn4o8cM146nEYHoh8wyCV1DWfCtCNsg.oWduFxnkkX4iB6XJBbL_erSy5V7KGtXAMEXsq4ngZzIg.JPEG/900_20260628_141143.jpg"
+    },
+    {
+      "file": "images/002.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNjA2MjhfMjgg/MDAxNzgyNjI0MDAzODI4.u2E-HdAe__d5UHTEX7Pt0u5U0kc3875dPpYAZ0hk3z4g.KY-QJOCCbplg--jdh2FAWde4RPezyrBlgxNEfbxLVX0g.JPEG/900_20260628_141211.jpg"
+    },
+    {
+      "file": "images/003.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNjA2MjhfOTIg/MDAxNzgyNjI0MDA2MjIw.V3hZSu2vkambD5FGrLG551pRqtEkPlWaV9h-cfE-LnQg.1DwL42yh442YjaXl_-bL0g4Lk3zcd0Br8jG-Xmd4Z5sg.JPEG/900_20260628_141728.jpg"
+    },
+    {
+      "file": "images/004.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNjA2MjhfMjkz/MDAxNzgyNjI0MDAwMjQy.tPQtCnLYYXUP9NARDpVtF7Gy-3P9tqHd0PZTk6oAF48g.gbEo1s9DjPjGqWdQtYSlgPI1nPnvN-ZzC3rm9yhxV3Mg.JPEG/900_20260628_141747.jpg"
+    },
+    {
+      "file": "images/005.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNjA2MjhfMjgx/MDAxNzgyNjI0MDA0ODcz.cYT-RkL7kTZsUKw1R5--ApLjrX8JR17gtsfFozg5z7gg.3641wWPb6r1_NP3Z-HfWvvDNABEj4sArgwtVoITZ75kg.JPEG/900_20260628_141557.jpg"
+    },
+    {
+      "file": "images/006.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNjA2MjhfMTg5/MDAxNzgyNjI0MDA1MDYz.mHFqedAl7GKon1RxA1Lf3JOL6xR9Cx8qqYCBinnTTPsg.bUakQEqYky8SzrgN8Q-dayD4ZnJxDacSDHwbipMRhTIg.JPEG/900_20260628_141456.jpg"
+    },
+    {
+      "file": "images/007.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNjA2MjhfMjY3/MDAxNzgyNjI0MDAxNzIy.HCkMNIJ11U3Rcm5d5AOWCnJepESgbOGVculXDugB9Awg.2FaBhUvK177LBfvSQBfny20-aQfm5CpzMVvMVEhQhfsg.JPEG/900_20260628_141309.jpg"
+    },
+    {
+      "file": "images/008.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNjA2MjhfOTAg/MDAxNzgyNjI0MDA1ODg1.wDZdd_h7iyfRo7wz5iUXJSdtopvT-wN8M5uTcYAmJuog.cK3IAHAOZ6BQlvR7t4R0hBPCrSERXQZs_d8P7K-aJ0Qg.JPEG/900_20260628_141704.jpg"
+    },
+    {
+      "file": "images/009.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNjA2MjhfNTEg/MDAxNzgyNjI0MDAzNzMw.4JMCPD51Bu40M-zNElWK8m4p1m9kEOCNYR56yfacInEg.tijBGTrjRA44LRAgGZDASaHcPUyvgChO1WPPzsGQUYkg.JPEG/900_20260628_141918.jpg"
+    },
+    {
+      "file": "images/010.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNjA2MjhfMTg1/MDAxNzgyNjI0MDA0NDI0.MgfVwwCcIchefDLk45Keu5pca8XtA3bJjHKVPccjn3sg.OIGCabH5L6XiGav1lmzqcF_fk9mQ8VicxAyPW0MlwNEg.JPEG/900_20260628_141239.jpg"
+    }
+  ],
+  "videos": [
+    {
+      "index": 1,
+      "marker": "[video 01]",
+      "dir": "video-01",
+      "vid": "61377911B5A9BE3D406660ED552D1E1928B0",
+      "title": "그리스 올리브유 바실라키스",
+      "thumbnail": "https://phinf.pstatic.net/image.nmv/blog_2026_06_28_2215/VWprRVYiQp_03.jpg",
+      "status": "downloaded",
+      "source": "naver-vod-api",
+      "width": 1080,
+      "height": 1920,
+      "duration": 13.169
+    }
+  ],
+  "media": [
+    {
+      "dir": "video-01",
+      "duration": 13.13,
+      "width": 1080,
+      "height": 1920,
+      "has_audio": true,
+      "speech": false,
+      "scene_count": 2
+    }
+  ],
+  "duration": 13.13,
+  "speech": false,
+  "ocr": {
+    "count": 13,
+    "with_text": 11
+  }
+}

@@ -1,0 +1,120 @@
+{
+  "stem": "20260109-blog-jjii-hhee0505-224140626915",
+  "platform": "blog",
+  "format": "blog-post",
+  "url": "https://m.blog.naver.com/PostView.naver?blogId=jjii-hhee0505&logNo=224140626915",
+  "source_url": "https://m.blog.naver.com/jjii-hhee0505/224140626915",
+  "handle": "jjii-hhee0505",
+  "postid": "224140626915",
+  "title": "최고급 그리스산 TROFICO 엑스트라버진 올리브오일 리얼후기",
+  "published_at": "2026-01-09",
+  "collected_at": "2026-12-10T10:53:30+09:00",
+  "date_source": "published",
+  "metrics": {
+    "likes": 2,
+    "comments": 0,
+    "views": null
+  },
+  "notion": {
+    "name": "냠냠간단요리-Yum Yum Easy Meal",
+    "campaign_no": 16,
+    "post_type": "블로그",
+    "route": "쇼핑커넥트",
+    "sponsored_qty": 2,
+    "product_tags": [
+      "트로피코"
+    ],
+    "notion_url": "https://app.notion.com/p/4316150bf13c81e1a2d8e7e774ca8506",
+    "product_slugs": [
+      "trofico-4drops"
+    ]
+  },
+  "disclosure_hint": [],
+  "extraction": {
+    "tool": "requests",
+    "tier": 1,
+    "notes": []
+  },
+  "hashtags": [
+    "올리브오일",
+    "그리스올리브오일",
+    "TRIFICO올리브오일"
+  ],
+  "image_count": 17,
+  "paragraph_count": 17,
+  "images": [
+    {
+      "file": "images/001.png",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNjAxMDlfMjY1/MDAxNzY3OTIxNjgxMjUz.Shtiu6W4yR5Mdy2fUQR6nZdLmWjwBeTQsCd2DihzM6Mg.LroiHgd-Ko_cQppCS9oIHKZPmVJPwhxenCzwaQh8XcMg.PNG/900%EF%BC%BFfile%EF%BC%BF00000000a6c871faac2d40cce5b1d123.png"
+    },
+    {
+      "file": "images/002.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNjAxMDlfMyAg/MDAxNzY3OTIxNTcwMjQ2.Du5VKSCzuEKsPSH15MkCKSkJ0D4w5dpNxA2p9GYf_UIg.hsbyWjyCjUSmOFvFZT_xWIBbqiD1SQghf1VvozsuciUg.JPEG/900%EF%BC%BF1767921568329.jpg"
+    },
+    {
+      "file": "images/003.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNjAxMDlfMTU2/MDAxNzY3OTIxNDc0NTky.hH4-LfPLmgYnExT_LX0LbeUWIaHMF29UodKjeVv-y50g.khNPA-jpeSj4T3WSozDd_TRRAk4WdaR98-vpJ9oKl0wg.JPEG/900%EF%BC%BF1767921472641.jpg"
+    },
+    {
+      "file": "images/004.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNjAxMDlfMTM5/MDAxNzY3OTIxNTg3ODQ2.DpfG54WQZsjhFrYaSuwDiTtsillGweIOJr5BdRVtbzwg.vdUKrHIf4s8zQKETqKzo6aHHwLSesLWI2Mzt_W1m_B0g.JPEG/900%EF%BC%BF1767921585778.jpg"
+    },
+    {
+      "file": "images/005.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNjAxMDlfMjY5/MDAxNzY3OTIxNDQzNTgx.d4gKD58tyiKoHDYfb9czSolAd0-C9S7nSdBo2tmZWm4g.pF20TRyc1qA_wxgUS5pGuBzW6xzqRWub3F2GZveY_Zkg.JPEG/900%EF%BC%BF1767921441534.jpg"
+    },
+    {
+      "file": "images/006.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNjAxMDlfMTgy/MDAxNzY3OTIxMzU2OTQ1.zCNKp0mKSpgULaa1k708WD0D4fu6ltVyd4QerTEaa9gg.8F65pHommEW7gOgbhlJyEu2xpffs1-q5lqez5sLBHxEg.JPEG/900%EF%BC%BF20260108%EF%BC%BF181728.jpg"
+    },
+    {
+      "file": "images/007.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNjAxMDlfMTEy/MDAxNzY3OTIxMzU5MDc1.QPCGgD43-vEqpq9rmmkvkK--aTEqlLd57knpEAOCyfAg.dTf8Gkos5q9K4MDQYJuufRg-gXv0nuZpxMf64eiSJEYg.JPEG/900%EF%BC%BF20260108%EF%BC%BF182104.jpg"
+    },
+    {
+      "file": "images/008.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNjAxMDlfMjI4/MDAxNzY3OTIxMzY2MjEx.XEqp66g1x1B2ghNi0SvlUT4td5yaEb1ZMZvYi_oXdjsg.PsfYIGo9gU3DfCjLP8MnsuKYY3tEDis_QOxGyjkHJTwg.JPEG/900%EF%BC%BF20260108%EF%BC%BF182450.jpg"
+    },
+    {
+      "file": "images/009.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNjAxMDlfMjIw/MDAxNzY3OTIxMzY0NjQ4.Eyw8ueTU3P8bJ8o-W6YcKvrjCwBfzrHlNuWhAAdHl9Qg.qFiA8cJlbbKrQcEtvJXk-YDdicI1wYEuNdgMQwDDSyEg.JPEG/900%EF%BC%BF20260108%EF%BC%BF184519.jpg"
+    },
+    {
+      "file": "images/010.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNjAxMDlfOTQg/MDAxNzY3OTIxMzY2MzU2.OJ8qXM6zYdCKtfhxckcUuH_CwiivXNsEPL7ynsnYoSkg.hJJzCvwVNQ-867m6b8n53Uk9hKmvg2TRSeCVfJk1cd4g.JPEG/900%EF%BC%BF20260108%EF%BC%BF184531.jpg"
+    },
+    {
+      "file": "images/011.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNjAxMDlfMTIg/MDAxNzY3OTIxMzU3MTM1.jalE0rZHZHwBGTi4B0BpOySizTpqS_D7cVokxyrj4lIg.iLtuOf4qEjCSVZPOll-ceM19l9SJaZeQ83uiAMZecRog.JPEG/900%EF%BC%BF20260108%EF%BC%BF184610.jpg"
+    },
+    {
+      "file": "images/012.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNjAxMDlfMjg0/MDAxNzY3OTIxMzU1MDgz.JxrZY8C5MliYTY7R4DuCD8Z2LzhWbZO6JOLyCYz8GCwg.03shcMuFPusTYuEhxTvWnT5EJ7Tmk3gcQes4p4nvUo4g.JPEG/900%EF%BC%BF20260108%EF%BC%BF184428.jpg"
+    },
+    {
+      "file": "images/013.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNjAxMDlfOTgg/MDAxNzY3OTIxMzYzMzU1._pahRHkcDj-__mYUWexxH120hN-IghwxCbtMPEr44F8g.DpsXSsyL2z0WgPqvKxrxf_h6sl7gfnIzjLMmBVbBoWcg.JPEG/900%EF%BC%BF20260108%EF%BC%BF194008.jpg"
+    },
+    {
+      "file": "images/014.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNjAxMDlfMjQg/MDAxNzY3OTIxMzYzNjU3.mAE53zhQGqFVMn_wJNmsPF7dsN5H98bfW5dLpVihUY0g.aY1TmtJtGH8y2xWN7oZFKm2tIH5MR9Z3dFgjEc-xX-cg.JPEG/900%EF%BC%BF20260108%EF%BC%BF194013.jpg"
+    },
+    {
+      "file": "images/015.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNjAxMDlfMzcg/MDAxNzY3OTIxMzU2ODc2.47327wn-VY-fURau7n0D8R59AYQIDG1QiXq4cZlZNyEg.aaMGh-d10XShcY4iIIVjoUJRzvMaB-4CyW1hsHH1vVIg.JPEG/900%EF%BC%BF20260108%EF%BC%BF194020.jpg"
+    },
+    {
+      "file": "images/016.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNjAxMDlfMzAw/MDAxNzY3OTIyODQ1OTIw.BcyZR3ms2rmyOjGlp25xVn5epZVAUkuIim8ELUrZ9scg.YTEci9LnfH5DT20N6R-MfsC4eXezrXiOi1hNgSlx-b8g.JPEG/900%EF%BC%BF1767922844575.jpg"
+    },
+    {
+      "file": "images/017.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNjAxMDlfMTQ3/MDAxNzY3OTIyMjE4NTc4.Me9C0hocDAF8Eq0ROp-UfWjZLZoF93zcDAFpkHHEnHAg.I821NCZ06ND4hNynddx0NAHM_GKtiNCJP0gr0ea69vIg.JPEG/1767922217336.jpg"
+    }
+  ],
+  "videos": [],
+  "ocr": {
+    "count": 17,
+    "with_text": 16
+  }
+}

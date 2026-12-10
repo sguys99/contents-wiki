@@ -1,0 +1,294 @@
+{
+  "stem": "20251226-blog-byobyoblog-224122689518",
+  "platform": "blog",
+  "format": "blog-post",
+  "url": "https://m.blog.naver.com/PostView.naver?blogId=byobyoblog&logNo=224122689518",
+  "source_url": "https://m.blog.naver.com/byobyoblog/224122689518",
+  "handle": "byobyoblog",
+  "postid": "224122689518",
+  "title": "바실라키스 그리스 크레타섬 엑스트라버진 올리브오일 추천",
+  "published_at": "2025-12-26",
+  "collected_at": "2026-12-10T10:42:52+09:00",
+  "date_source": "published",
+  "metrics": {
+    "likes": 19,
+    "comments": 2,
+    "views": null
+  },
+  "notion": {
+    "name": "맛잘알 뵤뵤의 간편레시피ෆ",
+    "campaign_no": 9,
+    "post_type": "블로그",
+    "route": "쇼핑커넥트",
+    "sponsored_qty": null,
+    "product_tags": [
+      "EG200",
+      "MG200"
+    ],
+    "notion_url": "https://app.notion.com/p/4316150bf13c8132b5b5f64bc610caca",
+    "product_slugs": [
+      "vassilakis-eg200",
+      "vassilakis-mg200"
+    ]
+  },
+  "disclosure_hint": [
+    {
+      "keyword": "광고",
+      "source": "text"
+    },
+    {
+      "keyword": "협찬",
+      "source": "text"
+    }
+  ],
+  "extraction": {
+    "tool": "requests",
+    "tier": 1,
+    "notes": []
+  },
+  "hashtags": [
+    "엑스트라버진",
+    "크레타",
+    "그리스올리브오일",
+    "데일리올리브오일",
+    "피니싱오일",
+    "바실라키스",
+    "EG200",
+    "MG200",
+    "미라벨로",
+    "엑스트라버진올리브오일추천",
+    "그리스크레타섬"
+  ],
+  "image_count": 49,
+  "paragraph_count": 27,
+  "images": [
+    {
+      "file": "images/001.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNTEyMjBfMjAz/MDAxNzY2MjAyNjk2NjAy.NpkQJ_e1bGDThkW5RRUXBDJmxfRly6_Q6UJQYhuw9Igg.Ajak8YiK9IZwFMVatN4wJJ6GgXaXYSnLBvpUY5ujb1Yg.JPEG/IMG%EF%BC%BF0634.JPG"
+    },
+    {
+      "file": "images/002.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNTEyMjBfMjgz/MDAxNzY2MjAyNzEwODM0.za1vmhR_XBu_FBFcYuS4mP5a9cPcm0HbTJEZ0h2IfSAg.k0NV8nFwtvkg6UtK78MdR30V6y0LCweujlzZy_9Bhzkg.JPEG/IMG%EF%BC%BF0633.JPG"
+    },
+    {
+      "file": "images/003.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNTEyMjBfMTU0/MDAxNzY2MTkzMzQ1NjA0.Ojl1_iHIMFOeDIJtLolkTMyB3t8mn6QR3dBmslnDbsMg.AdFOi0FHRH_7C1HajhQg7W3j4GX63FQjspNRXobnhR4g.JPEG/IMG%EF%BC%BF0523.JPG"
+    },
+    {
+      "file": "images/004.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNTEyMjBfMTI1/MDAxNzY2MTkzMzUxNjc1.cMAJJccLbbn5zYx9WyV5tK5r-leZZ6UVlDDXdpuPWjkg.sjp6DwUIH07kblQXC09K7Fw14T43yw29_86AGmhz04Ig.JPEG/IMG%EF%BC%BF0522.JPG"
+    },
+    {
+      "file": "images/005.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNTEyMjBfMzEg/MDAxNzY2MTkyOTkyNjk1.wu2tjMCeKjaHFhxEMqAoG0mh60BhY4_UT0vPNrk9LBog.hKv8FxoU76GJmQTYc7S16vSUftOgBuBR76v4riMeZZcg.JPEG/IMG%EF%BC%BF0513.JPG"
+    },
+    {
+      "file": "images/006.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNTEyMjBfNyAg/MDAxNzY2MTkzMTAxNTA0.8MlGd2XbcO1SPN8RQwhDbIFzShr1ziC5yYOMPc7MVeMg.BUSaby7xOZwcJnlW9oNTpNmfvMwyyt6zbU6q5sKhJPMg.JPEG/IMG%EF%BC%BF0514.JPG"
+    },
+    {
+      "file": "images/007.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNTEyMjBfMjQ1/MDAxNzY2MTkzMTAxNDkz.y25nms-wYf3U9O8J8oVzZ1scvn_fLTQ99nS4AReEX74g.ICfrBxhW4Keal2ynAyFTRNPvfwmWvjLquRCRJtBK0gMg.JPEG/IMG%EF%BC%BF0515.JPG"
+    },
+    {
+      "file": "images/008.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNTEyMjBfMyAg/MDAxNzY2MTkzMTAxNTA0.03SO0mIKRwARrXx4KHzfwmr_kImWAJAc1prjCtV3Ciog.F0gWFFGI-_F2PKhCD7IrFPGqGmZLXIZz7nOsjxeUVqcg.JPEG/IMG%EF%BC%BF0516.JPG"
+    },
+    {
+      "file": "images/009.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNTEyMjBfMjgw/MDAxNzY2MTkzNzU2NTQ4.vq2UjaM8ZxqY7EMhj-GBvlaZsVJg_EZE36kDk5HgoNUg.eD-qqBNOZv_nwL0xYbm7FrBQzqRiYujTScqZljTb1_Ag.JPEG/IMG%EF%BC%BF0528.JPG"
+    },
+    {
+      "file": "images/010.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNTEyMjBfMjMw/MDAxNzY2MTkzOTU2MDM5.QOxS07oo197-taHZI8ZRLZcVrRjirQYUFAuKqvg_VdAg.-J0dRZlspgoDUT8zrM7D4fK9nTy9faAa_ZlJ4dxL7YUg.JPEG/IMG%EF%BC%BF0531.JPG"
+    },
+    {
+      "file": "images/011.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNTEyMjBfMzgg/MDAxNzY2MTkzOTU2MDMz.qlZoDJKKy0pLQ9NWOm-wHZ9pgd3SY9rS3OwSPj3s4qQg.8DG5Hcy3cTT_yTEVM6NwHwyUtWp-v9lw3gJW1whCx2Ag.JPEG/IMG%EF%BC%BF0532.JPG"
+    },
+    {
+      "file": "images/012.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNTEyMjBfMjkw/MDAxNzY2MTkzMTE1NzIx.cmxAax428uXFkOc40zGx-caMZhyRKGxAivzVoARjaUog.MLrQKZPE1MSCbN-BZ97kr_u6WqTaCmv4ZEYoCscJQ-8g.JPEG/IMG%EF%BC%BF0517.JPG"
+    },
+    {
+      "file": "images/013.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNTEyMjBfMjg3/MDAxNzY2MTkzMTE1NzM2.RvEF10GrWKxA9UycVaoCxAfx7tyc6DZmqDjvF0Cim2Ig.0P_j4gQZ0EcZUVRtZBraVKNY21mnrCTYKctwr2n_NzYg.JPEG/IMG%EF%BC%BF0518.JPG"
+    },
+    {
+      "file": "images/014.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNTEyMjBfMTU1/MDAxNzY2MTkzMTE1ODA5.TPmIyeohu77UTIvDp7jhm6LQXAi7N4ZOENZfHlyGWJ4g.ByIlgYjitp3yoqwMjWmY5A8E_YAFnRgDitbkYUzQ9zMg.JPEG/IMG%EF%BC%BF0519.JPG"
+    },
+    {
+      "file": "images/015.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNTEyMjBfMjI3/MDAxNzY2MTkzNzY0MDI4.-9uDpfXi3JzsVvm6fI_j8s_YFaBtKmWcBrgHw0vyexQg.3cD7Z2y45jqxYPCNq4-uzkd1ssXEICvoHivID-N7-zog.JPEG/IMG%EF%BC%BF0529.JPG"
+    },
+    {
+      "file": "images/016.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNTEyMjBfMTA0/MDAxNzY2MTk0MjU2MTA3.tclRHuRyxc4OfUMPypcynf54VCtg0UtpDXrL793LDzQg.8Qm3pk4wo9NmxW7NvZ2w_5Hh-UaKgcwWja9Imefe1tcg.JPEG/IMG%EF%BC%BF0536.JPG"
+    },
+    {
+      "file": "images/017.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNTEyMjBfMjQx/MDAxNzY2MTk0MjU2MTIw.gt2GU6nCUKm9p6CLLDXSgYpbBQaM3h_OtLF6F4rpWXAg.AvvzFcZvsnqxF_ZZ-NrVkCJqF_0TpfwyRzmj1xcfuGQg.JPEG/IMG%EF%BC%BF0537.JPG"
+    },
+    {
+      "file": "images/018.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNTEyMjBfMjY3/MDAxNzY2MjAyNTQ3MTQ3.GijVwv0aNK6dXGIwDjIZiZhqHZ7XP22irnpH4Jgnoy8g.SR91IMPFd_r9sH-YqD2Qp7kh-GdiGxgtJySLdP8XaZsg.JPEG/IMG%EF%BC%BF0629.JPG"
+    },
+    {
+      "file": "images/019.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNTEyMjBfNTQg/MDAxNzY2MjAyNjAxOTIz.S4pzZeGKmRZCNBwTZ-NRddqmYYsxuz1yrVImiwoWR9sg.rv51yB8B2q0_eHomH2bns57oMs6pxYNED632eRX5ZIkg.JPEG/IMG%EF%BC%BF0550.JPG"
+    },
+    {
+      "file": "images/020.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNTEyMjBfNTkg/MDAxNzY2MjAyNjAxMjM1.WSafqU7fR4NSa85yWgswhHL6vcKFIN5djLyhLgsM7_8g.Hw_qUnTfk6Q4fWLFGacrbwPI9ElLFUYGL9LrGa8GvhUg.JPEG/IMG%EF%BC%BF0548.JPG"
+    },
+    {
+      "file": "images/021.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNTEyMjBfMTY4/MDAxNzY2MjAyNTkxMzM5.YQW3_b1PL7UNejnK2ARGy-dw1Y3rmSxI9kZW3sAF0-sg.8nFiW1JYSMG8jGzT0sIjK2oVrmGlbx_tJi_rNg5yTtsg.JPEG/IMG%EF%BC%BF0551.JPG"
+    },
+    {
+      "file": "images/022.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNTEyMjBfODcg/MDAxNzY2MjAyNTkxODQ1.MA-RjQXT1jPUq5bx5lAyexSMn9wluglFvRjShtH1w5Ag.t1XQeOgFtWCdNSc6nUqUQ83ZF840V8XdRqi_u0g6VVEg.JPEG/IMG%EF%BC%BF0554.JPG"
+    },
+    {
+      "file": "images/023.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNTEyMjBfMTgz/MDAxNzY2MjAyNjAxODg5.qKT6WzQJR6pd6CDWrc1k9SnezYqNrk4ByQQmRbRM8BYg.VNvUOHsUJl10Ia96lrQd3REW4QwXtEHoL1-16TpVcJgg.JPEG/IMG%EF%BC%BF0556.JPG"
+    },
+    {
+      "file": "images/024.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNTEyMjBfMjE2/MDAxNzY2MjAyNTkyMjc1.yxgayPoMVP6ZYPtroCYih9tQGhlhr8NbekZcjHo4xxsg.uhO1_A-RpmQQuV083XRlI6-RAPYmIQFXTR5b_q-H5n0g.JPEG/IMG%EF%BC%BF0559.JPG"
+    },
+    {
+      "file": "images/025.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNTEyMjBfMjE0/MDAxNzY2MjAyNTkxODE3.f5hahAyqaf3tTzpsWfDbJmWnVX5OvNkpU8VrczlUDdMg.1yWoDy7hTzwTZtHbsZj6wC3dog2_yPYib_ob0M_VLwAg.JPEG/IMG%EF%BC%BF0560.JPG"
+    },
+    {
+      "file": "images/026.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNTEyMjBfMTg5/MDAxNzY2MjAyNjUzNTQw.xifoF0mI15T7rTb9lVpJmZil0pSXOsrmIzERgSCVtpUg.BQnw0mFDUtUA7v3FaeKzDVRROPEp8fdV8ehRrfc9Pysg.JPEG/IMG%EF%BC%BF0602.JPG"
+    },
+    {
+      "file": "images/027.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNTEyMjBfMTk0/MDAxNzY2MjAyNjUzNTQ4.TyO-QZ1Rx2hGtq7qXTVHCGetOhpZ6jMOG7QaI8iEAh0g.jxA2KI-KIbIrNGz0yA2cVcrN20QRPfpZmtr4jND7QZ0g.JPEG/IMG%EF%BC%BF0616.JPG"
+    },
+    {
+      "file": "images/028.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNTEyMjBfMjM0/MDAxNzY2MjAyNjYyNDU0.VMJ9gu4zsg0C6y0VfC98tN7Qe9rH98np1tqr_N3gXdwg.YWcFtPTNnNNhEkZUhDmIrdDO1hqDHpJ-EK2QoahJqxYg.JPEG/IMG%EF%BC%BF0618.JPG"
+    },
+    {
+      "file": "images/029.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNTEyMjBfMzYg/MDAxNzY2MjAyOTM2NzE3.oUjy4C353-6nrkeAdPtT555fIuHDifQrF2_RrpvpIbIg.Nuk3HBz7Lns8irsmZ2oO1sfU_AqGpbV7K33dTPf5eNog.JPEG/IMG%EF%BC%BF0626.JPG"
+    },
+    {
+      "file": "images/030.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNTEyMjBfMTgz/MDAxNzY2MjAyNjcxMzE4.sW7SMLEim63VVRaIZd1YfcEp7KenIbzGE9-T741zm68g.H_fxDxHeS8mgas4HogpWqQhV0Xk-RjA-Qs8N5Px7OtQg.JPEG/IMG%EF%BC%BF0643.JPG"
+    },
+    {
+      "file": "images/031.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNTEyMjBfMjk4/MDAxNzY2MjAyNzM2NDIw.UrWBedllTOsBi-TLfYQ4oa7ZqJ7CU8Y6m0quWrGQUvMg.77Fvh2SkKUT_bd9LW0AIqrlhpxvpi3z8aP9cj0Or1Ywg.JPEG/IMG%EF%BC%BF0613.JPG"
+    },
+    {
+      "file": "images/032.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNTEyMjBfMjQz/MDAxNzY2MjAyNzUyNDY0.IdaQlnPA8ir6eS99_9c-Qw_BNp-QdEq8cSDG7RZbf9Yg.aqHxGMKaOqV44ms-a6jSMOiafbb7b_r61GNHZZcm6PMg.JPEG/IMG%EF%BC%BF0527.JPG"
+    },
+    {
+      "file": "images/033.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNTEyMjBfMTM0/MDAxNzY2MjAyNzU5OTMx.QZfVxhdNxaAnaZQ6W39totbHTBJCZtchyYux8RsWjcsg.5jm-CddDvkfg9cSNI7bR87UFE53tQcdltPOmF9vs-o0g.JPEG/IMG%EF%BC%BF0570.JPG"
+    },
+    {
+      "file": "images/034.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNTEyMjBfMTM1/MDAxNzY2MjAyNzgzOTk3.M-KF29vNPCVL8K_WtC80s8xJCMEm6BnJDqb5sH7U63gg.Z6ajQ-chUsX09QEXGNHYNTKO4-K5T7dbZEfJ1kyhHUog.JPEG/IMG%EF%BC%BF0574.JPG"
+    },
+    {
+      "file": "images/035.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNTEyMjBfMTY0/MDAxNzY2MjAyNzgzOTcx.3j9Y9GYEU65rqSCDD_7vLzdKVSmG9kxiaXPnC-gKBQgg.7n9ltsoTr_tK1JyfjEWjgsysLcIFrQWWv5GQoHI9drog.JPEG/IMG%EF%BC%BF0592.JPG"
+    },
+    {
+      "file": "images/036.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNTEyMjBfOCAg/MDAxNzY2MjAyODEyNDI3.OYsKU23YP0zVASfbrWBfM7D8-L6PEBRZeCGiH-xohLcg.okPW7gfgWiJ9_L2wLFAI7NkxNayCAelsqGBgCAdZ410g.JPEG/IMG%EF%BC%BF0577.JPG"
+    },
+    {
+      "file": "images/037.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNTEyMjBfMTg3/MDAxNzY2MjAyODEyODc2.iNX4-Gc-2CB9SX5rhEpTY_1Jvns7EJwzF2aXHKVIX_8g.oYeIgRmJq08u11sDxuy0Jn3k5XjnoBW-1XOkms8lmPsg.JPEG/IMG%EF%BC%BF0583.JPG"
+    },
+    {
+      "file": "images/038.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNTEyMjBfODAg/MDAxNzY2MjAyODI1NTI2.67btJZQpUSnm57Ict_BN5PhI0TQUkACj5NsKAvAX-hEg.0yddOfAMmOzfqnCkttlcq2NCRIHZSEcSBJ1lna_9SHMg.JPEG/IMG%EF%BC%BF0594.JPG"
+    },
+    {
+      "file": "images/039.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNTEyMjBfOTgg/MDAxNzY2MjAyODI1NTAw.pAcuQ46mcBFZ3LuovLIUWZJqlYQvXbdOU71skz_b9Skg.k4A4QhsyGhThtEeiBhPNa4qvQpki5p7Mh3SbC2nxY8cg.JPEG/IMG%EF%BC%BF0596.JPG"
+    },
+    {
+      "file": "images/040.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNTEyMjBfMTY3/MDAxNzY2MjAyODcwMDE1.g-Wqve_qwKl_Ts8ue8tBZGHJNECokXkRqYqtceN9c-0g.xENNo58WolRNCp0IjzCe6giUqfmIXlGjQ0wVPlQVxB4g.JPEG/IMG%EF%BC%BF0598.JPG"
+    },
+    {
+      "file": "images/041.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNTEyMjBfOTIg/MDAxNzY2MjAyODcwMjgw.KxLVLA0TGxoYkLmI-OHL5mE6JoCgEQYKTd-T53g_VsIg.kV3Zs0jJ6Egow3yr_NSHvqOrvxN4kBWZhqrMF4HECx0g.JPEG/IMG%EF%BC%BF0601.JPG"
+    },
+    {
+      "file": "images/042.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNTEyMjBfMjk5/MDAxNzY2MjAyOTA1MDk3.PuPuTOoTUPgF4xwAE7AmXlsUxqzlrva9FqH3JQeaWVIg.emAL8_Nl1aDrGu7eImmwy0NWzqiJIuw97ZHLsK4cd1Ig.JPEG/IMG%EF%BC%BF0606.JPG"
+    },
+    {
+      "file": "images/043.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNTEyMjBfMzQg/MDAxNzY2MjAyODk2OTI3.RdjZyBJR0UuKW5Qso6lKMAXd-NkXMv8XmmfalepzIWIg.7L1k6s1J8yknZwQFImAvDFr1B81ml2Z0lghA7ixf6mcg.JPEG/IMG%EF%BC%BF0608.JPG"
+    },
+    {
+      "file": "images/044.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNTEyMjBfMTc0/MDAxNzY2MjAyOTIwNTkw.eSHxFrSBjVTzrI2L3OiWpm0Qb3bOGGhEW0yGj602yWAg.hNWLJNPVTp-TVbCJjoER-or6cMcAuNyCGkKIM2o-3lUg.JPEG/IMG%EF%BC%BF0611.JPG"
+    },
+    {
+      "file": "images/045.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNTEyMjBfMzkg/MDAxNzY2MjAyOTQ4ODQ0.FQBSQgcGDwdALmYHeNulddb_XwUc3n2pODuFkLXh1IAg.aRVewFWS4Skui0ciBlOvnBFOeCYENrKDhO3RDj_AcXYg.JPEG/IMG%EF%BC%BF0641.JPG"
+    },
+    {
+      "file": "images/046.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNTEyMjBfMjYy/MDAxNzY2MTk0Mjc3MjY3.dXBdmjWAYXfQL1h8_yXZvnYCOmIRe-vq0L92eUv-S1Ag.FU5fw8TMoZeCV41x6w2OrK4oNEb3bv4bNENzlFRm9hEg.JPEG/IMG%EF%BC%BF0539.JPG"
+    },
+    {
+      "file": "images/047.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNTEyMjBfNjYg/MDAxNzY2MjAyOTYyMTQw.bROE_ckNbd9b3753vNjLnVQTErnzLdOFTXrix8utaCog.OiZtBawKfM9MW8EyB8gcvP7leNZS7OIo2tPkloZ6EoEg.JPEG/IMG%EF%BC%BF0632.JPG"
+    },
+    {
+      "file": "images/048.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNTEyMjBfMTA4/MDAxNzY2MjAyOTc1NTgw.dcj8hzCMtlKmFYdFcfTYzwxojgcQOd38TByE2klX26Mg.8CMcQvG37o2JsGhRoT59Hg7v4inxbAW_EkidL2uUci4g.JPEG/IMG%EF%BC%BF0635.JPG"
+    },
+    {
+      "file": "images/049.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNTEyMjBfMTIg/MDAxNzY2MjAyOTc1NDgy.f31xYwMlDirEbLjADgeIpeRFqAiRlD5UcwT5zZrlijwg.0-SSzt4_H-RQ53_FNLCQzdQqlB431leqwLVucg5xMMEg.JPEG/IMG%EF%BC%BF0636.JPG"
+    }
+  ],
+  "videos": [
+    {
+      "index": 1,
+      "marker": "[video 01]",
+      "dir": "video-01",
+      "vid": "91BFF59FAAC73B8E9D4C59498E28E4722CA9",
+      "title": "바실라키스 그리스 크레타섬 엑스트라버진 올리브오일 추천",
+      "thumbnail": "https://phinf.pstatic.net/image.nmv/blog_2025_12_20_2383/H8We9o2KTh_03.jpg",
+      "status": "downloaded",
+      "source": "naver-vod-api",
+      "width": 1920,
+      "height": 1080,
+      "duration": 33.459
+    }
+  ],
+  "media": [
+    {
+      "dir": "video-01",
+      "duration": 33.43,
+      "width": 1920,
+      "height": 1080,
+      "has_audio": true,
+      "speech": false,
+      "scene_count": 7
+    }
+  ],
+  "duration": 33.43,
+  "speech": false,
+  "ocr": {
+    "count": 56,
+    "with_text": 27
+  }
+}

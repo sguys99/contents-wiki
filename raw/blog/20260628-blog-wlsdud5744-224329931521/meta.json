@@ -1,0 +1,98 @@
+{
+  "stem": "20260628-blog-wlsdud5744-224329931521",
+  "platform": "blog",
+  "format": "blog-post",
+  "url": "https://m.blog.naver.com/PostView.naver?blogId=wlsdud5744&logNo=224329931521",
+  "source_url": "https://m.blog.naver.com/wlsdud5744/224329931521",
+  "handle": "wlsdud5744",
+  "postid": "224329931521",
+  "title": "그리스의 햇살을 담은 프리미엄 한 방울, 바나플레이스 바실라키스 올리브오일로 시작하는 보송하고 산뜻한 아침 공복 루틴!",
+  "published_at": "2026-06-28",
+  "collected_at": "2026-12-10T11:07:05+09:00",
+  "date_source": "published",
+  "metrics": {
+    "likes": 1,
+    "comments": 0,
+    "views": null
+  },
+  "notion": {
+    "name": "1004.9k",
+    "campaign_no": 29,
+    "post_type": "블로그",
+    "route": "쇼핑커넥트",
+    "sponsored_qty": null,
+    "product_tags": [
+      "EG200",
+      "MG200"
+    ],
+    "notion_url": "https://app.notion.com/p/4316150bf13c813aa5d1c656e66af141",
+    "product_slugs": [
+      "vassilakis-eg200",
+      "vassilakis-mg200"
+    ]
+  },
+  "disclosure_hint": [],
+  "extraction": {
+    "tool": "requests",
+    "tier": 1,
+    "notes": []
+  },
+  "hashtags": [
+    "바나플레이스",
+    "바실라키스",
+    "그리스올리브오일",
+    "엑스트라버진올리브유",
+    "올리브오일추천",
+    "공복올리브유",
+    "이용후기"
+  ],
+  "image_count": 10,
+  "paragraph_count": 8,
+  "images": [
+    {
+      "file": "images/001.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNjA2MjhfOTQg/MDAxNzgyNjUzMDUzMjI5.0z_BSSmFfEBHHYR5JydNUIQNUofyKUqKv6UT8710toIg.uvPjdwmvbIRnwEqHFQ2CGevAF4hIZgKW_Ts6OVOxx-cg.JPEG/IMG%EF%BC%BF2186.JPG"
+    },
+    {
+      "file": "images/002.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNjA2MjhfMzMg/MDAxNzgyNjUzMDUzNDEx.dUPsQxnhL6Mjo8GA931M8Q7ZIgbZuH0ZXFRFMeZTsn4g.-svBiwXL6SnS6JE1bjKgFZBG7halbXjOyjE_f8QVeq8g.JPEG/IMG%EF%BC%BF2187.JPG"
+    },
+    {
+      "file": "images/003.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNjA2MjhfNjEg/MDAxNzgyNjUzMDUzNjE0.oVj1veCgyFXXZTaVeSQG33_Rl_v-vg7LS7sJcKmMIfYg.9cIEw0Du-nMW6dewn45NykHXgCUCDsL-YRv-SrFUnyQg.JPEG/IMG%EF%BC%BF2188.JPG"
+    },
+    {
+      "file": "images/004.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNjA2MjhfNDQg/MDAxNzgyNjUzMDUzNDA2.I9f_3Cep8kFPrAW6ExC66lPLL0ywIY4BewoSZgiMLhkg.jQL2mLjGcaeM47oXCBrObGxulSyWwZ2CRvltrmEaeh4g.JPEG/IMG%EF%BC%BF2189.JPG"
+    },
+    {
+      "file": "images/005.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNjA2MjhfMjc4/MDAxNzgyNjUzMDU5MTUx.m1Gx8QrA9NzZvSfNPIEKC788dx4XglqrTNW2t9ceYOkg.3QVLUN1-276ZutW-v687xe-ES93S9QH3O6TuosKmA6Eg.JPEG/IMG%EF%BC%BF2190.JPG"
+    },
+    {
+      "file": "images/006.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNjA2MjhfMjc2/MDAxNzgyNjUzMDU5MTM4.32AM2-a73qKx8H2nNAuCmvWGhTV7VScCf1VP8u_sVdYg.5LRDCsV75GxZrBC9vtmGHagoM6vCYhF7X1TdtoKXFoAg.JPEG/IMG%EF%BC%BF2191.JPG"
+    },
+    {
+      "file": "images/007.gif",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNjA2MjhfMTk3/MDAxNzgyNjUzMDczMjI1.0qxIfnqnlCe56B24xaBfXmEyIOaf8MVUID3le9IPn6Ag.uB8jBWpv99m_x3ovrGz4BIIkgYOHySf-99hMC7oThXMg.GIF/1955637620.gif"
+    },
+    {
+      "file": "images/008.gif",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNjA2MjhfMjIg/MDAxNzgyNjUzMDg1MTEw.7q33ZcKPxj0IRCc_bSYEeOhfzSrZVeOt3C2S4Xs3Q3wg.aUR4TsPfyWZ1UPgnY7xeA6KXI96a1tMop-y4yuWWbhkg.GIF/1949882156.gif"
+    },
+    {
+      "file": "images/009.gif",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNjA2MjhfMTk4/MDAxNzgyNjUzMDk3Mzg1.UP-CFf-Ras01NV08Eb3sNR2_tPLHICG589DToK-k3mog.W9QfCVDhepgmUyD8fnsIBo2YtDMtq9v3nNvSG0chfeMg.GIF/3252794458.gif"
+    },
+    {
+      "file": "images/010.gif",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNjA2MjhfMTcz/MDAxNzgyNjUzMTEwNjcy.xvfdURYm6Jy3yvqrDKaOtycy_qRJwaFoBtLQcLTunP4g.4-IONpSjQCOgTXOxC6FsmudbjApYwhE61blHjKwpswcg.GIF/701552394.gif"
+    }
+  ],
+  "videos": [],
+  "ocr": {
+    "count": 10,
+    "with_text": 6
+  }
+}

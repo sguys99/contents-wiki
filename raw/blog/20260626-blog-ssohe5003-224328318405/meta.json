@@ -1,0 +1,151 @@
+{
+  "stem": "20260626-blog-ssohe5003-224328318405",
+  "platform": "blog",
+  "format": "blog-post",
+  "url": "https://m.blog.naver.com/PostView.naver?blogId=ssohe5003&logNo=224328318405",
+  "source_url": "https://blog.naver.com/ssohe5003/224328318405",
+  "handle": "ssohe5003",
+  "postid": "224328318405",
+  "title": "엑스트라버진올리브오일 그리스 TROFICO 엑스트라버진 올리브유 바질페스토 파스타 만들기",
+  "published_at": "2026-06-26",
+  "collected_at": "2026-12-10T11:11:45+09:00",
+  "date_source": "published",
+  "metrics": {
+    "likes": 4,
+    "comments": 1,
+    "views": null
+  },
+  "notion": {
+    "name": "ee_oss",
+    "campaign_no": 32,
+    "post_type": "블로그",
+    "route": "쇼핑커넥트",
+    "sponsored_qty": 2,
+    "product_tags": [
+      "트로피코"
+    ],
+    "notion_url": "https://app.notion.com/p/4316150bf13c81149162c4bc0ed570a8",
+    "product_slugs": [
+      "trofico-4drops"
+    ]
+  },
+  "disclosure_hint": [],
+  "extraction": {
+    "tool": "requests",
+    "tier": 1,
+    "notes": [
+      "알 수 없는 컴포넌트 se-shopping-connect: 텍스트로 저장"
+    ]
+  },
+  "hashtags": [
+    "엑스트라버진올리브오일",
+    "엑스트라버진올리브오일효능",
+    "올리브오일추천",
+    "올리브오일보관",
+    "올리브오일요리"
+  ],
+  "image_count": 17,
+  "paragraph_count": 23,
+  "images": [
+    {
+      "file": "images/001.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNjA2MjZfMjMg/MDAxNzgyNDcyNjA5MzA5.t5rtKncWXo-fErO17LoXdZA48Uhfmb2hoP-JKMohvOMg.4Vo6sKRn84t1gx4zDD_ReCBlymzVcDiYmBoY6WatmXAg.JPEG/IMG_4425.JPG"
+    },
+    {
+      "file": "images/002.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNjA2MjZfMjE3/MDAxNzgyNDcyNTM1OTQ2.eCdjSulk-QM4DAegvNw5xk5enmO8pustGjKtgk9vHTIg.NlvMzK13qtdbNBLMpLn0w_ZHtuLgcI_UZxaIswZ2jvog.JPEG/IMG_4373.JPG"
+    },
+    {
+      "file": "images/003.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNjA2MjZfMjUz/MDAxNzgyNDcyNTM1OTQ2.9M3Cdik7P-pWxtJumGoDuZg8z3zkSNAvBk9Uig3daYcg.rJ3HWrGyj-gTBy6_d6NN2p8hxJfYFmZP4NwcCXKrU7Ig.JPEG/IMG_4245.JPG"
+    },
+    {
+      "file": "images/004.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNjA2MjZfMjkx/MDAxNzgyNDcyNTM3MjU5.WlOO6N5m5Hr2mwQQMqVo28TIS8EWlT7afNTUdNnMpM0g.IPKbtyr-IZfLkL2ApU7Ew82jDhGCOO-BIA7sUcNCU68g.JPEG/IMG_4377.JPG"
+    },
+    {
+      "file": "images/005.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNjA2MjZfMTIg/MDAxNzgyNDcyNTM3NDM0.3031on3ExrjMjSgJnPvkIh0HILjsJMXXGk_rX8OIGXYg.FyGKRq5L_Okwuia2sQtWrqA4kRJ421ZQFdoODT4m3XYg.JPEG/IMG_4380.JPG"
+    },
+    {
+      "file": "images/006.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNjA2MjZfNjYg/MDAxNzgyNDcyNTM4MzY3.cSRdkgM1oYzRX4fnACBIc4lO7AEO3ssDfL1BMhRQGB0g.5z9qi6CRZLwqm6ZVrTLwplRuiMJcRv8ytnktBCsq6uog.JPEG/IMG_4382.JPG"
+    },
+    {
+      "file": "images/007.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNjA2MjZfMTA0/MDAxNzgyNDcyNTM4ODI1.ITL4LcQLNuy1HiLnz-Mnucbny0N3529vjuSwrV8AwSYg.RjwpJ9DEUKUuGwatARIeVcinCf9FkSjM8XnymK-Ebe0g.JPEG/IMG_4384.JPG"
+    },
+    {
+      "file": "images/008.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNjA2MjZfMTMw/MDAxNzgyNDcyNTM5OTE3.d31gPVL-V3vtomSVVbwofXsEsa51_E-uoD45J_6i_7Ag.sX7bpC-z7DLC2dQhn3d0NHFxEwDKeMEFgMsac7nPfzYg.JPEG/IMG_4389.JPG"
+    },
+    {
+      "file": "images/009.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNjA2MjZfMTYy/MDAxNzgyNDcyNTQxMjY4.FvKgkl3rFz9ixMBRCDCdDOZfaWqR8KhPYQHq-DJwJVwg.OUOJ5adme5unVGMKurvToJPwKoQjP521gsEJjlaSqDMg.JPEG/IMG_4392.JPG"
+    },
+    {
+      "file": "images/010.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNjA2MjZfMyAg/MDAxNzgyNDcyNTQzMTI2.PO99rl3vW5cV8pb2L8hcUm8K4tWckZos-pYDExud83og.qRNKfTD2OJnFeYsmy0b1u7B8V5IyvFleyNxsBNLOtjEg.JPEG/IMG_4401.JPG"
+    },
+    {
+      "file": "images/011.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNjA2MjZfMTQ3/MDAxNzgyNDcyNTQzNzI1.t2P59NWYbbC9IwqZKJcXTSLEHPqdctlQEsLFPqKMASIg.wosiNLoCT4CI8otd5FIrE60XHObxNK0uqacN1NAZAfgg.JPEG/IMG_4405.JPG"
+    },
+    {
+      "file": "images/012.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNjA2MjZfMjI2/MDAxNzgyNDcyNTQ0NDM2.AzqpFUTaAL_uVqzg1y2oxjkUUHu_pyphFmzMAgog-8cg.AIIpHuJ7LRdW_2Gmygu8-Hw640swMf5Yhg78CxlE9N0g.JPEG/IMG_4407.JPG"
+    },
+    {
+      "file": "images/013.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNjA2MjZfOTIg/MDAxNzgyNDcyNTQ1MDg1.BkCvSAQQVFpiykHy_3CiMw7dRqqU17ye6ze_2j8UsJMg.svRhh3La75LzaMAgjiWuIoqwTw0G1BulIiy6NJmrxFIg.JPEG/IMG_4411.JPG"
+    },
+    {
+      "file": "images/014.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNjA2MjZfNzYg/MDAxNzgyNDcyNTQ2NDI0.H2t2B-1QknPdS2m--YDxev0yDXgaxWHUnGsfNhbd-F0g.IWErxfm7NtFrxKMV4hCIjldVJBmHeTajU_zJhQEShFQg.JPEG/IMG_4414.JPG"
+    },
+    {
+      "file": "images/015.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNjA2MjZfMTEx/MDAxNzgyNDcyNTQ2MzMy.kvqPmJhicEjj3VqgIKpHnzfH6MssdxThy2EP4z-AVDcg.DiOFku3xKbudy9vANV-Of1CZe1aIBopmpJPZp0nOFPMg.JPEG/IMG_4416.JPG"
+    },
+    {
+      "file": "images/016.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNjA2MjZfMjcz/MDAxNzgyNDcyNjA5Mjk5.06luGcQHiXsS32kyqpKdUVBJuw9WnxVP1U36yzav2LAg.BcQazgQAss-K5N06ZPhb81VVY6C4s7nyq-nprU8bEPIg.JPEG/IMG_4423.JPG"
+    },
+    {
+      "file": "images/017.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNjA2MjZfMjA3/MDAxNzgyNDcyNjA5Mzc1.2AvsF7RVTwf4XlrHiuV43T-75NeVGSiAoEeFZgY1_G0g.2G7awICwDqpTmsd0SrJjHS1vxphRyzuVrUtcdHIYmeYg.JPEG/IMG_4426.JPG"
+    }
+  ],
+  "videos": [
+    {
+      "index": 1,
+      "marker": "[video 01]",
+      "dir": "video-01",
+      "vid": "B42759442B7443AF6EE4CD5C73E2644E96E3",
+      "title": "엑스트라버진올리브오일",
+      "thumbnail": "https://phinf.pstatic.net/image.nmv/blog_2026_06_26_2184/JbWL25pzyO_01.jpg",
+      "status": "downloaded",
+      "source": "naver-vod-api",
+      "width": 1280,
+      "height": 720,
+      "duration": 5.632
+    }
+  ],
+  "media": [
+    {
+      "dir": "video-01",
+      "duration": 5.6,
+      "width": 1280,
+      "height": 720,
+      "has_audio": true,
+      "speech": false,
+      "scene_count": 1
+    }
+  ],
+  "duration": 5.6,
+  "speech": false,
+  "ocr": {
+    "count": 18,
+    "with_text": 10
+  }
+}

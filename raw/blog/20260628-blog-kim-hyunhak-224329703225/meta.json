@@ -1,0 +1,170 @@
+{
+  "stem": "20260628-blog-kim-hyunhak-224329703225",
+  "platform": "blog",
+  "format": "blog-post",
+  "url": "https://m.blog.naver.com/PostView.naver?blogId=kim-hyunhak&logNo=224329703225",
+  "source_url": "https://blog.naver.com/kim-hyunhak/224329703225",
+  "handle": "kim-hyunhak",
+  "postid": "224329703225",
+  "title": "<넾다세일> 엑스트라버진올리브오일 1주년 할인전! 바나플레이스 올리브오일추천 후기",
+  "published_at": "2026-06-28",
+  "collected_at": "2026-12-10T11:12:34+09:00",
+  "date_source": "published",
+  "metrics": {
+    "likes": 23,
+    "comments": 2,
+    "views": null
+  },
+  "notion": {
+    "name": "김현학 푸드디렉터",
+    "campaign_no": 33,
+    "post_type": "블로그",
+    "route": "쇼핑커넥트",
+    "sponsored_qty": null,
+    "product_tags": [
+      "EG200",
+      "MG200"
+    ],
+    "notion_url": "https://app.notion.com/p/4316150bf13c81fe87c9e233c9fecf7e",
+    "product_slugs": [
+      "vassilakis-eg200",
+      "vassilakis-mg200"
+    ]
+  },
+  "disclosure_hint": [
+    {
+      "keyword": "광고",
+      "source": "text"
+    },
+    {
+      "keyword": "협찬",
+      "source": "text"
+    },
+    {
+      "keyword": "제공을 받아",
+      "source": "text"
+    }
+  ],
+  "extraction": {
+    "tool": "requests",
+    "tier": 1,
+    "notes": [
+      "알 수 없는 컴포넌트 se-shopping-connect: 텍스트로 저장",
+      "알 수 없는 컴포넌트 se-shopping-connect: 텍스트로 저장"
+    ]
+  },
+  "hashtags": [
+    "엑스트라버진올리브오일",
+    "엑스트라버진올리브오일효능",
+    "올리브오일추천",
+    "올리브오일보관",
+    "올리브오일요리",
+    "바나플레이스",
+    "TROFICO",
+    "바실라키스",
+    "프리미엄올리브오일",
+    "냉압착올리브오일",
+    "그리스올리브오일",
+    "홈다이닝",
+    "지중해식단",
+    "그릭요거트볼",
+    "다이어트식단",
+    "그래놀라요거트",
+    "홈카페레시피",
+    "아침식사대용",
+    "집들이선물추천",
+    "넾다세일",
+    "아이엠푸드스타일리스트",
+    "푸드디렉터김현학",
+    "푸드인사이트",
+    "템빨"
+  ],
+  "image_count": 13,
+  "paragraph_count": 18,
+  "images": [
+    {
+      "file": "images/001.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNjA2MjhfMTA4/MDAxNzgyNjMyODUzNTMz.iEfyxup7iKDbQYDKZmvZoZ-CJ4VnUc-Yn3mqPnCrbLsg.7DALj6rFydsGYYSe1-uTNew80dqfCpe3j066cvIbsS8g.JPEG/SE-9fabe0e5-fb79-40cc-8015-d7c7df23ecec.jpg"
+    },
+    {
+      "file": "images/002.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNjA2MjhfMTc2/MDAxNzgyNjMyODU2OTM3.RCXYYe-xXplTwRHZlkdMRIqUUaxceUak9a2RAS0Dwmcg.JybW7tlI2u4xRIkjNsDU5kwo4AtQ0fDi2QJZOQYtIQwg.JPEG/SE-206a97dd-e512-4316-87db-893029d91855.jpg"
+    },
+    {
+      "file": "images/003.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNjA2MjhfMjUx/MDAxNzgyNjMyODU5ODAz.j0WrJpt5JZsvheMql8S05m8pzdvjgUNWDH2Im2ErcAIg.BlgVfWkaa5TT98zDAfRkb7wbcXCc5SHYQ83do9rC4qEg.JPEG/SE-85007aac-cadb-4503-ac57-27da73659236.jpg"
+    },
+    {
+      "file": "images/004.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNjA2MjhfMTYy/MDAxNzgyNjMyODYyNDI1.J8xuE5J1tjH4aKLUr25uCr2AMxK-53TcVF_EfM-C3iYg.OPBaCXkXGY0j2DU7RiamVbimlHgyYYuPcUR1WjqnRngg.JPEG/SE-3aba7ee3-b5ea-4d9e-a6eb-a1f03472d251.jpg"
+    },
+    {
+      "file": "images/005.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNjA2MjhfMjQ0/MDAxNzgyNjMyODY1MzYw.3xeM797pmcUppFBp6leTGFKj3zcAeq3Ve5mogoAXSgAg.NvtGi_dv6nABu5m9eV23rH9EmZl30Lg2tsIZTtrw1PIg.JPEG/SE-444337c1-4c55-43de-886a-441e24b06760.jpg"
+    },
+    {
+      "file": "images/006.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNjA2MjhfMjM0/MDAxNzgyNjMyOTQ3ODQx.2PyJ-5yM0_0m68eLhAfVcycFXIXk0nYccwf9COMn9fwg.Dcekg6hOXSOjscyD9pf_LrDclk8Cqf2zsm7vVZdYScog.JPEG/SE-75823077-f1d1-4342-aed2-2d388fa76dfc.jpg"
+    },
+    {
+      "file": "images/007.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNjA2MjhfMjc0/MDAxNzgyNjMyODY4NTU4.yqGyD-G3IEN472lb_kjClz5UTKxlTk9Jy6W7Gs9CQoMg.3yIZ-r1jP4D4pPCCS9z7GPYC2dmIesLqfbfwiaGVpZsg.JPEG/SE-bf89a644-fe33-4c44-9bd9-19132f7eae19.jpg"
+    },
+    {
+      "file": "images/008.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNjA2MjhfOTcg/MDAxNzgyNjMyODcwOTY3.KvGdHPAK1CrrE4ddQsuoXRTOIa4bZtytwvPBUmJQFCgg.X4P-gt6wK_m7UL4JMoSeQvGygL3Zs2e5-09NjR2h5N8g.JPEG/SE-3666b5d8-99ad-439c-86d6-9603998ed708.jpg"
+    },
+    {
+      "file": "images/009.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNjA2MjhfMTIz/MDAxNzgyNjMyODczNDU2.tXSDm321txNQfgCMhhUjvryMf9b4HMlU6JsVzzq5ZHYg.v72SEtdXr-kemUuGVy6ERjOH8xbC5t73ChtqmtScC28g.JPEG/SE-fb55d1cc-e71a-4ed2-be93-4a920940fa06.jpg"
+    },
+    {
+      "file": "images/010.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNjA2MjhfNDMg/MDAxNzgyNjMyODc1OTE2.yhHwSrvjmZh6KgUtCPMD4DA1CckKefvi8thBEHCylI4g.uk6Er8Wmk3sCxFkhFM8PyZqMnfRLU-geFX84ALQnkf0g.JPEG/SE-7ce2e32a-b260-4246-8398-e29c458cd7eb.jpg"
+    },
+    {
+      "file": "images/011.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNjA2MjhfMTEw/MDAxNzgyNjMyODc3Njc2.zSRP2v5esTjPk1dBgSG6Vadp4_NYrGIQQC92jy-wruIg.bcriXjedlvqkQK3SDADiH3vJH25NaL0A40nWLTt9U7kg.JPEG/SE-c15dd604-c82e-4906-8ad0-6dadda62817a.jpg"
+    },
+    {
+      "file": "images/012.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNjA2MjhfMTk1/MDAxNzgyNjMyODgwMjk5.EXoGgZr5Q2k1ppcYOQ67lohBeAO2T2nogL6RhGLJLGQg.MxVgtUKwXdgriGAKcwZ8R-0ulhhDZw87MXaJsi8KCQUg.JPEG/SE-971faa2c-9d81-4c84-a92a-d6b75e5a5956.jpg"
+    },
+    {
+      "file": "images/013.png",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNjA2MjhfMTU2/MDAxNzgyNjMyODgxOTM3.93GKJCrKiwxB1MUnBskaPNTsCYPtMe31lcMjHwhuMG8g.YLmI_1rqPk7FoQkJ-S8vEMv1xGotpcbLfNee5FmwpXEg.PNG/SE-3bdd6b6f-9c4a-4189-b3e2-16a7df93a0b1.png"
+    }
+  ],
+  "videos": [
+    {
+      "index": 1,
+      "marker": "[video 01]",
+      "dir": "video-01",
+      "vid": "4665FF0D622369685D21C0E0C7C3DDE67A18",
+      "title": "<넾다세일> 엑스트라버진올리브오일 1주년 할인전! 바나플레이스 올리브오일",
+      "thumbnail": "https://phinf.pstatic.net/image.nmv/blog_2026_06_28_1342/WbfOD07i2U_03.jpg",
+      "status": "downloaded",
+      "source": "naver-vod-api",
+      "width": 1080,
+      "height": 1920,
+      "duration": 13.234
+    }
+  ],
+  "media": [
+    {
+      "dir": "video-01",
+      "duration": 13.19,
+      "width": 1080,
+      "height": 1920,
+      "has_audio": true,
+      "speech": false,
+      "scene_count": 2
+    }
+  ],
+  "duration": 13.19,
+  "speech": false,
+  "ocr": {
+    "count": 15,
+    "with_text": 8
+  }
+}

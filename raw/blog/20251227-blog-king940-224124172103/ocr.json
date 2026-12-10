@@ -1,0 +1,2122 @@
+{
+  "engine": "ocrmac vision ko-KR,en-US",
+  "items": {
+    "images/001.jpg": {
+      "text": "extra vitgin olive oil\n155\ntoroneiki variety\nCapraco naplao caidiabo\n0\nBolkila kopantikn\nwiand\nCia Viginany\nve\n20102060\n보치\nVassilakis Estate\nEARLY HARVEST\nOF CRERCE TEARHINIKO TIPOION / ELAOL\nmpetuns otpsoyohs\nNH OUATITY/ EAD, IPUTETA 200ml e",
+      "lines": [
+        {
+          "text": "extra vitgin olive oil",
+          "confidence": 1.0,
+          "bbox": [
+            0.5551,
+            0.4973,
+            0.1985,
+            0.026
+          ]
+        },
+        {
+          "text": "155",
+          "confidence": 1.0,
+          "bbox": [
+            0.7756,
+            0.5018,
+            0.0244,
+            0.0162
+          ]
+        },
+        {
+          "text": "toroneiki variety",
+          "confidence": 1.0,
+          "bbox": [
+            0.5903,
+            0.5204,
+            0.1171,
+            0.0179
+          ]
+        },
+        {
+          "text": "Capraco naplao caidiabo",
+          "confidence": 0.5,
+          "bbox": [
+            0.568,
+            0.5301,
+            0.1707,
+            0.0222
+          ]
+        },
+        {
+          "text": "0",
+          "confidence": 0.5,
+          "bbox": [
+            0.2533,
+            0.5486,
+            0.0267,
+            0.0342
+          ]
+        },
+        {
+          "text": "Bolkila kopantikn",
+          "confidence": 0.5,
+          "bbox": [
+            0.5927,
+            0.5443,
+            0.1125,
+            0.018
+          ]
+        },
+        {
+          "text": "wiand",
+          "confidence": 0.5,
+          "bbox": [
+            0.7711,
+            0.5558,
+            0.0311,
+            0.0108
+          ]
+        },
+        {
+          "text": "Cia Viginany",
+          "confidence": 0.5,
+          "bbox": [
+            0.2928,
+            0.5784,
+            0.1636,
+            0.0225
+          ]
+        },
+        {
+          "text": "ve",
+          "confidence": 0.5,
+          "bbox": [
+            0.3272,
+            0.5989,
+            0.015,
+            0.009
+          ]
+        },
+        {
+          "text": "20102060",
+          "confidence": 1.0,
+          "bbox": [
+            0.2933,
+            0.6475,
+            0.0733,
+            0.0108
+          ]
+        },
+        {
+          "text": "보치",
+          "confidence": 0.3,
+          "bbox": [
+            0.0444,
+            0.6996,
+            0.4556,
+            0.1745
+          ]
+        },
+        {
+          "text": "Vassilakis Estate",
+          "confidence": 1.0,
+          "bbox": [
+            0.5509,
+            0.6859,
+            0.1955,
+            0.0398
+          ]
+        },
+        {
+          "text": "EARLY HARVEST",
+          "confidence": 1.0,
+          "bbox": [
+            0.588,
+            0.7117,
+            0.1172,
+            0.0198
+          ]
+        },
+        {
+          "text": "OF CRERCE TEARHINIKO TIPOION / ELAOL",
+          "confidence": 0.5,
+          "bbox": [
+            0.5507,
+            0.728,
+            0.2162,
+            0.0223
+          ]
+        },
+        {
+          "text": "mpetuns otpsoyohs",
+          "confidence": 0.5,
+          "bbox": [
+            0.5951,
+            0.726,
+            0.1015,
+            0.0145
+          ]
+        },
+        {
+          "text": "NH OUATITY/ EAD, IPUTETA 200ml e",
+          "confidence": 0.5,
+          "bbox": [
+            0.5588,
+            0.746,
+            0.1771,
+            0.0239
+          ]
+        }
+      ]
+    },
+    "images/002.jpg": {
+      "text": "Crera virgin ofive ol\nSnpand mapoho Oth\nkoroneiki rariety c\n011\nVirgI\nCOLD STRACTON\nVassilakis patale\nEARLY HARV 일",
+      "lines": [
+        {
+          "text": "Crera virgin ofive ol",
+          "confidence": 0.5,
+          "bbox": [
+            0.353,
+            0.3336,
+            0.1643,
+            0.0529
+          ]
+        },
+        {
+          "text": "Snpand mapoho Oth",
+          "confidence": 0.5,
+          "bbox": [
+            0.3763,
+            0.3697,
+            0.1117,
+            0.0261
+          ]
+        },
+        {
+          "text": "koroneiki rariety c",
+          "confidence": 0.5,
+          "bbox": [
+            0.3936,
+            0.3609,
+            0.1061,
+            0.0238
+          ]
+        },
+        {
+          "text": "011",
+          "confidence": 1.0,
+          "bbox": [
+            0.0644,
+            0.4155,
+            0.0756,
+            0.0274
+          ]
+        },
+        {
+          "text": "VirgI",
+          "confidence": 0.5,
+          "bbox": [
+            0.1538,
+            0.4339,
+            0.0442,
+            0.0159
+          ]
+        },
+        {
+          "text": "COLD STRACTON",
+          "confidence": 0.5,
+          "bbox": [
+            0.115,
+            0.4614,
+            0.0709,
+            0.0121
+          ]
+        },
+        {
+          "text": "Vassilakis patale",
+          "confidence": 0.5,
+          "bbox": [
+            0.3776,
+            0.454,
+            0.1388,
+            0.0405
+          ]
+        },
+        {
+          "text": "EARLY HARV 일",
+          "confidence": 0.5,
+          "bbox": [
+            0.4108,
+            0.4728,
+            0.0832,
+            0.0247
+          ]
+        }
+      ]
+    },
+    "images/003.jpg": {
+      "text": "Vassilakis\nEstate\nEST CRETE 1265",
+      "lines": [
+        {
+          "text": "Vassilakis",
+          "confidence": 1.0,
+          "bbox": [
+            0.4659,
+            0.3908,
+            0.0999,
+            0.1158
+          ]
+        },
+        {
+          "text": "Estate",
+          "confidence": 1.0,
+          "bbox": [
+            0.4808,
+            0.4491,
+            0.0705,
+            0.0771
+          ]
+        },
+        {
+          "text": "EST CRETE 1265",
+          "confidence": 1.0,
+          "bbox": [
+            0.4957,
+            0.4525,
+            0.0753,
+            0.0861
+          ]
+        }
+      ]
+    },
+    "images/004.jpg": {
+      "text": "extra virgin olive에\nEfapeno mapRevo dmolas\nkoroneiki variety\nmolkiala Kopovekn\nVassilakis Estate\nBDUCT OF GREECE/ EAAHNIKO TPOON DAS\nSEE FICRAGINGANAOZH KATA INTADH TE AD A DE\nEARLY HARVEST\nnpoitins ourhours\nextra virgin\nolive oil\nKoroneili variety\nNET OUANITU EAG NOXOTHEA 200mle\nCOLD EXTRACTION\nelaipeuxo naplevo\nexa1oka6o\nnolla xopoven\nBL 40125/ PRODUCT OF GREECE\nMST RESOR\n28\nBEATOIH EN WYXPD\nEMARINIKO MPOION\nVassilaki\nEstate,\nTSTCATE18S",
+      "lines": [
+        {
+          "text": "extra virgin olive에",
+          "confidence": 1.0,
+          "bbox": [
+            0.5713,
+            0.2997,
+            0.2169,
+            0.1069
+          ]
+        },
+        {
+          "text": "Efapeno mapRevo dmolas",
+          "confidence": 0.5,
+          "bbox": [
+            0.6171,
+            0.3369,
+            0.181,
+            0.0901
+          ]
+        },
+        {
+          "text": "koroneiki variety",
+          "confidence": 0.5,
+          "bbox": [
+            0.632,
+            0.3357,
+            0.1362,
+            0.0676
+          ]
+        },
+        {
+          "text": "molkiala Kopovekn",
+          "confidence": 0.5,
+          "bbox": [
+            0.6587,
+            0.359,
+            0.1272,
+            0.0625
+          ]
+        },
+        {
+          "text": "Vassilakis Estate",
+          "confidence": 1.0,
+          "bbox": [
+            0.7298,
+            0.4854,
+            0.2189,
+            0.1131
+          ]
+        },
+        {
+          "text": "BDUCT OF GREECE/ EAAHNIKO TPOON DAS",
+          "confidence": 0.5,
+          "bbox": [
+            0.7472,
+            0.5168,
+            0.2406,
+            0.1173
+          ]
+        },
+        {
+          "text": "SEE FICRAGINGANAOZH KATA INTADH TE AD A DE",
+          "confidence": 0.5,
+          "bbox": [
+            0.7625,
+            0.5247,
+            0.2311,
+            0.1155
+          ]
+        },
+        {
+          "text": "EARLY HARVEST",
+          "confidence": 1.0,
+          "bbox": [
+            0.7947,
+            0.5194,
+            0.1328,
+            0.0691
+          ]
+        },
+        {
+          "text": "npoitins ourhours",
+          "confidence": 0.5,
+          "bbox": [
+            0.8123,
+            0.5299,
+            0.1194,
+            0.0663
+          ]
+        },
+        {
+          "text": "extra virgin",
+          "confidence": 1.0,
+          "bbox": [
+            0.3107,
+            0.548,
+            0.1483,
+            0.0787
+          ]
+        },
+        {
+          "text": "olive oil",
+          "confidence": 1.0,
+          "bbox": [
+            0.3256,
+            0.5765,
+            0.1113,
+            0.0673
+          ]
+        },
+        {
+          "text": "Koroneili variety",
+          "confidence": 1.0,
+          "bbox": [
+            0.3415,
+            0.5936,
+            0.1067,
+            0.0571
+          ]
+        },
+        {
+          "text": "NET OUANITU EAG NOXOTHEA 200mle",
+          "confidence": 0.5,
+          "bbox": [
+            0.7894,
+            0.5438,
+            0.1931,
+            0.101
+          ]
+        },
+        {
+          "text": "COLD EXTRACTION",
+          "confidence": 1.0,
+          "bbox": [
+            0.3506,
+            0.6045,
+            0.1019,
+            0.0554
+          ]
+        },
+        {
+          "text": "elaipeuxo naplevo",
+          "confidence": 0.5,
+          "bbox": [
+            0.3605,
+            0.5956,
+            0.1472,
+            0.0813
+          ]
+        },
+        {
+          "text": "exa1oka6o",
+          "confidence": 0.5,
+          "bbox": [
+            0.3704,
+            0.6358,
+            0.0889,
+            0.0527
+          ]
+        },
+        {
+          "text": "nolla xopoven",
+          "confidence": 0.5,
+          "bbox": [
+            0.3803,
+            0.6351,
+            0.1112,
+            0.0596
+          ]
+        },
+        {
+          "text": "BL 40125/ PRODUCT OF GREECE",
+          "confidence": 1.0,
+          "bbox": [
+            0.3923,
+            0.6331,
+            0.1502,
+            0.0837
+          ]
+        },
+        {
+          "text": "MST RESOR",
+          "confidence": 0.5,
+          "bbox": [
+            0.7144,
+            0.6274,
+            0.0487,
+            0.023
+          ]
+        },
+        {
+          "text": "28",
+          "confidence": 1.0,
+          "bbox": [
+            0.7378,
+            0.6217,
+            0.0178,
+            0.01
+          ]
+        },
+        {
+          "text": "BEATOIH EN WYXPD",
+          "confidence": 0.5,
+          "bbox": [
+            0.3831,
+            0.6451,
+            0.1099,
+            0.0604
+          ]
+        },
+        {
+          "text": "EMARINIKO MPOION",
+          "confidence": 0.5,
+          "bbox": [
+            0.3983,
+            0.6652,
+            0.1033,
+            0.0585
+          ]
+        },
+        {
+          "text": "Vassilaki",
+          "confidence": 0.5,
+          "bbox": [
+            0.4758,
+            0.6707,
+            0.0894,
+            0.0607
+          ]
+        },
+        {
+          "text": "Estate,",
+          "confidence": 0.5,
+          "bbox": [
+            0.4879,
+            0.6997,
+            0.0689,
+            0.0431
+          ]
+        },
+        {
+          "text": "TSTCATE18S",
+          "confidence": 0.5,
+          "bbox": [
+            0.501,
+            0.7057,
+            0.0681,
+            0.0448
+          ]
+        }
+      ]
+    },
+    "images/005.jpg": {
+      "text": "exta virgin olive oil\n155\nD0y\nkoroneiki variety\nAnpeuxo naplevo eal6a6o\ngole\nnolKtila xopoven\nawarl\nwinser\nextra vigin\nolive oil\nkoronelli vanety\nCOLD EXTRACTION\nesaipenxonaplao\ne achabo\nnota Loporacn\nBT 40125/ PHODUCT OF CRECE\nVassilakis Estate\nEXAINIKO DROlO\nEARLY HARVEST\n55\nVassillaks\nAN LTOT CHERCE E OTROHOTPOION ELAOSE\nPHE IPENGINEW NORH RATA TROTHRE DPIN ANO I ELCHE\nneauens ourroyions\nC\nIstate\nNET OUANTITYKAO DeOIR\nAT OUAYTNY LAB IOVOTHTA 200ml e\n200ml은",
+      "lines": [
+        {
+          "text": "exta virgin olive oil",
+          "confidence": 1.0,
+          "bbox": [
+            0.2222,
+            0.4844,
+            0.1911,
+            0.0289
+          ]
+        },
+        {
+          "text": "155",
+          "confidence": 1.0,
+          "bbox": [
+            0.4356,
+            0.4911,
+            0.0244,
+            0.0178
+          ]
+        },
+        {
+          "text": "D0y",
+          "confidence": 0.5,
+          "bbox": [
+            0.5622,
+            0.4844,
+            0.0889,
+            0.0489
+          ]
+        },
+        {
+          "text": "koroneiki variety",
+          "confidence": 1.0,
+          "bbox": [
+            0.2529,
+            0.513,
+            0.1143,
+            0.0186
+          ]
+        },
+        {
+          "text": "Anpeuxo naplevo eal6a6o",
+          "confidence": 0.5,
+          "bbox": [
+            0.2378,
+            0.5289,
+            0.1594,
+            0.0156
+          ]
+        },
+        {
+          "text": "gole",
+          "confidence": 0.5,
+          "bbox": [
+            0.4378,
+            0.5289,
+            0.0222,
+            0.0156
+          ]
+        },
+        {
+          "text": "nolKtila xopoven",
+          "confidence": 0.5,
+          "bbox": [
+            0.2578,
+            0.5444,
+            0.1089,
+            0.0156
+          ]
+        },
+        {
+          "text": "awarl",
+          "confidence": 0.5,
+          "bbox": [
+            0.4333,
+            0.5422,
+            0.0289,
+            0.0133
+          ]
+        },
+        {
+          "text": "winser",
+          "confidence": 0.5,
+          "bbox": [
+            0.4311,
+            0.5556,
+            0.0333,
+            0.0111
+          ]
+        },
+        {
+          "text": "extra vigin",
+          "confidence": 1.0,
+          "bbox": [
+            0.6464,
+            0.5874,
+            0.1117,
+            0.0252
+          ]
+        },
+        {
+          "text": "olive oil",
+          "confidence": 1.0,
+          "bbox": [
+            0.6467,
+            0.6067,
+            0.0822,
+            0.0244
+          ]
+        },
+        {
+          "text": "koronelli vanety",
+          "confidence": 1.0,
+          "bbox": [
+            0.6489,
+            0.6289,
+            0.0867,
+            0.0133
+          ]
+        },
+        {
+          "text": "COLD EXTRACTION",
+          "confidence": 1.0,
+          "bbox": [
+            0.6467,
+            0.64,
+            0.0844,
+            0.0133
+          ]
+        },
+        {
+          "text": "esaipenxonaplao",
+          "confidence": 0.5,
+          "bbox": [
+            0.6479,
+            0.6497,
+            0.1199,
+            0.0271
+          ]
+        },
+        {
+          "text": "e achabo",
+          "confidence": 0.5,
+          "bbox": [
+            0.6489,
+            0.6711,
+            0.0689,
+            0.0133
+          ]
+        },
+        {
+          "text": "nota Loporacn",
+          "confidence": 0.5,
+          "bbox": [
+            0.6467,
+            0.6822,
+            0.0933,
+            0.0133
+          ]
+        },
+        {
+          "text": "BT 40125/ PHODUCT OF CRECE",
+          "confidence": 0.5,
+          "bbox": [
+            0.6489,
+            0.7,
+            0.1156,
+            0.0178
+          ]
+        },
+        {
+          "text": "Vassilakis Estate",
+          "confidence": 1.0,
+          "bbox": [
+            0.2264,
+            0.7208,
+            0.1827,
+            0.0339
+          ]
+        },
+        {
+          "text": "EXAINIKO DROlO",
+          "confidence": 0.5,
+          "bbox": [
+            0.6489,
+            0.7156,
+            0.0756,
+            0.0133
+          ]
+        },
+        {
+          "text": "EARLY HARVEST",
+          "confidence": 1.0,
+          "bbox": [
+            0.26,
+            0.7489,
+            0.1111,
+            0.0178
+          ]
+        },
+        {
+          "text": "55",
+          "confidence": 1.0,
+          "bbox": [
+            0.6089,
+            0.7511,
+            0.0244,
+            0.0178
+          ]
+        },
+        {
+          "text": "Vassillaks",
+          "confidence": 1.0,
+          "bbox": [
+            0.6959,
+            0.7429,
+            0.0641,
+            0.0292
+          ]
+        },
+        {
+          "text": "AN LTOT CHERCE E OTROHOTPOION ELAOSE",
+          "confidence": 0.5,
+          "bbox": [
+            0.2111,
+            0.7644,
+            0.2353,
+            0.0244
+          ]
+        },
+        {
+          "text": "PHE IPENGINEW NORH RATA TROTHRE DPIN ANO I ELCHE",
+          "confidence": 0.5,
+          "bbox": [
+            0.2111,
+            0.7733,
+            0.2467,
+            0.0267
+          ]
+        },
+        {
+          "text": "neauens ourroyions",
+          "confidence": 0.5,
+          "bbox": [
+            0.2667,
+            0.7667,
+            0.0956,
+            0.0133
+          ]
+        },
+        {
+          "text": "C",
+          "confidence": 0.5,
+          "bbox": [
+            0.6667,
+            0.7733,
+            0.02,
+            0.0178
+          ]
+        },
+        {
+          "text": "Istate",
+          "confidence": 0.5,
+          "bbox": [
+            0.7,
+            0.7667,
+            0.04,
+            0.0133
+          ]
+        },
+        {
+          "text": "NET OUANTITYKAO DeOIR",
+          "confidence": 0.5,
+          "bbox": [
+            0.6456,
+            0.7784,
+            0.1228,
+            0.0302
+          ]
+        },
+        {
+          "text": "AT OUAYTNY LAB IOVOTHTA 200ml e",
+          "confidence": 0.5,
+          "bbox": [
+            0.2333,
+            0.7956,
+            0.1689,
+            0.0178
+          ]
+        },
+        {
+          "text": "200ml은",
+          "confidence": 1.0,
+          "bbox": [
+            0.6489,
+            0.8022,
+            0.0511,
+            0.0111
+          ]
+        }
+      ]
+    },
+    "images/006.jpg": {
+      "text": "",
+      "lines": []
+    },
+    "images/007.jpg": {
+      "text": "extra virgin olive oil\n155\nkoroneiki varlety\nempeuxo maplevo eaidhado\nWian\nBolKaAla Kopavekn\nTe\nVassilakis Estate\nPRODUCT OF GREECE / EAAHNIKO TIPOtON / ELAOIT\nDARLY HARVEST\nouns\nAS PUAYTIT/ RAB NOAUTPTA 200ml6",
+      "lines": [
+        {
+          "text": "extra virgin olive oil",
+          "confidence": 1.0,
+          "bbox": [
+            0.3462,
+            0.4732,
+            0.2794,
+            0.0388
+          ]
+        },
+        {
+          "text": "155",
+          "confidence": 1.0,
+          "bbox": [
+            0.6489,
+            0.4718,
+            0.0289,
+            0.0205
+          ]
+        },
+        {
+          "text": "koroneiki varlety",
+          "confidence": 1.0,
+          "bbox": [
+            0.3968,
+            0.509,
+            0.1684,
+            0.0233
+          ]
+        },
+        {
+          "text": "empeuxo maplevo eaidhado",
+          "confidence": 0.5,
+          "bbox": [
+            0.3642,
+            0.5229,
+            0.2441,
+            0.0252
+          ]
+        },
+        {
+          "text": "Wian",
+          "confidence": 0.5,
+          "bbox": [
+            0.6368,
+            0.535,
+            0.0456,
+            0.026
+          ]
+        },
+        {
+          "text": "BolKaAla Kopavekn",
+          "confidence": 0.5,
+          "bbox": [
+            0.4066,
+            0.5443,
+            0.1576,
+            0.0188
+          ]
+        },
+        {
+          "text": "Te",
+          "confidence": 0.5,
+          "bbox": [
+            0.38,
+            0.5949,
+            0.1733,
+            0.1111
+          ]
+        },
+        {
+          "text": "Vassilakis Estate",
+          "confidence": 1.0,
+          "bbox": [
+            0.3505,
+            0.7287,
+            0.263,
+            0.0354
+          ]
+        },
+        {
+          "text": "PRODUCT OF GREECE / EAAHNIKO TIPOtON / ELAOIT",
+          "confidence": 0.5,
+          "bbox": [
+            0.32,
+            0.7675,
+            0.3244,
+            0.0308
+          ]
+        },
+        {
+          "text": "DARLY HARVEST",
+          "confidence": 1.0,
+          "bbox": [
+            0.4044,
+            0.7607,
+            0.1578,
+            0.0171
+          ]
+        },
+        {
+          "text": "ouns",
+          "confidence": 0.5,
+          "bbox": [
+            0.4277,
+            0.7757,
+            0.126,
+            0.0152
+          ]
+        },
+        {
+          "text": "AS PUAYTIT/ RAB NOAUTPTA 200ml6",
+          "confidence": 0.5,
+          "bbox": [
+            0.3621,
+            0.7999,
+            0.2433,
+            0.0235
+          ]
+        }
+      ]
+    },
+    "images/008.jpg": {
+      "text": "DN\nextra virgin\nOlive oil\nCOLD EXTRACTION\nKoroneili vaniet\neSapeuxo naplee\neA010%000\n\"OINAla xopaveNn\nB HOP5 PHODUCT OF GRACT\nBEATOTE EN WYXPO\nEANHNIKO IIPOION\nIRST BERORE SEEO\nMssilakk\n155\nYears\nNETOKA\n200ml",
+      "lines": [
+        {
+          "text": "DN",
+          "confidence": 0.3,
+          "bbox": [
+            0.3562,
+            0.5157,
+            0.1516,
+            0.0608
+          ]
+        },
+        {
+          "text": "extra virgin",
+          "confidence": 1.0,
+          "bbox": [
+            0.4872,
+            0.613,
+            0.1676,
+            0.0469
+          ]
+        },
+        {
+          "text": "Olive oil",
+          "confidence": 1.0,
+          "bbox": [
+            0.4883,
+            0.6423,
+            0.1272,
+            0.0415
+          ]
+        },
+        {
+          "text": "COLD EXTRACTION",
+          "confidence": 1.0,
+          "bbox": [
+            0.4937,
+            0.6788,
+            0.1221,
+            0.0276
+          ]
+        },
+        {
+          "text": "Koroneili vaniet",
+          "confidence": 0.5,
+          "bbox": [
+            0.494,
+            0.6685,
+            0.1233,
+            0.024
+          ]
+        },
+        {
+          "text": "eSapeuxo naplee",
+          "confidence": 0.5,
+          "bbox": [
+            0.4903,
+            0.6828,
+            0.1742,
+            0.047
+          ]
+        },
+        {
+          "text": "eA010%000",
+          "confidence": 0.5,
+          "bbox": [
+            0.4915,
+            0.7159,
+            0.1056,
+            0.0238
+          ]
+        },
+        {
+          "text": "\"OINAla xopaveNn",
+          "confidence": 0.5,
+          "bbox": [
+            0.4937,
+            0.722,
+            0.1313,
+            0.0316
+          ]
+        },
+        {
+          "text": "B HOP5 PHODUCT OF GRACT",
+          "confidence": 0.5,
+          "bbox": [
+            0.4931,
+            0.7292,
+            0.1752,
+            0.0502
+          ]
+        },
+        {
+          "text": "BEATOTE EN WYXPO",
+          "confidence": 0.5,
+          "bbox": [
+            0.4939,
+            0.7339,
+            0.1238,
+            0.0273
+          ]
+        },
+        {
+          "text": "EANHNIKO IIPOION",
+          "confidence": 0.5,
+          "bbox": [
+            0.4938,
+            0.7573,
+            0.1149,
+            0.025
+          ]
+        },
+        {
+          "text": "IRST BERORE SEEO",
+          "confidence": 0.5,
+          "bbox": [
+            0.4988,
+            0.7695,
+            0.1055,
+            0.0235
+          ]
+        },
+        {
+          "text": "Mssilakk",
+          "confidence": 0.5,
+          "bbox": [
+            0.5601,
+            0.7793,
+            0.0899,
+            0.0392
+          ]
+        },
+        {
+          "text": "155",
+          "confidence": 1.0,
+          "bbox": [
+            0.4289,
+            0.8035,
+            0.0444,
+            0.0174
+          ]
+        },
+        {
+          "text": "Years",
+          "confidence": 1.0,
+          "bbox": [
+            0.4333,
+            0.8191,
+            0.04,
+            0.0087
+          ]
+        },
+        {
+          "text": "NETOKA",
+          "confidence": 0.5,
+          "bbox": [
+            0.4946,
+            0.8423,
+            0.0572,
+            0.014
+          ]
+        },
+        {
+          "text": "200ml",
+          "confidence": 1.0,
+          "bbox": [
+            0.4956,
+            0.8539,
+            0.0489,
+            0.0122
+          ]
+        }
+      ]
+    },
+    "images/009.jpg": {
+      "text": "Catra virgin olive ol\nkoroneiki varicty\nhosola wopowiixn\ne\nVassilakis Betale",
+      "lines": [
+        {
+          "text": "Catra virgin olive ol",
+          "confidence": 0.5,
+          "bbox": [
+            0.6567,
+            0.1968,
+            0.1619,
+            0.0501
+          ]
+        },
+        {
+          "text": "koroneiki varicty",
+          "confidence": 0.5,
+          "bbox": [
+            0.6822,
+            0.2271,
+            0.0969,
+            0.0306
+          ]
+        },
+        {
+          "text": "hosola wopowiixn",
+          "confidence": 0.5,
+          "bbox": [
+            0.6829,
+            0.2488,
+            0.0872,
+            0.0256
+          ]
+        },
+        {
+          "text": "e",
+          "confidence": 0.5,
+          "bbox": [
+            0.6956,
+            0.3044,
+            0.0511,
+            0.04
+          ]
+        },
+        {
+          "text": "Vassilakis Betale",
+          "confidence": 1.0,
+          "bbox": [
+            0.6358,
+            0.3358,
+            0.1369,
+            0.0495
+          ]
+        }
+      ]
+    },
+    "images/010.jpg": {
+      "text": "",
+      "lines": []
+    },
+    "images/011.jpg": {
+      "text": "",
+      "lines": []
+    },
+    "images/012.jpg": {
+      "text": "",
+      "lines": []
+    },
+    "images/013.jpg": {
+      "text": "",
+      "lines": []
+    },
+    "images/014.jpg": {
+      "text": "Catre Vigin ove oil\nBgate",
+      "lines": [
+        {
+          "text": "Catre Vigin ove oil",
+          "confidence": 0.5,
+          "bbox": [
+            0.0167,
+            0.0767,
+            0.1711,
+            0.0616
+          ]
+        },
+        {
+          "text": "Bgate",
+          "confidence": 0.5,
+          "bbox": [
+            0.1535,
+            0.1866,
+            0.0639,
+            0.0422
+          ]
+        }
+      ]
+    },
+    "images/015.jpg": {
+      "text": "",
+      "lines": []
+    },
+    "images/016.jpg": {
+      "text": "",
+      "lines": []
+    },
+    "images/017.jpg": {
+      "text": "extra virgin olive oil\n155\nkoroneiki variety\nKaipeuxd amplevo earoaso\npola\nHolKlaxopavtixn\nwinAtT\nextra Virgn\nTe\nOlive oill\nkornett wanchy\nCOTD LUTRACTION\nPSOPKTNO MOR\nelm6haso\nVassilakis Estate\n2 Wassilakis\nEARLY HARVEST\nHORYSICTOR CRFECE IBAAHNTIKO MIROTON/ELAOTEE\nreauuns ourkoyians\nPKMT/EAD BOUDI. 200ml e",
+      "lines": [
+        {
+          "text": "extra virgin olive oil",
+          "confidence": 1.0,
+          "bbox": [
+            0.5133,
+            0.5533,
+            0.18,
+            0.0267
+          ]
+        },
+        {
+          "text": "155",
+          "confidence": 1.0,
+          "bbox": [
+            0.7022,
+            0.56,
+            0.0244,
+            0.0156
+          ]
+        },
+        {
+          "text": "koroneiki variety",
+          "confidence": 1.0,
+          "bbox": [
+            0.5439,
+            0.5787,
+            0.1032,
+            0.0161
+          ]
+        },
+        {
+          "text": "Kaipeuxd amplevo earoaso",
+          "confidence": 0.5,
+          "bbox": [
+            0.5242,
+            0.5909,
+            0.1493,
+            0.0175
+          ]
+        },
+        {
+          "text": "pola",
+          "confidence": 0.5,
+          "bbox": [
+            0.7044,
+            0.5933,
+            0.0217,
+            0.0133
+          ]
+        },
+        {
+          "text": "HolKlaxopavtixn",
+          "confidence": 0.5,
+          "bbox": [
+            0.5463,
+            0.6054,
+            0.0985,
+            0.0164
+          ]
+        },
+        {
+          "text": "winAtT",
+          "confidence": 0.5,
+          "bbox": [
+            0.7,
+            0.6178,
+            0.0289,
+            0.0111
+          ]
+        },
+        {
+          "text": "extra Virgn",
+          "confidence": 1.0,
+          "bbox": [
+            0.2844,
+            0.6442,
+            0.1068,
+            0.0226
+          ]
+        },
+        {
+          "text": "Te",
+          "confidence": 0.5,
+          "bbox": [
+            0.5289,
+            0.6511,
+            0.1222,
+            0.0911
+          ]
+        },
+        {
+          "text": "Olive oill",
+          "confidence": 0.5,
+          "bbox": [
+            0.2844,
+            0.6622,
+            0.0756,
+            0.0222
+          ]
+        },
+        {
+          "text": "kornett wanchy",
+          "confidence": 0.5,
+          "bbox": [
+            0.2863,
+            0.6797,
+            0.0836,
+            0.014
+          ]
+        },
+        {
+          "text": "COTD LUTRACTION",
+          "confidence": 0.5,
+          "bbox": [
+            0.2867,
+            0.6911,
+            0.0783,
+            0.0133
+          ]
+        },
+        {
+          "text": "PSOPKTNO MOR",
+          "confidence": 0.5,
+          "bbox": [
+            0.2885,
+            0.7058,
+            0.0917,
+            0.0174
+          ]
+        },
+        {
+          "text": "elm6haso",
+          "confidence": 0.5,
+          "bbox": [
+            0.2888,
+            0.7175,
+            0.0668,
+            0.0139
+          ]
+        },
+        {
+          "text": "Vassilakis Estate",
+          "confidence": 1.0,
+          "bbox": [
+            0.5138,
+            0.7614,
+            0.1653,
+            0.0386
+          ]
+        },
+        {
+          "text": "2 Wassilakis",
+          "confidence": 1.0,
+          "bbox": [
+            0.3244,
+            0.7908,
+            0.0735,
+            0.014
+          ]
+        },
+        {
+          "text": "EARLY HARVEST",
+          "confidence": 1.0,
+          "bbox": [
+            0.5463,
+            0.7879,
+            0.1007,
+            0.0168
+          ]
+        },
+        {
+          "text": "HORYSICTOR CRFECE IBAAHNTIKO MIROTON/ELAOTEE",
+          "confidence": 0.5,
+          "bbox": [
+            0.4969,
+            0.8014,
+            0.214,
+            0.0289
+          ]
+        },
+        {
+          "text": "reauuns ourkoyians",
+          "confidence": 0.5,
+          "bbox": [
+            0.5533,
+            0.8022,
+            0.0867,
+            0.0133
+          ]
+        },
+        {
+          "text": "PKMT/EAD BOUDI. 200ml e",
+          "confidence": 0.5,
+          "bbox": [
+            0.5217,
+            0.8264,
+            0.1519,
+            0.0201
+          ]
+        }
+      ]
+    },
+    "video-01/keyframes/scene-01.jpg": {
+      "text": "그리스 올리브오일\n바실라키스 올리브유\nvirgim olive ou\nVassilakis Bstate\n(\nB CapCut",
+      "lines": [
+        {
+          "text": "그리스 올리브오일",
+          "confidence": 1.0,
+          "bbox": [
+            0.175,
+            0.1291,
+            0.65,
+            0.0563
+          ]
+        },
+        {
+          "text": "바실라키스 올리브유",
+          "confidence": 0.5,
+          "bbox": [
+            0.15,
+            0.1854,
+            0.7042,
+            0.0516
+          ]
+        },
+        {
+          "text": "virgim olive ou",
+          "confidence": 1.0,
+          "bbox": [
+            0.6875,
+            0.5188,
+            0.1583,
+            0.0164
+          ]
+        },
+        {
+          "text": "Vassilakis Bstate",
+          "confidence": 1.0,
+          "bbox": [
+            0.625,
+            0.6784,
+            0.225,
+            0.0211
+          ]
+        },
+        {
+          "text": "(",
+          "confidence": 0.5,
+          "bbox": [
+            0.0792,
+            0.7324,
+            0.1042,
+            0.0563
+          ]
+        },
+        {
+          "text": "B CapCut",
+          "confidence": 0.5,
+          "bbox": [
+            0.6905,
+            0.9336,
+            0.269,
+            0.0412
+          ]
+        }
+      ]
+    },
+    "video-01/keyframes/scene-02.jpg": {
+      "text": "ctra virgin olive oil\n1S9\neUra Vargi\nlive ol\nVassilakis Bstate\nCTLY HANNET",
+      "lines": [
+        {
+          "text": "ctra virgin olive oil",
+          "confidence": 1.0,
+          "bbox": [
+            0.1274,
+            0.4026,
+            0.2751,
+            0.0379
+          ]
+        },
+        {
+          "text": "1S9",
+          "confidence": 0.5,
+          "bbox": [
+            0.4292,
+            0.4038,
+            0.025,
+            0.0141
+          ]
+        },
+        {
+          "text": "eUra Vargi",
+          "confidence": 0.5,
+          "bbox": [
+            0.6359,
+            0.4756,
+            0.1499,
+            0.0252
+          ]
+        },
+        {
+          "text": "live ol",
+          "confidence": 0.5,
+          "bbox": [
+            0.6458,
+            0.4953,
+            0.0911,
+            0.0117
+          ]
+        },
+        {
+          "text": "Vassilakis Bstate",
+          "confidence": 1.0,
+          "bbox": [
+            0.1579,
+            0.5819,
+            0.2553,
+            0.0276
+          ]
+        },
+        {
+          "text": "CTLY HANNET",
+          "confidence": 0.5,
+          "bbox": [
+            0.2125,
+            0.6033,
+            0.15,
+            0.0164
+          ]
+        }
+      ]
+    },
+    "video-01/keyframes/scene-03.jpg": {
+      "text": "안심포장",
+      "lines": [
+        {
+          "text": "안심포장",
+          "confidence": 0.5,
+          "bbox": [
+            0.3745,
+            0.3253,
+            0.3302,
+            0.0606
+          ]
+        }
+      ]
+    },
+    "video-01/keyframes/scene-04.jpg": {
+      "text": "언박싱",
+      "lines": [
+        {
+          "text": "언박싱",
+          "confidence": 0.5,
+          "bbox": [
+            0.4167,
+            0.3263,
+            0.2417,
+            0.0587
+          ]
+        }
+      ]
+    },
+    "video-01/keyframes/scene-04-t15.58.jpg": {
+      "text": "Vennalaks\nfutati\n고급스러워\n선물하기도 좋아보임",
+      "lines": [
+        {
+          "text": "Vennalaks",
+          "confidence": 0.5,
+          "bbox": [
+            0.4196,
+            0.2816,
+            0.1841,
+            0.0398
+          ]
+        },
+        {
+          "text": "futati",
+          "confidence": 0.5,
+          "bbox": [
+            0.4253,
+            0.312,
+            0.1164,
+            0.0274
+          ]
+        },
+        {
+          "text": "고급스러워",
+          "confidence": 1.0,
+          "bbox": [
+            0.3958,
+            0.3967,
+            0.2875,
+            0.0399
+          ]
+        },
+        {
+          "text": "선물하기도 좋아보임",
+          "confidence": 1.0,
+          "bbox": [
+            0.2792,
+            0.4296,
+            0.5417,
+            0.0493
+          ]
+        }
+      ]
+    },
+    "video-01/keyframes/scene-05.jpg": {
+      "text": "Ntra virgin olive oil\nmycaud poplho dados\nkoroneiki wariety\nmous wogenta\nVassilakis Estate\nEARLY HARVEST",
+      "lines": [
+        {
+          "text": "Ntra virgin olive oil",
+          "confidence": 1.0,
+          "bbox": [
+            0.6124,
+            0.4165,
+            0.278,
+            0.0472
+          ]
+        },
+        {
+          "text": "mycaud poplho dados",
+          "confidence": 0.5,
+          "bbox": [
+            0.6347,
+            0.4569,
+            0.2424,
+            0.0318
+          ]
+        },
+        {
+          "text": "koroneiki wariety",
+          "confidence": 1.0,
+          "bbox": [
+            0.6554,
+            0.4461,
+            0.18,
+            0.0286
+          ]
+        },
+        {
+          "text": "mous wogenta",
+          "confidence": 0.5,
+          "bbox": [
+            0.6684,
+            0.4727,
+            0.1707,
+            0.025
+          ]
+        },
+        {
+          "text": "Vassilakis Estate",
+          "confidence": 1.0,
+          "bbox": [
+            0.642,
+            0.6222,
+            0.2907,
+            0.0449
+          ]
+        },
+        {
+          "text": "EARLY HARVEST",
+          "confidence": 1.0,
+          "bbox": [
+            0.7102,
+            0.6492,
+            0.1716,
+            0.0252
+          ]
+        }
+      ]
+    },
+    "video-01/keyframes/scene-05-t16.07.jpg": {
+      "text": "es firgn olive\nON 고급스러워\n선물하기도 좋아보임\nVassilakis Esta\nCALY JARVEO\n8",
+      "lines": [
+        {
+          "text": "es firgn olive",
+          "confidence": 0.5,
+          "bbox": [
+            0.5957,
+            0.3553,
+            0.1824,
+            0.037
+          ]
+        },
+        {
+          "text": "ON 고급스러워",
+          "confidence": 0.5,
+          "bbox": [
+            0.283,
+            0.3957,
+            0.4007,
+            0.042
+          ]
+        },
+        {
+          "text": "선물하기도 좋아보임",
+          "confidence": 1.0,
+          "bbox": [
+            0.2833,
+            0.4343,
+            0.5292,
+            0.0399
+          ]
+        },
+        {
+          "text": "Vassilakis Esta",
+          "confidence": 1.0,
+          "bbox": [
+            0.6252,
+            0.5158,
+            0.2071,
+            0.0411
+          ]
+        },
+        {
+          "text": "CALY JARVEO",
+          "confidence": 0.5,
+          "bbox": [
+            0.6761,
+            0.5334,
+            0.1352,
+            0.0266
+          ]
+        },
+        {
+          "text": "8",
+          "confidence": 0.5,
+          "bbox": [
+            0.8833,
+            0.9366,
+            0.0667,
+            0.0352
+          ]
+        }
+      ]
+    },
+    "video-01/keyframes/scene-05-t16.56.jpg": {
+      "text": "고급스러원\nsin gint\n선물하기도 좋아보임",
+      "lines": [
+        {
+          "text": "고급스러원",
+          "confidence": 0.5,
+          "bbox": [
+            0.3958,
+            0.3967,
+            0.2875,
+            0.0399
+          ]
+        },
+        {
+          "text": "sin gint",
+          "confidence": 0.5,
+          "bbox": [
+            0.7125,
+            0.4155,
+            0.1167,
+            0.0211
+          ]
+        },
+        {
+          "text": "선물하기도 좋아보임",
+          "confidence": 1.0,
+          "bbox": [
+            0.2833,
+            0.4319,
+            0.5333,
+            0.0446
+          ]
+        }
+      ]
+    },
+    "video-01/keyframes/scene-06.jpg": {
+      "text": "데일리 조리용\nMG200\n07\nextra Vigin\nblive off\nORLRSETHACTION\nclhi mnety\nEle Sos\nSuko naplia\nBatate",
+      "lines": [
+        {
+          "text": "데일리 조리용",
+          "confidence": 0.5,
+          "bbox": [
+            0.3123,
+            0.213,
+            0.4837,
+            0.0552
+          ]
+        },
+        {
+          "text": "MG200",
+          "confidence": 1.0,
+          "bbox": [
+            0.4039,
+            0.2646,
+            0.2964,
+            0.0458
+          ]
+        },
+        {
+          "text": "07",
+          "confidence": 0.5,
+          "bbox": [
+            0.325,
+            0.3451,
+            0.175,
+            0.0587
+          ]
+        },
+        {
+          "text": "extra Vigin",
+          "confidence": 0.5,
+          "bbox": [
+            0.3801,
+            0.4123,
+            0.2875,
+            0.07
+          ]
+        },
+        {
+          "text": "blive off",
+          "confidence": 0.5,
+          "bbox": [
+            0.3833,
+            0.439,
+            0.2042,
+            0.0446
+          ]
+        },
+        {
+          "text": "ORLRSETHACTION",
+          "confidence": 0.5,
+          "bbox": [
+            0.3487,
+            0.4709,
+            0.2142,
+            0.0596
+          ]
+        },
+        {
+          "text": "clhi mnety",
+          "confidence": 0.5,
+          "bbox": [
+            0.4221,
+            0.469,
+            0.1542,
+            0.0484
+          ]
+        },
+        {
+          "text": "Ele Sos",
+          "confidence": 0.5,
+          "bbox": [
+            0.3255,
+            0.5118,
+            0.1854,
+            0.0526
+          ]
+        },
+        {
+          "text": "Suko naplia",
+          "confidence": 0.5,
+          "bbox": [
+            0.413,
+            0.5131,
+            0.257,
+            0.0569
+          ]
+        },
+        {
+          "text": "Batate",
+          "confidence": 0.5,
+          "bbox": [
+            0.3755,
+            0.6599,
+            0.1245,
+            0.0382
+          ]
+        }
+      ]
+    },
+    "video-01/keyframes/scene-07.jpg": {
+      "text": "extr",
+      "lines": [
+        {
+          "text": "extr",
+          "confidence": 0.5,
+          "bbox": [
+            0.6562,
+            0.7744,
+            0.1505,
+            0.0933
+          ]
+        }
+      ]
+    },
+    "video-01/keyframes/scene-08.jpg": {
+      "text": "피니싱용 EG200\nextra Virgin olive oil\nkoroneiki yariety,\n155\ncapensd maplevo clacnbo\nDolsiAla xopovakn\nhman\nTase\nVassilakis Estate\nTRESTOR CNESCERANHNOKO TIPOION IELAPE\nBARLY HARVEST\nmpolunt orysouibis\n12 0CUMINV EAD IIOBOTEEN 200ml e",
+      "lines": [
+        {
+          "text": "피니싱용 EG200",
+          "confidence": 0.5,
+          "bbox": [
+            0.25,
+            0.2911,
+            0.6,
+            0.0516
+          ]
+        },
+        {
+          "text": "extra Virgin olive oil",
+          "confidence": 1.0,
+          "bbox": [
+            0.2272,
+            0.3688,
+            0.4707,
+            0.0456
+          ]
+        },
+        {
+          "text": "koroneiki yariety,",
+          "confidence": 1.0,
+          "bbox": [
+            0.292,
+            0.4024,
+            0.2913,
+            0.0455
+          ]
+        },
+        {
+          "text": "155",
+          "confidence": 1.0,
+          "bbox": [
+            0.75,
+            0.4014,
+            0.0625,
+            0.0258
+          ]
+        },
+        {
+          "text": "capensd maplevo clacnbo",
+          "confidence": 0.5,
+          "bbox": [
+            0.2425,
+            0.4257,
+            0.4195,
+            0.0483
+          ]
+        },
+        {
+          "text": "DolsiAla xopovakn",
+          "confidence": 0.5,
+          "bbox": [
+            0.3,
+            0.4554,
+            0.2708,
+            0.0258
+          ]
+        },
+        {
+          "text": "hman",
+          "confidence": 0.5,
+          "bbox": [
+            0.7375,
+            0.4742,
+            0.0625,
+            0.0164
+          ]
+        },
+        {
+          "text": "Tase",
+          "confidence": 0.5,
+          "bbox": [
+            0.7375,
+            0.493,
+            0.0625,
+            0.0141
+          ]
+        },
+        {
+          "text": "Vassilakis Estate",
+          "confidence": 1.0,
+          "bbox": [
+            0.1832,
+            0.6896,
+            0.4561,
+            0.0747
+          ]
+        },
+        {
+          "text": "TRESTOR CNESCERANHNOKO TIPOION IELAPE",
+          "confidence": 0.5,
+          "bbox": [
+            0.1351,
+            0.7474,
+            0.5599,
+            0.0693
+          ]
+        },
+        {
+          "text": "BARLY HARVEST",
+          "confidence": 1.0,
+          "bbox": [
+            0.2588,
+            0.7331,
+            0.2779,
+            0.042
+          ]
+        },
+        {
+          "text": "mpolunt orysouibis",
+          "confidence": 0.5,
+          "bbox": [
+            0.2768,
+            0.7561,
+            0.2379,
+            0.0295
+          ]
+        },
+        {
+          "text": "12 0CUMINV EAD IIOBOTEEN 200ml e",
+          "confidence": 0.5,
+          "bbox": [
+            0.1917,
+            0.7898,
+            0.411,
+            0.0478
+          ]
+        }
+      ]
+    },
+    "video-01/keyframes/scene-09.jpg": {
+      "text": "토마토 마리네이드",
+      "lines": [
+        {
+          "text": "토마토 마리네이드",
+          "confidence": 0.5,
+          "bbox": [
+            0.1875,
+            0.2465,
+            0.625,
+            0.0446
+          ]
+        }
+      ]
+    },
+    "video-01/keyframes/scene-10.jpg": {
+      "text": "",
+      "lines": []
+    },
+    "video-01/keyframes/scene-11.jpg": {
+      "text": "Cana Virpin oll",
+      "lines": [
+        {
+          "text": "Cana Virpin oll",
+          "confidence": 0.5,
+          "bbox": [
+            0.4721,
+            0.329,
+            0.1703,
+            0.0363
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,1649 @@
+{
+  "engine": "ocrmac vision ko-KR,en-US",
+  "items": {
+    "images/001.jpg": {
+      "text": "zops°\nOF EZRA POUND\nCUDING THE ANNOTATIONS\nTHD WASTE\nT.Sur\nDROPS\nVALBRIE BLIOT fT\nwitud by\nSNAL DRAFTS\nTHeepromium\nolive Oll",
+      "lines": [
+        {
+          "text": "zops°",
+          "confidence": 0.5,
+          "bbox": [
+            0.4644,
+            0.4367,
+            0.0333,
+            0.01
+          ]
+        },
+        {
+          "text": "OF EZRA POUND",
+          "confidence": 1.0,
+          "bbox": [
+            0.0835,
+            0.7258,
+            0.0697,
+            0.1009
+          ]
+        },
+        {
+          "text": "CUDING THE ANNOTATIONS",
+          "confidence": 1.0,
+          "bbox": [
+            0.1054,
+            0.7012,
+            0.1076,
+            0.165
+          ]
+        },
+        {
+          "text": "THD WASTE",
+          "confidence": 0.5,
+          "bbox": [
+            0.2824,
+            0.6558,
+            0.1452,
+            0.1528
+          ]
+        },
+        {
+          "text": "T.Sur",
+          "confidence": 0.5,
+          "bbox": [
+            0.38,
+            0.66,
+            0.0511,
+            0.0767
+          ]
+        },
+        {
+          "text": "DROPS",
+          "confidence": 0.5,
+          "bbox": [
+            0.7933,
+            0.6617,
+            0.04,
+            0.0117
+          ]
+        },
+        {
+          "text": "VALBRIE BLIOT fT",
+          "confidence": 1.0,
+          "bbox": [
+            0.0283,
+            0.7332,
+            0.0687,
+            0.1094
+          ]
+        },
+        {
+          "text": "witud by",
+          "confidence": 0.5,
+          "bbox": [
+            0.0697,
+            0.7569,
+            0.0344,
+            0.0458
+          ]
+        },
+        {
+          "text": "SNAL DRAFTS",
+          "confidence": 1.0,
+          "bbox": [
+            0.1647,
+            0.7478,
+            0.074,
+            0.0939
+          ]
+        },
+        {
+          "text": "THeepromium",
+          "confidence": 0.5,
+          "bbox": [
+            0.5222,
+            0.8167,
+            0.0622,
+            0.0117
+          ]
+        },
+        {
+          "text": "olive Oll",
+          "confidence": 0.5,
+          "bbox": [
+            0.5222,
+            0.835,
+            0.0333,
+            0.0067
+          ]
+        }
+      ]
+    },
+    "images/002.jpg": {
+      "text": "DRO\nADROPS\nTISELA\nTASTE\ngreek\nultra premium\n138llaze\n14000\n100mL\nextra virgin\nOlive oil\nEL-40 839\n100mL\n3.38fl oz e",
+      "lines": [
+        {
+          "text": "DRO",
+          "confidence": 0.5,
+          "bbox": [
+            0.9578,
+            0.41,
+            0.04,
+            0.015
+          ]
+        },
+        {
+          "text": "ADROPS",
+          "confidence": 0.5,
+          "bbox": [
+            0.4517,
+            0.5125,
+            0.1282,
+            0.0362
+          ]
+        },
+        {
+          "text": "TISELA",
+          "confidence": 0.5,
+          "bbox": [
+            0.1697,
+            0.5352,
+            0.1875,
+            0.1245
+          ]
+        },
+        {
+          "text": "TASTE",
+          "confidence": 0.5,
+          "bbox": [
+            0.0951,
+            0.6,
+            0.196,
+            0.1432
+          ]
+        },
+        {
+          "text": "greek",
+          "confidence": 1.0,
+          "bbox": [
+            0.5268,
+            0.6602,
+            0.056,
+            0.0213
+          ]
+        },
+        {
+          "text": "ultra premium",
+          "confidence": 1.0,
+          "bbox": [
+            0.5295,
+            0.6687,
+            0.1255,
+            0.0244
+          ]
+        },
+        {
+          "text": "138llaze",
+          "confidence": 0.5,
+          "bbox": [
+            0.8461,
+            0.6388,
+            0.0653,
+            0.0146
+          ]
+        },
+        {
+          "text": "14000",
+          "confidence": 1.0,
+          "bbox": [
+            0.8511,
+            0.6183,
+            0.0356,
+            0.0083
+          ]
+        },
+        {
+          "text": "100mL",
+          "confidence": 1.0,
+          "bbox": [
+            0.8511,
+            0.6283,
+            0.0333,
+            0.01
+          ]
+        },
+        {
+          "text": "extra virgin",
+          "confidence": 1.0,
+          "bbox": [
+            0.5275,
+            0.6851,
+            0.1005,
+            0.0223
+          ]
+        },
+        {
+          "text": "Olive oil",
+          "confidence": 1.0,
+          "bbox": [
+            0.5294,
+            0.7005,
+            0.0704,
+            0.0204
+          ]
+        },
+        {
+          "text": "EL-40 839",
+          "confidence": 0.5,
+          "bbox": [
+            0.3722,
+            0.8006,
+            0.0486,
+            0.0134
+          ]
+        },
+        {
+          "text": "100mL",
+          "confidence": 1.0,
+          "bbox": [
+            0.3711,
+            0.8133,
+            0.0489,
+            0.015
+          ]
+        },
+        {
+          "text": "3.38fl oz e",
+          "confidence": 1.0,
+          "bbox": [
+            0.3692,
+            0.8236,
+            0.086,
+            0.0229
+          ]
+        }
+      ]
+    },
+    "images/003.jpg": {
+      "text": "IDROPS®\nINCL\nVALERIE ELIOT ff\nedited bu\nLKA POUND\nTROFTCO\nSINCE 1953\nLOTATIONS",
+      "lines": [
+        {
+          "text": "IDROPS®",
+          "confidence": 0.5,
+          "bbox": [
+            0.4912,
+            0.204,
+            0.0733,
+            0.0232
+          ]
+        },
+        {
+          "text": "INCL",
+          "confidence": 0.5,
+          "bbox": [
+            0.0911,
+            0.4767,
+            0.0244,
+            0.0417
+          ]
+        },
+        {
+          "text": "VALERIE ELIOT ff",
+          "confidence": 1.0,
+          "bbox": [
+            -0.0,
+            0.5517,
+            0.0267,
+            0.1717
+          ]
+        },
+        {
+          "text": "edited bu",
+          "confidence": 1.0,
+          "bbox": [
+            0.0267,
+            0.595,
+            0.0222,
+            0.0667
+          ]
+        },
+        {
+          "text": "LKA POUND",
+          "confidence": 0.5,
+          "bbox": [
+            0.0609,
+            0.5908,
+            0.0321,
+            0.1148
+          ]
+        },
+        {
+          "text": "TROFTCO",
+          "confidence": 0.5,
+          "bbox": [
+            0.2923,
+            0.5533,
+            0.164,
+            0.0911
+          ]
+        },
+        {
+          "text": "SINCE 1953",
+          "confidence": 1.0,
+          "bbox": [
+            0.3533,
+            0.5973,
+            0.0542,
+            0.0283
+          ]
+        },
+        {
+          "text": "LOTATIONS",
+          "confidence": 1.0,
+          "bbox": [
+            0.1008,
+            0.6466,
+            0.0449,
+            0.1381
+          ]
+        }
+      ]
+    },
+    "images/004.jpg": {
+      "text": "IDROPS®\nDROPS®\nROPS\nVALERIE ELIOT ff\nedited by\nLARA POUND\nANNOTATIONS\ngreok\nultra premium\nextra virgin\nalve ot\nLIS\n100mL/3.38fl oze",
+      "lines": [
+        {
+          "text": "IDROPS®",
+          "confidence": 0.5,
+          "bbox": [
+            0.5933,
+            0.2567,
+            0.0644,
+            0.015
+          ]
+        },
+        {
+          "text": "DROPS®",
+          "confidence": 0.5,
+          "bbox": [
+            0.2229,
+            0.5441,
+            0.0748,
+            0.0423
+          ]
+        },
+        {
+          "text": "ROPS",
+          "confidence": 0.5,
+          "bbox": [
+            0.5063,
+            0.5514,
+            0.0442,
+            0.0254
+          ]
+        },
+        {
+          "text": "VALERIE ELIOT ff",
+          "confidence": 1.0,
+          "bbox": [
+            0.0461,
+            0.5712,
+            0.031,
+            0.1593
+          ]
+        },
+        {
+          "text": "edited by",
+          "confidence": 1.0,
+          "bbox": [
+            0.0772,
+            0.6111,
+            0.0237,
+            0.0628
+          ]
+        },
+        {
+          "text": "LARA POUND",
+          "confidence": 0.5,
+          "bbox": [
+            0.1109,
+            0.5947,
+            0.0261,
+            0.1188
+          ]
+        },
+        {
+          "text": "ANNOTATIONS",
+          "confidence": 1.0,
+          "bbox": [
+            0.1485,
+            0.6495,
+            0.0303,
+            0.1391
+          ]
+        },
+        {
+          "text": "greok",
+          "confidence": 0.5,
+          "bbox": [
+            0.3191,
+            0.6371,
+            0.0332,
+            0.0213
+          ]
+        },
+        {
+          "text": "ultra premium",
+          "confidence": 1.0,
+          "bbox": [
+            0.3253,
+            0.6283,
+            0.072,
+            0.034
+          ]
+        },
+        {
+          "text": "extra virgin",
+          "confidence": 1.0,
+          "bbox": [
+            0.3289,
+            0.64,
+            0.0596,
+            0.0293
+          ]
+        },
+        {
+          "text": "alve ot",
+          "confidence": 0.5,
+          "bbox": [
+            0.3329,
+            0.651,
+            0.0462,
+            0.0243
+          ]
+        },
+        {
+          "text": "LIS",
+          "confidence": 0.5,
+          "bbox": [
+            0.1899,
+            0.7073,
+            0.0268,
+            0.0453
+          ]
+        },
+        {
+          "text": "100mL/3.38fl oze",
+          "confidence": 0.5,
+          "bbox": [
+            0.3313,
+            0.7756,
+            0.1026,
+            0.0548
+          ]
+        }
+      ]
+    },
+    "images/005.jpg": {
+      "text": "",
+      "lines": []
+    },
+    "images/006.jpg": {
+      "text": "DROPs\n_\nDROPS\ngreek\nultra premium\nextra Virgin\nolive oil\ngreek\nultra premium\nextra Virgin\nolive oill\nEL40839\n100mL\n3.381 oze\n10400A\n100mL/ 3.38fl oz e",
+      "lines": [
+        {
+          "text": "DROPs",
+          "confidence": 0.5,
+          "bbox": [
+            0.6311,
+            0.3683,
+            0.18,
+            0.055
+          ]
+        },
+        {
+          "text": "_",
+          "confidence": 0.3,
+          "bbox": [
+            0.1689,
+            0.52,
+            0.06,
+            0.05
+          ]
+        },
+        {
+          "text": "DROPS",
+          "confidence": 1.0,
+          "bbox": [
+            0.1888,
+            0.5631,
+            0.0965,
+            0.0315
+          ]
+        },
+        {
+          "text": "greek",
+          "confidence": 1.0,
+          "bbox": [
+            0.7075,
+            0.6306,
+            0.0587,
+            0.0188
+          ]
+        },
+        {
+          "text": "ultra premium",
+          "confidence": 1.0,
+          "bbox": [
+            0.7088,
+            0.6449,
+            0.138,
+            0.0285
+          ]
+        },
+        {
+          "text": "extra Virgin",
+          "confidence": 1.0,
+          "bbox": [
+            0.7062,
+            0.6609,
+            0.1074,
+            0.0278
+          ]
+        },
+        {
+          "text": "olive oil",
+          "confidence": 0.5,
+          "bbox": [
+            0.7065,
+            0.6753,
+            0.0762,
+            0.023
+          ]
+        },
+        {
+          "text": "greek",
+          "confidence": 1.0,
+          "bbox": [
+            0.24,
+            0.7133,
+            0.0489,
+            0.0133
+          ]
+        },
+        {
+          "text": "ultra premium",
+          "confidence": 1.0,
+          "bbox": [
+            0.2411,
+            0.7237,
+            0.1201,
+            0.0201
+          ]
+        },
+        {
+          "text": "extra Virgin",
+          "confidence": 1.0,
+          "bbox": [
+            0.2409,
+            0.7377,
+            0.0935,
+            0.0192
+          ]
+        },
+        {
+          "text": "olive oill",
+          "confidence": 1.0,
+          "bbox": [
+            0.2409,
+            0.7499,
+            0.0722,
+            0.0183
+          ]
+        },
+        {
+          "text": "EL40839",
+          "confidence": 1.0,
+          "bbox": [
+            0.1027,
+            0.8137,
+            0.0451,
+            0.0162
+          ]
+        },
+        {
+          "text": "100mL",
+          "confidence": 1.0,
+          "bbox": [
+            0.0997,
+            0.8253,
+            0.0472,
+            0.0192
+          ]
+        },
+        {
+          "text": "3.381 oze",
+          "confidence": 1.0,
+          "bbox": [
+            0.1044,
+            0.8417,
+            0.0711,
+            0.0183
+          ]
+        },
+        {
+          "text": "10400A",
+          "confidence": 1.0,
+          "bbox": [
+            0.5473,
+            0.8635,
+            0.054,
+            0.0237
+          ]
+        },
+        {
+          "text": "100mL/ 3.38fl oz e",
+          "confidence": 1.0,
+          "bbox": [
+            0.5439,
+            0.8779,
+            0.1574,
+            0.0444
+          ]
+        }
+      ]
+    },
+    "images/007.gif": {
+      "text": "SONCE\nLAND\nE WASTE\n51\nTATIONS\nLAFTS",
+      "lines": [
+        {
+          "text": "SONCE",
+          "confidence": 0.5,
+          "bbox": [
+            0.846,
+            0.4544,
+            0.0612,
+            0.1034
+          ]
+        },
+        {
+          "text": "LAND",
+          "confidence": 1.0,
+          "bbox": [
+            0.3919,
+            0.6102,
+            0.1379,
+            0.193
+          ]
+        },
+        {
+          "text": "E WASTE",
+          "confidence": 1.0,
+          "bbox": [
+            0.4688,
+            0.588,
+            0.1913,
+            0.2756
+          ]
+        },
+        {
+          "text": "51",
+          "confidence": 1.0,
+          "bbox": [
+            0.672,
+            0.696,
+            0.08,
+            0.08
+          ]
+        },
+        {
+          "text": "TATIONS",
+          "confidence": 1.0,
+          "bbox": [
+            0.2751,
+            0.836,
+            0.0784,
+            0.1439
+          ]
+        },
+        {
+          "text": "LAFTS",
+          "confidence": 0.5,
+          "bbox": [
+            0.32,
+            0.8196,
+            0.0688,
+            0.1072
+          ]
+        }
+      ]
+    },
+    "images/008.jpg": {
+      "text": "4\nAND\nWASTE\nKATIONS\nAFTS",
+      "lines": [
+        {
+          "text": "4",
+          "confidence": 1.0,
+          "bbox": [
+            0.5,
+            0.2333,
+            0.0844,
+            0.06
+          ]
+        },
+        {
+          "text": "AND",
+          "confidence": 1.0,
+          "bbox": [
+            0.4167,
+            0.5915,
+            0.1115,
+            0.1094
+          ]
+        },
+        {
+          "text": "WASTE",
+          "confidence": 1.0,
+          "bbox": [
+            0.4957,
+            0.586,
+            0.1496,
+            0.156
+          ]
+        },
+        {
+          "text": "KATIONS",
+          "confidence": 0.5,
+          "bbox": [
+            0.2982,
+            0.7256,
+            0.0699,
+            0.0971
+          ]
+        },
+        {
+          "text": "AFTS",
+          "confidence": 0.5,
+          "bbox": [
+            0.34,
+            0.7163,
+            0.0618,
+            0.0697
+          ]
+        }
+      ]
+    },
+    "images/009.jpg": {
+      "text": "IDROPS®\nolive ol\nOF THE OR-\na facsimife transeript\nLAND\nTHE WAS?\nDROPs\nOT\n100mL/3.38fl ozel\nTATIONS\nAFTS\nSS",
+      "lines": [
+        {
+          "text": "IDROPS®",
+          "confidence": 0.5,
+          "bbox": [
+            0.3635,
+            0.2367,
+            0.0758,
+            0.0183
+          ]
+        },
+        {
+          "text": "olive ol",
+          "confidence": 0.5,
+          "bbox": [
+            0.4063,
+            0.3554,
+            0.037,
+            0.0096
+          ]
+        },
+        {
+          "text": "OF THE OR-",
+          "confidence": 0.5,
+          "bbox": [
+            0.2538,
+            0.5464,
+            0.0651,
+            0.1051
+          ]
+        },
+        {
+          "text": "a facsimife transeript",
+          "confidence": 1.0,
+          "bbox": [
+            0.3058,
+            0.5851,
+            0.0757,
+            0.1467
+          ]
+        },
+        {
+          "text": "LAND",
+          "confidence": 1.0,
+          "bbox": [
+            0.3946,
+            0.5668,
+            0.1103,
+            0.1388
+          ]
+        },
+        {
+          "text": "THE WAS?",
+          "confidence": 1.0,
+          "bbox": [
+            0.4357,
+            0.5022,
+            0.1674,
+            0.2182
+          ]
+        },
+        {
+          "text": "DROPs",
+          "confidence": 0.5,
+          "bbox": [
+            0.6556,
+            0.505,
+            0.0578,
+            0.0217
+          ]
+        },
+        {
+          "text": "OT",
+          "confidence": 0.5,
+          "bbox": [
+            0.6307,
+            0.6237,
+            0.0996,
+            0.0873
+          ]
+        },
+        {
+          "text": "100mL/3.38fl ozel",
+          "confidence": 0.5,
+          "bbox": [
+            0.1492,
+            0.6942,
+            0.1015,
+            0.0414
+          ]
+        },
+        {
+          "text": "TATIONS",
+          "confidence": 1.0,
+          "bbox": [
+            0.2749,
+            0.7416,
+            0.0644,
+            0.1041
+          ]
+        },
+        {
+          "text": "AFTS",
+          "confidence": 0.5,
+          "bbox": [
+            0.3205,
+            0.7323,
+            0.0537,
+            0.0715
+          ]
+        },
+        {
+          "text": "SS",
+          "confidence": 0.5,
+          "bbox": [
+            0.0889,
+            0.8367,
+            0.0267,
+            0.0267
+          ]
+        }
+      ]
+    },
+    "images/010.jpg": {
+      "text": "DROPS\naltra premium\ntive cil\nPosmit tingerupe\nLAND\nTHE WASY\n[ATION\nAF",
+      "lines": [
+        {
+          "text": "DROPS",
+          "confidence": 1.0,
+          "bbox": [
+            0.6756,
+            0.2767,
+            0.0644,
+            0.0183
+          ]
+        },
+        {
+          "text": "altra premium",
+          "confidence": 1.0,
+          "bbox": [
+            0.7061,
+            0.3895,
+            0.0833,
+            0.0136
+          ]
+        },
+        {
+          "text": "tive cil",
+          "confidence": 0.5,
+          "bbox": [
+            0.7111,
+            0.4083,
+            0.04,
+            0.01
+          ]
+        },
+        {
+          "text": "Posmit tingerupe",
+          "confidence": 0.5,
+          "bbox": [
+            0.2871,
+            0.4854,
+            0.0478,
+            0.0911
+          ]
+        },
+        {
+          "text": "LAND",
+          "confidence": 1.0,
+          "bbox": [
+            0.3809,
+            0.4565,
+            0.112,
+            0.1078
+          ]
+        },
+        {
+          "text": "THE WASY",
+          "confidence": 1.0,
+          "bbox": [
+            0.4404,
+            0.4171,
+            0.1731,
+            0.1594
+          ]
+        },
+        {
+          "text": "[ATION",
+          "confidence": 0.5,
+          "bbox": [
+            0.2089,
+            0.5817,
+            0.0333,
+            0.0594
+          ]
+        },
+        {
+          "text": "AF",
+          "confidence": 0.5,
+          "bbox": [
+            0.2667,
+            0.5733,
+            0.0311,
+            0.03
+          ]
+        }
+      ]
+    },
+    "images/011.jpg": {
+      "text": "DROPS\ngreek\nWitra premium\nLAND\nTHE WASY\n[ATION\nAAF",
+      "lines": [
+        {
+          "text": "DROPS",
+          "confidence": 1.0,
+          "bbox": [
+            0.6733,
+            0.2767,
+            0.0667,
+            0.0183
+          ]
+        },
+        {
+          "text": "greek",
+          "confidence": 0.5,
+          "bbox": [
+            0.7044,
+            0.3817,
+            0.0333,
+            0.01
+          ]
+        },
+        {
+          "text": "Witra premium",
+          "confidence": 1.0,
+          "bbox": [
+            0.7044,
+            0.3917,
+            0.0844,
+            0.01
+          ]
+        },
+        {
+          "text": "LAND",
+          "confidence": 1.0,
+          "bbox": [
+            0.3809,
+            0.4568,
+            0.1111,
+            0.1075
+          ]
+        },
+        {
+          "text": "THE WASY",
+          "confidence": 1.0,
+          "bbox": [
+            0.4399,
+            0.4181,
+            0.1722,
+            0.1589
+          ]
+        },
+        {
+          "text": "[ATION",
+          "confidence": 1.0,
+          "bbox": [
+            0.2045,
+            0.5804,
+            0.0394,
+            0.0542
+          ]
+        },
+        {
+          "text": "AAF",
+          "confidence": 0.5,
+          "bbox": [
+            0.2644,
+            0.5717,
+            0.0333,
+            0.0333
+          ]
+        }
+      ]
+    },
+    "images/012.jpg": {
+      "text": "greek\nultra premium\nextra virgin\nolive oil\nOF THE ORIGN A\na facsimife transeript\nLAND\nTHE WASTE\n338floz e\nolive\nextra\nuitra premium\ngreek\nvirgin\nvirgir\nOPS\n100mL/ 3.38fl oz e\nEL-40-839\nOT\n「ATIONS\nAFTS",
+      "lines": [
+        {
+          "text": "greek",
+          "confidence": 1.0,
+          "bbox": [
+            0.1325,
+            0.0344,
+            0.0476,
+            0.0192
+          ]
+        },
+        {
+          "text": "ultra premium",
+          "confidence": 1.0,
+          "bbox": [
+            0.1356,
+            0.0355,
+            0.1087,
+            0.0271
+          ]
+        },
+        {
+          "text": "extra virgin",
+          "confidence": 1.0,
+          "bbox": [
+            0.1397,
+            0.0501,
+            0.0845,
+            0.0231
+          ]
+        },
+        {
+          "text": "olive oil",
+          "confidence": 1.0,
+          "bbox": [
+            0.1421,
+            0.0638,
+            0.0623,
+            0.0198
+          ]
+        },
+        {
+          "text": "OF THE ORIGN A",
+          "confidence": 1.0,
+          "bbox": [
+            0.2824,
+            -0.0015,
+            0.0634,
+            0.2584
+          ]
+        },
+        {
+          "text": "a facsimife transeript",
+          "confidence": 1.0,
+          "bbox": [
+            0.3438,
+            0.0739,
+            0.0529,
+            0.234
+          ]
+        },
+        {
+          "text": "LAND",
+          "confidence": 1.0,
+          "bbox": [
+            0.4687,
+            0.0702,
+            0.1083,
+            0.2216
+          ]
+        },
+        {
+          "text": "THE WASTE",
+          "confidence": 1.0,
+          "bbox": [
+            0.5751,
+            -0.0062,
+            0.1384,
+            0.3822
+          ]
+        },
+        {
+          "text": "338floz e",
+          "confidence": 0.5,
+          "bbox": [
+            0.7403,
+            0.1741,
+            0.0621,
+            0.0328
+          ]
+        },
+        {
+          "text": "olive",
+          "confidence": 0.5,
+          "bbox": [
+            0.8782,
+            0.1683,
+            0.0409,
+            0.0223
+          ]
+        },
+        {
+          "text": "extra",
+          "confidence": 1.0,
+          "bbox": [
+            0.8809,
+            0.161,
+            0.0427,
+            0.023
+          ]
+        },
+        {
+          "text": "uitra premium",
+          "confidence": 1.0,
+          "bbox": [
+            0.8844,
+            0.1527,
+            0.1084,
+            0.0487
+          ]
+        },
+        {
+          "text": "greek",
+          "confidence": 1.0,
+          "bbox": [
+            0.89,
+            0.1482,
+            0.0466,
+            0.0222
+          ]
+        },
+        {
+          "text": "virgin",
+          "confidence": 0.5,
+          "bbox": [
+            0.9187,
+            0.1743,
+            0.0453,
+            0.024
+          ]
+        },
+        {
+          "text": "virgir",
+          "confidence": 1.0,
+          "bbox": [
+            0.9204,
+            0.1763,
+            0.0382,
+            0.0203
+          ]
+        },
+        {
+          "text": "OPS",
+          "confidence": 0.5,
+          "bbox": [
+            0.9216,
+            0.0539,
+            0.067,
+            0.0386
+          ]
+        },
+        {
+          "text": "100mL/ 3.38fl oz e",
+          "confidence": 0.5,
+          "bbox": [
+            0.0549,
+            0.2489,
+            0.142,
+            0.0397
+          ]
+        },
+        {
+          "text": "EL-40-839",
+          "confidence": 0.5,
+          "bbox": [
+            0.0552,
+            0.2524,
+            0.0471,
+            0.0191
+          ]
+        },
+        {
+          "text": "OT",
+          "confidence": 0.5,
+          "bbox": [
+            0.7902,
+            0.2271,
+            0.0991,
+            0.1133
+          ]
+        },
+        {
+          "text": "「ATIONS",
+          "confidence": 1.0,
+          "bbox": [
+            0.2444,
+            0.3208,
+            0.05,
+            0.1417
+          ]
+        },
+        {
+          "text": "AFTS",
+          "confidence": 0.5,
+          "bbox": [
+            0.3056,
+            0.3167,
+            0.0444,
+            0.0958
+          ]
+        }
+      ]
+    },
+    "images/013.jpg": {
+      "text": "DROPS\nLAND\nTHE WAST\n20\n[ATION\nLAF",
+      "lines": [
+        {
+          "text": "DROPS",
+          "confidence": 1.0,
+          "bbox": [
+            0.6911,
+            0.28,
+            0.0689,
+            0.0167
+          ]
+        },
+        {
+          "text": "LAND",
+          "confidence": 1.0,
+          "bbox": [
+            0.3889,
+            0.4492,
+            0.1333,
+            0.1225
+          ]
+        },
+        {
+          "text": "THE WAST",
+          "confidence": 1.0,
+          "bbox": [
+            0.4474,
+            0.4113,
+            0.1976,
+            0.1732
+          ]
+        },
+        {
+          "text": "20",
+          "confidence": 0.5,
+          "bbox": [
+            0.6911,
+            0.505,
+            0.0867,
+            0.045
+          ]
+        },
+        {
+          "text": "[ATION",
+          "confidence": 1.0,
+          "bbox": [
+            0.2244,
+            0.5817,
+            0.0356,
+            0.0517
+          ]
+        },
+        {
+          "text": "LAF",
+          "confidence": 0.5,
+          "bbox": [
+            0.2844,
+            0.5717,
+            0.0333,
+            0.0317
+          ]
+        }
+      ]
+    },
+    "images/014.jpg": {
+      "text": "DROPS\ngreek\nWitra premium\nLAND\nTHE WASY\n[ATION\nAAF",
+      "lines": [
+        {
+          "text": "DROPS",
+          "confidence": 1.0,
+          "bbox": [
+            0.6733,
+            0.2767,
+            0.0667,
+            0.0183
+          ]
+        },
+        {
+          "text": "greek",
+          "confidence": 0.5,
+          "bbox": [
+            0.7044,
+            0.3817,
+            0.0333,
+            0.01
+          ]
+        },
+        {
+          "text": "Witra premium",
+          "confidence": 1.0,
+          "bbox": [
+            0.7044,
+            0.3917,
+            0.0844,
+            0.01
+          ]
+        },
+        {
+          "text": "LAND",
+          "confidence": 1.0,
+          "bbox": [
+            0.3809,
+            0.4568,
+            0.1111,
+            0.1075
+          ]
+        },
+        {
+          "text": "THE WASY",
+          "confidence": 1.0,
+          "bbox": [
+            0.4399,
+            0.4181,
+            0.1722,
+            0.1589
+          ]
+        },
+        {
+          "text": "[ATION",
+          "confidence": 1.0,
+          "bbox": [
+            0.2045,
+            0.5804,
+            0.0394,
+            0.0542
+          ]
+        },
+        {
+          "text": "AAF",
+          "confidence": 0.5,
+          "bbox": [
+            0.2644,
+            0.5717,
+            0.0333,
+            0.0333
+          ]
+        }
+      ]
+    },
+    "images/015.jpg": {
+      "text": "DROPS°\nROPS\na ficsimit trisnseript\nLAN\nTHE WA\n100ml/3 38llor(0\n[ATION)\nLAFTS",
+      "lines": [
+        {
+          "text": "DROPS°",
+          "confidence": 0.5,
+          "bbox": [
+            0.3911,
+            0.3,
+            0.0533,
+            0.0133
+          ]
+        },
+        {
+          "text": "ROPS",
+          "confidence": 1.0,
+          "bbox": [
+            0.623,
+            0.4743,
+            0.034,
+            0.0131
+          ]
+        },
+        {
+          "text": "a ficsimit trisnseript",
+          "confidence": 0.5,
+          "bbox": [
+            0.3217,
+            0.5779,
+            0.059,
+            0.0958
+          ]
+        },
+        {
+          "text": "LAN",
+          "confidence": 1.0,
+          "bbox": [
+            0.3963,
+            0.5632,
+            0.0736,
+            0.0698
+          ]
+        },
+        {
+          "text": "THE WA",
+          "confidence": 1.0,
+          "bbox": [
+            0.4394,
+            0.5246,
+            0.1036,
+            0.1116
+          ]
+        },
+        {
+          "text": "100ml/3 38llor(0",
+          "confidence": 0.5,
+          "bbox": [
+            0.1895,
+            0.6211,
+            0.0787,
+            0.0227
+          ]
+        },
+        {
+          "text": "[ATION)",
+          "confidence": 1.0,
+          "bbox": [
+            0.2898,
+            0.6743,
+            0.048,
+            0.0675
+          ]
+        },
+        {
+          "text": "LAFTS",
+          "confidence": 0.5,
+          "bbox": [
+            0.3244,
+            0.6657,
+            0.0466,
+            0.0525
+          ]
+        }
+      ]
+    },
+    "images/016.jpg": {
+      "text": "IDROPS®\nolive ol\nOF THE OR-\na facsimife transeript\nLAND\nTHE WAS?\nDROPs\nOT\n100mL/3.38fl ozel\nTATIONS\nAFTS\nSS",
+      "lines": [
+        {
+          "text": "IDROPS®",
+          "confidence": 0.5,
+          "bbox": [
+            0.3635,
+            0.2367,
+            0.0758,
+            0.0183
+          ]
+        },
+        {
+          "text": "olive ol",
+          "confidence": 0.5,
+          "bbox": [
+            0.4063,
+            0.3554,
+            0.037,
+            0.0096
+          ]
+        },
+        {
+          "text": "OF THE OR-",
+          "confidence": 0.5,
+          "bbox": [
+            0.2538,
+            0.5464,
+            0.0651,
+            0.1051
+          ]
+        },
+        {
+          "text": "a facsimife transeript",
+          "confidence": 1.0,
+          "bbox": [
+            0.3058,
+            0.5851,
+            0.0757,
+            0.1467
+          ]
+        },
+        {
+          "text": "LAND",
+          "confidence": 1.0,
+          "bbox": [
+            0.3946,
+            0.5668,
+            0.1103,
+            0.1388
+          ]
+        },
+        {
+          "text": "THE WAS?",
+          "confidence": 1.0,
+          "bbox": [
+            0.4357,
+            0.5022,
+            0.1674,
+            0.2182
+          ]
+        },
+        {
+          "text": "DROPs",
+          "confidence": 0.5,
+          "bbox": [
+            0.6556,
+            0.505,
+            0.0578,
+            0.0217
+          ]
+        },
+        {
+          "text": "OT",
+          "confidence": 0.5,
+          "bbox": [
+            0.6307,
+            0.6237,
+            0.0996,
+            0.0873
+          ]
+        },
+        {
+          "text": "100mL/3.38fl ozel",
+          "confidence": 0.5,
+          "bbox": [
+            0.1492,
+            0.6942,
+            0.1015,
+            0.0414
+          ]
+        },
+        {
+          "text": "TATIONS",
+          "confidence": 1.0,
+          "bbox": [
+            0.2749,
+            0.7416,
+            0.0644,
+            0.1041
+          ]
+        },
+        {
+          "text": "AFTS",
+          "confidence": 0.5,
+          "bbox": [
+            0.3205,
+            0.7323,
+            0.0537,
+            0.0715
+          ]
+        },
+        {
+          "text": "SS",
+          "confidence": 0.5,
+          "bbox": [
+            0.0889,
+            0.8367,
+            0.0267,
+            0.0267
+          ]
+        }
+      ]
+    },
+    "images/017.gif": {
+      "text": "LAND\nTHE W",
+      "lines": [
+        {
+          "text": "LAND",
+          "confidence": 1.0,
+          "bbox": [
+            0.3546,
+            0.4576,
+            0.1532,
+            0.1056
+          ]
+        },
+        {
+          "text": "THE W",
+          "confidence": 0.5,
+          "bbox": [
+            0.4287,
+            0.4259,
+            0.1579,
+            0.1039
+          ]
+        }
+      ]
+    }
+  }
+}

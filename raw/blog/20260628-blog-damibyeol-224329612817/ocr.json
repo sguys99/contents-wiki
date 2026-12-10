@@ -1,0 +1,2788 @@
+{
+  "engine": "ocrmac vision ko-KR,en-US",
+  "items": {
+    "images/001.jpg": {
+      "text": "Vassilakis\nEstate\nEST CRETE 1865",
+      "lines": [
+        {
+          "text": "Vassilakis",
+          "confidence": 1.0,
+          "bbox": [
+            0.4999,
+            0.4377,
+            0.1602,
+            0.0498
+          ]
+        },
+        {
+          "text": "Estate",
+          "confidence": 1.0,
+          "bbox": [
+            0.5133,
+            0.4783,
+            0.0978,
+            0.03
+          ]
+        },
+        {
+          "text": "EST CRETE 1865",
+          "confidence": 1.0,
+          "bbox": [
+            0.5199,
+            0.4933,
+            0.1279,
+            0.0337
+          ]
+        }
+      ]
+    },
+    "images/002.jpg": {
+      "text": "160년의 세월,\nVassilakis Estate\n다섯 세대의 손끝\nextrl Virgin ol\n한 가문의 올리브나무에 스며들었습니다.\n크레타의 바람과 햇살이\nefanpenxo mapbevo e\nKoroneiki varie\n올리브가 아니라 시간입니다.\n바실라키스가 지켜온 것은\nnolKAla Kopov\nca VIon\nve oil\noneili variety\nD EXTRACTION\napeuko naplero\nA0104000\nOIKiAla Kopovexn\nCEATOTH EN WYXPO\nEL 40125/PRODUCT OF GREICE\nVassil\nEAAHNIKO IPOlON\nBEST BEFORE SA:ONPAC\nANAAODE TIPIN AIIO: BL DJZADTAE\nEAF\nVassilakis\nPRODUCT OF CREE\nEstate\nBEST BEFORE SEE PACKAGINGIAT\nEST CRETE 1885\nNET QUANT\nNET QUANTITY/KAO TODOTT\n200mle\n오래 즐기는 방법\n올리브오일을\n• 뚜껑을 연 뒤에는 2~3개월 안에 드시면 가장 맛있어요.\n• 직사광선을 피해서 실온에 보관해 주세요.\n• 차가운 곳에 두어 탁해지거나 굳어도 자연스러운\n현상이라 상온에 두면 다시 원래 상태로 돌아옵니다.",
+      "lines": [
+        {
+          "text": "160년의 세월,",
+          "confidence": 1.0,
+          "bbox": [
+            0.4994,
+            0.2668,
+            0.3096,
+            0.1318
+          ]
+        },
+        {
+          "text": "Vassilakis Estate",
+          "confidence": 1.0,
+          "bbox": [
+            0.5378,
+            0.2482,
+            0.126,
+            0.0435
+          ]
+        },
+        {
+          "text": "다섯 세대의 손끝",
+          "confidence": 0.5,
+          "bbox": [
+            0.4826,
+            0.321,
+            0.2211,
+            0.085
+          ]
+        },
+        {
+          "text": "extrl Virgin ol",
+          "confidence": 0.5,
+          "bbox": [
+            0.1858,
+            0.381,
+            0.2327,
+            0.0285
+          ]
+        },
+        {
+          "text": "한 가문의 올리브나무에 스며들었습니다.",
+          "confidence": 1.0,
+          "bbox": [
+            0.4704,
+            0.3834,
+            0.2766,
+            0.0858
+          ]
+        },
+        {
+          "text": "크레타의 바람과 햇살이",
+          "confidence": 0.5,
+          "bbox": [
+            0.4776,
+            0.3647,
+            0.1678,
+            0.0575
+          ]
+        },
+        {
+          "text": "efanpenxo mapbevo e",
+          "confidence": 0.5,
+          "bbox": [
+            0.2055,
+            0.4213,
+            0.1934,
+            0.0312
+          ]
+        },
+        {
+          "text": "Koroneiki varie",
+          "confidence": 1.0,
+          "bbox": [
+            0.243,
+            0.4051,
+            0.1589,
+            0.0293
+          ]
+        },
+        {
+          "text": "올리브가 아니라 시간입니다.",
+          "confidence": 1.0,
+          "bbox": [
+            0.4524,
+            0.4228,
+            0.1984,
+            0.0652
+          ]
+        },
+        {
+          "text": "바실라키스가 지켜온 것은",
+          "confidence": 1.0,
+          "bbox": [
+            0.4611,
+            0.4036,
+            0.1819,
+            0.0601
+          ]
+        },
+        {
+          "text": "nolKAla Kopov",
+          "confidence": 0.5,
+          "bbox": [
+            0.245,
+            0.4396,
+            0.1454,
+            0.0286
+          ]
+        },
+        {
+          "text": "ca VIon",
+          "confidence": 0.5,
+          "bbox": [
+            0.8616,
+            0.5054,
+            0.1228,
+            0.0327
+          ]
+        },
+        {
+          "text": "ve oil",
+          "confidence": 0.5,
+          "bbox": [
+            0.8511,
+            0.5283,
+            0.0867,
+            0.0217
+          ]
+        },
+        {
+          "text": "oneili variety",
+          "confidence": 0.5,
+          "bbox": [
+            0.8431,
+            0.5474,
+            0.1033,
+            0.0236
+          ]
+        },
+        {
+          "text": "D EXTRACTION",
+          "confidence": 1.0,
+          "bbox": [
+            0.839,
+            0.5644,
+            0.102,
+            0.0165
+          ]
+        },
+        {
+          "text": "apeuko naplero",
+          "confidence": 0.5,
+          "bbox": [
+            0.8302,
+            0.5832,
+            0.1665,
+            0.0241
+          ]
+        },
+        {
+          "text": "A0104000",
+          "confidence": 1.0,
+          "bbox": [
+            0.8222,
+            0.605,
+            0.0978,
+            0.0133
+          ]
+        },
+        {
+          "text": "OIKiAla Kopovexn",
+          "confidence": 0.5,
+          "bbox": [
+            0.8192,
+            0.6148,
+            0.1328,
+            0.0195
+          ]
+        },
+        {
+          "text": "CEATOTH EN WYXPO",
+          "confidence": 0.5,
+          "bbox": [
+            0.8103,
+            0.6272,
+            0.135,
+            0.0183
+          ]
+        },
+        {
+          "text": "EL 40125/PRODUCT OF GREICE",
+          "confidence": 1.0,
+          "bbox": [
+            0.8079,
+            0.6434,
+            0.1886,
+            0.0223
+          ]
+        },
+        {
+          "text": "Vassil",
+          "confidence": 0.5,
+          "bbox": [
+            0.164,
+            0.6589,
+            0.1253,
+            0.033
+          ]
+        },
+        {
+          "text": "EAAHNIKO IPOlON",
+          "confidence": 0.5,
+          "bbox": [
+            0.8061,
+            0.6556,
+            0.1301,
+            0.0161
+          ]
+        },
+        {
+          "text": "BEST BEFORE SA:ONPAC",
+          "confidence": 0.5,
+          "bbox": [
+            0.8081,
+            0.6668,
+            0.1527,
+            0.0194
+          ]
+        },
+        {
+          "text": "ANAAODE TIPIN AIIO: BL DJZADTAE",
+          "confidence": 0.5,
+          "bbox": [
+            0.8082,
+            0.6767,
+            0.1861,
+            0.0209
+          ]
+        },
+        {
+          "text": "EAF",
+          "confidence": 0.5,
+          "bbox": [
+            0.2333,
+            0.6917,
+            0.0422,
+            0.015
+          ]
+        },
+        {
+          "text": "Vassilakis",
+          "confidence": 1.0,
+          "bbox": [
+            0.8907,
+            0.7022,
+            0.092,
+            0.0222
+          ]
+        },
+        {
+          "text": "PRODUCT OF CREE",
+          "confidence": 1.0,
+          "bbox": [
+            0.1156,
+            0.72,
+            0.1444,
+            0.015
+          ]
+        },
+        {
+          "text": "Estate",
+          "confidence": 1.0,
+          "bbox": [
+            0.8873,
+            0.7222,
+            0.0678,
+            0.0215
+          ]
+        },
+        {
+          "text": "BEST BEFORE SEE PACKAGINGIAT",
+          "confidence": 1.0,
+          "bbox": [
+            0.0774,
+            0.7321,
+            0.1785,
+            0.0167
+          ]
+        },
+        {
+          "text": "EST CRETE 1885",
+          "confidence": 1.0,
+          "bbox": [
+            0.8908,
+            0.741,
+            0.0783,
+            0.0118
+          ]
+        },
+        {
+          "text": "NET QUANT",
+          "confidence": 1.0,
+          "bbox": [
+            0.1728,
+            0.7503,
+            0.0764,
+            0.0154
+          ]
+        },
+        {
+          "text": "NET QUANTITY/KAO TODOTT",
+          "confidence": 0.5,
+          "bbox": [
+            0.8039,
+            0.7492,
+            0.1944,
+            0.0195
+          ]
+        },
+        {
+          "text": "200mle",
+          "confidence": 1.0,
+          "bbox": [
+            0.8061,
+            0.7589,
+            0.0833,
+            0.0193
+          ]
+        },
+        {
+          "text": "오래 즐기는 방법",
+          "confidence": 1.0,
+          "bbox": [
+            0.2542,
+            0.7897,
+            0.1158,
+            0.0462
+          ]
+        },
+        {
+          "text": "올리브오일을",
+          "confidence": 1.0,
+          "bbox": [
+            0.2836,
+            0.7795,
+            0.0929,
+            0.0391
+          ]
+        },
+        {
+          "text": "• 뚜껑을 연 뒤에는 2~3개월 안에 드시면 가장 맛있어요.",
+          "confidence": 1.0,
+          "bbox": [
+            0.368,
+            0.8238,
+            0.3025,
+            0.0959
+          ]
+        },
+        {
+          "text": "• 직사광선을 피해서 실온에 보관해 주세요.",
+          "confidence": 1.0,
+          "bbox": [
+            0.3783,
+            0.805,
+            0.2341,
+            0.0759
+          ]
+        },
+        {
+          "text": "• 차가운 곳에 두어 탁해지거나 굳어도 자연스러운",
+          "confidence": 0.5,
+          "bbox": [
+            0.3592,
+            0.8445,
+            0.2726,
+            0.0864
+          ]
+        },
+        {
+          "text": "현상이라 상온에 두면 다시 원래 상태로 돌아옵니다.",
+          "confidence": 1.0,
+          "bbox": [
+            0.3654,
+            0.8604,
+            0.2772,
+            0.0898
+          ]
+        }
+      ]
+    },
+    "images/003.jpg": {
+      "text": "10ml\n바실라키스 에스테이트 엑스트라 버진 올리브유\n(m2cp)\n제품명\n[압착올리브유 100%함유]\n1824kca\n92g\n식품유형\n저온압착 올리브유\n내용량\n200ml(1,656kcal)\n제조사명\nVASSILAKIS EMM. S.A. / 그리스\n및 원산지\n포장재질\n용기-유리, 뚜껑,속마가-PP, 필름-PEL\n0\n수입업소명/\n(주) 바나플레이스\n서울특별시 중구 남대문로 117다동, 동아빌딩(,\n소재지\n0g\n11층 1146호\n원료명 및 함량\n압착올리브유 100%\n소비기한\n포장 별도표시일까지(읽는법:일,월, 년순)\n보관방법\n*직사광선이 없는 건조하고 서늘한 곳에 실온보로\n반품 및 교환\n수입업소 및 구입처\n기타\n1•본 제품은 공정거래위원회고시 소비자 분쟁 제품\n• 부정• 불량식품 신고는 국번없이 1399\n(주의)사항\n기준에 의거 교환 또는 보상을 받으실 수 있습니다.\n총 내용량 200ml\n영양정보\n100ml당 828kcal\n당류 08. 02\n나트륨\n0mg\n0%\n탄수화물 0g\n0%\n지방 92g\n포화지발\n170%\n트랜스지방\n0g\n콜레스테롤\n단백질]\n0%\nOmg\n개인의 지에 대한 비용 %\n0%\n기본 영양실복\n필요 열량에,",
+      "lines": [
+        {
+          "text": "10ml",
+          "confidence": 1.0,
+          "bbox": [
+            0.2844,
+            0.3433,
+            0.0378,
+            0.0183
+          ]
+        },
+        {
+          "text": "바실라키스 에스테이트 엑스트라 버진 올리브유",
+          "confidence": 1.0,
+          "bbox": [
+            0.5082,
+            0.3481,
+            0.2836,
+            0.0282
+          ]
+        },
+        {
+          "text": "(m2cp)",
+          "confidence": 0.5,
+          "bbox": [
+            0.261,
+            0.3667,
+            0.0601,
+            0.0206
+          ]
+        },
+        {
+          "text": "제품명",
+          "confidence": 0.5,
+          "bbox": [
+            0.4311,
+            0.3667,
+            0.0444,
+            0.0217
+          ]
+        },
+        {
+          "text": "[압착올리브유 100%함유]",
+          "confidence": 0.5,
+          "bbox": [
+            0.5595,
+            0.3714,
+            0.1945,
+            0.0245
+          ]
+        },
+        {
+          "text": "1824kca",
+          "confidence": 1.0,
+          "bbox": [
+            0.2689,
+            0.3883,
+            0.0467,
+            0.0167
+          ]
+        },
+        {
+          "text": "92g",
+          "confidence": 1.0,
+          "bbox": [
+            0.2933,
+            0.4083,
+            0.0333,
+            0.025
+          ]
+        },
+        {
+          "text": "식품유형",
+          "confidence": 0.5,
+          "bbox": [
+            0.4243,
+            0.4048,
+            0.0602,
+            0.022
+          ]
+        },
+        {
+          "text": "저온압착 올리브유",
+          "confidence": 0.5,
+          "bbox": [
+            0.5088,
+            0.4048,
+            0.1268,
+            0.0222
+          ]
+        },
+        {
+          "text": "내용량",
+          "confidence": 0.5,
+          "bbox": [
+            0.4289,
+            0.435,
+            0.0467,
+            0.0217
+          ]
+        },
+        {
+          "text": "200ml(1,656kcal)",
+          "confidence": 1.0,
+          "bbox": [
+            0.5086,
+            0.4318,
+            0.1474,
+            0.0236
+          ]
+        },
+        {
+          "text": "제조사명",
+          "confidence": 0.5,
+          "bbox": [
+            0.4254,
+            0.4628,
+            0.0605,
+            0.0229
+          ]
+        },
+        {
+          "text": "VASSILAKIS EMM. S.A. / 그리스",
+          "confidence": 1.0,
+          "bbox": [
+            0.5079,
+            0.4691,
+            0.2534,
+            0.0316
+          ]
+        },
+        {
+          "text": "및 원산지",
+          "confidence": 0.5,
+          "bbox": [
+            0.4219,
+            0.4844,
+            0.0651,
+            0.0212
+          ]
+        },
+        {
+          "text": "포장재질",
+          "confidence": 0.5,
+          "bbox": [
+            0.4267,
+            0.515,
+            0.0578,
+            0.0217
+          ]
+        },
+        {
+          "text": "용기-유리, 뚜껑,속마가-PP, 필름-PEL",
+          "confidence": 0.5,
+          "bbox": [
+            0.5097,
+            0.5044,
+            0.2742,
+            0.0386
+          ]
+        },
+        {
+          "text": "0",
+          "confidence": 1.0,
+          "bbox": [
+            0.3667,
+            0.5467,
+            0.0156,
+            0.0183
+          ]
+        },
+        {
+          "text": "수입업소명/",
+          "confidence": 0.5,
+          "bbox": [
+            0.4178,
+            0.55,
+            0.0778,
+            0.0233
+          ]
+        },
+        {
+          "text": "(주) 바나플레이스",
+          "confidence": 0.5,
+          "bbox": [
+            0.5065,
+            0.5411,
+            0.1204,
+            0.0229
+          ]
+        },
+        {
+          "text": "서울특별시 중구 남대문로 117다동, 동아빌딩(,",
+          "confidence": 0.5,
+          "bbox": [
+            0.5094,
+            0.5491,
+            0.2792,
+            0.0397
+          ]
+        },
+        {
+          "text": "소재지",
+          "confidence": 0.5,
+          "bbox": [
+            0.4311,
+            0.5717,
+            0.0444,
+            0.02
+          ]
+        },
+        {
+          "text": "0g",
+          "confidence": 1.0,
+          "bbox": [
+            0.3089,
+            0.5817,
+            0.0267,
+            0.0217
+          ]
+        },
+        {
+          "text": "11층 1146호",
+          "confidence": 1.0,
+          "bbox": [
+            0.5108,
+            0.5837,
+            0.0963,
+            0.0214
+          ]
+        },
+        {
+          "text": "원료명 및 함량",
+          "confidence": 0.5,
+          "bbox": [
+            0.4096,
+            0.6043,
+            0.1115,
+            0.0277
+          ]
+        },
+        {
+          "text": "압착올리브유 100%",
+          "confidence": 0.5,
+          "bbox": [
+            0.5129,
+            0.6079,
+            0.1454,
+            0.0234
+          ]
+        },
+        {
+          "text": "소비기한",
+          "confidence": 0.5,
+          "bbox": [
+            0.4277,
+            0.6327,
+            0.0603,
+            0.0229
+          ]
+        },
+        {
+          "text": "포장 별도표시일까지(읽는법:일,월, 년순)",
+          "confidence": 0.5,
+          "bbox": [
+            0.5115,
+            0.6226,
+            0.2532,
+            0.0406
+          ]
+        },
+        {
+          "text": "보관방법",
+          "confidence": 0.5,
+          "bbox": [
+            0.4311,
+            0.66,
+            0.0556,
+            0.0217
+          ]
+        },
+        {
+          "text": "*직사광선이 없는 건조하고 서늘한 곳에 실온보로",
+          "confidence": 0.5,
+          "bbox": [
+            0.5116,
+            0.6457,
+            0.278,
+            0.0446
+          ]
+        },
+        {
+          "text": "반품 및 교환",
+          "confidence": 1.0,
+          "bbox": [
+            0.4181,
+            0.6835,
+            0.0834,
+            0.0257
+          ]
+        },
+        {
+          "text": "수입업소 및 구입처",
+          "confidence": 0.5,
+          "bbox": [
+            0.513,
+            0.6871,
+            0.125,
+            0.0224
+          ]
+        },
+        {
+          "text": "기타",
+          "confidence": 0.5,
+          "bbox": [
+            0.4422,
+            0.72,
+            0.0333,
+            0.02
+          ]
+        },
+        {
+          "text": "1•본 제품은 공정거래위원회고시 소비자 분쟁 제품",
+          "confidence": 0.5,
+          "bbox": [
+            0.5069,
+            0.7136,
+            0.2858,
+            0.0513
+          ]
+        },
+        {
+          "text": "• 부정• 불량식품 신고는 국번없이 1399",
+          "confidence": 0.5,
+          "bbox": [
+            0.5074,
+            0.7025,
+            0.2324,
+            0.039
+          ]
+        },
+        {
+          "text": "(주의)사항",
+          "confidence": 0.5,
+          "bbox": [
+            0.4244,
+            0.7383,
+            0.0689,
+            0.0217
+          ]
+        },
+        {
+          "text": "기준에 의거 교환 또는 보상을 받으실 수 있습니다.",
+          "confidence": 1.0,
+          "bbox": [
+            0.5172,
+            0.7352,
+            0.2732,
+            0.0521
+          ]
+        },
+        {
+          "text": "총 내용량 200ml",
+          "confidence": 1.0,
+          "bbox": [
+            0.655,
+            0.7571,
+            0.1307,
+            0.0447
+          ]
+        },
+        {
+          "text": "영양정보",
+          "confidence": 0.5,
+          "bbox": [
+            0.4074,
+            0.7772,
+            0.1349,
+            0.0481
+          ]
+        },
+        {
+          "text": "100ml당 828kcal",
+          "confidence": 1.0,
+          "bbox": [
+            0.6518,
+            0.7801,
+            0.1326,
+            0.0372
+          ]
+        },
+        {
+          "text": "당류 08. 02",
+          "confidence": 0.5,
+          "bbox": [
+            0.7009,
+            0.7998,
+            0.0851,
+            0.0312
+          ]
+        },
+        {
+          "text": "나트륨",
+          "confidence": 0.5,
+          "bbox": [
+            0.4172,
+            0.8169,
+            0.05,
+            0.0211
+          ]
+        },
+        {
+          "text": "0mg",
+          "confidence": 0.5,
+          "bbox": [
+            0.4679,
+            0.8212,
+            0.0466,
+            0.0224
+          ]
+        },
+        {
+          "text": "0%",
+          "confidence": 1.0,
+          "bbox": [
+            0.5244,
+            0.8233,
+            0.0289,
+            0.015
+          ]
+        },
+        {
+          "text": "탄수화물 0g",
+          "confidence": 1.0,
+          "bbox": [
+            0.576,
+            0.8169,
+            0.0855,
+            0.0241
+          ]
+        },
+        {
+          "text": "0%",
+          "confidence": 1.0,
+          "bbox": [
+            0.6689,
+            0.8183,
+            0.0222,
+            0.0117
+          ]
+        },
+        {
+          "text": "지방 92g",
+          "confidence": 0.5,
+          "bbox": [
+            0.417,
+            0.8382,
+            0.0666,
+            0.0166
+          ]
+        },
+        {
+          "text": "포화지발",
+          "confidence": 0.5,
+          "bbox": [
+            0.6652,
+            0.831,
+            0.0539,
+            0.0198
+          ]
+        },
+        {
+          "text": "170%",
+          "confidence": 1.0,
+          "bbox": [
+            0.4933,
+            0.8433,
+            0.0444,
+            0.015
+          ]
+        },
+        {
+          "text": "트랜스지방",
+          "confidence": 1.0,
+          "bbox": [
+            0.5556,
+            0.8417,
+            0.0711,
+            0.0167
+          ]
+        },
+        {
+          "text": "0g",
+          "confidence": 1.0,
+          "bbox": [
+            0.6267,
+            0.8417,
+            0.0244,
+            0.0133
+          ]
+        },
+        {
+          "text": "콜레스테롤",
+          "confidence": 0.5,
+          "bbox": [
+            0.4192,
+            0.8563,
+            0.0684,
+            0.0191
+          ]
+        },
+        {
+          "text": "단백질]",
+          "confidence": 0.5,
+          "bbox": [
+            0.6145,
+            0.8573,
+            0.051,
+            0.0184
+          ]
+        },
+        {
+          "text": "0%",
+          "confidence": 1.0,
+          "bbox": [
+            0.6933,
+            0.8517,
+            0.0222,
+            0.0133
+          ]
+        },
+        {
+          "text": "Omg",
+          "confidence": 0.5,
+          "bbox": [
+            0.4887,
+            0.86,
+            0.0433,
+            0.0204
+          ]
+        },
+        {
+          "text": "개인의 지에 대한 비용 %",
+          "confidence": 0.5,
+          "bbox": [
+            0.4935,
+            0.8698,
+            0.1947,
+            0.0347
+          ]
+        },
+        {
+          "text": "0%",
+          "confidence": 1.0,
+          "bbox": [
+            0.5311,
+            0.8633,
+            0.0333,
+            0.015
+          ]
+        },
+        {
+          "text": "기본 영양실복",
+          "confidence": 0.5,
+          "bbox": [
+            0.4178,
+            0.8767,
+            0.1,
+            0.0233
+          ]
+        },
+        {
+          "text": "필요 열량에,",
+          "confidence": 0.5,
+          "bbox": [
+            0.5553,
+            0.8895,
+            0.0898,
+            0.0134
+          ]
+        }
+      ]
+    },
+    "images/004.jpg": {
+      "text": "0 rige\n이\nRidity/Ositna % 50.3, Peroride/A pilpos\ndire\nIs ideal fo.\nhperior category olive oil obtained directly trom\ninres & solely by mechanical means. Store in a codl\nplace, away from direct sunlight / ENadhatio\nus cultivatec\nlorepas Katnyapios, napbyeral oneubefas and\neuroline oils\nBer e vovo ve unxawikes yeB66ouc, Anaunpeial\nel hare Wor\noe OKIEpO, opodepo vepoc xapic va\nexTiberol dyeod oto pus.\nisol istors\nTrace the origin of this\nproduct at: vassilakisestategr\nMakis Emm S.A., Neapoli, Lasithi- Crete\n2ndkns By. AE, Neanonn Ado1ou Kpin\n30 28410-33653\n13\neales@vassilakisestate gr\nww.vassilakisestate.gr\nDUCT OF GREDCE / EAAFINIKO TIPOON\nbest before:/Ayaloon xata mpouimon IO aro:\n03. 02. 2027\nL.250809219\n5\n200327 800351",
+      "lines": [
+        {
+          "text": "0 rige",
+          "confidence": 0.5,
+          "bbox": [
+            0.2133,
+            0.34,
+            0.0511,
+            0.0167
+          ]
+        },
+        {
+          "text": "이",
+          "confidence": 0.5,
+          "bbox": [
+            0.26,
+            0.3383,
+            0.0222,
+            0.0117
+          ]
+        },
+        {
+          "text": "Ridity/Ositna % 50.3, Peroride/A pilpos",
+          "confidence": 0.5,
+          "bbox": [
+            0.2844,
+            0.3267,
+            0.4311,
+            0.0267
+          ]
+        },
+        {
+          "text": "dire",
+          "confidence": 0.5,
+          "bbox": [
+            0.2222,
+            0.355,
+            0.0289,
+            0.0183
+          ]
+        },
+        {
+          "text": "Is ideal fo.",
+          "confidence": 0.5,
+          "bbox": [
+            0.2092,
+            0.3703,
+            0.072,
+            0.0244
+          ]
+        },
+        {
+          "text": "hperior category olive oil obtained directly trom",
+          "confidence": 1.0,
+          "bbox": [
+            0.2933,
+            0.385,
+            0.4089,
+            0.0183
+          ]
+        },
+        {
+          "text": "inres & solely by mechanical means. Store in a codl",
+          "confidence": 1.0,
+          "bbox": [
+            0.2933,
+            0.4017,
+            0.4189,
+            0.0217
+          ]
+        },
+        {
+          "text": "place, away from direct sunlight / ENadhatio",
+          "confidence": 1.0,
+          "bbox": [
+            0.3111,
+            0.42,
+            0.4006,
+            0.0233
+          ]
+        },
+        {
+          "text": "us cultivatec",
+          "confidence": 0.5,
+          "bbox": [
+            0.2087,
+            0.4347,
+            0.0714,
+            0.0173
+          ]
+        },
+        {
+          "text": "lorepas Katnyapios, napbyeral oneubefas and",
+          "confidence": 0.5,
+          "bbox": [
+            0.2933,
+            0.44,
+            0.4089,
+            0.0233
+          ]
+        },
+        {
+          "text": "euroline oils",
+          "confidence": 0.5,
+          "bbox": [
+            0.2067,
+            0.4533,
+            0.0794,
+            0.0183
+          ]
+        },
+        {
+          "text": "Ber e vovo ve unxawikes yeB66ouc, Anaunpeial",
+          "confidence": 0.5,
+          "bbox": [
+            0.2933,
+            0.4533,
+            0.3956,
+            0.0267
+          ]
+        },
+        {
+          "text": "el hare Wor",
+          "confidence": 0.5,
+          "bbox": [
+            0.2089,
+            0.4733,
+            0.0733,
+            0.0183
+          ]
+        },
+        {
+          "text": "oe OKIEpO, opodepo vepoc xapic va",
+          "confidence": 0.5,
+          "bbox": [
+            0.3778,
+            0.4783,
+            0.2956,
+            0.0217
+          ]
+        },
+        {
+          "text": "exTiberol dyeod oto pus.",
+          "confidence": 0.5,
+          "bbox": [
+            0.377,
+            0.4953,
+            0.2218,
+            0.0268
+          ]
+        },
+        {
+          "text": "isol istors",
+          "confidence": 0.5,
+          "bbox": [
+            0.2111,
+            0.5117,
+            0.0733,
+            0.0183
+          ]
+        },
+        {
+          "text": "Trace the origin of this",
+          "confidence": 1.0,
+          "bbox": [
+            0.3778,
+            0.52,
+            0.2644,
+            0.0233
+          ]
+        },
+        {
+          "text": "product at: vassilakisestategr",
+          "confidence": 1.0,
+          "bbox": [
+            0.3756,
+            0.5383,
+            0.3244,
+            0.0233
+          ]
+        },
+        {
+          "text": "Makis Emm S.A., Neapoli, Lasithi- Crete",
+          "confidence": 0.5,
+          "bbox": [
+            0.3018,
+            0.5594,
+            0.3829,
+            0.0275
+          ]
+        },
+        {
+          "text": "2ndkns By. AE, Neanonn Ado1ou Kpin",
+          "confidence": 0.5,
+          "bbox": [
+            0.3,
+            0.5733,
+            0.4,
+            0.03
+          ]
+        },
+        {
+          "text": "30 28410-33653",
+          "confidence": 1.0,
+          "bbox": [
+            0.3239,
+            0.6028,
+            0.1901,
+            0.0218
+          ]
+        },
+        {
+          "text": "13",
+          "confidence": 1.0,
+          "bbox": [
+            0.2556,
+            0.62,
+            0.0156,
+            0.015
+          ]
+        },
+        {
+          "text": "eales@vassilakisestate gr",
+          "confidence": 1.0,
+          "bbox": [
+            0.3013,
+            0.6179,
+            0.2772,
+            0.0279
+          ]
+        },
+        {
+          "text": "ww.vassilakisestate.gr",
+          "confidence": 1.0,
+          "bbox": [
+            0.3012,
+            0.6352,
+            0.3065,
+            0.0342
+          ]
+        },
+        {
+          "text": "DUCT OF GREDCE / EAAFINIKO TIPOON",
+          "confidence": 0.5,
+          "bbox": [
+            0.3089,
+            0.6633,
+            0.3889,
+            0.02
+          ]
+        },
+        {
+          "text": "best before:/Ayaloon xata mpouimon IO aro:",
+          "confidence": 0.5,
+          "bbox": [
+            0.2791,
+            0.6779,
+            0.3425,
+            0.0288
+          ]
+        },
+        {
+          "text": "03. 02. 2027",
+          "confidence": 1.0,
+          "bbox": [
+            0.351,
+            0.6979,
+            0.2335,
+            0.0275
+          ]
+        },
+        {
+          "text": "L.250809219",
+          "confidence": 1.0,
+          "bbox": [
+            0.3378,
+            0.7233,
+            0.2644,
+            0.0317
+          ]
+        },
+        {
+          "text": "5",
+          "confidence": 1.0,
+          "bbox": [
+            0.3,
+            0.8367,
+            0.02,
+            0.0217
+          ]
+        },
+        {
+          "text": "200327 800351",
+          "confidence": 1.0,
+          "bbox": [
+            0.3178,
+            0.8383,
+            0.3378,
+            0.0317
+          ]
+        }
+      ]
+    },
+    "images/005.jpg": {
+      "text": "Delonghi\nextra virgin olive oil\nkoroneiki variety\nBOIKEla KopOvER\"",
+      "lines": [
+        {
+          "text": "Delonghi",
+          "confidence": 0.5,
+          "bbox": [
+            0.0256,
+            0.2666,
+            0.1708,
+            0.0455
+          ]
+        },
+        {
+          "text": "extra virgin olive oil",
+          "confidence": 1.0,
+          "bbox": [
+            0.4101,
+            0.4527,
+            0.2643,
+            0.0513
+          ]
+        },
+        {
+          "text": "koroneiki variety",
+          "confidence": 1.0,
+          "bbox": [
+            0.4573,
+            0.4842,
+            0.1552,
+            0.0313
+          ]
+        },
+        {
+          "text": "BOIKEla KopOvER\"",
+          "confidence": 0.5,
+          "bbox": [
+            0.465,
+            0.5092,
+            0.1448,
+            0.0257
+          ]
+        }
+      ]
+    },
+    "images/006.jpg": {
+      "text": "",
+      "lines": []
+    },
+    "images/007.jpg": {
+      "text": "기\nextra virgin olive\nkoroneiki variety\ncapeuxd mapbevo ea6a0\nnolKAla Kopoveikn\n155\nJears\ngold\naward\nWinner\nVassilakis F tate\nEARLY HARVEST\nPLANTI/KAG. MOYOTTA 200ml e\nE CREECE / EAAHNIKO IPOION / ELADIRE\nSINGANAADEN KATA DROTIMHDHDPIY AID 8N, 2PPRONER\npouns ouytourons",
+      "lines": [
+        {
+          "text": "기",
+          "confidence": 0.5,
+          "bbox": [
+            0.2644,
+            0.295,
+            0.0311,
+            0.0217
+          ]
+        },
+        {
+          "text": "extra virgin olive",
+          "confidence": 1.0,
+          "bbox": [
+            0.3628,
+            0.4714,
+            0.271,
+            0.0909
+          ]
+        },
+        {
+          "text": "koroneiki variety",
+          "confidence": 1.0,
+          "bbox": [
+            0.4027,
+            0.5133,
+            0.1811,
+            0.0622
+          ]
+        },
+        {
+          "text": "capeuxd mapbevo ea6a0",
+          "confidence": 0.5,
+          "bbox": [
+            0.366,
+            0.5208,
+            0.2597,
+            0.0863
+          ]
+        },
+        {
+          "text": "nolKAla Kopoveikn",
+          "confidence": 0.5,
+          "bbox": [
+            0.398,
+            0.5533,
+            0.1696,
+            0.0561
+          ]
+        },
+        {
+          "text": "155",
+          "confidence": 1.0,
+          "bbox": [
+            0.6867,
+            0.55,
+            0.0356,
+            0.0183
+          ]
+        },
+        {
+          "text": "Jears",
+          "confidence": 0.5,
+          "bbox": [
+            0.68,
+            0.57,
+            0.0333,
+            0.0133
+          ]
+        },
+        {
+          "text": "gold",
+          "confidence": 0.5,
+          "bbox": [
+            0.6689,
+            0.5933,
+            0.0333,
+            0.015
+          ]
+        },
+        {
+          "text": "award",
+          "confidence": 1.0,
+          "bbox": [
+            0.66,
+            0.6067,
+            0.04,
+            0.0117
+          ]
+        },
+        {
+          "text": "Winner",
+          "confidence": 1.0,
+          "bbox": [
+            0.6511,
+            0.62,
+            0.0444,
+            0.0133
+          ]
+        },
+        {
+          "text": "Vassilakis F tate",
+          "confidence": 0.5,
+          "bbox": [
+            0.2546,
+            0.7266,
+            0.2994,
+            0.1164
+          ]
+        },
+        {
+          "text": "EARLY HARVEST",
+          "confidence": 1.0,
+          "bbox": [
+            0.3049,
+            0.7752,
+            0.1758,
+            0.0622
+          ]
+        },
+        {
+          "text": "PLANTI/KAG. MOYOTTA 200ml e",
+          "confidence": 0.5,
+          "bbox": [
+            0.2678,
+            0.8189,
+            0.2366,
+            0.0765
+          ]
+        },
+        {
+          "text": "E CREECE / EAAHNIKO IPOION / ELADIRE",
+          "confidence": 0.5,
+          "bbox": [
+            0.2691,
+            0.7933,
+            0.2937,
+            0.0841
+          ]
+        },
+        {
+          "text": "SINGANAADEN KATA DROTIMHDHDPIY AID 8N, 2PPRONER",
+          "confidence": 0.5,
+          "bbox": [
+            0.2692,
+            0.8062,
+            0.3197,
+            0.0833
+          ]
+        },
+        {
+          "text": "pouns ouytourons",
+          "confidence": 0.5,
+          "bbox": [
+            0.3107,
+            0.7967,
+            0.151,
+            0.049
+          ]
+        }
+      ]
+    },
+    "images/008.jpg": {
+      "text": "",
+      "lines": []
+    },
+    "images/009.jpg": {
+      "text": "my.\nolive oil\nextra Win\nefapearo maplin\nCOLD EXTRACTION\nkoroneiki variety\nHOIKIAla KOpOveND\neharona8o\nEAAHNIKO IIPOiON\nBL 40125/ PRODUCT OF GRIDE\nBEATOTH EN WYEO\n155\nANAODE TIPIN AIG BA DEDIUN\nBEST BEPORE SER ONDACT\nEstate\nVassilats\n200mle\nNET QUANTIYANA& DOOTED\nEST CRBTE JAS J",
+      "lines": [
+        {
+          "text": "my.",
+          "confidence": 0.5,
+          "bbox": [
+            0.302,
+            0.1117,
+            0.2763,
+            0.1814
+          ]
+        },
+        {
+          "text": "olive oil",
+          "confidence": 1.0,
+          "bbox": [
+            0.3868,
+            0.3555,
+            0.1569,
+            0.0869
+          ]
+        },
+        {
+          "text": "extra Win",
+          "confidence": 0.5,
+          "bbox": [
+            0.4005,
+            0.3356,
+            0.1938,
+            0.0998
+          ]
+        },
+        {
+          "text": "efapearo maplin",
+          "confidence": 0.5,
+          "bbox": [
+            0.3441,
+            0.4218,
+            0.197,
+            0.0969
+          ]
+        },
+        {
+          "text": "COLD EXTRACTION",
+          "confidence": 1.0,
+          "bbox": [
+            0.3659,
+            0.4046,
+            0.145,
+            0.069
+          ]
+        },
+        {
+          "text": "koroneiki variety",
+          "confidence": 1.0,
+          "bbox": [
+            0.3738,
+            0.386,
+            0.152,
+            0.0751
+          ]
+        },
+        {
+          "text": "HOIKIAla KOpOveND",
+          "confidence": 0.5,
+          "bbox": [
+            0.324,
+            0.4647,
+            0.152,
+            0.069
+          ]
+        },
+        {
+          "text": "eharona8o",
+          "confidence": 0.5,
+          "bbox": [
+            0.3342,
+            0.4427,
+            0.1342,
+            0.0673
+          ]
+        },
+        {
+          "text": "EAAHNIKO IIPOiON",
+          "confidence": 0.5,
+          "bbox": [
+            0.2919,
+            0.5079,
+            0.1418,
+            0.0609
+          ]
+        },
+        {
+          "text": "BL 40125/ PRODUCT OF GRIDE",
+          "confidence": 1.0,
+          "bbox": [
+            0.3021,
+            0.4951,
+            0.1874,
+            0.0777
+          ]
+        },
+        {
+          "text": "BEATOTH EN WYEO",
+          "confidence": 0.5,
+          "bbox": [
+            0.3144,
+            0.4777,
+            0.1473,
+            0.0655
+          ]
+        },
+        {
+          "text": "155",
+          "confidence": 1.0,
+          "bbox": [
+            0.1689,
+            0.5217,
+            0.076,
+            0.046
+          ]
+        },
+        {
+          "text": "ANAODE TIPIN AIG BA DEDIUN",
+          "confidence": 0.5,
+          "bbox": [
+            0.2735,
+            0.5319,
+            0.1964,
+            0.0751
+          ]
+        },
+        {
+          "text": "BEST BEPORE SER ONDACT",
+          "confidence": 1.0,
+          "bbox": [
+            0.2822,
+            0.5216,
+            0.1627,
+            0.0667
+          ]
+        },
+        {
+          "text": "Estate",
+          "confidence": 1.0,
+          "bbox": [
+            0.3234,
+            0.6023,
+            0.0778,
+            0.042
+          ]
+        },
+        {
+          "text": "Vassilats",
+          "confidence": 0.5,
+          "bbox": [
+            0.3392,
+            0.5832,
+            0.0986,
+            0.0454
+          ]
+        },
+        {
+          "text": "200mle",
+          "confidence": 1.0,
+          "bbox": [
+            0.2071,
+            0.6191,
+            0.1012,
+            0.0503
+          ]
+        },
+        {
+          "text": "NET QUANTIYANA& DOOTED",
+          "confidence": 0.5,
+          "bbox": [
+            0.2151,
+            0.6095,
+            0.2052,
+            0.0704
+          ]
+        },
+        {
+          "text": "EST CRBTE JAS J",
+          "confidence": 0.5,
+          "bbox": [
+            0.3133,
+            0.6248,
+            0.0838,
+            0.0322
+          ]
+        }
+      ]
+    },
+    "images/010.jpg": {
+      "text": "월,\nVassilakis\nEstate\n들었습니다.\nEST CRETE 1865\nextra virgin olive ail\n10%\nkoroneiki variet\n2o1kala koporiann\nextre rigin\nOlive oil\nkoroneile wiriety\nSe geund mpln\nCOLD EXTRACTION\ntasslakr\nVassilakis Datiale\nBatale\nSARLY MARVEST\n155",
+      "lines": [
+        {
+          "text": "월,",
+          "confidence": 0.5,
+          "bbox": [
+            0.8022,
+            0.2683,
+            0.0333,
+            0.0267
+          ]
+        },
+        {
+          "text": "Vassilakis",
+          "confidence": 1.0,
+          "bbox": [
+            0.3927,
+            0.3169,
+            0.1277,
+            0.0194
+          ]
+        },
+        {
+          "text": "Estate",
+          "confidence": 1.0,
+          "bbox": [
+            0.3933,
+            0.34,
+            0.08,
+            0.0167
+          ]
+        },
+        {
+          "text": "들었습니다.",
+          "confidence": 1.0,
+          "bbox": [
+            0.78,
+            0.3367,
+            0.0489,
+            0.01
+          ]
+        },
+        {
+          "text": "EST CRETE 1865",
+          "confidence": 1.0,
+          "bbox": [
+            0.3927,
+            0.3557,
+            0.1057,
+            0.0142
+          ]
+        },
+        {
+          "text": "extra virgin olive ail",
+          "confidence": 1.0,
+          "bbox": [
+            0.5998,
+            0.5966,
+            0.2471,
+            0.0664
+          ]
+        },
+        {
+          "text": "10%",
+          "confidence": 0.5,
+          "bbox": [
+            0.203,
+            0.6487,
+            0.1204,
+            0.039
+          ]
+        },
+        {
+          "text": "koroneiki variet",
+          "confidence": 1.0,
+          "bbox": [
+            0.6546,
+            0.6404,
+            0.1405,
+            0.0246
+          ]
+        },
+        {
+          "text": "2o1kala koporiann",
+          "confidence": 0.5,
+          "bbox": [
+            0.6588,
+            0.6608,
+            0.1366,
+            0.0301
+          ]
+        },
+        {
+          "text": "extre rigin",
+          "confidence": 0.5,
+          "bbox": [
+            0.3192,
+            0.6819,
+            0.1407,
+            0.064
+          ]
+        },
+        {
+          "text": "Olive oil",
+          "confidence": 1.0,
+          "bbox": [
+            0.3201,
+            0.712,
+            0.1047,
+            0.0457
+          ]
+        },
+        {
+          "text": "koroneile wiriety",
+          "confidence": 0.5,
+          "bbox": [
+            0.3251,
+            0.7242,
+            0.1045,
+            0.0411
+          ]
+        },
+        {
+          "text": "Se geund mpln",
+          "confidence": 0.5,
+          "bbox": [
+            0.3257,
+            0.7222,
+            0.1418,
+            0.0694
+          ]
+        },
+        {
+          "text": "COLD EXTRACTION",
+          "confidence": 1.0,
+          "bbox": [
+            0.3257,
+            0.7326,
+            0.1016,
+            0.0415
+          ]
+        },
+        {
+          "text": "tasslakr",
+          "confidence": 0.5,
+          "bbox": [
+            0.3844,
+            0.7891,
+            0.0765,
+            0.0493
+          ]
+        },
+        {
+          "text": "Vassilakis Datiale",
+          "confidence": 0.5,
+          "bbox": [
+            0.5949,
+            0.774,
+            0.2264,
+            0.0578
+          ]
+        },
+        {
+          "text": "Batale",
+          "confidence": 0.5,
+          "bbox": [
+            0.3831,
+            0.815,
+            0.0573,
+            0.032
+          ]
+        },
+        {
+          "text": "SARLY MARVEST",
+          "confidence": 0.5,
+          "bbox": [
+            0.6476,
+            0.8031,
+            0.1295,
+            0.0363
+          ]
+        },
+        {
+          "text": "155",
+          "confidence": 1.0,
+          "bbox": [
+            0.2778,
+            0.8417,
+            0.0378,
+            0.0133
+          ]
+        }
+      ]
+    },
+    "video-01/keyframes/scene-01.jpg": {
+      "text": "Vassilakis Estate.\n160년의 세월,\n다섯 세대의 손끝\n크레타의 바람과 햇살이\n한 가문의 올리브나무에 스며들었습니다.\n바실라키스가 지켜온 것은\n올리브가 아니라 시간입니다.\nextra Wil\nolive ol\nKoroneili writy\nCOLD EXTRACTION\necopeard naplau\neha16ka60\n1olkAlo Noponel\nESArOTH EN 0O\nVossilata\nEstate\nUST OUANTITYIXAA ESaOTE\n500ml e\nVa\nPRODUCT OT\n• 직사광선을 피해서 실온에 보관해 주세요.\n• 뚜껑을 연 뒤에는 2-3개월 안에 드시면 가장 맛있어요.\nBST BEFORE SEE PACK\nNET\n오래 즐기는 방법\n올리브오일을\n• 치가운 곳에 두어 탁해지거나 굳이도 자연스러운\n현상이라 상온에 두면 다시 원래 상태로 돌아옵니다.",
+      "lines": [
+        {
+          "text": "Vassilakis Estate.",
+          "confidence": 0.5,
+          "bbox": [
+            0.3034,
+            0.4126,
+            0.0931,
+            0.0148
+          ]
+        },
+        {
+          "text": "160년의 세월,",
+          "confidence": 1.0,
+          "bbox": [
+            0.3036,
+            0.4201,
+            0.2138,
+            0.0423
+          ]
+        },
+        {
+          "text": "다섯 세대의 손끝",
+          "confidence": 0.5,
+          "bbox": [
+            0.3125,
+            0.4503,
+            0.1449,
+            0.0264
+          ]
+        },
+        {
+          "text": "크레타의 바람과 햇살이",
+          "confidence": 0.5,
+          "bbox": [
+            0.3211,
+            0.4726,
+            0.1202,
+            0.0201
+          ]
+        },
+        {
+          "text": "한 가문의 올리브나무에 스며들었습니다.",
+          "confidence": 1.0,
+          "bbox": [
+            0.3237,
+            0.476,
+            0.2,
+            0.0269
+          ]
+        },
+        {
+          "text": "바실라키스가 지켜온 것은",
+          "confidence": 0.5,
+          "bbox": [
+            0.3263,
+            0.4923,
+            0.1327,
+            0.0205
+          ]
+        },
+        {
+          "text": "올리브가 아니라 시간입니다.",
+          "confidence": 1.0,
+          "bbox": [
+            0.3286,
+            0.5014,
+            0.1483,
+            0.0225
+          ]
+        },
+        {
+          "text": "extra Wil",
+          "confidence": 0.5,
+          "bbox": [
+            0.6921,
+            0.506,
+            0.1114,
+            0.0224
+          ]
+        },
+        {
+          "text": "olive ol",
+          "confidence": 1.0,
+          "bbox": [
+            0.6962,
+            0.5175,
+            0.0852,
+            0.0221
+          ]
+        },
+        {
+          "text": "Koroneili writy",
+          "confidence": 0.5,
+          "bbox": [
+            0.7004,
+            0.5276,
+            0.0949,
+            0.0207
+          ]
+        },
+        {
+          "text": "COLD EXTRACTION",
+          "confidence": 1.0,
+          "bbox": [
+            0.7048,
+            0.5346,
+            0.0933,
+            0.0201
+          ]
+        },
+        {
+          "text": "ecopeard naplau",
+          "confidence": 0.5,
+          "bbox": [
+            0.7106,
+            0.5412,
+            0.1281,
+            0.0235
+          ]
+        },
+        {
+          "text": "eha16ka60",
+          "confidence": 0.5,
+          "bbox": [
+            0.7155,
+            0.5537,
+            0.0827,
+            0.0206
+          ]
+        },
+        {
+          "text": "1olkAlo Noponel",
+          "confidence": 0.5,
+          "bbox": [
+            0.7234,
+            0.5623,
+            0.093,
+            0.0183
+          ]
+        },
+        {
+          "text": "ESArOTH EN 0O",
+          "confidence": 0.5,
+          "bbox": [
+            0.7262,
+            0.5673,
+            0.092,
+            0.0184
+          ]
+        },
+        {
+          "text": "Vossilata",
+          "confidence": 0.5,
+          "bbox": [
+            0.7984,
+            0.6016,
+            0.0678,
+            0.0147
+          ]
+        },
+        {
+          "text": "Estate",
+          "confidence": 1.0,
+          "bbox": [
+            0.8068,
+            0.6132,
+            0.0452,
+            0.0131
+          ]
+        },
+        {
+          "text": "UST OUANTITYIXAA ESaOTE",
+          "confidence": 0.5,
+          "bbox": [
+            0.7618,
+            0.6223,
+            0.1187,
+            0.0247
+          ]
+        },
+        {
+          "text": "500ml e",
+          "confidence": 1.0,
+          "bbox": [
+            0.7633,
+            0.6379,
+            0.056,
+            0.0151
+          ]
+        },
+        {
+          "text": "Va",
+          "confidence": 0.5,
+          "bbox": [
+            0.2946,
+            0.6686,
+            0.0388,
+            0.0174
+          ]
+        },
+        {
+          "text": "PRODUCT OT",
+          "confidence": 1.0,
+          "bbox": [
+            0.2675,
+            0.6986,
+            0.0769,
+            0.0218
+          ]
+        },
+        {
+          "text": "• 직사광선을 피해서 실온에 보관해 주세요.",
+          "confidence": 1.0,
+          "bbox": [
+            0.4579,
+            0.6915,
+            0.1723,
+            0.0263
+          ]
+        },
+        {
+          "text": "• 뚜껑을 연 뒤에는 2-3개월 안에 드시면 가장 맛있어요.",
+          "confidence": 1.0,
+          "bbox": [
+            0.4604,
+            0.6974,
+            0.2217,
+            0.0321
+          ]
+        },
+        {
+          "text": "BST BEFORE SEE PACK",
+          "confidence": 1.0,
+          "bbox": [
+            0.2443,
+            0.705,
+            0.1048,
+            0.0272
+          ]
+        },
+        {
+          "text": "NET",
+          "confidence": 1.0,
+          "bbox": [
+            0.3256,
+            0.7166,
+            0.0207,
+            0.009
+          ]
+        },
+        {
+          "text": "오래 즐기는 방법",
+          "confidence": 1.0,
+          "bbox": [
+            0.3723,
+            0.7182,
+            0.0851,
+            0.0191
+          ]
+        },
+        {
+          "text": "올리브오일을",
+          "confidence": 1.0,
+          "bbox": [
+            0.3852,
+            0.7095,
+            0.0694,
+            0.0166
+          ]
+        },
+        {
+          "text": "• 치가운 곳에 두어 탁해지거나 굳이도 자연스러운",
+          "confidence": 0.5,
+          "bbox": [
+            0.4654,
+            0.7104,
+            0.2009,
+            0.031
+          ]
+        },
+        {
+          "text": "현상이라 상온에 두면 다시 원래 상태로 돌아옵니다.",
+          "confidence": 1.0,
+          "bbox": [
+            0.478,
+            0.7161,
+            0.2014,
+            0.0323
+          ]
+        }
+      ]
+    },
+    "video-01/keyframes/scene-01-t04.29.jpg": {
+      "text": "Vassilakis Estate\n160년의 세월,\n다섯 세대의 손끝\n크레타의 바람과 햇살이\n한 가문의 올리브나무에 스며들었습니다.\n바실라키스가 지켜온 것은\n올리브가 아니라 시간입니다.\neXE\nolive oil\n1\nKoroneili veriey\nCOLD EXTRACTON\netapeund moli\neachaso\nESATOI ER WING\nEL 40125/PHODUCTOP GEL\nISTNRME SONC\nVasinte\nFstat\nVat\nBEST ROORE SEPACK\nPRODUCT O\n오래 즐기는 방법 • 뚜껑을 연 뒤에는 2-3개월 연해 드시면 가장 맛있어요.\n올리브오일을 • 직사광선을 피해서 실온에 보관해 주세요.\n• 차가운 곳에 두어 탁해지거나 굳어도 자연스러운\n현상이라 상온에 두면 다시 원래 상태로 돌아옵니다.",
+      "lines": [
+        {
+          "text": "Vassilakis Estate",
+          "confidence": 1.0,
+          "bbox": [
+            0.3476,
+            0.4104,
+            0.1032,
+            0.015
+          ]
+        },
+        {
+          "text": "160년의 세월,",
+          "confidence": 1.0,
+          "bbox": [
+            0.3475,
+            0.4275,
+            0.242,
+            0.0311
+          ]
+        },
+        {
+          "text": "다섯 세대의 손끝",
+          "confidence": 0.5,
+          "bbox": [
+            0.3543,
+            0.4556,
+            0.1697,
+            0.0266
+          ]
+        },
+        {
+          "text": "크레타의 바람과 햇살이",
+          "confidence": 0.5,
+          "bbox": [
+            0.3598,
+            0.4839,
+            0.1407,
+            0.0197
+          ]
+        },
+        {
+          "text": "한 가문의 올리브나무에 스며들었습니다.",
+          "confidence": 1.0,
+          "bbox": [
+            0.3623,
+            0.49,
+            0.2336,
+            0.0264
+          ]
+        },
+        {
+          "text": "바실라키스가 지켜온 것은",
+          "confidence": 0.5,
+          "bbox": [
+            0.3653,
+            0.508,
+            0.1531,
+            0.0201
+          ]
+        },
+        {
+          "text": "올리브가 아니라 시간입니다.",
+          "confidence": 1.0,
+          "bbox": [
+            0.3675,
+            0.5185,
+            0.169,
+            0.0234
+          ]
+        },
+        {
+          "text": "eXE",
+          "confidence": 0.5,
+          "bbox": [
+            0.2506,
+            0.5349,
+            0.0465,
+            0.0146
+          ]
+        },
+        {
+          "text": "olive oil",
+          "confidence": 1.0,
+          "bbox": [
+            0.7827,
+            0.5433,
+            0.1088,
+            0.0296
+          ]
+        },
+        {
+          "text": "1",
+          "confidence": 0.5,
+          "bbox": [
+            0.7519,
+            0.561,
+            0.0284,
+            0.0233
+          ]
+        },
+        {
+          "text": "Koroneili veriey",
+          "confidence": 0.5,
+          "bbox": [
+            0.796,
+            0.5601,
+            0.1104,
+            0.0196
+          ]
+        },
+        {
+          "text": "COLD EXTRACTON",
+          "confidence": 1.0,
+          "bbox": [
+            0.7964,
+            0.5689,
+            0.105,
+            0.0198
+          ]
+        },
+        {
+          "text": "etapeund moli",
+          "confidence": 0.5,
+          "bbox": [
+            0.803,
+            0.576,
+            0.1423,
+            0.0266
+          ]
+        },
+        {
+          "text": "eachaso",
+          "confidence": 0.5,
+          "bbox": [
+            0.8079,
+            0.5906,
+            0.0937,
+            0.0221
+          ]
+        },
+        {
+          "text": "ESATOI ER WING",
+          "confidence": 0.5,
+          "bbox": [
+            0.8166,
+            0.6062,
+            0.108,
+            0.0207
+          ]
+        },
+        {
+          "text": "EL 40125/PHODUCTOP GEL",
+          "confidence": 0.5,
+          "bbox": [
+            0.8215,
+            0.6118,
+            0.1421,
+            0.0254
+          ]
+        },
+        {
+          "text": "ISTNRME SONC",
+          "confidence": 0.5,
+          "bbox": [
+            0.832,
+            0.6284,
+            0.1111,
+            0.0218
+          ]
+        },
+        {
+          "text": "Vasinte",
+          "confidence": 0.5,
+          "bbox": [
+            0.8992,
+            0.6483,
+            0.0698,
+            0.016
+          ]
+        },
+        {
+          "text": "Fstat",
+          "confidence": 0.5,
+          "bbox": [
+            0.9044,
+            0.6628,
+            0.0491,
+            0.0117
+          ]
+        },
+        {
+          "text": "Vat",
+          "confidence": 0.5,
+          "bbox": [
+            0.3127,
+            0.7093,
+            0.0543,
+            0.0204
+          ]
+        },
+        {
+          "text": "BEST ROORE SEPACK",
+          "confidence": 0.5,
+          "bbox": [
+            0.2533,
+            0.7545,
+            0.12,
+            0.0258
+          ]
+        },
+        {
+          "text": "PRODUCT O",
+          "confidence": 1.0,
+          "bbox": [
+            0.2813,
+            0.7468,
+            0.0858,
+            0.0208
+          ]
+        },
+        {
+          "text": "오래 즐기는 방법 • 뚜껑을 연 뒤에는 2-3개월 연해 드시면 가장 맛있어요.",
+          "confidence": 1.0,
+          "bbox": [
+            0.3957,
+            0.7553,
+            0.3616,
+            0.0401
+          ]
+        },
+        {
+          "text": "올리브오일을 • 직사광선을 피해서 실온에 보관해 주세요.",
+          "confidence": 1.0,
+          "bbox": [
+            0.4138,
+            0.7457,
+            0.2891,
+            0.0343
+          ]
+        },
+        {
+          "text": "• 차가운 곳에 두어 탁해지거나 굳어도 자연스러운",
+          "confidence": 0.5,
+          "bbox": [
+            0.5044,
+            0.7716,
+            0.2291,
+            0.0288
+          ]
+        },
+        {
+          "text": "현상이라 상온에 두면 다시 원래 상태로 돌아옵니다.",
+          "confidence": 1.0,
+          "bbox": [
+            0.5197,
+            0.7787,
+            0.2316,
+            0.0307
+          ]
+        }
+      ]
+    },
+    "video-01/keyframes/scene-02.jpg": {
+      "text": "Virg polve ol\nextra Tuan\ncoronei\nrariet)\noive o1\n6 maplevo eudito\n1\nkoroneili varie\nCOLD EXTRACT\nhok/ia Kopovenn\nchapenro m\neha6la60\nIouniia xopente\nBEATOTH EY YEON\nBL 40125 / PRODUCT OF O\nEARNIKO DIPOICT\nEST BERORE TONET\nVassiat\nEstate\nie\nNITTV/EN\nBST ORTE\nVassilakis Estate\n200mg\nPRODUCT OF CREECE / EAAHNIKO IIPOION/RLAES\nEARLY HARVEST\nnpoyns oursombis\nBOST BEFORE SEE PACK ACIVGIANAAORH KATA RIPOTINHN TIY ADOAT\nNET QUANI/ KAO. NOD0THTA 200mle",
+      "lines": [
+        {
+          "text": "Virg polve ol",
+          "confidence": 0.5,
+          "bbox": [
+            0.1067,
+            0.3883,
+            0.225,
+            0.025
+          ]
+        },
+        {
+          "text": "extra Tuan",
+          "confidence": 0.5,
+          "bbox": [
+            0.7476,
+            0.3852,
+            0.1724,
+            0.0325
+          ]
+        },
+        {
+          "text": "coronei",
+          "confidence": 0.5,
+          "bbox": [
+            0.0914,
+            0.4166,
+            0.097,
+            0.0265
+          ]
+        },
+        {
+          "text": "rariet)",
+          "confidence": 0.5,
+          "bbox": [
+            0.2067,
+            0.4156,
+            0.0749,
+            0.0117
+          ]
+        },
+        {
+          "text": "oive o1",
+          "confidence": 0.5,
+          "bbox": [
+            0.7576,
+            0.4065,
+            0.1252,
+            0.0288
+          ]
+        },
+        {
+          "text": "6 maplevo eudito",
+          "confidence": 0.5,
+          "bbox": [
+            0.1032,
+            0.422,
+            0.2342,
+            0.0307
+          ]
+        },
+        {
+          "text": "1",
+          "confidence": 1.0,
+          "bbox": [
+            0.7028,
+            0.423,
+            0.0517,
+            0.0422
+          ]
+        },
+        {
+          "text": "koroneili varie",
+          "confidence": 1.0,
+          "bbox": [
+            0.7636,
+            0.4219,
+            0.1357,
+            0.0297
+          ]
+        },
+        {
+          "text": "COLD EXTRACT",
+          "confidence": 1.0,
+          "bbox": [
+            0.7688,
+            0.4335,
+            0.1284,
+            0.0299
+          ]
+        },
+        {
+          "text": "hok/ia Kopovenn",
+          "confidence": 0.5,
+          "bbox": [
+            0.1074,
+            0.4368,
+            0.1919,
+            0.0325
+          ]
+        },
+        {
+          "text": "chapenro m",
+          "confidence": 0.5,
+          "bbox": [
+            0.7794,
+            0.4494,
+            0.1544,
+            0.0303
+          ]
+        },
+        {
+          "text": "eha6la60",
+          "confidence": 0.5,
+          "bbox": [
+            0.7848,
+            0.4596,
+            0.1283,
+            0.0347
+          ]
+        },
+        {
+          "text": "Iouniia xopente",
+          "confidence": 0.5,
+          "bbox": [
+            0.7942,
+            0.4728,
+            0.1472,
+            0.0319
+          ]
+        },
+        {
+          "text": "BEATOTH EY YEON",
+          "confidence": 0.5,
+          "bbox": [
+            0.8002,
+            0.481,
+            0.1461,
+            0.0332
+          ]
+        },
+        {
+          "text": "BL 40125 / PRODUCT OF O",
+          "confidence": 0.5,
+          "bbox": [
+            0.8072,
+            0.4904,
+            0.1805,
+            0.0361
+          ]
+        },
+        {
+          "text": "EARNIKO DIPOICT",
+          "confidence": 0.5,
+          "bbox": [
+            0.8114,
+            0.5025,
+            0.1424,
+            0.0334
+          ]
+        },
+        {
+          "text": "EST BERORE TONET",
+          "confidence": 0.5,
+          "bbox": [
+            0.8284,
+            0.5141,
+            0.1453,
+            0.029
+          ]
+        },
+        {
+          "text": "Vassiat",
+          "confidence": 0.5,
+          "bbox": [
+            0.9182,
+            0.5344,
+            0.0851,
+            0.0273
+          ]
+        },
+        {
+          "text": "Estate",
+          "confidence": 0.5,
+          "bbox": [
+            0.9274,
+            0.5559,
+            0.0737,
+            0.0211
+          ]
+        },
+        {
+          "text": "ie",
+          "confidence": 0.5,
+          "bbox": [
+            0.8734,
+            0.5667,
+            0.0466,
+            0.0234
+          ]
+        },
+        {
+          "text": "NITTV/EN",
+          "confidence": 0.5,
+          "bbox": [
+            0.9238,
+            0.5775,
+            0.0695,
+            0.0219
+          ]
+        },
+        {
+          "text": "BST ORTE",
+          "confidence": 0.5,
+          "bbox": [
+            0.9374,
+            0.5674,
+            0.0634,
+            0.0182
+          ]
+        },
+        {
+          "text": "Vassilakis Estate",
+          "confidence": 1.0,
+          "bbox": [
+            0.1001,
+            0.6028,
+            0.3412,
+            0.0796
+          ]
+        },
+        {
+          "text": "200mg",
+          "confidence": 1.0,
+          "bbox": [
+            0.8576,
+            0.5851,
+            0.0944,
+            0.0377
+          ]
+        },
+        {
+          "text": "PRODUCT OF CREECE / EAAHNIKO IIPOION/RLAES",
+          "confidence": 0.5,
+          "bbox": [
+            0.0716,
+            0.65,
+            0.4125,
+            0.0802
+          ]
+        },
+        {
+          "text": "EARLY HARVEST",
+          "confidence": 1.0,
+          "bbox": [
+            0.1935,
+            0.6347,
+            0.2134,
+            0.0492
+          ]
+        },
+        {
+          "text": "npoyns oursombis",
+          "confidence": 0.5,
+          "bbox": [
+            0.2173,
+            0.651,
+            0.1832,
+            0.0445
+          ]
+        },
+        {
+          "text": "BOST BEFORE SEE PACK ACIVGIANAAORH KATA RIPOTINHN TIY ADOAT",
+          "confidence": 0.5,
+          "bbox": [
+            0.036,
+            0.6616,
+            0.4515,
+            0.086
+          ]
+        },
+        {
+          "text": "NET QUANI/ KAO. NOD0THTA 200mle",
+          "confidence": 0.5,
+          "bbox": [
+            0.1559,
+            0.6767,
+            0.3089,
+            0.0677
+          ]
+        }
+      ]
+    }
+  }
+}

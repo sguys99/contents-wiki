@@ -1,0 +1,157 @@
+{
+  "stem": "20251029-blog-momo__young-224055745036",
+  "platform": "blog",
+  "format": "blog-post",
+  "url": "https://m.blog.naver.com/PostView.naver?blogId=momo__young&logNo=224055745036",
+  "source_url": "https://blog.naver.com/momo__young/224055745036",
+  "handle": "momo__young",
+  "postid": "224055745036",
+  "title": "엑스트라버진 올리브유 트로피코 4DROPS 그리스 올리브오일로 부담없는 공복 루틴 시작",
+  "published_at": "2025-10-29",
+  "collected_at": "2026-12-10T10:41:01+09:00",
+  "date_source": "published",
+  "metrics": {
+    "likes": 7,
+    "comments": 0,
+    "views": null
+  },
+  "notion": {
+    "name": "안소영",
+    "campaign_no": 7,
+    "post_type": "블로그",
+    "route": "김형록 지인",
+    "sponsored_qty": 2,
+    "product_tags": [
+      "트로피코"
+    ],
+    "notion_url": "https://app.notion.com/p/4316150bf13c81c7952df7ffd9b78709",
+    "product_slugs": [
+      "trofico-4drops"
+    ]
+  },
+  "disclosure_hint": [],
+  "extraction": {
+    "tool": "requests",
+    "tier": 1,
+    "notes": []
+  },
+  "hashtags": [
+    "공복올레샷",
+    "그리스올리브오일",
+    "엑스트라버진",
+    "공복올리브유",
+    "저산도",
+    "4DROPS",
+    "Trofico",
+    "아침루틴",
+    "공복루틴"
+  ],
+  "image_count": 18,
+  "paragraph_count": 20,
+  "images": [
+    {
+      "file": "images/001.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNTEwMjdfMjg3/MDAxNzYxNTY1OTU5OTYy.xW20Yojiloqs848kyviDxJ-UCbkcYNznlqh4vtPOT6wg.gZvIR867EB46NWYZXWcMIrfe-BHlKhMzuWkfjuJ2tAsg.JPEG/output%EF%BC%BF1270687899.jpg"
+    },
+    {
+      "file": "images/002.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNTEwMjdfMTcz/MDAxNzYxNTY1OTYwMTA3.Wq1VHHQpZ6UKTtO3ZBJXnNEmjmUZ3xt8dBvchx21prog.cD55BAx0CY1OKkmOsQ4ftIrXsb3U70y_fkpegye8oz8g.JPEG/output%EF%BC%BF795427339.jpg"
+    },
+    {
+      "file": "images/003.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNTEwMjdfNDUg/MDAxNzYxNTY1OTYwMTgz.zm6YBp_BsPgp7O_SVfClTf9EoPN9MmazdVmpMYv5YoAg.TEcghDDk5ZmT-fEKiXJPC1gSX9VdIru1xbn9OTTYyTog.JPEG/IMG%EF%BC%BF0011.jpg"
+    },
+    {
+      "file": "images/004.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNTEwMjdfMTM1/MDAxNzYxNTY1OTU5OTYz.D7S2-6hj8pqF9Cw3sG3PlPapl0P2CF3yHeSy8v50ha8g.IwUkhiZitc9GakQ3sigznS8AYtaaeUXBCNkyn1zB3FUg.JPEG/output%EF%BC%BF1497511079.jpg"
+    },
+    {
+      "file": "images/005.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNTEwMjdfMjA4/MDAxNzYxNTY1OTYwODQ3.WrT6LZKaf3_Fn6v4XbX50SbeQNCLVfXD5u2_IURprO4g.YBwGR-M62mhl2tcYogfqvi2m1qwTDk81i-vUPW2BPo8g.JPEG/output%EF%BC%BF562880396.jpg"
+    },
+    {
+      "file": "images/006.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNTEwMjdfMTA3/MDAxNzYxNTY1OTYxMDI3.iw_afcMqURXAv1NOsXtQ4_CJDW64zXAxZqOIuJD_VEQg.to-EOMeRK0ij75iDp48ajaug1DI7-dBvTunnK5uTqaIg.JPEG/IMG%EF%BC%BF0017.jpg"
+    },
+    {
+      "file": "images/007.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNTEwMjdfMTAg/MDAxNzYxNTY1OTYwNDg0.GOjEevdhDKuKaMqkkSjfl6bGaLQkCgO0J3fdn5WzH-8g.ICreB8bNmV--PXEnb_UwnE8TYTERoVhgtXlFMSbh9e4g.JPEG/IMG%EF%BC%BF0014.jpg"
+    },
+    {
+      "file": "images/008.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNTEwMjdfMjUy/MDAxNzYxNTY1OTYxMDU1.7TORAbSz-LX6l9qBUlcNVIV-_f6w3hl76CO57tDpJLYg.Cx4Kf_JTPqBHUi7sX0dHNp0fqpmbqx1TmPPkowKPlbog.JPEG/IMG%EF%BC%BF0020.jpg"
+    },
+    {
+      "file": "images/009.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNTEwMjdfMjM4/MDAxNzYxNTY1OTU5Njky.dGzsOMG-0PyMfGHQtNT78dmPdYwf7ptbTWc10Qu6tk8g.IFX22ab-LaP4vZZGcx_tO7j3HQY8WHmYyNHQOX1vHtQg.JPEG/output%EF%BC%BF1339723025.jpg"
+    },
+    {
+      "file": "images/010.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNTEwMjdfMTE4/MDAxNzYxNTY1OTYxMDAy.eoOTlsS2sIIEljfHzzGm9MSDsEabGE7OxM4zLImlSiwg.6pxxOYH_DW7Q2zw1r8DTkUYWp5j1KwxOSzfg5U9M2D8g.JPEG/IMG%EF%BC%BF0021.jpg"
+    },
+    {
+      "file": "images/011.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNTEwMjdfMTg4/MDAxNzYxNTY1OTYxNDM5.3_nopciMx5Byh4LsZGI8GsSyFekU9-CtQCPeQVh_Qssg.5lwSxEnfIgQdWd1g3oT98KfgUICqoRM9m-vfDWeno0kg.JPEG/IMG%EF%BC%BF0022.jpg"
+    },
+    {
+      "file": "images/012.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNTEwMjdfMjIx/MDAxNzYxNTY1OTYwODUx.gHb_k8Qr-SkdGa9VosRz2MB1RTUG_wHOFXs6T2KQpT0g.tnk4U1_NHdKKqQq2OqPqrWG_meAiijh1KfJxT_L8YXog.JPEG/output%EF%BC%BF3299803207.jpg"
+    },
+    {
+      "file": "images/013.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNTEwMjdfMTMg/MDAxNzYxNTY1OTYwNTQ2.TQdsc1WIlptuvQbTJARYHJFJI-CKiDtgWyHpnKNECTIg.Cep7C9tnFCzByQIkHDS-B2pZBivuXk3JMjC656tHaCsg.JPEG/output%EF%BC%BF2075525992.jpg"
+    },
+    {
+      "file": "images/014.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNTEwMjdfOTgg/MDAxNzYxNTY1OTYwNTA0.f9RLz43h2sAcq8Fqaad6pPWEsFioohxqaoUAToJEc8Ug.X7wlM2tGRJcE86d6hKJjDJc22wQB_LXE8EHcRihTURQg.JPEG/output%EF%BC%BF700756046.jpg"
+    },
+    {
+      "file": "images/015.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNTEwMjdfMjUy/MDAxNzYxNTY1OTU5NTY1.F6QieZcKO_qU1neQleC46R9NuZDhemLa5EO0qReN_74g.Gjw5Fz2i4XY4yvC3oqNizC0jDR9sL-XW-z2gUwdNcfkg.JPEG/output%EF%BC%BF391625603.jpg"
+    },
+    {
+      "file": "images/016.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNTEwMjdfMTA5/MDAxNzYxNTY1OTU5Njg1.WZD13ffB3sy5bRF3d2HFF7Tmvkq8TXCdnbwzzfXctoQg.lWVMTLd8htQsP21fJnlNPp2aAEW8lWneipT9y8iE-9Qg.JPEG/output%EF%BC%BF4090826019.jpg"
+    },
+    {
+      "file": "images/017.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNTEwMjdfNDYg/MDAxNzYxNTY1OTYwNTQ1.jyFMPIe6hi34W7ouBoIOoDGq9EJM5Yqv6PNb5oA89Bog.YCowzMcHj5Ix8BhljhpNwvkzzDxRBskfNcgxAwiKUssg.JPEG/IMG%EF%BC%BF0018.jpg"
+    },
+    {
+      "file": "images/018.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNTEwMjdfMTEw/MDAxNzYxNTY1OTYwMDQ2.bchYddgm7UoPNaQSyDpRQp3wfYU16ktBzi8u_biiQ00g.PqtfGsxw34wfppItVuu_55_gP8AjqI4zY1-AKR4J3sog.JPEG/output%EF%BC%BF3862347169.jpg"
+    }
+  ],
+  "videos": [
+    {
+      "index": 1,
+      "marker": "[video 01]",
+      "dir": "video-01",
+      "vid": "15BF3E23F82B3F2EA75B59498E28E4722CA9",
+      "title": "그리스올리브오일 저산도 엑스트라버진 올리브유 트로피코",
+      "thumbnail": "https://phinf.pstatic.net/image.nmv/blog_2025_10_27_263/sLCLaUw3RI_03.jpg",
+      "status": "downloaded",
+      "source": "naver-vod-api",
+      "width": 720,
+      "height": 960,
+      "duration": 50.0
+    }
+  ],
+  "media": [
+    {
+      "dir": "video-01",
+      "duration": 50.0,
+      "width": 720,
+      "height": 960,
+      "has_audio": false,
+      "speech": false,
+      "scene_count": 10
+    }
+  ],
+  "duration": 50.0,
+  "speech": false,
+  "ocr": {
+    "count": 28,
+    "with_text": 23
+  }
+}

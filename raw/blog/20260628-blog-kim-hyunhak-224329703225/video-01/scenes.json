@@ -1,0 +1,20 @@
+[
+  {
+    "id": 1,
+    "start": 0.0,
+    "end": 6.594,
+    "keyframe": "keyframes/scene-01.jpg",
+    "keyframe_time": 3.297,
+    "clip": "clips/scene-01.mp4",
+    "text_frames": []
+  },
+  {
+    "id": 2,
+    "start": 6.594,
+    "end": 13.187,
+    "keyframe": "keyframes/scene-02.jpg",
+    "keyframe_time": 9.89,
+    "clip": "clips/scene-02.mp4",
+    "text_frames": []
+  }
+]

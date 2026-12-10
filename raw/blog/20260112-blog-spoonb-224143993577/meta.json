@@ -1,0 +1,186 @@
+{
+  "stem": "20260112-blog-spoonb-224143993577",
+  "platform": "blog",
+  "format": "blog-post",
+  "url": "https://m.blog.naver.com/PostView.naver?blogId=spoonb&logNo=224143993577",
+  "source_url": "https://blog.naver.com/spoonb/224143993577",
+  "handle": "spoonb",
+  "postid": "224143993577",
+  "title": "부드러움 끝판왕 요리에 사용하기 좋은 TROFICO 엑스트라버진 올리브오일 후기",
+  "published_at": "2026-01-12",
+  "collected_at": "2026-12-10T10:50:03+09:00",
+  "date_source": "published",
+  "metrics": {
+    "likes": 6,
+    "comments": 0,
+    "views": null
+  },
+  "notion": {
+    "name": "스푼비 : 리빙 & 먹로그",
+    "campaign_no": 13,
+    "post_type": "블로그",
+    "route": "쇼핑커넥트",
+    "sponsored_qty": 2,
+    "product_tags": [
+      "트로피코"
+    ],
+    "notion_url": "https://app.notion.com/p/4316150bf13c812ca5d4fa6f42f9fc88",
+    "product_slugs": [
+      "trofico-4drops"
+    ]
+  },
+  "disclosure_hint": [],
+  "extraction": {
+    "tool": "requests",
+    "tier": 1,
+    "notes": []
+  },
+  "hashtags": [
+    "엑스트라버진올리브오일",
+    "올리브오일추천",
+    "샐러드오일",
+    "건강한식단",
+    "지중해식단",
+    "토마토샐러드",
+    "프리미엄올리브오일",
+    "TROFICO"
+  ],
+  "image_count": 20,
+  "paragraph_count": 22,
+  "images": [
+    {
+      "file": "images/001.png",
+      "src": "https://postfiles.pstatic.net/MjAyNTA0MDFfMjU5/MDAxNzQzNDg3MDY3NTUw.W8PfD6IMKiFmLQDYu7tURTBFmMpz3ypWyYVM4ZkC0cwg.4AbpPzyyai2WVX3OCDmAHcuTSe07anobZkX9POAdexAg.PNG/Screenshot_2025-04-01_at_2.55.59_PM.png?type=w966"
+    },
+    {
+      "file": "images/002.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNjAxMTJfMzAg/MDAxNzY4MjE0MjAzMzY2.be7JOjzpcEcRsEr_-iVscAa_CYscBAoZKJzCMdP-Aokg.3H1Bo3Y0IX6X_I9kKyhEbKVaygGzKhDzdX5XjrGMDsAg.JPEG/TROFICO_%EC%97%91%EC%8A%A4%ED%8A%B8%EB%9D%BC%EB%B2%84%EC%A7%84_%EC%98%AC%EB%A6%AC%EB%B8%8C%EC%98%A4%EC%9D%BC_12.JPG"
+    },
+    {
+      "file": "images/003.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNjAxMTJfMTI2/MDAxNzY4MjE0MzMwNTgz.2kGsjuJpIIglJPDSHUCuSM9pRLZmGkTJKx3FxpUEDfMg.L_99qaEaQ32zdKle_Df2AT4YuJES2NePIY8fQc74hVQg.JPEG/TROFICO_%EC%97%91%EC%8A%A4%ED%8A%B8%EB%9D%BC%EB%B2%84%EC%A7%84_%EC%98%AC%EB%A6%AC%EB%B8%8C%EC%98%A4%EC%9D%BC_13.JPG"
+    },
+    {
+      "file": "images/004.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNjAxMTJfMjU5/MDAxNzY4MjE0MjEzMzU1.PpUUoFtbT5rAq3Zklww8rU_QCN6ZK4y5RWFS88aLHngg.BeJETCX2AAsrpeNi3Aty_SqG8yErA61p8AcElObCD5Ig.JPEG/TROFICO_%EC%97%91%EC%8A%A4%ED%8A%B8%EB%9D%BC%EB%B2%84%EC%A7%84_%EC%98%AC%EB%A6%AC%EB%B8%8C%EC%98%A4%EC%9D%BC_14.JPG"
+    },
+    {
+      "file": "images/005.gif",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNjAxMTJfNTkg/MDAxNzY4MjE0MTY3Nzky.Z59AdrWCzhnZNC-KojP7fj1oFGslMhQK1PNitsu_whIg.rB30azXarydPMxoONaSVTXAcSfuT0qUExGLZjTdd5rkg.GIF/%EC%98%AC%EB%A6%AC%EB%B8%8C%EC%98%A4%EC%9D%BC_%ED%86%A0%EB%A7%88%ED%86%A0_g.gif"
+    },
+    {
+      "file": "images/006.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNjAxMTJfMjYz/MDAxNzY4MjE0MjI0NDc5.csBvY2TN1H0NvmjXfCnb0gSI8fo8UDOi0m-45BX9lLog.VSLjb3Mqu8H5akcIdWkqQkTC1ADmNVTt_kj5na3Xk6cg.JPEG/TROFICO_%EC%97%91%EC%8A%A4%ED%8A%B8%EB%9D%BC%EB%B2%84%EC%A7%84_%EC%98%AC%EB%A6%AC%EB%B8%8C%EC%98%A4%EC%9D%BC_0.JPG"
+    },
+    {
+      "file": "images/007.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNjAxMTJfMTYw/MDAxNzY4MjE0MjMzODIy.PIXKF03cA4ZCijGPQmkD5qjucjRsrht05E6GIFWSqEog.4K7vHHo1vk4EOF5yr1wcr3twsxbStnKfLdCZCbMMNy8g.JPEG/TROFICO_%EC%97%91%EC%8A%A4%ED%8A%B8%EB%9D%BC%EB%B2%84%EC%A7%84_%EC%98%AC%EB%A6%AC%EB%B8%8C%EC%98%A4%EC%9D%BC_3.JPG"
+    },
+    {
+      "file": "images/008.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNjAxMTJfMTY1/MDAxNzY4MjE0MjMzODg4.vSy130eTEIunVAArrdVfa9cOZEX-ubdbxKIbZbFm3NEg.1JGWGXheo0Crb_ewJoDJ9iWsQFUjJDZ-6QQQSg6I84Mg.JPEG/TROFICO_%EC%97%91%EC%8A%A4%ED%8A%B8%EB%9D%BC%EB%B2%84%EC%A7%84_%EC%98%AC%EB%A6%AC%EB%B8%8C%EC%98%A4%EC%9D%BC_5.JPG"
+    },
+    {
+      "file": "images/009.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNjAxMTJfMTM3/MDAxNzY4MjE0MjMzNDUy.oO-JIhx4Z5Qrz-6eB5mO_93nu4BltoJeoKRIJFpUduUg.b-tbjQQwX2spF5USpuQdM-rvRREUKjgpw85eQ4fyw4Ig.JPEG/TROFICO_%EC%97%91%EC%8A%A4%ED%8A%B8%EB%9D%BC%EB%B2%84%EC%A7%84_%EC%98%AC%EB%A6%AC%EB%B8%8C%EC%98%A4%EC%9D%BC_1.JPG"
+    },
+    {
+      "file": "images/010.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNjAxMTJfMjAw/MDAxNzY4MjE0MjMzODg3.qjOIOqHmCwaiYbnLY34NHMArWPssEokARkclgsBTwA0g.l-0rI7d7sjNTYI_Nfc5G4l4Fjh0hl3r9Q6UOk-Tff0Qg.JPEG/TROFICO_%EC%97%91%EC%8A%A4%ED%8A%B8%EB%9D%BC%EB%B2%84%EC%A7%84_%EC%98%AC%EB%A6%AC%EB%B8%8C%EC%98%A4%EC%9D%BC_4.JPG"
+    },
+    {
+      "file": "images/011.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNjAxMTJfMTYz/MDAxNzY4MjE0MjUzNjkx.6ZJfj14h_L6g73S0jN5xYEIlxJjbBe7vp57Ev-d7Z18g.3JFERzBlNagSBGBNrYNqxsISUBxN13xnMTakKXNpwusg.JPEG/TROFICO_%EC%97%91%EC%8A%A4%ED%8A%B8%EB%9D%BC%EB%B2%84%EC%A7%84_%EC%98%AC%EB%A6%AC%EB%B8%8C%EC%98%A4%EC%9D%BC_6.JPG"
+    },
+    {
+      "file": "images/012.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNjAxMTJfMjkz/MDAxNzY4MjE0MjU5NjA5.-yW2rwcEUi2I3h3ekgxnPT_-ErGTBJs6R_1mtY80clEg.KZDL7ar98sX9ejAMjDqKwwgKRp1h5bfTJY49eumoS-og.JPEG/TROFICO_%EC%97%91%EC%8A%A4%ED%8A%B8%EB%9D%BC%EB%B2%84%EC%A7%84_%EC%98%AC%EB%A6%AC%EB%B8%8C%EC%98%A4%EC%9D%BC_2.JPG"
+    },
+    {
+      "file": "images/013.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNjAxMTJfMjQg/MDAxNzY4MjE0MjY1NDA3.s0BSxqj2KSM18x1vt-_w3nv1t1bwYNW9ct6JyIFFR_wg.fY8SyegDcsaXfq52nSaLPmttl5SykneZ_VanckRpBbwg.JPEG/TROFICO_%EC%97%91%EC%8A%A4%ED%8A%B8%EB%9D%BC%EB%B2%84%EC%A7%84_%EC%98%AC%EB%A6%AC%EB%B8%8C%EC%98%A4%EC%9D%BC_7.JPG"
+    },
+    {
+      "file": "images/014.gif",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNjAxMTJfNTkg/MDAxNzY4MjE0MTY3Nzky.Z59AdrWCzhnZNC-KojP7fj1oFGslMhQK1PNitsu_whIg.rB30azXarydPMxoONaSVTXAcSfuT0qUExGLZjTdd5rkg.GIF/%EC%98%AC%EB%A6%AC%EB%B8%8C%EC%98%A4%EC%9D%BC_%ED%86%A0%EB%A7%88%ED%86%A0_g.gif"
+    },
+    {
+      "file": "images/015.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNjAxMTJfMTc2/MDAxNzY4MjE0Mjc0OTIy.jWv-nyn5dV79Noz-kRbbxJ1QAf-AtnDrokPUVCaE61Ag.ocaxIn7R_4AG1h_Pw0C6a6A86vkwfs8FISO1voIpHbUg.JPEG/TROFICO_%EC%97%91%EC%8A%A4%ED%8A%B8%EB%9D%BC%EB%B2%84%EC%A7%84_%EC%98%AC%EB%A6%AC%EB%B8%8C%EC%98%A4%EC%9D%BC_9.JPG"
+    },
+    {
+      "file": "images/016.gif",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNjAxMTJfMjMg/MDAxNzY4MjE0MTY3ODI3.WYMcbhARhgceH9ZJaiE0_BvlJH5zhqPSy23Kekq5cVYg.LERxCLCZRbySDikTFZ9QKTMdIJVjZSeFUuAEZOY3afMg.GIF/%EC%98%AC%EB%A6%AC%EB%B8%8C%EC%98%A4%EC%9D%BC_%ED%86%A0%EB%A7%88%ED%86%A0_g3.gif"
+    },
+    {
+      "file": "images/017.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNjAxMTJfMjAz/MDAxNzY4MjE0MzA2Mzky.AT-h7LQt9lhGFCx3BmmK89Wl4mZ7YTpP_4joE9NE4v4g.Oi1OO-KX-2UTZiYGHjdSKsrC4uALOZN3WV6odobHgiUg.JPEG/TROFICO_%EC%97%91%EC%8A%A4%ED%8A%B8%EB%9D%BC%EB%B2%84%EC%A7%84_%EC%98%AC%EB%A6%AC%EB%B8%8C%EC%98%A4%EC%9D%BC_11.JPG"
+    },
+    {
+      "file": "images/018.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNjAxMTJfMjUw/MDAxNzY4MjE0MzE1MzYw.S-JsogQS6RqLKqxkJwU-78mZbRib3OFS8c2JhKQjwFYg.4AAofXOnbzLKSQeuCraxnoLnzrZBgBGh8JEgQlxs3rIg.JPEG/TROFICO_%EC%97%91%EC%8A%A4%ED%8A%B8%EB%9D%BC%EB%B2%84%EC%A7%84_%EC%98%AC%EB%A6%AC%EB%B8%8C%EC%98%A4%EC%9D%BC_10.JPG"
+    },
+    {
+      "file": "images/019.gif",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNjAxMTJfNjIg/MDAxNzY4MjE0MTY3ODY2.n5UE_gLWcpm7AFMfYXY3pp0BOWgWnvnEZW9wgq7AQXIg.XjoL8Pw-1VTj4oc1T-586ZX4KUm3_Rl_BxhMpvDmWQsg.GIF/%EC%98%AC%EB%A6%AC%EB%B8%8C%EC%98%A4%EC%9D%BC_%ED%86%A0%EB%A7%88%ED%86%A0_g1.gif"
+    },
+    {
+      "file": "images/020.jpg",
+      "src": "https://mblogthumb-phinf.pstatic.net/MjAyNjAxMTJfMjM1/MDAxNzY4MjE0MzEwODQ1.WDGrfhE9LOn0iKmaYL1NOz3NIXcuIN3R4oM0xNtwLs4g.ndEUNkftCm8XTLUYtwNrDESQzW65hDC1WAA7cvb-nHog.JPEG/TROFICO_%EC%97%91%EC%8A%A4%ED%8A%B8%EB%9D%BC%EB%B2%84%EC%A7%84_%EC%98%AC%EB%A6%AC%EB%B8%8C%EC%98%A4%EC%9D%BC_0.JPG"
+    }
+  ],
+  "videos": [
+    {
+      "index": 1,
+      "marker": "[video 01]",
+      "dir": "video-01",
+      "vid": "FED9E6C1D513D699CDB22411C9F1476A4FF1",
+      "title": "산미없이 요리에 딱! TROFICO 엑스트라버진 올리브오일",
+      "thumbnail": "https://phinf.pstatic.net/image.nmv/blog_2026_01_12_1117/7muHLpcXnF_03.jpg",
+      "status": "downloaded",
+      "source": "naver-vod-api",
+      "width": 1080,
+      "height": 1920,
+      "duration": 36.244
+    },
+    {
+      "index": 2,
+      "marker": "[video 02]",
+      "dir": "video-02",
+      "vid": "FED9E6C1D513D699CDB22411C9F1476A4FF1",
+      "title": "산미없이 요리에 딱! TROFICO 엑스트라버진 올리브오일",
+      "thumbnail": "https://phinf.pstatic.net/image.nmv/blog_2026_01_12_1117/7muHLpcXnF_03.jpg",
+      "status": "downloaded",
+      "source": "naver-vod-api",
+      "width": 1080,
+      "height": 1920,
+      "duration": 36.244
+    }
+  ],
+  "media": [
+    {
+      "dir": "video-01",
+      "duration": 36.2,
+      "width": 1080,
+      "height": 1920,
+      "has_audio": true,
+      "speech": false,
+      "scene_count": 9
+    },
+    {
+      "dir": "video-02",
+      "duration": 36.2,
+      "width": 1080,
+      "height": 1920,
+      "has_audio": true,
+      "speech": false,
+      "scene_count": 9
+    }
+  ],
+  "duration": 72.4,
+  "speech": false,
+  "ocr": {
+    "count": 40,
+    "with_text": 21
+  }
+}

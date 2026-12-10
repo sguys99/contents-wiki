@@ -1,0 +1,115 @@
+[
+  {
+    "id": 1,
+    "start": 0.0,
+    "end": 2.875,
+    "keyframe": "keyframes/scene-01.jpg",
+    "keyframe_time": 1.438,
+    "clip": "clips/scene-01.mp4",
+    "text_frames": []
+  },
+  {
+    "id": 2,
+    "start": 2.875,
+    "end": 6.125,
+    "keyframe": "keyframes/scene-02.jpg",
+    "keyframe_time": 4.5,
+    "clip": "clips/scene-02.mp4",
+    "text_frames": []
+  },
+  {
+    "id": 3,
+    "start": 6.125,
+    "end": 8.625,
+    "keyframe": "keyframes/scene-03.jpg",
+    "keyframe_time": 7.375,
+    "clip": "clips/scene-03.mp4",
+    "text_frames": []
+  },
+  {
+    "id": 4,
+    "start": 8.625,
+    "end": 15.833,
+    "keyframe": "keyframes/scene-04.jpg",
+    "keyframe_time": 12.229,
+    "clip": "clips/scene-04.mp4",
+    "text_frames": [
+      {
+        "time": 15.576,
+        "path": "keyframes/scene-04-t15.58.jpg"
+      }
+    ]
+  },
+  {
+    "id": 5,
+    "start": 15.833,
+    "end": 18.25,
+    "keyframe": "keyframes/scene-05.jpg",
+    "keyframe_time": 17.041,
+    "clip": "clips/scene-05.mp4",
+    "text_frames": [
+      {
+        "time": 16.075,
+        "path": "keyframes/scene-05-t16.07.jpg"
+      },
+      {
+        "time": 16.558,
+        "path": "keyframes/scene-05-t16.56.jpg"
+      }
+    ]
+  },
+  {
+    "id": 6,
+    "start": 18.25,
+    "end": 21.917,
+    "keyframe": "keyframes/scene-06.jpg",
+    "keyframe_time": 20.084,
+    "clip": "clips/scene-06.mp4",
+    "text_frames": []
+  },
+  {
+    "id": 7,
+    "start": 21.917,
+    "end": 23.292,
+    "keyframe": "keyframes/scene-07.jpg",
+    "keyframe_time": 22.605,
+    "clip": "clips/scene-07.mp4",
+    "text_frames": []
+  },
+  {
+    "id": 8,
+    "start": 23.292,
+    "end": 25.375,
+    "keyframe": "keyframes/scene-08.jpg",
+    "keyframe_time": 24.334,
+    "clip": "clips/scene-08.mp4",
+    "text_frames": []
+  },
+  {
+    "id": 9,
+    "start": 25.375,
+    "end": 28.0,
+    "keyframe": "keyframes/scene-09.jpg",
+    "keyframe_time": 26.688,
+    "clip": "clips/scene-09.mp4",
+    "text_frames": []
+  },
+  {
+    "id": 10,
+    "start": 28.0,
+    "end": 30.333,
+    "keyframe": "keyframes/scene-10.jpg",
+    "keyframe_time": 29.166,
+    "clip": "clips/scene-10.mp4",
+    "text_frames": []
+  },
+  {
+    "id": 11,
+    "start": 30.333,
+    "end": 33.417,
+    "keyframe": "keyframes/scene-11.jpg",
+    "keyframe_time": 31.875,
+    "clip": "clips/scene-11.mp4",
+    "text_frames": []
+  }
+]

@@ -1,0 +1,2795 @@
+{
+  "engine": "ocrmac vision ko-KR,en-US",
+  "items": {
+    "images/001.jpg": {
+      "text": "srile\nextra vingin olive oil\n155\nyears\nkoroneiki variety\neapeurG napleyo eabacio\nnolKala Kopovekn\nextra virgn\nbie\nolive oil\nkoropeiki vaniety\nCOLD EXTRACTION\nesapeuko maplero\neX 0102000\nJOIKAIG KOPOVEID\nESATOTH EN WYARG\nEL 40125/ PRODUCT OF GRDEOLE\nVassilakis Estate\nBAAHNIKO IIPOION\nEARLY HARVEST\n155\nVassilakas\nTPOuUns OuTFOuISiS\nyears\nEstate\nIP OUANYIY KAO 1030DEE\nBST CRETE 1805\ntar?0mle",
+      "lines": [
+        {
+          "text": "srile",
+          "confidence": 0.5,
+          "bbox": [
+            0.6667,
+            0.5349,
+            0.0407,
+            0.016
+          ]
+        },
+        {
+          "text": "extra vingin olive oil",
+          "confidence": 1.0,
+          "bbox": [
+            0.2552,
+            0.5504,
+            0.1783,
+            0.0267
+          ]
+        },
+        {
+          "text": "155",
+          "confidence": 1.0,
+          "bbox": [
+            0.4477,
+            0.5523,
+            0.0194,
+            0.0117
+          ]
+        },
+        {
+          "text": "years",
+          "confidence": 0.5,
+          "bbox": [
+            0.4516,
+            0.5625,
+            0.0155,
+            0.0087
+          ]
+        },
+        {
+          "text": "koroneiki variety",
+          "confidence": 1.0,
+          "bbox": [
+            0.2888,
+            0.5756,
+            0.1066,
+            0.0102
+          ]
+        },
+        {
+          "text": "eapeurG napleyo eabacio",
+          "confidence": 0.5,
+          "bbox": [
+            0.2694,
+            0.5813,
+            0.1531,
+            0.0146
+          ]
+        },
+        {
+          "text": "nolKala Kopovekn",
+          "confidence": 0.5,
+          "bbox": [
+            0.2946,
+            0.5945,
+            0.1008,
+            0.0102
+          ]
+        },
+        {
+          "text": "extra virgn",
+          "confidence": 0.5,
+          "bbox": [
+            0.6336,
+            0.6203,
+            0.1048,
+            0.0195
+          ]
+        },
+        {
+          "text": "bie",
+          "confidence": 0.5,
+          "bbox": [
+            0.2829,
+            0.6352,
+            0.1027,
+            0.0553
+          ]
+        },
+        {
+          "text": "olive oil",
+          "confidence": 0.5,
+          "bbox": [
+            0.6337,
+            0.635,
+            0.0777,
+            0.0178
+          ]
+        },
+        {
+          "text": "koropeiki vaniety",
+          "confidence": 0.5,
+          "bbox": [
+            0.6357,
+            0.651,
+            0.0814,
+            0.0104
+          ]
+        },
+        {
+          "text": "COLD EXTRACTION",
+          "confidence": 1.0,
+          "bbox": [
+            0.6357,
+            0.6584,
+            0.0775,
+            0.0087
+          ]
+        },
+        {
+          "text": "esapeuko maplero",
+          "confidence": 0.5,
+          "bbox": [
+            0.6368,
+            0.6642,
+            0.1137,
+            0.0183
+          ]
+        },
+        {
+          "text": "eX 0102000",
+          "confidence": 1.0,
+          "bbox": [
+            0.6376,
+            0.6802,
+            0.064,
+            0.0088
+          ]
+        },
+        {
+          "text": "JOIKAIG KOPOVEID",
+          "confidence": 0.5,
+          "bbox": [
+            0.6357,
+            0.6875,
+            0.0853,
+            0.0087
+          ]
+        },
+        {
+          "text": "ESATOTH EN WYARG",
+          "confidence": 0.5,
+          "bbox": [
+            0.6357,
+            0.6932,
+            0.0814,
+            0.0103
+          ]
+        },
+        {
+          "text": "EL 40125/ PRODUCT OF GRDEOLE",
+          "confidence": 1.0,
+          "bbox": [
+            0.637,
+            0.6971,
+            0.1157,
+            0.0161
+          ]
+        },
+        {
+          "text": "Vassilakis Estate",
+          "confidence": 1.0,
+          "bbox": [
+            0.2616,
+            0.7119,
+            0.177,
+            0.0239
+          ]
+        },
+        {
+          "text": "BAAHNIKO IIPOION",
+          "confidence": 0.5,
+          "bbox": [
+            0.6395,
+            0.7108,
+            0.0717,
+            0.0087
+          ]
+        },
+        {
+          "text": "EARLY HARVEST",
+          "confidence": 1.0,
+          "bbox": [
+            0.2965,
+            0.7311,
+            0.1047,
+            0.0132
+          ]
+        },
+        {
+          "text": "155",
+          "confidence": 1.0,
+          "bbox": [
+            0.593,
+            0.7326,
+            0.031,
+            0.0145
+          ]
+        },
+        {
+          "text": "Vassilakas",
+          "confidence": 1.0,
+          "bbox": [
+            0.6841,
+            0.7297,
+            0.0562,
+            0.016
+          ]
+        },
+        {
+          "text": "TPOuUns OuTFOuISiS",
+          "confidence": 0.5,
+          "bbox": [
+            0.3043,
+            0.7398,
+            0.0911,
+            0.0117
+          ]
+        },
+        {
+          "text": "years",
+          "confidence": 1.0,
+          "bbox": [
+            0.595,
+            0.7427,
+            0.0291,
+            0.0088
+          ]
+        },
+        {
+          "text": "Estate",
+          "confidence": 1.0,
+          "bbox": [
+            0.6841,
+            0.7442,
+            0.0388,
+            0.0103
+          ]
+        },
+        {
+          "text": "IP OUANYIY KAO 1030DEE",
+          "confidence": 0.5,
+          "bbox": [
+            0.6425,
+            0.7498,
+            0.1094,
+            0.0247
+          ]
+        },
+        {
+          "text": "BST CRETE 1805",
+          "confidence": 1.0,
+          "bbox": [
+            0.6827,
+            0.7475,
+            0.0516,
+            0.0161
+          ]
+        },
+        {
+          "text": "tar?0mle",
+          "confidence": 0.5,
+          "bbox": [
+            0.6047,
+            0.7688,
+            0.0814,
+            0.0117
+          ]
+        }
+      ]
+    },
+    "images/002.jpg": {
+      "text": "Vassilakis\nEstate\nEST CRETE 1865",
+      "lines": [
+        {
+          "text": "Vassilakis",
+          "confidence": 1.0,
+          "bbox": [
+            0.4892,
+            0.3715,
+            0.1571,
+            0.0618
+          ]
+        },
+        {
+          "text": "Estate",
+          "confidence": 0.5,
+          "bbox": [
+            0.5063,
+            0.4085,
+            0.1049,
+            0.037
+          ]
+        },
+        {
+          "text": "EST CRETE 1865",
+          "confidence": 1.0,
+          "bbox": [
+            0.5234,
+            0.4158,
+            0.1258,
+            0.0408
+          ]
+        }
+      ]
+    },
+    "images/003.jpg": {
+      "text": "tapenko mopero cloioasn\nextra vrgin olive ol\nkoroneiki rariety\nJOinain KopowEikn\n꽁!.\nPR TO MANANA AODE RATA DROTIMM SIFY AND BA ETIRRAE\nWET OF CREECE/ EAANTRO DPOTON / ELS012\nassila a hstate\nBARLY HARVEST\nmpans oursoushe\nextra vir\nSATEANTIN/KAA BOBOTE 200mle\nCOLD EXTRACTION\nKoroneiki vaniety\nolive off gin\n『\nEL 40125/ PMODUCT OF GREEGE\nreArort EN wYXPO\nnolkile KopoGxn\nSaloa6o\necapeuke Iaplero\nEUNKO IPOION\n155\n200mle\nALT OUASTITYIENG DOLOTHEA\nEST CRETE 180G\nEstate\nVassilakis\n영양정보",
+      "lines": [
+        {
+          "text": "tapenko mopero cloioasn",
+          "confidence": 0.5,
+          "bbox": [
+            0.1738,
+            0.3985,
+            0.17,
+            0.054
+          ]
+        },
+        {
+          "text": "extra vrgin olive ol",
+          "confidence": 1.0,
+          "bbox": [
+            0.1753,
+            0.3752,
+            0.199,
+            0.0662
+          ]
+        },
+        {
+          "text": "koroneiki rariety",
+          "confidence": 1.0,
+          "bbox": [
+            0.1996,
+            0.3962,
+            0.1165,
+            0.0359
+          ]
+        },
+        {
+          "text": "JOinain KopowEikn",
+          "confidence": 0.5,
+          "bbox": [
+            0.1952,
+            0.4128,
+            0.1108,
+            0.0348
+          ]
+        },
+        {
+          "text": "꽁!.",
+          "confidence": 0.3,
+          "bbox": [
+            0.5446,
+            0.4767,
+            0.0729,
+            0.0364
+          ]
+        },
+        {
+          "text": "PR TO MANANA AODE RATA DROTIMM SIFY AND BA ETIRRAE",
+          "confidence": 0.5,
+          "bbox": [
+            0.0368,
+            0.5312,
+            0.265,
+            0.1019
+          ]
+        },
+        {
+          "text": "WET OF CREECE/ EAANTRO DPOTON / ELS012",
+          "confidence": 0.5,
+          "bbox": [
+            0.0466,
+            0.5267,
+            0.2406,
+            0.0885
+          ]
+        },
+        {
+          "text": "assila a hstate",
+          "confidence": 0.5,
+          "bbox": [
+            0.0753,
+            0.5047,
+            0.2051,
+            0.0722
+          ]
+        },
+        {
+          "text": "BARLY HARVEST",
+          "confidence": 1.0,
+          "bbox": [
+            0.102,
+            0.5256,
+            0.1256,
+            0.0411
+          ]
+        },
+        {
+          "text": "mpans oursoushe",
+          "confidence": 0.5,
+          "bbox": [
+            0.1065,
+            0.537,
+            0.1063,
+            0.0318
+          ]
+        },
+        {
+          "text": "extra vir",
+          "confidence": 1.0,
+          "bbox": [
+            0.5685,
+            0.534,
+            0.0926,
+            0.0327
+          ]
+        },
+        {
+          "text": "SATEANTIN/KAA BOBOTE 200mle",
+          "confidence": 0.5,
+          "bbox": [
+            0.0502,
+            0.5481,
+            0.189,
+            0.06
+          ]
+        },
+        {
+          "text": "COLD EXTRACTION",
+          "confidence": 1.0,
+          "bbox": [
+            0.5496,
+            0.5608,
+            0.096,
+            0.034
+          ]
+        },
+        {
+          "text": "Koroneiki vaniety",
+          "confidence": 0.5,
+          "bbox": [
+            0.5537,
+            0.5523,
+            0.0999,
+            0.0385
+          ]
+        },
+        {
+          "text": "olive off gin",
+          "confidence": 0.5,
+          "bbox": [
+            0.5622,
+            0.5461,
+            0.1269,
+            0.0354
+          ]
+        },
+        {
+          "text": "『",
+          "confidence": 0.5,
+          "bbox": [
+            0.4981,
+            0.5683,
+            0.0349,
+            0.0247
+          ]
+        },
+        {
+          "text": "EL 40125/ PMODUCT OF GREEGE",
+          "confidence": 0.5,
+          "bbox": [
+            0.5261,
+            0.5983,
+            0.1415,
+            0.0589
+          ]
+        },
+        {
+          "text": "reArort EN wYXPO",
+          "confidence": 0.5,
+          "bbox": [
+            0.5318,
+            0.5936,
+            0.0944,
+            0.0347
+          ]
+        },
+        {
+          "text": "nolkile KopoGxn",
+          "confidence": 0.5,
+          "bbox": [
+            0.5339,
+            0.5864,
+            0.1026,
+            0.0386
+          ]
+        },
+        {
+          "text": "Saloa6o",
+          "confidence": 0.5,
+          "bbox": [
+            0.5353,
+            0.5782,
+            0.0853,
+            0.0332
+          ]
+        },
+        {
+          "text": "ecapeuke Iaplero",
+          "confidence": 0.5,
+          "bbox": [
+            0.5405,
+            0.566,
+            0.1496,
+            0.0649
+          ]
+        },
+        {
+          "text": "EUNKO IPOION",
+          "confidence": 0.5,
+          "bbox": [
+            0.523,
+            0.6075,
+            0.0887,
+            0.0314
+          ]
+        },
+        {
+          "text": "155",
+          "confidence": 1.0,
+          "bbox": [
+            0.4612,
+            0.6308,
+            0.0291,
+            0.0105
+          ]
+        },
+        {
+          "text": "200mle",
+          "confidence": 1.0,
+          "bbox": [
+            0.4847,
+            0.6626,
+            0.0574,
+            0.0244
+          ]
+        },
+        {
+          "text": "ALT OUASTITYIENG DOLOTHEA",
+          "confidence": 0.5,
+          "bbox": [
+            0.4891,
+            0.65,
+            0.1523,
+            0.068
+          ]
+        },
+        {
+          "text": "EST CRETE 180G",
+          "confidence": 1.0,
+          "bbox": [
+            0.5469,
+            0.6638,
+            0.0658,
+            0.0303
+          ]
+        },
+        {
+          "text": "Estate",
+          "confidence": 1.0,
+          "bbox": [
+            0.5486,
+            0.653,
+            0.06,
+            0.0339
+          ]
+        },
+        {
+          "text": "Vassilakis",
+          "confidence": 0.5,
+          "bbox": [
+            0.5542,
+            0.6418,
+            0.0856,
+            0.045
+          ]
+        },
+        {
+          "text": "영양정보",
+          "confidence": 0.5,
+          "bbox": [
+            0.6463,
+            0.6846,
+            0.0465,
+            0.0349
+          ]
+        }
+      ]
+    },
+    "images/004.jpg": {
+      "text": "extra virgin olive oil\n155\nkoroneiki variety\n&apenxo naptero enoao\nnolalla Kopavekn\n⑦¾\nVassilakis Estate\nPRODUCTOP CREOP/GAAN TORIMPLASS\nEARLY HARVES!\nheauns ouysouns\nBET PUAYTIN/RN. 7ABROTA 200mle",
+      "lines": [
+        {
+          "text": "extra virgin olive oil",
+          "confidence": 1.0,
+          "bbox": [
+            0.4074,
+            0.5445,
+            0.1994,
+            0.029
+          ]
+        },
+        {
+          "text": "155",
+          "confidence": 1.0,
+          "bbox": [
+            0.619,
+            0.5465,
+            0.0193,
+            0.0131
+          ]
+        },
+        {
+          "text": "koroneiki variety",
+          "confidence": 1.0,
+          "bbox": [
+            0.4429,
+            0.5741,
+            0.1219,
+            0.0118
+          ]
+        },
+        {
+          "text": "&apenxo naptero enoao",
+          "confidence": 0.5,
+          "bbox": [
+            0.4214,
+            0.5808,
+            0.1709,
+            0.017
+          ]
+        },
+        {
+          "text": "nolalla Kopavekn",
+          "confidence": 0.5,
+          "bbox": [
+            0.4523,
+            0.5939,
+            0.1128,
+            0.0141
+          ]
+        },
+        {
+          "text": "⑦¾",
+          "confidence": 0.3,
+          "bbox": [
+            0.4255,
+            0.6337,
+            0.1161,
+            0.048
+          ]
+        },
+        {
+          "text": "Vassilakis Estate",
+          "confidence": 1.0,
+          "bbox": [
+            0.4099,
+            0.7324,
+            0.194,
+            0.0273
+          ]
+        },
+        {
+          "text": "PRODUCTOP CREOP/GAAN TORIMPLASS",
+          "confidence": 0.5,
+          "bbox": [
+            0.3866,
+            0.7569,
+            0.2417,
+            0.0306
+          ]
+        },
+        {
+          "text": "EARLY HARVES!",
+          "confidence": 1.0,
+          "bbox": [
+            0.4524,
+            0.7541,
+            0.1166,
+            0.0145
+          ]
+        },
+        {
+          "text": "heauns ouysouns",
+          "confidence": 0.5,
+          "bbox": [
+            0.46,
+            0.7636,
+            0.104,
+            0.0146
+          ]
+        },
+        {
+          "text": "BET PUAYTIN/RN. 7ABROTA 200mle",
+          "confidence": 0.5,
+          "bbox": [
+            0.4212,
+            0.7816,
+            0.1779,
+            0.0227
+          ]
+        }
+      ]
+    },
+    "images/005.jpg": {
+      "text": "바실라키스 에스테이트 엑스트라 버진 올리브유\n[압착올리브유 100%함유]\n1저온압착 올리브유\n유리\n10ml %RT/\n제품명\n200ml(1,656kcal)\nVASSILAKIS EMM. S.A. | 그리스\n1920m) IIA()\n4\n식품유형\n내용량\n제조사명\n용기-유리, 뚜껑, 속마개+-P, 필롬+PET\n서울특별시 중구 남대문로 117(다동, 동아빌딩),\n및 원산지\n(주) 바나플레이스\n포장재질\n포장 별도표시일까지(읽는법:일,월 년순)\n수입업소명!\n11층 1146호\n압착올리브유 100%\n*직사광선이 없는 건조하고 서늘한 곳에 실온보관\n소재지\n0g\n원료명 및 함량\nSano Avamopus\nIPOTTIOT\n소비기한\n보관방법\n반품 및 교환\n수입업소 및 구입처\n1•부정 •불량식품 신고는 국번없이 1399\n• 본 제품은 공정거래위원회고시 소비자 분쟁 해결\n기준에 의거 교환 또는 보상을 받으실 수 있습니다.\n총 내용량 200ml\n100ml당 828kcal\nsht00842s00⅔\n기타\n1 170% 트랜스지방 0g 포화지방 13g 87%\n[당류 0g 0%\n(주의)사항\n0%\n영양정보\n탄수화물 0g\n0%\n나트륨 0mg\n지방\n콜레스테롤 0mg\n929\n5",
+      "lines": [
+        {
+          "text": "바실라키스 에스테이트 엑스트라 버진 올리브유",
+          "confidence": 0.5,
+          "bbox": [
+            0.2547,
+            0.1627,
+            0.3209,
+            0.1352
+          ]
+        },
+        {
+          "text": "[압착올리브유 100%함유]",
+          "confidence": 0.5,
+          "bbox": [
+            0.3181,
+            0.2028,
+            0.2239,
+            0.0998
+          ]
+        },
+        {
+          "text": "1저온압착 올리브유",
+          "confidence": 0.5,
+          "bbox": [
+            0.2744,
+            0.2697,
+            0.1687,
+            0.0895
+          ]
+        },
+        {
+          "text": "유리",
+          "confidence": 0.5,
+          "bbox": [
+            0.5523,
+            0.2584,
+            0.0388,
+            0.0264
+          ]
+        },
+        {
+          "text": "10ml %RT/",
+          "confidence": 0.5,
+          "bbox": [
+            0.0565,
+            0.3107,
+            0.1006,
+            0.0505
+          ]
+        },
+        {
+          "text": "제품명",
+          "confidence": 0.5,
+          "bbox": [
+            0.1877,
+            0.293,
+            0.0628,
+            0.0404
+          ]
+        },
+        {
+          "text": "200ml(1,656kcal)",
+          "confidence": 1.0,
+          "bbox": [
+            0.306,
+            0.3013,
+            0.1668,
+            0.0764
+          ]
+        },
+        {
+          "text": "VASSILAKIS EMM. S.A. | 그리스",
+          "confidence": 0.5,
+          "bbox": [
+            0.3327,
+            0.2992,
+            0.2817,
+            0.1218
+          ]
+        },
+        {
+          "text": "1920m) IIA()",
+          "confidence": 0.5,
+          "bbox": [
+            0.0527,
+            0.3313,
+            0.1284,
+            0.0574
+          ]
+        },
+        {
+          "text": "4",
+          "confidence": 1.0,
+          "bbox": [
+            0.1589,
+            0.3634,
+            0.0213,
+            0.0189
+          ]
+        },
+        {
+          "text": "식품유형",
+          "confidence": 1.0,
+          "bbox": [
+            0.2078,
+            0.3299,
+            0.0748,
+            0.0454
+          ]
+        },
+        {
+          "text": "내용량",
+          "confidence": 0.5,
+          "bbox": [
+            0.2384,
+            0.3677,
+            0.0465,
+            0.0292
+          ]
+        },
+        {
+          "text": "제조사명",
+          "confidence": 0.5,
+          "bbox": [
+            0.2451,
+            0.3905,
+            0.0734,
+            0.0407
+          ]
+        },
+        {
+          "text": "용기-유리, 뚜껑, 속마개+-P, 필롬+PET",
+          "confidence": 0.5,
+          "bbox": [
+            0.3432,
+            0.3167,
+            0.3357,
+            0.1551
+          ]
+        },
+        {
+          "text": "서울특별시 중구 남대문로 117(다동, 동아빌딩),",
+          "confidence": 1.0,
+          "bbox": [
+            0.3868,
+            0.3712,
+            0.3147,
+            0.14
+          ]
+        },
+        {
+          "text": "및 원산지",
+          "confidence": 0.5,
+          "bbox": [
+            0.255,
+            0.4096,
+            0.0798,
+            0.0425
+          ]
+        },
+        {
+          "text": "(주) 바나플레이스",
+          "confidence": 0.5,
+          "bbox": [
+            0.3724,
+            0.4207,
+            0.1368,
+            0.0654
+          ]
+        },
+        {
+          "text": "포장재질",
+          "confidence": 0.5,
+          "bbox": [
+            0.2775,
+            0.4406,
+            0.0726,
+            0.0413
+          ]
+        },
+        {
+          "text": "포장 별도표시일까지(읽는법:일,월 년순)",
+          "confidence": 0.5,
+          "bbox": [
+            0.4337,
+            0.457,
+            0.2818,
+            0.1253
+          ]
+        },
+        {
+          "text": "수입업소명!",
+          "confidence": 0.5,
+          "bbox": [
+            0.2921,
+            0.4763,
+            0.0886,
+            0.0448
+          ]
+        },
+        {
+          "text": "11층 1146호",
+          "confidence": 1.0,
+          "bbox": [
+            0.4027,
+            0.4699,
+            0.1104,
+            0.0547
+          ]
+        },
+        {
+          "text": "압착올리브유 100%",
+          "confidence": 1.0,
+          "bbox": [
+            0.4177,
+            0.4768,
+            0.1657,
+            0.076
+          ]
+        },
+        {
+          "text": "*직사광선이 없는 건조하고 서늘한 곳에 실온보관",
+          "confidence": 1.0,
+          "bbox": [
+            0.4499,
+            0.4711,
+            0.3059,
+            0.1378
+          ]
+        },
+        {
+          "text": "소재지",
+          "confidence": 0.5,
+          "bbox": [
+            0.3179,
+            0.5014,
+            0.0569,
+            0.0334
+          ]
+        },
+        {
+          "text": "0g",
+          "confidence": 1.0,
+          "bbox": [
+            0.2016,
+            0.5203,
+            0.0271,
+            0.0233
+          ]
+        },
+        {
+          "text": "원료명 및 함량",
+          "confidence": 0.5,
+          "bbox": [
+            0.3205,
+            0.5286,
+            0.1068,
+            0.0484
+          ]
+        },
+        {
+          "text": "Sano Avamopus",
+          "confidence": 0.5,
+          "bbox": [
+            0.2441,
+            0.6056,
+            0.0854,
+            0.0213
+          ]
+        },
+        {
+          "text": "IPOTTIOT",
+          "confidence": 0.5,
+          "bbox": [
+            0.2679,
+            0.5823,
+            0.0446,
+            0.0193
+          ]
+        },
+        {
+          "text": "소비기한",
+          "confidence": 0.5,
+          "bbox": [
+            0.3561,
+            0.5596,
+            0.0692,
+            0.0385
+          ]
+        },
+        {
+          "text": "보관방법",
+          "confidence": 0.5,
+          "bbox": [
+            0.3712,
+            0.5846,
+            0.072,
+            0.0418
+          ]
+        },
+        {
+          "text": "반품 및 교환",
+          "confidence": 0.5,
+          "bbox": [
+            0.3788,
+            0.6077,
+            0.0912,
+            0.0444
+          ]
+        },
+        {
+          "text": "수입업소 및 구입처",
+          "confidence": 0.5,
+          "bbox": [
+            0.4669,
+            0.5631,
+            0.1427,
+            0.0671
+          ]
+        },
+        {
+          "text": "1•부정 •불량식품 신고는 국번없이 1399",
+          "confidence": 0.5,
+          "bbox": [
+            0.4795,
+            0.5435,
+            0.2611,
+            0.1159
+          ]
+        },
+        {
+          "text": "• 본 제품은 공정거래위원회고시 소비자 분쟁 해결",
+          "confidence": 1.0,
+          "bbox": [
+            0.4925,
+            0.5429,
+            0.3059,
+            0.1408
+          ]
+        },
+        {
+          "text": "기준에 의거 교환 또는 보상을 받으실 수 있습니다.",
+          "confidence": 1.0,
+          "bbox": [
+            0.5149,
+            0.5597,
+            0.3076,
+            0.1432
+          ]
+        },
+        {
+          "text": "총 내용량 200ml",
+          "confidence": 1.0,
+          "bbox": [
+            0.6725,
+            0.5904,
+            0.1515,
+            0.0807
+          ]
+        },
+        {
+          "text": "100ml당 828kcal",
+          "confidence": 1.0,
+          "bbox": [
+            0.6794,
+            0.6078,
+            0.1563,
+            0.0838
+          ]
+        },
+        {
+          "text": "sht00842s00⅔",
+          "confidence": 0.5,
+          "bbox": [
+            0.3141,
+            0.6388,
+            0.1433,
+            0.1955
+          ]
+        },
+        {
+          "text": "기타",
+          "confidence": 0.5,
+          "bbox": [
+            0.4244,
+            0.6512,
+            0.0446,
+            0.0247
+          ]
+        },
+        {
+          "text": "1 170% 트랜스지방 0g 포화지방 13g 87%",
+          "confidence": 1.0,
+          "bbox": [
+            0.5288,
+            0.6433,
+            0.3382,
+            0.1534
+          ]
+        },
+        {
+          "text": "[당류 0g 0%",
+          "confidence": 1.0,
+          "bbox": [
+            0.739,
+            0.6268,
+            0.1056,
+            0.0624
+          ]
+        },
+        {
+          "text": "(주의)사항",
+          "confidence": 0.5,
+          "bbox": [
+            0.4161,
+            0.6603,
+            0.0799,
+            0.0424
+          ]
+        },
+        {
+          "text": "0%",
+          "confidence": 1.0,
+          "bbox": [
+            0.7132,
+            0.6773,
+            0.031,
+            0.0206
+          ]
+        },
+        {
+          "text": "영양정보",
+          "confidence": 0.5,
+          "bbox": [
+            0.4381,
+            0.6986,
+            0.1282,
+            0.0569
+          ]
+        },
+        {
+          "text": "탄수화물 0g",
+          "confidence": 1.0,
+          "bbox": [
+            0.6152,
+            0.6867,
+            0.1003,
+            0.05
+          ]
+        },
+        {
+          "text": "0%",
+          "confidence": 1.0,
+          "bbox": [
+            0.5678,
+            0.7282,
+            0.0329,
+            0.0192
+          ]
+        },
+        {
+          "text": "나트륨 0mg",
+          "confidence": 1.0,
+          "bbox": [
+            0.4589,
+            0.7408,
+            0.1014,
+            0.0371
+          ]
+        },
+        {
+          "text": "지방",
+          "confidence": 0.5,
+          "bbox": [
+            0.4748,
+            0.7747,
+            0.0329,
+            0.0189
+          ]
+        },
+        {
+          "text": "콜레스테롤 0mg",
+          "confidence": 1.0,
+          "bbox": [
+            0.4832,
+            0.7729,
+            0.1215,
+            0.0441
+          ]
+        },
+        {
+          "text": "929",
+          "confidence": 1.0,
+          "bbox": [
+            0.5,
+            0.7701,
+            0.0407,
+            0.0163
+          ]
+        },
+        {
+          "text": "5",
+          "confidence": 1.0,
+          "bbox": [
+            0.436,
+            0.8285,
+            0.0271,
+            0.016
+          ]
+        }
+      ]
+    },
+    "images/006.jpg": {
+      "text": "O1l\nextra virgin\nolive oil\nKoronciki variet)\nSoupenxo naplero\nOLT EXTRACTION\neha1o2a80\ntorkXla Kopovaxn\nBL 4O125/ PRODUCT OF GREECE\nBEATOTH EN WYXPO\nZAAHNIKO MPOiON\nBEST BEFOREE SEE ONPACI\nMOD MPI KID BLIZEND\n155\nVassilakis\nyears\nSET OUANTUD KAO TOLOTEA\nEstate\nEST CRETE 186S\n4g, 200ml e",
+      "lines": [
+        {
+          "text": "O1l",
+          "confidence": 0.5,
+          "bbox": [
+            0.4244,
+            0.5871,
+            0.0891,
+            0.0395
+          ]
+        },
+        {
+          "text": "extra virgin",
+          "confidence": 1.0,
+          "bbox": [
+            0.4717,
+            0.6154,
+            0.1242,
+            0.0261
+          ]
+        },
+        {
+          "text": "olive oil",
+          "confidence": 1.0,
+          "bbox": [
+            0.4673,
+            0.6344,
+            0.0947,
+            0.0244
+          ]
+        },
+        {
+          "text": "Koronciki variet)",
+          "confidence": 0.5,
+          "bbox": [
+            0.4764,
+            0.653,
+            0.0901,
+            0.0125
+          ]
+        },
+        {
+          "text": "Soupenxo naplero",
+          "confidence": 0.5,
+          "bbox": [
+            0.4822,
+            0.6636,
+            0.127,
+            0.0305
+          ]
+        },
+        {
+          "text": "OLT EXTRACTION",
+          "confidence": 1.0,
+          "bbox": [
+            0.4838,
+            0.6606,
+            0.0811,
+            0.0142
+          ]
+        },
+        {
+          "text": "eha1o2a80",
+          "confidence": 0.5,
+          "bbox": [
+            0.4762,
+            0.6854,
+            0.0768,
+            0.016
+          ]
+        },
+        {
+          "text": "torkXla Kopovaxn",
+          "confidence": 0.5,
+          "bbox": [
+            0.4795,
+            0.6927,
+            0.0954,
+            0.0171
+          ]
+        },
+        {
+          "text": "BL 4O125/ PRODUCT OF GREECE",
+          "confidence": 0.5,
+          "bbox": [
+            0.4795,
+            0.7022,
+            0.1294,
+            0.0271
+          ]
+        },
+        {
+          "text": "BEATOTH EN WYXPO",
+          "confidence": 0.5,
+          "bbox": [
+            0.4798,
+            0.7009,
+            0.091,
+            0.0159
+          ]
+        },
+        {
+          "text": "ZAAHNIKO MPOiON",
+          "confidence": 0.5,
+          "bbox": [
+            0.4797,
+            0.7177,
+            0.0872,
+            0.0158
+          ]
+        },
+        {
+          "text": "BEST BEFOREE SEE ONPACI",
+          "confidence": 1.0,
+          "bbox": [
+            0.4838,
+            0.7233,
+            0.0972,
+            0.0185
+          ]
+        },
+        {
+          "text": "MOD MPI KID BLIZEND",
+          "confidence": 0.5,
+          "bbox": [
+            0.4852,
+            0.7228,
+            0.1239,
+            0.0273
+          ]
+        },
+        {
+          "text": "155",
+          "confidence": 1.0,
+          "bbox": [
+            0.4322,
+            0.7484,
+            0.0368,
+            0.0162
+          ]
+        },
+        {
+          "text": "Vassilakis",
+          "confidence": 1.0,
+          "bbox": [
+            0.5319,
+            0.7378,
+            0.0697,
+            0.025
+          ]
+        },
+        {
+          "text": "years",
+          "confidence": 1.0,
+          "bbox": [
+            0.4334,
+            0.7595,
+            0.0345,
+            0.0114
+          ]
+        },
+        {
+          "text": "SET OUANTUD KAO TOLOTEA",
+          "confidence": 0.5,
+          "bbox": [
+            0.4833,
+            0.763,
+            0.1303,
+            0.0328
+          ]
+        },
+        {
+          "text": "Estate",
+          "confidence": 1.0,
+          "bbox": [
+            0.533,
+            0.7562,
+            0.0464,
+            0.0165
+          ]
+        },
+        {
+          "text": "EST CRETE 186S",
+          "confidence": 1.0,
+          "bbox": [
+            0.5334,
+            0.7614,
+            0.0581,
+            0.0192
+          ]
+        },
+        {
+          "text": "4g, 200ml e",
+          "confidence": 1.0,
+          "bbox": [
+            0.4601,
+            0.7853,
+            0.0779,
+            0.0179
+          ]
+        }
+      ]
+    },
+    "images/007.jpg": {
+      "text": "award wimingy\nprodeed by li\n바실라키스 마이 올리브유\nTultiple Des\nrears the Tatili\n[압착올리브유 100%함유]\nOlivesin Mirchh\nare epored o 3il\n저온압착 올리브유\n유리\n20 intentionle\n제품상\n200ml(1,656kcal)\ndleate Teso\n식품유형\n내용량\nVASSILAKIS EMM. S.A. / 그리스\n용가-유리, 무정,속가-P, 필통 우리\nerer rearoot\nNUTRTONECT\n제조사명\n및 원산지\n1서울특별시 중구 냉대로 17대동, 동어설),\nAZATPOOKHW\nENERGUANET\n(주) 바나플레이스\nTOTAL RD\nofwhitheroon\n(수입업소명!\n소재지\n11층 1146호\n포장 별도표시일까지 않는법을 을 습)\n압작올리브유\n•직사광선이 없는 건조하고 서늘한 곳에 실온보관\n유 100%\ngiwhicheroonal\n18.011\n[원료명 및 함량\nmplero\n소비기한\n보관방법\n반품 및 교환\n수입업소 및 구입처\n1•부정 •불량식품 신고는 국번없이 1399\n• 제품은 공정거래위원회고시 소비자 분쟁 해결)\n기준에 의거 교환 또는 보상을 받으실 수 있습니다.\n총 내용량 200ml\nSATAMT\nContain appor\n기타\n100ml당 828kcal\n1 0% 당류 0g 0%\nIntake haed on\nCH OF GREECE\n(주의사항\n포화지방 13g 87%\nN PACK\nIORA DYWEYADIA\n영양정보\n탄수화물 0g\nNasslakis\n나트륨 0mg\n트랜스지방\n0g\n지방 92g\n170%\nIstate\n콜레스테롤 0mg\nTTOUT ARGS\nSTRO TOESTHTA",
+      "lines": [
+        {
+          "text": "award wimingy",
+          "confidence": 0.5,
+          "bbox": [
+            0.5174,
+            0.1227,
+            0.1342,
+            0.0701
+          ]
+        },
+        {
+          "text": "prodeed by li",
+          "confidence": 0.5,
+          "bbox": [
+            0.5325,
+            0.1385,
+            0.1451,
+            0.0827
+          ]
+        },
+        {
+          "text": "바실라키스 마이 올리브유",
+          "confidence": 0.5,
+          "bbox": [
+            0.2177,
+            0.1878,
+            0.1876,
+            0.0909
+          ]
+        },
+        {
+          "text": "Tultiple Des",
+          "confidence": 0.5,
+          "bbox": [
+            0.5492,
+            0.1743,
+            0.1243,
+            0.0629
+          ]
+        },
+        {
+          "text": "rears the Tatili",
+          "confidence": 0.5,
+          "bbox": [
+            0.5814,
+            0.193,
+            0.144,
+            0.0959
+          ]
+        },
+        {
+          "text": "[압착올리브유 100%함유]",
+          "confidence": 0.5,
+          "bbox": [
+            0.2317,
+            0.2096,
+            0.1883,
+            0.0931
+          ]
+        },
+        {
+          "text": "Olivesin Mirchh",
+          "confidence": 0.5,
+          "bbox": [
+            0.598,
+            0.2227,
+            0.1347,
+            0.0831
+          ]
+        },
+        {
+          "text": "are epored o 3il",
+          "confidence": 0.5,
+          "bbox": [
+            0.6174,
+            0.2371,
+            0.1419,
+            0.0964
+          ]
+        },
+        {
+          "text": "저온압착 올리브유",
+          "confidence": 0.5,
+          "bbox": [
+            0.2546,
+            0.263,
+            0.1352,
+            0.0712
+          ]
+        },
+        {
+          "text": "유리",
+          "confidence": 0.5,
+          "bbox": [
+            0.4535,
+            0.2616,
+            0.0426,
+            0.0291
+          ]
+        },
+        {
+          "text": "20 intentionle",
+          "confidence": 0.5,
+          "bbox": [
+            0.6272,
+            0.2698,
+            0.124,
+            0.08
+          ]
+        },
+        {
+          "text": "제품상",
+          "confidence": 0.5,
+          "bbox": [
+            0.1725,
+            0.2776,
+            0.0484,
+            0.0305
+          ]
+        },
+        {
+          "text": "200ml(1,656kcal)",
+          "confidence": 1.0,
+          "bbox": [
+            0.2734,
+            0.284,
+            0.1631,
+            0.0801
+          ]
+        },
+        {
+          "text": "dleate Teso",
+          "confidence": 0.5,
+          "bbox": [
+            0.6333,
+            0.286,
+            0.1438,
+            0.094
+          ]
+        },
+        {
+          "text": "식품유형",
+          "confidence": 0.5,
+          "bbox": [
+            0.1868,
+            0.308,
+            0.0809,
+            0.0528
+          ]
+        },
+        {
+          "text": "내용량",
+          "confidence": 0.5,
+          "bbox": [
+            0.2147,
+            0.3474,
+            0.0609,
+            0.0392
+          ]
+        },
+        {
+          "text": "VASSILAKIS EMM. S.A. / 그리스",
+          "confidence": 0.5,
+          "bbox": [
+            0.3061,
+            0.2929,
+            0.2444,
+            0.1161
+          ]
+        },
+        {
+          "text": "용가-유리, 무정,속가-P, 필통 우리",
+          "confidence": 0.3,
+          "bbox": [
+            0.3204,
+            0.3251,
+            0.2754,
+            0.1341
+          ]
+        },
+        {
+          "text": "erer rearoot",
+          "confidence": 0.5,
+          "bbox": [
+            0.6638,
+            0.3051,
+            0.1271,
+            0.0914
+          ]
+        },
+        {
+          "text": "NUTRTONECT",
+          "confidence": 0.5,
+          "bbox": [
+            0.6794,
+            0.3334,
+            0.1276,
+            0.0875
+          ]
+        },
+        {
+          "text": "제조사명",
+          "confidence": 0.5,
+          "bbox": [
+            0.2325,
+            0.3746,
+            0.0723,
+            0.0428
+          ]
+        },
+        {
+          "text": "및 원산지",
+          "confidence": 0.5,
+          "bbox": [
+            0.2433,
+            0.394,
+            0.0803,
+            0.0475
+          ]
+        },
+        {
+          "text": "1서울특별시 중구 냉대로 17대동, 동어설),",
+          "confidence": 0.5,
+          "bbox": [
+            0.3634,
+            0.3719,
+            0.2766,
+            0.1349
+          ]
+        },
+        {
+          "text": "AZATPOOKHW",
+          "confidence": 0.5,
+          "bbox": [
+            0.6934,
+            0.3561,
+            0.1232,
+            0.0832
+          ]
+        },
+        {
+          "text": "ENERGUANET",
+          "confidence": 0.5,
+          "bbox": [
+            0.7109,
+            0.3863,
+            0.1115,
+            0.0755
+          ]
+        },
+        {
+          "text": "(주) 바나플레이스",
+          "confidence": 0.5,
+          "bbox": [
+            0.358,
+            0.4169,
+            0.1111,
+            0.0593
+          ]
+        },
+        {
+          "text": "TOTAL RD",
+          "confidence": 0.5,
+          "bbox": [
+            0.7253,
+            0.4011,
+            0.1205,
+            0.081
+          ]
+        },
+        {
+          "text": "ofwhitheroon",
+          "confidence": 0.5,
+          "bbox": [
+            0.7373,
+            0.4187,
+            0.1195,
+            0.0822
+          ]
+        },
+        {
+          "text": "(수입업소명!",
+          "confidence": 0.5,
+          "bbox": [
+            0.2897,
+            0.462,
+            0.0968,
+            0.0538
+          ]
+        },
+        {
+          "text": "소재지",
+          "confidence": 0.5,
+          "bbox": [
+            0.3161,
+            0.4927,
+            0.0591,
+            0.0365
+          ]
+        },
+        {
+          "text": "11층 1146호",
+          "confidence": 1.0,
+          "bbox": [
+            0.3919,
+            0.4664,
+            0.0912,
+            0.0527
+          ]
+        },
+        {
+          "text": "포장 별도표시일까지 않는법을 을 습)",
+          "confidence": 0.5,
+          "bbox": [
+            0.412,
+            0.4546,
+            0.2705,
+            0.1329
+          ]
+        },
+        {
+          "text": "압작올리브유",
+          "confidence": 0.5,
+          "bbox": [
+            0.4171,
+            0.4994,
+            0.0798,
+            0.0422
+          ]
+        },
+        {
+          "text": "•직사광선이 없는 건조하고 서늘한 곳에 실온보관",
+          "confidence": 1.0,
+          "bbox": [
+            0.4455,
+            0.4868,
+            0.2516,
+            0.1204
+          ]
+        },
+        {
+          "text": "유 100%",
+          "confidence": 1.0,
+          "bbox": [
+            0.4775,
+            0.4852,
+            0.0593,
+            0.0323
+          ]
+        },
+        {
+          "text": "giwhicheroonal",
+          "confidence": 0.5,
+          "bbox": [
+            0.8013,
+            0.5036,
+            0.1225,
+            0.0887
+          ]
+        },
+        {
+          "text": "18.011",
+          "confidence": 0.5,
+          "bbox": [
+            0.1093,
+            0.5314,
+            0.0814,
+            0.0558
+          ]
+        },
+        {
+          "text": "[원료명 및 함량",
+          "confidence": 0.5,
+          "bbox": [
+            0.3295,
+            0.523,
+            0.0929,
+            0.0528
+          ]
+        },
+        {
+          "text": "mplero",
+          "confidence": 0.5,
+          "bbox": [
+            0.2103,
+            0.5813,
+            0.1266,
+            0.0725
+          ]
+        },
+        {
+          "text": "소비기한",
+          "confidence": 0.5,
+          "bbox": [
+            0.3584,
+            0.5545,
+            0.0733,
+            0.0431
+          ]
+        },
+        {
+          "text": "보관방법",
+          "confidence": 0.5,
+          "bbox": [
+            0.379,
+            0.5824,
+            0.0732,
+            0.0454
+          ]
+        },
+        {
+          "text": "반품 및 교환",
+          "confidence": 0.5,
+          "bbox": [
+            0.3891,
+            0.6062,
+            0.0912,
+            0.0516
+          ]
+        },
+        {
+          "text": "수입업소 및 구입처",
+          "confidence": 0.5,
+          "bbox": [
+            0.4647,
+            0.5689,
+            0.1194,
+            0.0648
+          ]
+        },
+        {
+          "text": "1•부정 •불량식품 신고는 국번없이 1399",
+          "confidence": 0.5,
+          "bbox": [
+            0.4828,
+            0.5632,
+            0.2049,
+            0.0984
+          ]
+        },
+        {
+          "text": "• 제품은 공정거래위원회고시 소비자 분쟁 해결)",
+          "confidence": 0.5,
+          "bbox": [
+            0.4866,
+            0.5539,
+            0.2859,
+            0.1387
+          ]
+        },
+        {
+          "text": "기준에 의거 교환 또는 보상을 받으실 수 있습니다.",
+          "confidence": 1.0,
+          "bbox": [
+            0.5105,
+            0.5735,
+            0.2763,
+            0.1389
+          ]
+        },
+        {
+          "text": "총 내용량 200ml",
+          "confidence": 1.0,
+          "bbox": [
+            0.6438,
+            0.6148,
+            0.1395,
+            0.0748
+          ]
+        },
+        {
+          "text": "SATAMT",
+          "confidence": 0.5,
+          "bbox": [
+            0.843,
+            0.5828,
+            0.0901,
+            0.0676
+          ]
+        },
+        {
+          "text": "Contain appor",
+          "confidence": 0.5,
+          "bbox": [
+            0.8605,
+            0.6029,
+            0.0926,
+            0.0642
+          ]
+        },
+        {
+          "text": "기타",
+          "confidence": 0.5,
+          "bbox": [
+            0.4399,
+            0.6541,
+            0.0368,
+            0.0265
+          ]
+        },
+        {
+          "text": "100ml당 828kcal",
+          "confidence": 1.0,
+          "bbox": [
+            0.6561,
+            0.6343,
+            0.1419,
+            0.0752
+          ]
+        },
+        {
+          "text": "1 0% 당류 0g 0%",
+          "confidence": 0.5,
+          "bbox": [
+            0.6701,
+            0.6491,
+            0.1471,
+            0.0858
+          ]
+        },
+        {
+          "text": "Intake haed on",
+          "confidence": 0.5,
+          "bbox": [
+            0.8813,
+            0.6308,
+            0.0871,
+            0.0619
+          ]
+        },
+        {
+          "text": "CH OF GREECE",
+          "confidence": 1.0,
+          "bbox": [
+            0.2757,
+            0.675,
+            0.123,
+            0.0484
+          ]
+        },
+        {
+          "text": "(주의사항",
+          "confidence": 0.5,
+          "bbox": [
+            0.4304,
+            0.6631,
+            0.0844,
+            0.0487
+          ]
+        },
+        {
+          "text": "포화지방 13g 87%",
+          "confidence": 1.0,
+          "bbox": [
+            0.6988,
+            0.6781,
+            0.1226,
+            0.0678
+          ]
+        },
+        {
+          "text": "N PACK",
+          "confidence": 0.5,
+          "bbox": [
+            0.3035,
+            0.7235,
+            0.0601,
+            0.0305
+          ]
+        },
+        {
+          "text": "IORA DYWEYADIA",
+          "confidence": 0.5,
+          "bbox": [
+            0.3092,
+            0.7187,
+            0.1318,
+            0.0511
+          ]
+        },
+        {
+          "text": "영양정보",
+          "confidence": 0.5,
+          "bbox": [
+            0.4674,
+            0.7059,
+            0.1133,
+            0.0606
+          ]
+        },
+        {
+          "text": "탄수화물 0g",
+          "confidence": 1.0,
+          "bbox": [
+            0.6128,
+            0.7044,
+            0.0876,
+            0.0494
+          ]
+        },
+        {
+          "text": "Nasslakis",
+          "confidence": 0.5,
+          "bbox": [
+            0.312,
+            0.7558,
+            0.127,
+            0.0557
+          ]
+        },
+        {
+          "text": "나트륨 0mg",
+          "confidence": 1.0,
+          "bbox": [
+            0.4911,
+            0.7496,
+            0.091,
+            0.0437
+          ]
+        },
+        {
+          "text": "트랜스지방",
+          "confidence": 1.0,
+          "bbox": [
+            0.6089,
+            0.7376,
+            0.0785,
+            0.0433
+          ]
+        },
+        {
+          "text": "0g",
+          "confidence": 0.5,
+          "bbox": [
+            0.7151,
+            0.7456,
+            0.0291,
+            0.0175
+          ]
+        },
+        {
+          "text": "지방 92g",
+          "confidence": 1.0,
+          "bbox": [
+            0.506,
+            0.7776,
+            0.0692,
+            0.0359
+          ]
+        },
+        {
+          "text": "170%",
+          "confidence": 1.0,
+          "bbox": [
+            0.5634,
+            0.7623,
+            0.0545,
+            0.0317
+          ]
+        },
+        {
+          "text": "Istate",
+          "confidence": 0.5,
+          "bbox": [
+            0.3325,
+            0.8028,
+            0.0774,
+            0.0254
+          ]
+        },
+        {
+          "text": "콜레스테롤 0mg",
+          "confidence": 1.0,
+          "bbox": [
+            0.5187,
+            0.7874,
+            0.1067,
+            0.0493
+          ]
+        },
+        {
+          "text": "TTOUT ARGS",
+          "confidence": 0.5,
+          "bbox": [
+            0.3485,
+            0.8161,
+            0.0962,
+            0.0297
+          ]
+        },
+        {
+          "text": "STRO TOESTHTA",
+          "confidence": 0.5,
+          "bbox": [
+            0.3709,
+            0.8139,
+            0.1484,
+            0.0488
+          ]
+        }
+      ]
+    },
+    "images/008.jpg": {
+      "text": "ive\n0l\n155\nyears\nBold\naward\nwinner\nnetate\nSfein\n100 o",
+      "lines": [
+        {
+          "text": "ive",
+          "confidence": 0.5,
+          "bbox": [
+            0.424,
+            0.2081,
+            0.0601,
+            0.0326
+          ]
+        },
+        {
+          "text": "0l",
+          "confidence": 0.5,
+          "bbox": [
+            0.4748,
+            0.2311,
+            0.0446,
+            0.0147
+          ]
+        },
+        {
+          "text": "155",
+          "confidence": 1.0,
+          "bbox": [
+            0.5656,
+            0.2417,
+            0.0471,
+            0.0128
+          ]
+        },
+        {
+          "text": "years",
+          "confidence": 0.5,
+          "bbox": [
+            0.5685,
+            0.2494,
+            0.045,
+            0.0129
+          ]
+        },
+        {
+          "text": "Bold",
+          "confidence": 0.5,
+          "bbox": [
+            0.5671,
+            0.264,
+            0.0423,
+            0.0127
+          ]
+        },
+        {
+          "text": "award",
+          "confidence": 1.0,
+          "bbox": [
+            0.558,
+            0.2739,
+            0.0567,
+            0.0079
+          ]
+        },
+        {
+          "text": "winner",
+          "confidence": 1.0,
+          "bbox": [
+            0.5562,
+            0.2805,
+            0.062,
+            0.0073
+          ]
+        },
+        {
+          "text": "netate",
+          "confidence": 0.5,
+          "bbox": [
+            0.4277,
+            0.3451,
+            0.0888,
+            0.0358
+          ]
+        },
+        {
+          "text": "Sfein",
+          "confidence": 0.5,
+          "bbox": [
+            0.8507,
+            0.4676,
+            0.1064,
+            0.0536
+          ]
+        },
+        {
+          "text": "100 o",
+          "confidence": 0.5,
+          "bbox": [
+            0.8908,
+            0.5188,
+            0.067,
+            0.0251
+          ]
+        }
+      ]
+    },
+    "images/009.jpg": {
+      "text": "",
+      "lines": []
+    },
+    "images/010.jpg": {
+      "text": "",
+      "lines": []
+    },
+    "images/011.jpg": {
+      "text": "861천e\n2020\nAPRICE des DIEUX)\n\"un amour de fromage\"\nQuccest\nbon...",
+      "lines": [
+        {
+          "text": "861천e",
+          "confidence": 0.5,
+          "bbox": [
+            0.5625,
+            -0.0,
+            0.16,
+            0.0375
+          ]
+        },
+        {
+          "text": "2020",
+          "confidence": 1.0,
+          "bbox": [
+            0.5329,
+            0.1525,
+            0.0496,
+            0.0182
+          ]
+        },
+        {
+          "text": "APRICE des DIEUX)",
+          "confidence": 1.0,
+          "bbox": [
+            -0.0346,
+            0.7383,
+            0.5692,
+            0.2568
+          ]
+        },
+        {
+          "text": "\"un amour de fromage\"",
+          "confidence": 1.0,
+          "bbox": [
+            0.0343,
+            0.8314,
+            0.3343,
+            0.165
+          ]
+        },
+        {
+          "text": "Quccest",
+          "confidence": 0.5,
+          "bbox": [
+            0.2447,
+            0.7812,
+            0.0576,
+            0.0279
+          ]
+        },
+        {
+          "text": "bon...",
+          "confidence": 1.0,
+          "bbox": [
+            0.2453,
+            0.7923,
+            0.0439,
+            0.0262
+          ]
+        }
+      ]
+    },
+    "images/012.jpg": {
+      "text": "frico\nSINCE 19PE\nEDAM\nEDAM\nMILD",
+      "lines": [
+        {
+          "text": "frico",
+          "confidence": 0.5,
+          "bbox": [
+            0.1675,
+            0.0655,
+            0.29,
+            0.088
+          ]
+        },
+        {
+          "text": "SINCE 19PE",
+          "confidence": 1.0,
+          "bbox": [
+            0.268,
+            0.13,
+            0.1066,
+            0.0275
+          ]
+        },
+        {
+          "text": "EDAM",
+          "confidence": 0.5,
+          "bbox": [
+            0.6007,
+            0.1534,
+            0.0909,
+            0.0347
+          ]
+        },
+        {
+          "text": "EDAM",
+          "confidence": 0.5,
+          "bbox": [
+            0.2999,
+            0.2102,
+            0.0917,
+            0.0369
+          ]
+        },
+        {
+          "text": "MILD",
+          "confidence": 0.5,
+          "bbox": [
+            0.3225,
+            0.2378,
+            0.0525,
+            0.0206
+          ]
+        }
+      ]
+    },
+    "images/013.jpg": {
+      "text": "",
+      "lines": []
+    },
+    "images/014.gif": {
+      "text": "",
+      "lines": []
+    },
+    "images/015.jpg": {
+      "text": "",
+      "lines": []
+    },
+    "images/016.jpg": {
+      "text": "JA\ndi Tram\nCa\nMlasi",
+      "lines": [
+        {
+          "text": "JA",
+          "confidence": 0.5,
+          "bbox": [
+            -0.0,
+            0.3258,
+            0.0375,
+            0.0243
+          ]
+        },
+        {
+          "text": "di Tram",
+          "confidence": 1.0,
+          "bbox": [
+            0.1503,
+            0.7565,
+            0.1323,
+            0.0547
+          ]
+        },
+        {
+          "text": "Ca",
+          "confidence": 0.5,
+          "bbox": [
+            0.1725,
+            0.7453,
+            0.0625,
+            0.0243
+          ]
+        },
+        {
+          "text": "Mlasi",
+          "confidence": 0.5,
+          "bbox": [
+            0.12,
+            0.8277,
+            0.08,
+            0.0337
+          ]
+        }
+      ]
+    },
+    "images/017.jpg": {
+      "text": "mY\nC\nelmo)a60\nefapeano nplit\nCOLD ETRACTON\nkoropcild randy\nextra Vigin\n200mle\nT OUANTIITAG DOES\nARUODE RIPAY ADE ALtEDEO\nLESTOINA\nmamA\nEstale\nTassilti\nextra\nvirgin olive oil\ncapeuro maplevo enio abo\nkoroneiki paricty\nmolkiAla xopovakn\n155\nJan\n8oll\nC\nWineer\nVassilakis Es\nID EME SE PEMENGANAODH RATA TIOTDUW\nBODUCT OF GREECE/ EAAHNIKOTE\nBARLY HARVEST\nmpolins ouriouiShs\nate\nSET OLANTITY/ EA, 110BOTITA 2J\nION/ EL40125\nIFINAND AL DIEDIUDE\namle",
+      "lines": [
+        {
+          "text": "mY",
+          "confidence": 0.5,
+          "bbox": [
+            0.3282,
+            0.1985,
+            0.1072,
+            0.097
+          ]
+        },
+        {
+          "text": "C",
+          "confidence": 0.5,
+          "bbox": [
+            0.3015,
+            0.2739,
+            0.0403,
+            0.0287
+          ]
+        },
+        {
+          "text": "elmo)a60",
+          "confidence": 0.5,
+          "bbox": [
+            0.2271,
+            0.3502,
+            0.0613,
+            0.0567
+          ]
+        },
+        {
+          "text": "efapeano nplit",
+          "confidence": 0.5,
+          "bbox": [
+            0.2379,
+            0.3431,
+            0.085,
+            0.0837
+          ]
+        },
+        {
+          "text": "COLD ETRACTON",
+          "confidence": 1.0,
+          "bbox": [
+            0.2602,
+            0.3374,
+            0.0603,
+            0.0604
+          ]
+        },
+        {
+          "text": "koropcild randy",
+          "confidence": 0.5,
+          "bbox": [
+            0.2733,
+            0.3353,
+            0.0554,
+            0.0591
+          ]
+        },
+        {
+          "text": "extra Vigin",
+          "confidence": 0.5,
+          "bbox": [
+            0.3013,
+            0.3116,
+            0.0781,
+            0.0839
+          ]
+        },
+        {
+          "text": "200mle",
+          "confidence": 1.0,
+          "bbox": [
+            0.1044,
+            0.4104,
+            0.0475,
+            0.0418
+          ]
+        },
+        {
+          "text": "T OUANTIITAG DOES",
+          "confidence": 0.5,
+          "bbox": [
+            0.1238,
+            0.4157,
+            0.0666,
+            0.0588
+          ]
+        },
+        {
+          "text": "ARUODE RIPAY ADE ALtEDEO",
+          "confidence": 0.5,
+          "bbox": [
+            0.1744,
+            0.3831,
+            0.0725,
+            0.0713
+          ]
+        },
+        {
+          "text": "LESTOINA",
+          "confidence": 0.5,
+          "bbox": [
+            0.2058,
+            0.4047,
+            0.0377,
+            0.0349
+          ]
+        },
+        {
+          "text": "mamA",
+          "confidence": 0.5,
+          "bbox": [
+            0.1554,
+            0.4337,
+            0.0396,
+            0.0336
+          ]
+        },
+        {
+          "text": "Estale",
+          "confidence": 0.5,
+          "bbox": [
+            0.1624,
+            0.4266,
+            0.0402,
+            0.0355
+          ]
+        },
+        {
+          "text": "Tassilti",
+          "confidence": 0.5,
+          "bbox": [
+            0.177,
+            0.4204,
+            0.0515,
+            0.043
+          ]
+        },
+        {
+          "text": "extra",
+          "confidence": 1.0,
+          "bbox": [
+            0.4161,
+            0.5366,
+            0.0488,
+            0.0191
+          ]
+        },
+        {
+          "text": "virgin olive oil",
+          "confidence": 1.0,
+          "bbox": [
+            0.4648,
+            0.5367,
+            0.1708,
+            0.0469
+          ]
+        },
+        {
+          "text": "capeuro maplevo enio abo",
+          "confidence": 0.5,
+          "bbox": [
+            0.4171,
+            0.5673,
+            0.1927,
+            0.0481
+          ]
+        },
+        {
+          "text": "koroneiki paricty",
+          "confidence": 0.5,
+          "bbox": [
+            0.4406,
+            0.5587,
+            0.1362,
+            0.0405
+          ]
+        },
+        {
+          "text": "molkiAla xopovakn",
+          "confidence": 0.5,
+          "bbox": [
+            0.4424,
+            0.5838,
+            0.1283,
+            0.0386
+          ]
+        },
+        {
+          "text": "155",
+          "confidence": 1.0,
+          "bbox": [
+            0.6476,
+            0.5796,
+            0.0255,
+            0.0159
+          ]
+        },
+        {
+          "text": "Jan",
+          "confidence": 0.5,
+          "bbox": [
+            0.6454,
+            0.5939,
+            0.0255,
+            0.0096
+          ]
+        },
+        {
+          "text": "8oll",
+          "confidence": 0.5,
+          "bbox": [
+            0.6391,
+            0.6115,
+            0.0255,
+            0.0127
+          ]
+        },
+        {
+          "text": "C",
+          "confidence": 0.5,
+          "bbox": [
+            0.4098,
+            0.6369,
+            0.0467,
+            0.0334
+          ]
+        },
+        {
+          "text": "Wineer",
+          "confidence": 0.5,
+          "bbox": [
+            0.6306,
+            0.6338,
+            0.0318,
+            0.0096
+          ]
+        },
+        {
+          "text": "Vassilakis Es",
+          "confidence": 1.0,
+          "bbox": [
+            0.348,
+            0.7296,
+            0.1773,
+            0.0575
+          ]
+        },
+        {
+          "text": "ID EME SE PEMENGANAODH RATA TIOTDUW",
+          "confidence": 0.5,
+          "bbox": [
+            0.3021,
+            0.7698,
+            0.2054,
+            0.058
+          ]
+        },
+        {
+          "text": "BODUCT OF GREECE/ EAAHNIKOTE",
+          "confidence": 0.5,
+          "bbox": [
+            0.3191,
+            0.7656,
+            0.1947,
+            0.0526
+          ]
+        },
+        {
+          "text": "BARLY HARVEST",
+          "confidence": 1.0,
+          "bbox": [
+            0.3888,
+            0.7589,
+            0.1305,
+            0.0398
+          ]
+        },
+        {
+          "text": "mpolins ouriouiShs",
+          "confidence": 0.5,
+          "bbox": [
+            0.3941,
+            0.7738,
+            0.1198,
+            0.0327
+          ]
+        },
+        {
+          "text": "ate",
+          "confidence": 0.5,
+          "bbox": [
+            0.5265,
+            0.7691,
+            0.0403,
+            0.0191
+          ]
+        },
+        {
+          "text": "SET OLANTITY/ EA, 110BOTITA 2J",
+          "confidence": 0.5,
+          "bbox": [
+            0.3456,
+            0.7908,
+            0.162,
+            0.0458
+          ]
+        },
+        {
+          "text": "ION/ EL40125",
+          "confidence": 0.5,
+          "bbox": [
+            0.5167,
+            0.8051,
+            0.0707,
+            0.0183
+          ]
+        },
+        {
+          "text": "IFINAND AL DIEDIUDE",
+          "confidence": 0.5,
+          "bbox": [
+            0.5125,
+            0.8151,
+            0.0917,
+            0.0178
+          ]
+        },
+        {
+          "text": "amle",
+          "confidence": 0.5,
+          "bbox": [
+            0.5053,
+            0.8264,
+            0.0361,
+            0.0111
+          ]
+        }
+      ]
+    }
+  }
+}

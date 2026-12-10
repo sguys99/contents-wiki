@@ -149,6 +149,22 @@ def test_parse_notion_meta_english_and_missing():
     assert ingest.parse_notion_meta("{}")["product_tags"] == []
 
 
+@pytest.mark.parametrize("raw, want", [
+    (r"dalcom\_cat", "dalcom_cat"),
+    (r"ee\_oss", "ee_oss"),
+    (r"쉬운요리 \| 5분집밥 \| 가족요리", "쉬운요리 | 5분집밥 | 가족요리"),
+    (r"a\\b \[x\] \~", r"a\b [x] ~"),  # 이스케이프된 백슬래시는 백슬래시 1개
+    (r"a\b 가\나", r"a\b 가\나"),  # 구두점이 아닌 글자 앞의 백슬래시는 그대로
+    ("스푼비 : 리빙 & 먹로그", "스푼비 : 리빙 & 먹로그"),
+    ("easy_meal_", "easy_meal_"),
+    ("맛잘알 뵤뵤의 간편레시피ෆ", "맛잘알 뵤뵤의 간편레시피ෆ"),
+])
+@pytest.mark.parametrize("key", ["name", "이름/채널"])
+def test_parse_notion_meta_unescapes_name(key, raw, want):
+    assert ingest.parse_notion_meta({key: raw})["name"] == want
+    assert ingest.parse_notion_meta(json.dumps({key: raw}))["name"] == want
+
+
 def test_detect_disclosure():
     assert ingest.detect_disclosure("바나플레이스로부터 제품을 제공받아 작성한 #광고 입니다 #AD") == \
         ["광고", "제공받아", "#ad", "#광고"]
@@ -480,11 +496,13 @@ def test_batch_passes_notion_meta(tmp_path, fetcher):
     fetcher(queue_fetch())
     raw = tmp_path / "raw"
     queue = tmp_path / "queue.jsonl"
-    queue.write_text(json.dumps({"url": blog(3001), "notion_meta": {"번호": 7, "협찬 제품 태그": ["MG200"]}},
+    queue.write_text(json.dumps({"url": blog(3001), "notion_meta": {"이름/채널": r"dalcom\_cat", "번호": 7,
+                                                                "협찬 제품 태그": ["MG200"]}},
                                 ensure_ascii=False) + "\n", encoding="utf-8")
     assert batch(raw, queue, "--skip-media") == 0
     meta = json.loads((raw / "blog" / "20260105-blog-blogger-3001" / "meta.json").read_text(encoding="utf-8"))
     assert meta["notion"]["campaign_no"] == 7
+    assert meta["notion"]["name"] == "dalcom_cat"
     assert meta["notion"]["product_slugs"] == ["vassilakis-mg200"]
     assert meta["extraction"]["notes"] == ["미디어 처리 생략 (--skip-media)"]
 

@@ -6,7 +6,9 @@ test_lint_wiki.py)가 규칙 하나씩을 보는 것과 달리, 여기서는 실
 
 골든 갱신: UPDATE_GOLDEN=1 uv run pytest scripts/tests/test_wiki_integration.py
 """
+import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -15,6 +17,7 @@ from pathlib import Path
 import pytest
 
 import build_index
+import ingest
 import new_post
 from lint_wiki import ERROR, WARN, lint
 
@@ -286,3 +289,69 @@ def test_new_post_scaffold_then_complete(vault):
     assert lint(vault) == []
     assert f"[[wiki/posts/{TODO}\\|251101 samplecook]]" in read(vault / "wiki/influencers/samplecook.md")
     assert f"`{TODO}`" not in read(vault / "index.md")  # 위키 미작성에서 빠짐
+
+
+# ---------------------------------------------------------------- 6. Notion 이름 (이스케이프 해제 → 하류)
+
+def put_blog(vault, handle, postid, notion_name):
+    """TODO 아카이브를 다른 계정·이름의 게시물로 복제한다. Notion 행은 ingest와 같은 함수로 옮긴다."""
+    src = vault / "raw" / "blog" / TODO
+    stem = f"20251101-blog-{handle}-{postid}"
+    dst = src.with_name(stem)
+    shutil.copytree(src, dst)
+    (dst / "images").mkdir()
+    for n in ("001", "002", "003"):
+        (dst / "images" / f"{n}.jpg").write_bytes(b"placeholder\n")
+    meta = json.loads(read(dst / "meta.json"))
+    meta |= {"stem": stem, "handle": handle, "postid": postid, "source_url": f"https://blog.naver.com/{handle}/{postid}",
+             "url": f"https://m.blog.naver.com/PostView.naver?blogId={handle}&logNo={postid}",
+             "notion": ingest.parse_notion_meta({"이름/채널": notion_name, "번호": 3, "게시물 유형": "블로그",
+                                                 "경로": "네이버 카페", "협찬 수량": 1, "협찬 제품 태그": "[\"트로피코\"]",
+                                                 "url": meta["notion"]["notion_url"]})}
+    write(dst / "meta.json", json.dumps(meta, ensure_ascii=False))
+    return stem
+
+
+def complete_post(vault, stem):
+    """new_post 골격의 판단 키와 본문을 채운다."""
+    path = vault / f"wiki/posts/{stem}.md"
+    fm = read(path).split("\n---\n", 1)[0] + "\n---\n"
+    fm = "\n".join(line for line in fm.splitlines() if not line.startswith("# ")) + "\n"
+    fm = fm.replace("content_type: null", "content_type: review").replace("tags: []", "tags: [공복, 올레샷]")
+    write(path, fm + "\n" + TODO_BODY.replace(TODO, stem))
+
+
+@pytest.mark.parametrize("handle, notion_name, name", [
+    ("dalcom_cat", r"dalcom\_cat", "dalcom_cat"),
+    ("easy_meal_", r"easy\_meal\_", "easy_meal_"),
+    ("quickmeal", r"쉬운요리 \| 5분집밥 \| 가족요리", "쉬운요리 | 5분집밥 | 가족요리"),
+    ("spoonb", "스푼비 : 리빙 & 먹로그", "스푼비 : 리빙 & 먹로그"),
+    ("byobyo", "맛잘알 뵤뵤의 간편레시피ෆ", "맛잘알 뵤뵤의 간편레시피ෆ"),
+    ("quoted", r"\[맛집\] \"냠냠\" \#1 \\o/", r'[맛집] "냠냠" #1 \o/'),
+])
+def test_notion_name_through_pipeline(vault, handle, notion_name, name):
+    stem = put_blog(vault, handle, "224000000003", notion_name)
+    res = new_post.new_post(stem, root=vault)
+    assert res["hub_action"] == "create" and res["hub"].name == f"{handle}.md"
+    assert new_post.read_frontmatter(res["hub"])["display_name"] == name
+    write(res["hub"], read(res["hub"]).replace("## 소개\n", f"## 소개\n블로그. ([[wiki/posts/{stem}]])\n"))
+    complete_post(vault, stem)
+    rebuild(vault)
+    assert lint(vault) == []
+
+    # 표에는 이름이 아니라 slug가 들어가므로 이름의 `|`·`_`가 칸을 깨지 않는다
+    index = read(vault / "index.md")
+    table = index.split("\n## 게시물\n", 1)[1].split("\n## ", 1)[0]
+    rows = [ln for ln in table.splitlines() if f"[[wiki/influencers/{handle}\\|{handle}]]" in ln]
+    assert len(rows) == 1 and len(re.split(r"(?<!\\)\|", rows[0])) == 8 + 2
+    assert name == handle or name not in index
+
+
+def test_same_handle_with_different_notion_names_shares_hub(vault):
+    first = new_post.new_post(put_blog(vault, "spoonb", "224000000003", "스푼비 : 리빙 & 먹로그"), root=vault)
+    hub = read(first["hub"])
+    second = new_post.new_post(put_blog(vault, "spoonb", "224000000004", "스푼비:리빙& 먹로그"), root=vault)
+    assert (first["hub_action"], second["hub_action"]) == ("create", "reuse")
+    assert second["hub"] == first["hub"] and read(second["hub"]) == hub  # 처음 이름 유지
+    rebuild(vault)
+    assert read(first["hub"]).count("| 2025-11-01 |") == 2

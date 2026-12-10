@@ -227,6 +227,15 @@ def products_from_tags(tags) -> list[str]:
     return [PRODUCT_TAGS[t] for t in tags if t in PRODUCT_TAGS]
 
 
+# Notion rows 응답의 title 값은 마크다운 이스케이프돼 온다 (`dalcom\_cat`). 백슬래시 + ASCII 구두점만 푼다
+_MD_ESCAPE_RE = re.compile(r"\\([!-/:-@\[-`{-~])")
+
+
+def unescape_md(v):
+    """마크다운 이스케이프를 푼다. 문자열이 아니면 그대로."""
+    return _MD_ESCAPE_RE.sub(r"\1", v) if isinstance(v, str) else v
+
+
 def parse_notion_meta(json_str) -> dict:
     row = json.loads(json_str) if isinstance(json_str, str) else dict(json_str)
 
@@ -242,7 +251,7 @@ def parse_notion_meta(json_str) -> dict:
         tags = json.loads(s) if s.startswith("[") else [t.strip() for t in s.split(",") if t.strip()]
 
     out = {
-        "name": get("name"),
+        "name": unescape_md(get("name")),
         "campaign_no": _to_int(get("campaign_no")),
         "post_type": get("post_type"),
         "route": get("route"),

@@ -144,19 +144,22 @@ uv run python -c "import json,sys; m=json.load(open(sys.argv[1])); [print(k, '='
 
 ## 7. Notion 큐
 
-Notion DB `인플루언서 협찬 게시물`(data source `collection://4316150b-f13c-8182-8ffe-000ba60b8a38`)을 읽기만 한다. DB 스키마 변경·행 수정은 하지 않는다(상태 역기록은 write-wiki 8절, Phase 5-2 이후).
+Notion DB `인플루언서 협찬 게시물`(data source `collection://4316150b-f13c-8182-8ffe-000ba60b8a38`)에서 큐를 읽는다. Notion에 쓰는 것은 상태 속성 4개(`수집 상태`·`위키 stem`·`게시일`·`실패 사유`)뿐이고 절차는 write-wiki 8절이다. 다른 속성·본문·DB 스키마는 바꾸지 않는다.
 
 실제 값 형태 (2026-12-10 조회, 57행):
 
 | 속성 | 타입 | rows 응답 값 |
 |---|---|---|
-| `이름/채널` | title | 문자열 |
+| `이름/채널` | title | 문자열. 마크다운 이스케이프돼 온다(`dalcom\_cat`). `parse_notion_meta`가 푼다(`scripts/ingest.py` `unescape_md`) |
 | `번호` | number | 정수. 같은 번호에 블로그·인스타 행이 따로 있다 |
 | `링크` | url | URL 1개. 셀 하나에 여러 개 들어간 행은 없었다 |
 | `게시물 유형` | select | `블로그` / `인스타` |
 | `경로` | select | `네이버 카페` / `김형록 지인` / `쇼핑커넥트`. 비면 키가 없다 |
 | `협찬 수량` | number | 정수. 비면 키가 없다 |
 | `협찬 제품 태그` | multi_select | JSON 배열 문자열(`"[\"EG200\",\"MG200\"]"`). parse_notion_meta가 그대로 받는다 |
+| `수집 상태` | select | `미수집` / `수집완료` / `위키완료` / `실패` |
+| `위키 stem`, `실패 사유` | text | 문자열. 비면 `""`. 이름처럼 이스케이프돼 온다(`easy\_meal\_`) |
+| `게시일` | date | `date:게시일:start`(`YYYY-MM-DD`). 비면 이 키가 없다 |
 | `url` | (행 페이지) | `https://app.notion.com/p/{32자리 hex}` |
 
 1. 조회: `ToolSearch`로 `notion-query-data-sources`를 불러 rows 모드로 전 행을 읽는다(최대 100행, 현재 57행이라 1회). 행이 100에 가까워지면 `게시물 유형` 필터로 나눠 조회한다.
@@ -164,7 +167,11 @@ Notion DB `인플루언서 협찬 게시물`(data source `collection://4316150b-
    {"data": {"mode": "rows", "data_source_url": "collection://4316150b-f13c-8182-8ffe-000ba60b8a38",
              "sort": [{"property": "번호", "direction": "ascending"}], "limit": 100}}
    ```
-   Phase 5-2 전에는 `수집 상태` 속성이 없으므로 Notion에서 미수집을 거르지 않는다. 미수집 판정은 3단계 `--check`가 한다.
+   미수집 행만 볼 때는 `data`에 아래 `filter`를 더한다. `실패` 행은 빠지므로 재시도할 때는 쓰지 않는다. Notion 값은 실제보다 늦을 수 있으니 최종 판정은 3단계 `--check`로 한다.
+   ```json
+   {"type": "group", "operator": "and", "filters": [{"type": "property", "property": "수집 상태",
+    "propertyType": "select", "operator": "enum_is", "value": {"type": "exact", "value": "미수집"}}]}
+   ```
 2. 큐 만들기: 응답의 `results`를 `.queue/notion-rows.json`에 저장하고(Write) 플랫폼별 JSONL로 바꾼다. 행 객체를 그대로 `notion_meta`로 넣는다(`링크`는 무시되고 `url` = 행 페이지 URL이 `notion_url`이 된다). `.queue/`는 `.gitignore` 대상이라 커밋되지 않고 세션이 바뀌어도 이어서 실행할 수 있다.
    ```bash
    uv run python - <<'EOF'
@@ -189,4 +196,4 @@ Notion DB `인플루언서 협찬 게시물`(data source `collection://4316150b-
    - `위키완료`·`수집완료`는 `--batch`에서 skip된다. `실패`는 `--batch`가 다시 시도하므로, 4절 기준(같은 사유 반복 등)으로 이번에 빼기로 했으면 `--check --json` 결과에서 빼고 큐를 다시 쓴다.
    - `URL 오류`는 2단계에서 걸러졌어야 한다. 나오면 해당 행을 보고한다.
 4. 수집: 3절 일괄 모드로 블로그 큐 먼저, 인스타 큐는 나중에 10건 단위로. 사용자가 "N개 처리"라고 했으면 `--limit N`(10 초과면 10씩 나눔). 인스타 배치 사이에는 사용자 지시를 받는다.
-5. 마무리: 배치 뒤 `--check`를 다시 돌려 보고하고, 5절 점검 → 6절 write-wiki로 넘긴다. Notion에 쓸 값(`수집 상태`·`위키 stem`·`게시일`)은 write-wiki 8절대로 정리만 하고, Phase 5-2 전에는 Notion에 쓰지 않는다.
+5. 마무리: 배치 뒤 `--check`를 다시 돌려 보고하고, 5절 점검 → write-wiki 8절대로 `수집완료`·`실패`를 Notion에 기록 → 6절 write-wiki로 넘긴다.

@@ -144,6 +144,7 @@ uv run python scripts/new_post.py <stem>
 - 새 허브(new_post가 만든 것): `## 소개` 1~2줄(채널 성격, 주로 다루는 주제)과 `## 스타일 메모`(톤 + 짧은 인용, 주력 포맷, 강점)를 이 게시물에서 확인한 것만 1줄씩 쓰고, 항목마다 `[[wiki/posts/{stem}]]` 근거를 붙인다(1건일 때 예시는 templates.md 2절).
 - 기존 허브: 새 게시물이 스타일 메모에 새 근거를 주면 근거 링크를 더하는 정도만 고친다.
 - 같은 사람 판정: Notion `이름/채널`과 `번호`가 짝으로 같으면 같은 사람이다(같은 번호에 블로그 + 인스타가 짝지어 있는 경우가 많다). 같은 사람이면 `uv run python scripts/new_post.py <stem> --influencer <기존 slug>`로 기존 허브의 `handles`에 이 플랫폼 계정을 넣는다. 확신이 없으면 합치지 말고 사용자에게 묻는다.
+- 이름 표기 차이 주의: new_post는 `display_name`이 글자까지 같아야 같은 사람을 감지한다. 같은 `번호`의 블로그·인스타 행이라도 이름 표기가 다르면(띄어쓰기 차이 포함) 허브가 둘로 갈라진다. 두 번째 게시물은 new_post를 돌리기 전에 같은 `번호`의 기존 허브를 찾아 `--influencer <기존 slug>`를 지정한다.
 - slug는 처음 정한 뒤 바꾸지 않는다. frontmatter는 new_post가 고치는 `handles` 한 줄 외에는 손대지 않는다.
 
 ### 제품 허브 (`wiki/products/{slug}.md`)
@@ -177,9 +178,9 @@ uv run python scripts/lint_wiki.py
 
 ## 8. Notion 상태 기록
 
-**Phase 5-2에서 속성(`수집 상태`·`위키 stem`·`게시일`)이 추가되기 전에는 실행하지 않는다.** 그 전에는 아래 3단계의 "기록 예정" 표만 사용자에게 보고하고 Notion에는 아무것도 쓰지 않는다. DB 스키마는 어느 단계에서도 바꾸지 않는다(속성 추가는 plan 5-1·5-2에서 사용자 확인 후).
+Notion에는 `수집 상태`·`위키 stem`·`게시일`·`실패 사유` 네 속성만 쓴다. 다른 속성·본문은 건드리지 않고 DB 스키마도 바꾸지 않는다.
 
-7절 게이트(lint 오류 0)를 통과한 뒤에만 한다. 기록 대상은 Notion 행 URL이 있는 게시물뿐이다(meta.json `notion.notion_url`, 게시물 frontmatter `notion_url`). 없는 게시물은 "Notion 행 없음"으로 보고한다.
+기록 시점: `수집완료`·`실패`는 ingest 배치 뒤, `위키완료`는 7절 게이트(lint 오류 0)를 통과한 뒤. `--check`는 페이지 파일이 있으면 골격만 있어도 `위키완료`라고 하므로, 게이트 전의 stem은 기록하지 않는다. 대상은 Notion 행 URL이 있는 게시물뿐이다(meta.json `notion.notion_url`, 게시물 frontmatter `notion_url`). 없는 게시물은 "Notion 행 없음"으로 보고한다.
 
 1. 상태 계산: `ingest.py --check --json`이 기준이다. 손으로 판정하지 않는다.
    ```bash
@@ -189,24 +190,24 @@ uv run python scripts/lint_wiki.py
    큐로 돌리면 결과에 `notion_url`이 실린다. URL로 돌렸으면 같은 stem의 meta.json `notion.notion_url`을 붙인다.
 2. 값 매핑:
 
-   | `--check` status | `수집 상태` | `위키 stem` | `게시일` |
-   |---|---|---|---|
-   | `위키완료` | 위키완료 | `stem` | `published_at` (`date_source: collected`면 비움) |
-   | `수집완료` | 수집완료 | `stem` | 위와 같음 |
-   | `실패` | 실패 | 비움 | 비움 |
-   | `미수집` | 미수집 (이미 미수집이면 쓰지 않음) | 비움 | 비움 |
-   | `URL 오류` | 쓰지 않음. 행 URL과 함께 보고 | | |
+   | `--check` status | `수집 상태` | `위키 stem` | `게시일` | `실패 사유` |
+   |---|---|---|---|---|
+   | `위키완료` | 위키완료 | `stem` | `published_at` (`date_source: collected`면 비움) | 비움 |
+   | `수집완료` | 수집완료 | `stem` | 위와 같음 | 비움 |
+   | `실패` | 실패 | 비움 | 비움 | 단계·사유 한 줄 요약 |
+   | `미수집` | 미수집 (이미 미수집이면 쓰지 않음) | 비움 | 비움 | 비움 |
+   | `URL 오류` | 쓰지 않음. 행 URL과 함께 보고 | | | |
 
    - `date_source: collected`면 stem 날짜와 `published_at`이 수집일이라 게시일로 쓰지 않는다. 보고에 "게시일 미확인"으로 적는다.
-   - `실패`는 `last_failure`(일시·단계·사유)를 함께 보고한다. 5-1 속성안에는 사유 칸이 없으므로, 5-1에서 사유 기록 방법(예: `실패 사유` text 속성)을 사용자에게 같이 묻는다. 정해지기 전에는 사유를 Notion에 쓰지 않는다.
-3. 기록 예정 보고 (Phase 5-2 전에는 여기서 끝): `행 URL | 수집 상태 | 위키 stem | 게시일 | 비고(게시일 미확인, 실패 사유, Notion 행 없음)`.
-4. 기록 (Phase 5-2 후): 먼저 `notion-fetch`로 `collection://4316150b-f13c-8182-8ffe-000ba60b8a38` 스키마를 읽어 세 속성의 이름·타입(select/text/date)과 select 값이 있는지 확인한다. 하나라도 없으면 쓰지 않고 보고한다. 행마다 `notion-update-page`를 한 번 호출하고 이 세 속성만 보낸다(다른 속성·본문은 건드리지 않는다).
+   - `실패 사유`는 `_failed.md`의 그 게시물 마지막 행(= `last_failure`)의 단계·사유를 한 줄로 요약한다(예: `fetch: 이미지 003 다운로드 실패`). `last_failure`는 나중에 수집에 성공해도 남으므로 status가 `실패`일 때만 쓴다.
+3. 기록: 먼저 `notion-fetch`로 `collection://4316150b-f13c-8182-8ffe-000ba60b8a38` 스키마를 읽어 네 속성의 이름·타입(select/text/date/text)과 select 값이 있는지 확인한다. 하나라도 없으면 쓰지 않고 보고한다. 행마다 `notion-update-page`를 한 번 호출한다. 바로 4단계에서 확인하므로 `allow_async`는 `false`로 둔다.
    ```json
-   {"page_id": "https://app.notion.com/p/…", "command": "update_properties",
+   {"page_id": "https://app.notion.com/p/…", "command": "update_properties", "allow_async": false,
     "properties": {"수집 상태": "위키완료", "위키 stem": "20251027-blog-spspxm123-224054896987",
-                   "date:게시일:start": "2025-10-27", "date:게시일:is_datetime": 0}}
+                   "date:게시일:start": "2025-10-27", "date:게시일:is_datetime": 0, "실패 사유": null}}
    ```
-   비울 값은 `null`로 보낸다(`"위키 stem": null`, `"date:게시일:start": null`). 경고가 오면 그 행을 보고한다. 끝나면 기록한 행 수와 상태별 개수를 `--check` 요약과 맞춰 보고한다.
+   비울 값은 `null`로 보낸다(`"위키 stem": null`, `"date:게시일:start": null`). 경고가 오면 그 행을 보고한다.
+4. 확인·보고: rows 모드(ingest-post 7절 1단계)로 다시 읽어 기록한 값과 나머지 행이 그대로인지 확인한다. rows 응답의 `위키 stem`은 `_`가 `\_`로 보이지만 저장된 값은 정상이다. `행 URL | 수집 상태 | 위키 stem | 게시일 | 비고(게시일 미확인, 실패 사유, Notion 행 없음)` 표와 상태별 개수(`--check` 요약과 대조)를 보고한다.
 
 ## 9. 일괄 작성
 

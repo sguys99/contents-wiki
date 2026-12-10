@@ -91,7 +91,7 @@ FILE은 JSONL이다. 한 줄에 객체 하나, `notion_meta`는 `--notion-meta`�
 | `fetch`, 블로그 | 같은 명령으로 1회 재실행. 삭제·비공개 글이면 재시도하지 않고 보고. 이미지 다운로드 실패(`이미지 NNN 다운로드 실패`)도 게시물 전체 실패로 처리되므로 1회 재실행 후 보고 |
 | `fetch`, 인스타 (전 tier 실패) | 시간을 두고 1회 재실행. 같은 사유로 또 실패하면 사람 손으로 넘긴다(아래) |
 | `meta`, `save` | 스크립트·파일시스템 문제. 재시도 전에 사유를 사용자에게 보고 |
-| `media` | 1회 재실행. 또 실패하면 사용자에게 알리고 `--skip-media`로 수집. 이 경우 meta에 `media`·`ocr`가 없고 `disclosure_hint`는 텍스트만 본 값이다. 미디어를 채우려면 원인을 고친 뒤 사용자 승인으로 `--force` 재수집한다. `process_media.py`를 raw 폴더에 직접 돌리지 않는다(raw에 파일을 쓰고 meta.json은 갱신하지 않음) |
+| `media` | 1회 재실행. 또 실패하면 사용자에게 알리고 `--skip-media`로 수집. 이 경우 meta에 `media`·`ocr`가 없고 `disclosure_hint`는 텍스트만 본 값이다. 미디어를 채우려면 원인을 고친 뒤 사용자 승인으로 `--force` 재수집한다. `process_media.py`를 raw 폴더에 직접 돌리지 않는다(raw에 파일을 쓰고 meta.json은 갱신하지 않음). 이미 미디어 처리가 된 영상을 다시 처리할 때는 사용자 승인을 받아 `ingest.py --reprocess-media STEM`을 쓴다(네트워크 없음) |
 
 사람 손으로 넘기기: 재시도까지 실패하면 사용자에게 수동 저장을 요청한다.
 
@@ -132,7 +132,7 @@ uv run python -c "import json,sys; m=json.load(open(sys.argv[1])); [print(k, '='
 
 인스타 릴스 (`reel`, `/p/` 단일 영상 포함)
 
-- `video.mp4`, `cover.*`, `contact-sheet.jpg`, `scenes.json` 존재. `duration`이 있어야 한다.
+- `video.mp4`, `cover.*`, `contact-sheet.jpg`, `scenes.json` 존재. `duration`이 있어야 한다. `keyframes/`에는 장면 대표(`scene-NN.jpg`, 장면마다 1장)와 새 자막이 나온 프레임(`scene-NN-tSS.SS.jpg`, 없을 수 있음)이 있어 파일 수가 `scene_count`보다 많아도 정상이다.
 - `media[0]`: `speech`(false면 음악·무음이라 화면 자막(OCR)이 핵심 텍스트, null이면 전사 생략), `scene_count`, `width`×`height`.
 - `transcript.srt`는 `speech: false`면 빈 파일이 정상이다.
 

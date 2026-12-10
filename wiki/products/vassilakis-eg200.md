@@ -55,21 +55,21 @@ notion_tag: EG200
 ## 제품 이미지
 | 이미지 | 내용 | 활용 메모 |
 |---|---|---|
-| [[references/img/Vassilakis/EG200.jpg]] | EG200 측면 연출 (흰 린넨, 오일 보트, 올리브 가지, 통곡물빵, 무화과, 통후추), 4480×6720 | 고해상 원본. EG200_1.jpg(750×1125), 1.jpg(1000² 크롭)는 같은 컷 |
-| [[references/img/Vassilakis/EG200_1.jpg]] | EG200.jpg 축소본 | 피드·캐러셀용 |
-| [[references/img/Vassilakis/1.jpg]] | EG200.jpg 정방형 크롭 | 썸네일 |
-| [[references/img/Vassilakis/EG200_항공샷.jpg]] | EG200 탑뷰 플랫레이 (빵, 무화과, 통후추, 흰 치즈), 4480×6720 | 라벨 글자가 가장 선명. EG200_2.jpg는 축소본 |
-| [[references/img/Vassilakis/EG200_2.jpg]] | EG200_항공샷.jpg 축소본 | 피드용 |
-| [[references/img/Vassilakis/EG200+MG200.jpg]] | 두 병 나란히, 병 위에 올리브 가지 (MG 좌, EG 우) | 비교 콘텐츠. 3.jpg는 정방형 크롭 |
-| [[references/img/Vassilakis/3.jpg]] | EG200+MG200.jpg 정방형 크롭 | 썸네일 |
-| [[references/img/Vassilakis/EG200+MG200_02.jpg]] | 두 병, 석회암 판석 위, 오일 보트, 가로형 | 배너. 4.jpg는 정방형 크롭 |
-| [[references/img/Vassilakis/4.jpg]] | EG200+MG200_02.jpg 정방형 크롭 | 썸네일 |
-| [[references/img/Vassilakis/01_상세페이지_바실라키스.jpg]] | 상세 1: 크레타·조르바 스토리, 가족 사진, Friendly Olive Tour | 브랜드 스토리 |
-| [[references/img/Vassilakis/02_상세페이지_바실라키스.jpg]] | 상세 2: 고목과 창업 가문, 산도 0.3% 이하, EVOO 등급 피라미드 | 등급 설명 소재 |
-| [[references/img/Vassilakis/04_상세페이지_바실라키스.jpg]] | 상세 3: 인트로, 4가지 재배 철학, 지속가능 3항목 | "150년" 표기 주의[^1] |
-| [[references/img/Vassilakis/05_상세페이지_바실라키스.jpg]] | 상세 4: EG200·MG200 비교표, 제품별 연출·설명 | 두 제품 차이 원본[^2] |
-| [[references/img/Vassilakis/06_상세페이지_바실라키스.jpg]] | 상세 5: 냉압착 공정 아이콘, 수상 배지, TerraOlivo 2017 상장 | 수상 소재 |
-| [[references/img/Vassilakis/07_상세페이지_바실라키스.jpg]] | 상세 6: 폴리페놀·산도 시험성적서, 영양정보, 제품 정보 표 | 수치 근거 |
+| [[references/img/Vassilakis/EG200.jpg\|EG200.jpg]] | EG200 측면 연출 (흰 린넨, 오일 보트, 올리브 가지, 통곡물빵, 무화과, 통후추), 4480×6720 | 고해상 원본. EG200_1.jpg(750×1125), 1.jpg(1000² 크롭)는 같은 컷 |
+| [[references/img/Vassilakis/EG200_1.jpg\|EG200_1.jpg]] | EG200.jpg 축소본 | 피드·캐러셀용 |
+| [[references/img/Vassilakis/1.jpg\|1.jpg]] | EG200.jpg 정방형 크롭 | 썸네일 |
+| [[references/img/Vassilakis/EG200_항공샷.jpg\|EG200_항공샷.jpg]] | EG200 탑뷰 플랫레이 (빵, 무화과, 통후추, 흰 치즈), 4480×6720 | 라벨 글자가 가장 선명. EG200_2.jpg는 축소본 |
+| [[references/img/Vassilakis/EG200_2.jpg\|EG200_2.jpg]] | EG200_항공샷.jpg 축소본 | 피드용 |
+| [[references/img/Vassilakis/EG200+MG200.jpg\|EG200+MG200.jpg]] | 두 병 나란히, 병 위에 올리브 가지 (MG 좌, EG 우) | 비교 콘텐츠. 3.jpg는 정방형 크롭 |
+| [[references/img/Vassilakis/3.jpg\|3.jpg]] | EG200+MG200.jpg 정방형 크롭 | 썸네일 |
+| [[references/img/Vassilakis/EG200+MG200_02.jpg\|EG200+MG200_02.jpg]] | 두 병, 석회암 판석 위, 오일 보트, 가로형 | 배너. 4.jpg는 정방형 크롭 |
+| [[references/img/Vassilakis/4.jpg\|4.jpg]] | EG200+MG200_02.jpg 정방형 크롭 | 썸네일 |
+| [[references/img/Vassilakis/01_상세페이지_바실라키스.jpg\|01_상세페이지_바실라키스.jpg]] | 상세 1: 크레타·조르바 스토리, 가족 사진, Friendly Olive Tour | 브랜드 스토리 |
+| [[references/img/Vassilakis/02_상세페이지_바실라키스.jpg\|02_상세페이지_바실라키스.jpg]] | 상세 2: 고목과 창업 가문, 산도 0.3% 이하, EVOO 등급 피라미드 | 등급 설명 소재 |
+| [[references/img/Vassilakis/04_상세페이지_바실라키스.jpg\|04_상세페이지_바실라키스.jpg]] | 상세 3: 인트로, 4가지 재배 철학, 지속가능 3항목 | "150년" 표기 주의[^1] |
+| [[references/img/Vassilakis/05_상세페이지_바실라키스.jpg\|05_상세페이지_바실라키스.jpg]] | 상세 4: EG200·MG200 비교표, 제품별 연출·설명 | 두 제품 차이 원본[^2] |
+| [[references/img/Vassilakis/06_상세페이지_바실라키스.jpg\|06_상세페이지_바실라키스.jpg]] | 상세 5: 냉압착 공정 아이콘, 수상 배지, TerraOlivo 2017 상장 | 수상 소재 |
+| [[references/img/Vassilakis/07_상세페이지_바실라키스.jpg\|07_상세페이지_바실라키스.jpg]] | 상세 6: 폴리페놀·산도 시험성적서, 영양정보, 제품 정보 표 | 수치 근거 |
 
 ![[references/img/Vassilakis/EG200.jpg]]
 
@@ -85,7 +85,11 @@ _(게시물 누적 후 작성)_
 
 | 게시일 | 플랫폼/포맷 | 인플루언서 | 유형 | 요리/주제 | 위키 |
 |---|---|---|---|---|---|
-| 2026-03-06 | insta/reel | [[wiki/influencers/seryun4fun]] | promo | 그리스 올리브오일 🫒 맛있어서 소개드림 | [[wiki/posts/20260306-insta-seryun4fun-DVjAB4bkXI8]] |
+| 2026-03-06 | insta/reel | [[wiki/influencers/seryun4fun\|seryun4fun]] | promo | 그리스 올리브오일 🫒 맛있어서 소개드림 | [[wiki/posts/20260306-insta-seryun4fun-DVjAB4bkXI8\|260306 seryun4fun]] |
+
+### 레시피
+
+- 참외샐러드 — [[wiki/posts/20260306-insta-seryun4fun-DVjAB4bkXI8]]
 <!-- auto:end -->
 
 [^1]: 가문 연수는 상세페이지 01·02의 "160년"을 따랐다. 상세페이지 06은 "159년", 상세페이지 04 인트로는 "150년", 병 라벨은 "155 years"로 적혀 있다. 창립 연도는 모든 자료에서 1865년이다. ([[references/img/Vassilakis/06_상세페이지_바실라키스.jpg]], [[references/img/Vassilakis/04_상세페이지_바실라키스.jpg]], [[references/img/Vassilakis/EG200_항공샷.jpg]])

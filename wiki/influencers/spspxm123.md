@@ -19,5 +19,5 @@ handles: {blog: spspxm123, insta: null}
 
 | 게시일 | 플랫폼/포맷 | 제품 | 유형 | 캠페인 | 경로 | 위키 |
 |---|---|---|---|---|---|---|
-| 2025-10-27 | blog/blog-post | [[wiki/products/trofico-4drops]] | review | 1 | 네이버 카페 | [[wiki/posts/20251027-blog-spspxm123-224054896987]] |
+| 2025-10-27 | blog/blog-post | [[wiki/products/trofico-4drops\|4DROPS]] | review | 1 | 네이버 카페 | [[wiki/posts/20251027-blog-spspxm123-224054896987\|251027 spspxm123]] |
 <!-- auto:end -->

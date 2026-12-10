@@ -7,10 +7,10 @@ description: 수집된 raw/{blog|insta}/{stem}/ 아카이브를 읽고 wiki/post
 
 raw 아카이브 1건을 게시물 페이지 1개로 정리한다. 규칙의 기준은 아래 두 문서이고, 이 문서는 그 규칙을 지키는 작업 순서다. 둘과 어긋나면 기준 문서와 `CLAUDE.md`를 따른다.
 
-- [references/schema.md](references/schema.md): frontmatter 키·허용값, 조건부 규칙 C1~C8, lint 항목 L1~L26
+- [references/schema.md](references/schema.md): frontmatter 키·허용값, 조건부 규칙 C1~C8, lint 항목 L1~L28
 - [references/templates.md](references/templates.md): 본문 골격, 섹션별 작성 기준, 출처 위치 표기, 허브 골격
 
-지켜야 할 원칙 (CLAUDE.md 운영 규칙 요약): raw는 고치지 않는다. 위키의 모든 서술과 인용은 raw에 근거한다. 웹 검색으로 빈틈을 메우지 않고, 없으면 "원문에 없음"이라 쓴다. 커밋은 사용자 지시가 있을 때만.
+지켜야 할 원칙 (CLAUDE.md 운영 규칙 요약): raw는 고치지 않는다. 위키의 모든 서술과 인용은 raw에 근거한다(예외는 templates.md 1.2의 "확인 필요" 메모뿐). 웹 검색으로 빈틈을 메우지 않고, 없으면 "원문에 없음"이라 쓴다. 커밋은 사용자 지시가 있을 때만.
 
 ## 1. 입력
 
@@ -28,9 +28,9 @@ raw 아카이브 1건을 게시물 페이지 1개로 정리한다. 규칙의 기
 
 페이지를 쓰기 전에 아래 순서로 끝까지 읽는다. 읽으면서 인용 후보와 위치를 메모해 둔다.
 
-1. **meta.json**: `format`, `title`, `published_at`·`date_source`, `metrics`, `notion`(name, campaign_no, product_tags, product_slugs), `disclosure_hint`, `hashtags`, `extraction.notes`(수집 누락 경고). 블로그는 `image_count`·`paragraph_count`·`videos`, 인스타는 `slide_count`·`video_slides`·`duration`·`media`·`speech`.
+1. **meta.json**: `format`, `title`, `published_at`·`date_source`, `metrics`, `notion`(name, campaign_no, product_tags, product_slugs), `disclosure_hint`, `hashtags`, `extraction.notes`(수집 누락 경고). 블로그는 `image_count`·`paragraph_count`·`videos`, 인스타는 `slide_count`·`video_slides`·`duration`·`media`·`speech`. 배경음악 등 meta.json에 없는 수집 정보는 인스타 `source/*.json`에 있다.
 2. **텍스트 원문**
-   - 블로그 `content.md`: 문단 번호(`본문 N문단`)는 빈 줄로 나뉜 텍스트 블록을 1부터 세고 마커 블록(`![image NNN](...)`, `[video NN]`, `[link: ...](...)`, `[map: ...]`)은 뺀다(templates.md 0절). 손으로 세지 말고 아래로 번호를 붙여 본다.
+   - 블로그 `content.md`: 문단 번호(`본문 N문단`, templates.md 0절)는 손으로 세지 말고 아래로 번호를 붙여 본다.
 
      ```bash
      uv run python - raw/blog/<stem>/content.md <<'EOF'
@@ -49,7 +49,7 @@ raw 아카이브 1건을 게시물 페이지 1개로 정리한다. 규칙의 기
      EOF
      ```
 
-   - 인스타 `caption.txt`: `캡션 N줄`은 파일의 줄 번호다(`grep -n "" caption.txt`).
+   - 인스타 `caption.txt`: `grep -n "" caption.txt`로 줄 번호를 붙여 본다.
 3. **OCR·전사**
    - `ocr.json`: `items`의 키가 이미지 경로(`images/003.jpg`, `keyframes/scene-02.jpg`, `video-01/keyframes/scene-01.jpg`)다. 이미지 속 글자, 릴스 화면 자막을 찾는 데 쓴다.
    - `transcript.srt`: meta `speech`(또는 `media[].speech`)가 `true`일 때만 읽는다. `false`면 빈 파일(음악·무음), `null`이면 전사를 생략한 것이라 음성 내용을 모른다고 적는다.
@@ -57,7 +57,12 @@ raw 아카이브 1건을 게시물 페이지 1개로 정리한다. 규칙의 기
 4. **이미지·영상 열람** (Read 도구로 이미지를 볼 수 있다. 여러 장은 한 번에 병렬로 연다)
    - 블로그: `images/NNN.*`를 본문 순서대로 본다. 이미지가 많으면 마커 위치와 OCR로 내용을 짐작하고, 인용·제품 확인·대표 이미지 후보·재활용 후보는 반드시 직접 본다. `page-full.png`는 레이아웃 확인이 필요할 때만. 본문 동영상은 `video-NN/contact-sheet.jpg` → 필요한 `video-NN/keyframes/`.
    - 캐러셀: `images/NN.*` 슬라이드를 모두 본다(흐름 표가 슬라이드마다 1행). 영상 슬라이드는 `slide-NN/contact-sheet.jpg`.
-   - 릴스: `contact-sheet.jpg` 한 장으로 전체 흐름을 먼저 본 뒤, `scenes.json`의 시각과 맞춰 필요한 장면의 `keyframes/scene-NN.jpg`만 연다(자막 인용, 제품 라벨 확인, 대표 이미지·클립 후보). `cover.jpg`는 표지.
+   - 릴스: 아래 순서로 본다. 블로그·캐러셀 속 영상도 자막이 있으면 같다.
+     1. `contact-sheet.jpg`로 전체 흐름을 잡는다.
+     2. `ocr.json`에서 자막 후보를 찾는다. `scenes.json`의 `id`가 장면 번호다.
+     3. `keyframes/`를 전부 연다. 장면 대표 `scene-NN.jpg`와, 장면 중간에 새 자막이 나온 프레임 `scene-NN-tSS.SS.jpg`(영상 시작부터 잰 초)가 있다.
+     4. 자막이 잘려 있거나 문장이 이어지지 않는 등 빠진 것 같으면 그 구간의 프레임을 raw 밖에 뽑아 본다: `ffmpeg -ss 8.5 -i video.mp4 -frames:v 1 <임시 폴더>/f.jpg`. 추가 프레임은 한글 자막만 잡으므로 영문 자막은 이렇게 확인한다.
+     - `cover.jpg`는 표지다.
 5. 다 읽은 뒤 쓴다.
 
 ## 3. 골격 생성
@@ -67,11 +72,11 @@ uv run python scripts/new_post.py <stem>
 ```
 
 - meta.json에서 정해지는 값(type, title, stem, platform, format, url, 날짜 3개, Notion 4개 값, metrics, raw)과 인플루언서 링크를 채운 `wiki/posts/{stem}.md`를 만든다. `products`는 Notion 태그에서 옮긴 초기 후보다. `content_type: null`, `tags: []`, `dish: null`, `disclosure: null`은 4절 기준으로 채운다.
-- 본문은 templates.md 1.1 골격이고, 흐름 표 헤더는 포맷에 맞춰져 있고, `## 해시태그`는 meta hashtags로 채워져 있다.
+- 본문은 templates.md 1.1 골격이고, 흐름 표 헤더는 포맷에 맞춰져 있고, `## 해시태그`는 원문 순서·중복 그대로 채워져 있다.
 - 인플루언서 허브: `handles[platform]`이 이 계정인 허브가 있으면 그것을 쓰고, 없으면 `wiki/influencers/{handle}.md`를 새로 만든다. Notion `이름/채널`이 같은 허브가 이미 있으면 만들지 않고 멈춘다 → 6절 "같은 사람 판정" 후 `--influencer <slug>`로 다시 실행한다.
 - `--force`는 이미 있는 게시물 페이지를 골격으로 덮어쓴다. 다시 쓰라는 지시가 있을 때만 쓴다.
 - 골격의 YAML 주석 줄(`# products: ...`, `# content_type, ...`)은 값을 채운 뒤 지운다.
-- 해당 없는 섹션은 헤딩째 지운다(빈 헤딩, "없음"만 있는 섹션을 남기지 않는다). 골격의 `- 흐름:` 같은 빈 자리표시도 채우거나 지운다.
+- 해당 없는 섹션과 빈 자리표시(`- 흐름:` 등)는 채우거나 지운다.
 
 ## 4. 판단 키
 
@@ -82,7 +87,7 @@ uv run python scripts/new_post.py <stem>
 | 값 | 이렇게 보이면 |
 |---|---|
 | `recipe` | 제품을 재료로 쓴 요리의 재료 + 만드는 순서가 분량의 중심 |
-| `review` | 맛·향·산도·목넘김·패키지 평가, 먹어 본 경험담이 중심. 공복 한 스푼, 빵 찍어 먹기 같은 섭취법은 요리 레시피가 아니므로 여기 |
+| `review` | 맛·향·산도·목넘김·패키지 평가, 먹어 본 경험담이 중심. 공복 한 스푼, 빵 찍어 먹기 같은 섭취법이 중심인 글도 여기(`## 먹는 법`에 적는다) |
 | `promo` | 산지·연혁·수확 방식·인증 같은 제품 소개 문구 나열이 중심이고 실제로 먹거나 쓰는 장면이 적다 |
 | `lifestyle` | 일상·살림·브이로그 속에 제품이 한 장면으로 들어간다 |
 | `gift` | 선물, 포장, 언박싱, 선물세트 구성이 중심 |
@@ -90,7 +95,7 @@ uv run python scripts/new_post.py <stem>
 
 헷갈릴 때:
 
-- recipe vs review: 재료 목록과 순서가 둘 다 있고 그 부분이 가장 길면 `recipe`. 맛 평가가 길고 요리는 곁들인 사용 예면 `review`이고, 재료와 순서가 원문에 모두 있으면 레시피 섹션은 그래도 쓴다.
+- recipe vs review: 재료 목록과 순서가 둘 다 있고 그 부분이 가장 길면 `recipe`. 맛 평가가 길고 요리는 곁들인 사용 예면 `review`(레시피 섹션은 templates.md 1.2 기준에 맞으면 그래도 쓴다).
 - gift vs review: 상자·포장·선물 대상 이야기가 중심이면 `gift`, 개봉 후 맛 평가가 중심이면 `review`. 패키지 칭찬 한두 문단은 `review`.
 - promo vs review: "먹어 보니", "써 보니" 같은 본인 경험 문장이 중심이면 `review`, 회사 자료 같은 설명 문장이 중심이면 `promo`.
 - info vs promo: 제품을 빼도 성립하는 일반 정보면 `info`, 이 제품의 장점 설명이면 `promo`.
@@ -98,7 +103,7 @@ uv run python scripts/new_post.py <stem>
 
 ### dish (C1)
 
-`recipe`일 때만 대표 요리명 1개를 원문 표기대로(`"토마토 카프레제"`). 그 외는 `null`.
+`## 레시피` 섹션이 있으면 유형과 상관없이 대표 요리명 1개를 원문 표기대로(`"토마토 카프레제"`) 쓴다. 없으면 `null`(`## 먹는 법`만 있어도 `null`). 제품 허브 레시피 목록이 이 값으로 만들어진다.
 
 ### products
 
@@ -125,33 +130,18 @@ uv run python scripts/new_post.py <stem>
 
 ## 5. 본문 작성
 
-섹션별 기준은 templates.md 1.2를 따른다. 자주 틀리는 것만 적는다.
+섹션별 기준, 인용·위치·표 안 링크 형식은 모두 templates.md 0절과 1.2를 따른다(완성 예시 1.3). 쓰는 순서:
 
-- 필수 섹션: 요약, 구성 분석, 재활용 포인트, 대표 이미지. 레시피는 `recipe`이거나 원문에 재료와 순서가 모두 있을 때, 제품 언급은 `products`가 비어 있지 않을 때.
-- 인용은 `> "원문" (위치)`. 오탈자·띄어쓰기·이모지까지 원문 그대로. 위치 표기: 블로그 `본문 N문단`·`이미지 007`, 캐러셀 `슬라이드 N`·`캡션 N줄`, 릴스 `00:12~00:18`(scenes.json 시각)·`캡션 N줄`.
-- 요약에는 인용과 평가·추측을 넣지 않는다.
-- 셀링포인트는 인플루언서가 말한 것만. 회사 자료(`wiki/products/`, `references/`)의 문구를 끌어오지 않는다.
-- 흐름 표: 블로그 5~10행으로 묶기, 캐러셀 슬라이드마다 1행, 릴스 장면마다 1행(15행 넘으면 묶기).
-- 길이·분량: 블로그 `paragraph_count`·`image_count`, 캐러셀 `slide_count`(영상 슬라이드 따로), 릴스 `duration`·장면 수·`speech`를 meta.json에서 옮긴다.
-
-### 재활용 포인트
-
-자사 컨텐츠(블로그 글, 캐러셀/캡션, 릴스 대본, 상세페이지, 광고 소재)를 다시 만들 때 바로 집어 쓸 소재 목록이다.
-
-- 표 `유형 | 소재 | 위치 | 활용 아이디어`, 유형은 `이미지`·`클립`·`카피`·`구성`.
-- 최소 3행, 유형 2가지 이상. 릴스는 클립 1행 이상(`clips/scene-NN.mp4`), 블로그·캐러셀은 이미지 1행 이상.
-- 소재: 보지 않고도 고를 수 있게 피사체·구도(탑뷰, 손 클로즈업, 병 정면)·빛·배경색·글자 유무를 적는다.
-- 위치: 파일은 Vault 루트 기준 전체 경로 wikilink(`[[raw/insta/{stem}/clips/scene-03.mp4]]`), 카피는 원문 위치, 구성은 흐름 표 범위. 표 안에서는 alias(`|`)를 쓰지 않는다.
-- 카피: 원문 그대로 따옴표 안에. 건강 효능 표현(항산화, 질병 위험 감소 등)은 회사 톤앤매너의 "피할 표현"이라 광고·상세페이지 카피로 추천하지 않는다. 행으로 남길 때는 활용 아이디어에 그 점을 적는다.
-- 활용 아이디어: 위 자사 산출물 중 하나 이상을 지목한다("여러 곳에 활용" 금지).
-- 이미지·클립 선별 기준은 [[wiki/company/vanaplace]] 톤앤매너 > 비주얼 톤(Aman 레퍼런스): 자연광, 크림·차분한 색, 여백 있는 구도, 사진 위 글자·스티커·필터가 없는 컷을 앞에 둔다. 톤이 맞지 않지만 내용상 필요한 컷(라벨 클로즈업, 사용 과정)은 활용 아이디어에 그 이유를 적는다.
-- 대표 이미지도 같은 기준으로 3~6장(single-image는 1장): 완성 요리 → 제품이 보이는 컷 → 과정 컷. 릴스는 `keyframes/scene-NN.jpg`에서 고르고 영상은 임베드하지 않는다.
+1. 구성 분석의 흐름 표를 먼저 채워 원문 전체를 훑는다.
+2. 제품 언급과 셀링포인트, 해당하면 레시피·먹는 법을 쓴다. 인용한 주장(수치, 인증, 제품 비교)은 제품 페이지 `wiki/products/{slug}.md`와 대조해 어긋나면 "확인 필요" 메모를 단다.
+3. 재활용 포인트와 대표 이미지를 고른다.
+4. 요약을 마지막에 쓴다.
 
 ## 6. 허브 갱신
 
 ### 인플루언서 허브 (`wiki/influencers/{slug}.md`)
 
-- 새 허브(new_post가 만든 것): `## 소개` 1~2줄(채널 성격, 주로 다루는 주제)과 `## 스타일 메모`(톤 + 짧은 인용, 주력 포맷, 강점)를 이 게시물에서 확인한 것만 1줄씩 쓰고, 항목마다 `[[wiki/posts/{stem}]]` 근거를 붙인다. 근거 없는 항목은 `_(근거 부족)_`. 누적 보강은 Phase 6.
+- 새 허브(new_post가 만든 것): `## 소개` 1~2줄(채널 성격, 주로 다루는 주제)과 `## 스타일 메모`(톤 + 짧은 인용, 주력 포맷, 강점)를 이 게시물에서 확인한 것만 1줄씩 쓰고, 항목마다 `[[wiki/posts/{stem}]]` 근거를 붙인다(1건일 때 예시는 templates.md 2절).
 - 기존 허브: 새 게시물이 스타일 메모에 새 근거를 주면 근거 링크를 더하는 정도만 고친다.
 - 같은 사람 판정: Notion `이름/채널`과 `번호`가 짝으로 같으면 같은 사람이다(같은 번호에 블로그 + 인스타가 짝지어 있는 경우가 많다). 같은 사람이면 `uv run python scripts/new_post.py <stem> --influencer <기존 slug>`로 기존 허브의 `handles`에 이 플랫폼 계정을 넣는다. 확신이 없으면 합치지 말고 사용자에게 묻는다.
 - slug는 처음 정한 뒤 바꾸지 않는다. frontmatter는 new_post가 고치는 `handles` 한 줄 외에는 손대지 않는다.
@@ -173,17 +163,16 @@ uv run python scripts/lint_wiki.py
 ```
 
 - lint는 오류가 있으면 0이 아닌 코드로 끝나고 `ERROR Lnn path: msg`, `WARN Lnn path: msg`를 출력한다. `--strict`를 붙이면 경고도 실패로 친다.
-- 오류는 게시물 frontmatter·본문이나 허브 서술을 고쳐 없애고, 두 명령을 다시 돌린다. 오류 0이 될 때까지 완료가 아니다. 자주 나오는 것: L3 `content_type` 미기입(골격의 null), L22 비어 있는 필수 섹션, L23 골격 자리표시 잔여(경고), L11 C1(`dish`)·C8, L4·L5 링크 경로 오타, L19 build_index 재실행 누락, L26 meta.json에서 옮긴 값(url·날짜·metrics 등)을 손으로 고침(되돌린다).
+- 오류는 게시물 frontmatter·본문이나 허브 서술을 고쳐 없애고, 두 명령을 다시 돌린다. 오류 0이 될 때까지 완료가 아니다. 자주 나오는 것: L3 `content_type` 미기입(골격의 null), L22 비어 있는 필수 섹션, L23 골격 자리표시 잔여(경고), L11 C1(`dish`)·C8, L4·L5 링크 경로 오타, L19 build_index 재실행 누락, L26 meta.json에서 옮긴 값(url·날짜·metrics 등)을 손으로 고침(되돌린다), L27 인용이 원문·위치와 다름(원문을 다시 열어 고친다).
 - 경고(L12 products와 Notion 태그 차이 등)는 의도한 차이면 본문에 이유가 적혀 있는지 확인한다. Phase 4 파일럿과 배치 마무리에서는 `--strict`로 경고 0을 맞춘다.
 
 자체 점검 (lint가 못 보는 것):
 
-- [ ] 모든 인용이 원문과 한 글자도 다르지 않고 위치가 맞다. OCR에서 온 인용은 이미지를 직접 보고 확인했다.
-- [ ] raw에 없는 사실, 회사 자료 문구, 웹 정보가 섞이지 않았다. 빈 곳은 "원문에 없음".
+- [ ] 이미지·슬라이드·장면 위치의 인용과 문장 속 인용(L27이 안 보는 것)이 원문과 같다. OCR에서 온 인용은 이미지를 직접 보고 확인했다.
+- [ ] raw에 없는 사실, 회사 자료 문구, 웹 정보가 섞이지 않았다("확인 필요" 메모 제외). 회사 자료와 어긋나는 주장에는 메모를 달았고 카피로 추천하지 않았다.
 - [ ] `content_type`·`dish`·`products`·`disclosure` 판단 근거를 raw에서 댈 수 있다. Notion 태그와 다르면 본문에 적었다.
-- [ ] 링크는 모두 Vault 루트 기준 전체 경로 wikilink(`[[wiki/...]]`, `![[raw/...]]`)이고 표 안에 alias가 없다.
-- [ ] 재활용 포인트 3행 이상, 유형 2가지 이상, 활용처 지목. 대표 이미지 3~6장.
-- [ ] 해당 없는 섹션과 골격 자리표시·YAML 주석이 남아 있지 않다. 해시태그는 원문 그대로.
+- [ ] 재활용 포인트 3행 이상, 유형 2가지 이상, 활용처 지목. 대표 이미지에 다른 회사 라벨·로트번호가 보이는 컷이 없다.
+- [ ] 해당 없는 섹션과 골격 자리표시·YAML 주석이 남아 있지 않다.
 - [ ] 새 허브의 소개·스타일 메모를 채웠고 auto 구역과 `index.md`는 손으로 고치지 않았다.
 
 ## 8. Notion 상태 기록

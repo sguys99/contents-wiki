@@ -1,4 +1,4 @@
-"""위키 완료 게이트. schema.md 5절 검사 L1~L26(조건부 규칙 C1~C8은 L11)를 돌린다.
+"""위키 완료 게이트. schema.md 5절 검사 L1~L28(조건부 규칙 C1~C8은 L11)를 돌린다.
 
 사용법:
     uv run python scripts/lint_wiki.py [--strict] [--root DIR]
@@ -16,6 +16,7 @@ import argparse
 import json
 import re
 import sys
+import unicodedata
 from dataclasses import dataclass
 from datetime import date
 from pathlib import Path
@@ -31,9 +32,12 @@ from wiki_common import (
     PLATFORMS,
     PRODUCT_TAGS,
     Page,
+    blog_paragraphs,
     find_auto_blocks,
+    find_hashtags,
     link_slug,
     load_page,
+    original_hashtags,
     parse_stem,
     read_text_exact,
     split_frontmatter,
@@ -57,6 +61,7 @@ SEC_PRODUCTS = "제품 언급과 셀링포인트"
 SEC_RECIPE = "레시피"
 SEC_REUSE = "재활용 포인트"
 SEC_IMAGES = "대표 이미지"
+SEC_HASHTAGS = "해시태그"
 FLOW_PLACEHOLDER = "(포맷별 흐름 표)"  # new_post.py가 포맷을 모를 때 남기는 자리표시
 VIDEO_EXT = (".mp4", ".m4a", ".mov", ".webm", ".mp3")
 
@@ -64,7 +69,7 @@ VIDEO_EXT = (".mp4", ".m4a", ".mov", ".webm", ".mp3")
 @dataclass(frozen=True)
 class Finding:
     level: str    # ERROR | WARN
-    rule: str     # L1 ~ L25, L16a
+    rule: str     # L1 ~ L28, L16a
     path: str     # Vault 루트 기준 경로
     message: str
 
@@ -323,8 +328,8 @@ _WIKILINK_RE = re.compile(r"(!?)\[\[([^\[\]\n]+?)\]\]")
 _MDLINK_RE = re.compile(r"(?<!!)(?<!\])\[[^\[\]\n]*\]\(([^()\s]+)(?:\s+\"[^\"]*\")?\)")
 
 
-def code_free_lines(body: str) -> list[str]:
-    """펜스 코드 블록 줄은 빈 줄로, 인라인 코드는 지운다. 줄 번호는 유지."""
+def fence_free_lines(body: str) -> list[str]:
+    """펜스 코드 블록 줄을 빈 줄로 바꾼다. 줄 번호는 유지."""
     out, fence = [], None
     for line in body.split("\n"):
         m = _FENCE_RE.match(line)
@@ -337,8 +342,13 @@ def code_free_lines(body: str) -> list[str]:
             fence = m.group(1)
             out.append("")
             continue
-        out.append(_INLINE_CODE_RE.sub("", line))
+        out.append(line)
     return out
+
+
+def code_free_lines(body: str) -> list[str]:
+    """펜스 코드 블록 줄은 빈 줄로, 인라인 코드는 지운다. 줄 번호는 유지."""
+    return [_INLINE_CODE_RE.sub("", line) for line in fence_free_lines(body)]
 
 
 @dataclass(frozen=True)
@@ -346,7 +356,8 @@ class Link:
     embed: bool
     raw: str      # [[ ]] 안 원문
     target: str   # alias(|)·#부분을 뗀 경로
-    alias: bool
+    alias: str    # `|` 뒤 글자. 없으면 ""
+    bare_pipe: bool  # 이스케이프하지 않은 `|`가 있음
     line: str     # 링크가 있는 줄
 
 
@@ -354,15 +365,17 @@ def iter_links(lines: list[str]):
     for line in lines:
         for m in _WIKILINK_RE.finditer(line):
             inner = m.group(2)
-            alias = "|" in inner
-            target = inner.split("|", 1)[0].removesuffix("\\")  # 표 안 `\|` 이스케이프
+            target, _, alias = inner.partition("|")
+            target = target.removesuffix("\\")  # 표 안 `\|` 이스케이프
             target = target.split("#", 1)[0].strip()
-            yield Link(bool(m.group(1)), inner, target, alias, line)
+            bare = re.search(r"(?<!\\)\|", inner) is not None
+            yield Link(bool(m.group(1)), inner, target, alias.strip(), bare, line)
 
 
 def check_body_links(lt: Linter, page: Page, lines: list[str]):
     """L4, L5, L24."""
     unchecked_refs = 0
+    no_alias = []
     for ln in iter_links(lines):
         shown = ("!" if ln.embed else "") + f"[[{ln.raw}]]"
         t = ln.target
@@ -376,8 +389,11 @@ def check_body_links(lt: Linter, page: Page, lines: list[str]):
             lt.err("L24", page.rel, f"{shown}: Vault 루트 기준 전체 경로(wiki/·raw/·references/로 시작)로 쓴다 "
                                     "(CLAUDE.md 운영 규칙 9)")
             continue
-        if ln.alias and ln.line.lstrip().startswith("|"):
-            lt.warn("L24", page.rel, f"{shown}: 표 안에서는 alias(`|`)를 쓰지 않는다 (templates.md 0절)")
+        if is_table_line(ln.line):
+            if ln.bare_pipe:
+                lt.err("L24", page.rel, f"{shown}: 표 안의 `|`는 칸을 가른다. `[[경로\\|짧은 이름]]`으로 이스케이프한다")
+            elif not ln.alias and not ln.embed:
+                no_alias.append(shown)
         if t.startswith("wiki/"):
             if t.endswith(".md"):
                 lt.err("L24", page.rel, f"{shown}: wiki 링크에는 확장자 .md를 붙이지 않는다 (schema.md 1절 7)")
@@ -398,6 +414,9 @@ def check_body_links(lt: Linter, page: Page, lines: list[str]):
             lt.err("L5", page.rel, f"{shown}: 폴더가 아니라 파일을 가리켜야 한다")
         else:
             lt.err("L5", page.rel, f"{shown}: 파일이 없다. raw/references의 실제 파일명·확장자를 확인한다")
+    if no_alias:  # 한 표에 여러 개라 페이지당 한 줄로 줄인다
+        lt.warn("L24", page.rel, f"표 안 링크 {len(no_alias)}개에 별칭이 없다 ({no_alias[0]} 등). "
+                                 "`[[경로\\|짧은 이름]]`으로 쓴다 (templates.md 0절)")
     if unchecked_refs:  # 다른 PC에서는 정상인 상황이라 페이지당 한 줄로 줄인다
         lt.warn("L5", page.rel, f"references/ 폴더가 없어 references 링크 {unchecked_refs}개를 확인하지 못했다 "
                                 "(로컬 전용 자료)")
@@ -516,7 +535,7 @@ def check_post_body(lt: Linter, page: Page, lines: list[str], fm: dict):
         vids = [ln.target for ln in embeds if ln.target.lower().endswith(VIDEO_EXT)]
         if vids:
             lt.warn("L23", rel, f"대표 이미지에 영상·음성 파일 임베드: {', '.join(vids)}. "
-                                "릴스는 keyframes/scene-NN.jpg에서 고른다")
+                                "릴스는 keyframes/나 cover.jpg에서 고른다")
 
     # 골격 자리표시
     if any(x.strip() == FLOW_PLACEHOLDER for x in lines):
@@ -545,6 +564,179 @@ def check_post_body(lt: Linter, page: Page, lines: list[str], fm: dict):
     comments = [x.strip() for x in (fm_text or "").splitlines() if x.lstrip().startswith("#")]
     if comments:
         lt.warn("L23", rel, f"frontmatter에 골격 주석 {len(comments)}줄이 남아 있다 ({comments[0][:40]}…). 지운다")
+
+
+# ---------------------------------------------------------------- 원문 대조 (L27, L28)
+
+# `본문 3문단`, `본문 3~4문단`, `캡션 21줄`, `캡션 21~23줄`, `캡션 1줄 2문장`
+_LOC_RE = re.compile(r"(?:본문 (?P<pa>\d+)(?:~(?P<pb>\d+))?문단"
+                     r"|캡션 (?P<la>\d+)(?:~(?P<lb>\d+))?줄(?: (?P<sa>\d+)(?:~(?P<sb>\d+))?문장)?)")
+_TEXT_LOC_RE = re.compile(r"(본문|캡션) ?\d")  # 글자 원문을 가리키지만 _LOC_RE에 맞지 않는 표기를 잡는다
+_QUOTE_RE = re.compile(r'^"(.+)"\s*\(([^()]*)\)$', re.S)
+_SENTENCE_RE = re.compile(r".+?(?:[.!?]+(?!\d)|$)", re.S)
+
+
+def norm_text(s: str) -> str:
+    """비교용: NFC, nbsp → 공백, 줄 끝 공백 제거. 그 밖은 그대로 둔다."""
+    return "\n".join(x.rstrip() for x in unicodedata.normalize("NFC", s).replace("\u00a0", " ").split("\n"))
+
+
+def unescape_md(s: str) -> str:
+    return re.sub(r"\\([\\`*_{}\[\]()#+\-.!|~<>])", r"\1", s)
+
+
+def _squash(s: str) -> str:
+    return re.sub(r"[\s\u200b-\u200d\ufe0f]+", "", s)
+
+
+def _int_range(a: str, b: str | None) -> tuple[int, int]:
+    return int(a), int(b or a)
+
+
+class RawText:
+    """게시물 원문: 블로그 문단 또는 캡션 줄. 파일이 없으면 units가 None."""
+
+    KINDS = {"본문": ("content.md", "문단", "\n\n"), "캡션": ("caption.txt", "줄", "\n")}
+
+    def __init__(self, raw_dir: Path):
+        self.units: dict[str, list[str] | None] = {}
+        for kind, (name, _, _) in self.KINDS.items():
+            p = raw_dir / name
+            if not p.is_file():
+                self.units[kind] = None
+                continue
+            text = norm_text(read_text_exact(p).replace("\r\n", "\n"))
+            self.units[kind] = blog_paragraphs(text) if kind == "본문" else text.rstrip("\n").split("\n")
+
+    def mismatch(self, quote: str, loc: re.Match) -> str | None:
+        """quote가 loc에 글자 그대로 있으면 None, 아니면 이유."""
+        kind = "본문" if loc["pa"] else "캡션"
+        name, unit, sep = self.KINDS[kind]
+        units = self.units[kind]
+        if units is None:
+            return f"raw에 {name}이(가) 없다"
+        a, b = _int_range(loc["pa"] or loc["la"], loc["pb"] or loc["lb"])
+        if not 1 <= a <= b <= len(units):
+            return f"{kind}에 없는 위치다 (전체 {len(units)}{unit})"
+        area = sep.join(units[a - 1:b])
+        if loc["sa"]:
+            sents = _SENTENCE_RE.findall(area)
+            sa, sb = _int_range(loc["sa"], loc["sb"])
+            if not 1 <= sa <= sb <= len(sents):
+                return f"{kind} {a}{unit}에 없는 문장이다 (전체 {len(sents)}문장)"
+            area = "".join(sents[sa - 1:sb])
+
+        for q in dict.fromkeys((norm_text(quote), norm_text(unescape_md(quote)))):
+            if q not in area:
+                continue
+            if a < b and (q in sep.join(units[a:b]) or q in sep.join(units[a - 1:b - 1])):
+                return f"위치 범위가 실제보다 넓다. 원문은 {self.find(q, kind)}에 있다"
+            return None
+        q = norm_text(unescape_md(quote))
+        if _squash(q) in _squash(area):
+            return "띄어쓰기·줄바꿈이나 보이지 않는 글자가 원문과 다르다"
+        found = self.find(q, "본문") or self.find(q, "캡션")
+        if found:
+            return f"그 위치에 없다. 원문은 {found}에 있다" + (" (문장 번호도 확인한다)" if loc["sa"] else "")
+        return "그 위치에 글자 그대로 있지 않다"
+
+    def find(self, q: str, kind: str) -> str | None:
+        """q가 들어 있는 가장 좁은 위치 표기 (`본문 3문단`, `캡션 2~3줄`)."""
+        units, (_, unit, sep) = self.units[kind], self.KINDS[kind]
+        for width in range(1, q.count("\n") + 2):
+            for i in range(len(units or []) - width + 1):
+                if q in sep.join(units[i:i + width]):
+                    return f"{kind} {i + 1}{unit}" if width == 1 else f"{kind} {i + 1}~{i + width}{unit}"
+        return None
+
+
+def block_quotes(lines: list[str]) -> list[tuple[str, str | None]]:
+    """블록 인용을 [(인용, 위치)]로. `"원문" (위치)` 형식이 아니면 (글자, None). callout(`> [!x]`)은 뺀다."""
+    out, buf, skip = [], [], False
+
+    def flush():
+        if buf and any(x for x in buf):
+            out.append(("\n".join(buf).strip(), None))
+        buf.clear()
+
+    for line in lines + [""]:
+        m = re.match(r"^\s*>\s?(.*)$", line)
+        if not m:
+            flush()
+            skip = False
+            continue
+        text = m.group(1).rstrip()
+        skip = skip or (not buf and text.startswith("[!"))
+        if skip or (not buf and not text):
+            continue
+        buf.append(text)
+        q = _QUOTE_RE.match("\n".join(buf))
+        if q:
+            out.append((q.group(1), q.group(2)))
+            buf.clear()
+    return out
+
+
+def table_cells(line: str) -> list[str]:
+    s = re.sub(r"(?<!\\)\|$", "", line.strip().removeprefix("|"))
+    return [x.strip() for x in re.split(r"(?<!\\)\|", s)]
+
+
+def check_quotes(lt: Linter, page: Page, raw_dir: Path):
+    """L27. 블록 인용과 재활용 포인트 카피 행을 content.md·caption.txt와 대조한다.
+
+    위치가 `본문 N문단`·`캡션 N줄`인 것만 본다. 이미지·슬라이드·장면·시각은 사람이 확인한다.
+    """
+    rel, raw = page.rel, RawText(raw_dir)
+
+    def verify(quotes: list[str], where: str, what: str):
+        locs = list(_LOC_RE.finditer(where))
+        if not locs:
+            if _TEXT_LOC_RE.search(where) or re.match(r"(본문|캡션)", where):
+                lt.err("L27", rel, f"{what} 위치 `{where}`의 형식이 틀리다. "
+                                   "`본문 N문단`·`캡션 N줄`·`캡션 N~M줄` (templates.md 0절)")
+            return
+        for q in quotes:
+            reasons = [raw.mismatch(q, m) for m in locs]
+            if all(reasons):
+                shown = q.replace("\n", " / ")
+                shown = shown if len(shown) <= 30 else shown[:30] + "…"
+                lt.err("L27", rel, f'{what} "{shown}" ({where}): {reasons[0]}')
+
+    lines = fence_free_lines(page.body)
+    for quote, where in block_quotes(lines):
+        if where is None:
+            lt.warn("L27", rel, f"블록 인용 `{quote[:30]}`: `> \"원문\" (위치)` 형식이 아니다 (templates.md 0절)")
+        else:
+            verify([quote], where, "인용")
+
+    for name, body in split_sections(lines):
+        if name != SEC_REUSE:
+            continue
+        for line in body:
+            cells = table_cells(line) if is_table_line(line) else []
+            if len(cells) < 3 or cells[0] != "카피":
+                continue
+            m = re.match(r'^"(.+)"$', cells[1])
+            parts = re.findall(r'"([^"]+)"', cells[1])
+            if not parts:
+                lt.warn("L27", rel, f"카피 행 `{cells[1][:30]}`: 원문을 큰따옴표로 감싼다")
+                continue
+            # 원문 안에 큰따옴표가 있을 수 있어 통째로 먼저 맞춰 보고, 아니면 조각마다 본다
+            whole = m and any(raw.mismatch(m.group(1), x) is None for x in _LOC_RE.finditer(cells[2]))
+            verify([m.group(1)] if whole else parts, cells[2], "카피")
+
+
+def check_hashtags(lt: Linter, page: Page, raw_dir: Path, meta: dict):
+    """L28. `## 해시태그`가 원문 순서·중복 그대로인지."""
+    want = original_hashtags(raw_dir, meta)
+    have = []
+    for name, body in split_sections(fence_free_lines(page.body)):
+        if name == SEC_HASHTAGS:
+            have += find_hashtags("\n".join(body))
+    if have != want:
+        lt.warn("L28", page.rel, f"`## {SEC_HASHTAGS}`({len(have)}개)가 원문 해시태그({len(want)}개)와 다르다. "
+                                 f"원문 순서·중복 그대로 쓴다: {' '.join('#' + t for t in want) or '(원문에 없음)'}")
 
 
 # ---------------------------------------------------------------- CLAUDE.md (L25)
@@ -722,10 +914,15 @@ def check_post(lt: Linter, page: Page, ok: set, hubs: dict, products: set):
 
     dish = fm.get("dish")
     if "content_type" in ok and ct in CONTENT_TYPES:
-        if ct == "recipe" and not (isinstance(dish, str) and dish.strip()):
+        has_dish = isinstance(dish, str) and bool(dish.strip())
+        has_recipe = any(name == SEC_RECIPE and substantive(body)
+                         for name, body in split_sections(code_free_lines(page.body)))
+        if ct == "recipe" and not has_dish:
             c("C1", "`content_type: recipe`이면 `dish`에 대표 요리명을 쓴다")
-        if ct != "recipe" and dish is not None:
-            c("C1", f"`content_type: {ct}`이면 `dish: null`이다 (recipe만 dish를 쓴다)")
+        elif ct != "recipe" and has_recipe and not has_dish:
+            c("C1", f"`## {SEC_RECIPE}` 섹션이 있으면 `dish`에 그 요리명을 쓴다 (제품 허브 레시피 목록에 나온다)")
+        elif ct != "recipe" and not has_recipe and dish is not None:
+            c("C1", f"`content_type: {ct}`이고 `## {SEC_RECIPE}` 섹션이 없으면 `dish: null`이다")
     platform = fm.get("platform") if "platform" in ok else None
     fmt = fm.get("format") if "format" in ok else None
     if platform == "blog" and fmt is not None and fmt != "blog-post":
@@ -763,6 +960,8 @@ def check_post(lt: Linter, page: Page, ok: set, hubs: dict, products: set):
     # L26 frontmatter ↔ meta.json (new_post.py가 meta에서 옮기는 값)
     if meta is not None:
         check_meta_drift(lt, page, ok, meta)
+        check_quotes(lt, page, lt.root / fm["raw"])
+        check_hashtags(lt, page, lt.root / fm["raw"], meta)
 
 
 L26_ERROR_KEYS = ("stem", "platform", "format", "url", "published_at", "date_source")
@@ -963,7 +1162,7 @@ def lint(root) -> list[Finding]:
 
 
 def main(argv=None) -> int:
-    ap = argparse.ArgumentParser(description="위키 완료 게이트 (schema.md 5절 L1~L26)")
+    ap = argparse.ArgumentParser(description="위키 완료 게이트 (schema.md 5절 L1~L28)")
     ap.add_argument("--strict", action="store_true", help="경고도 실패로 친다 (종료 코드 1)")
     ap.add_argument("--root", default=str(Path(__file__).resolve().parent.parent), help="Vault 루트 (기본: 레포 루트)")
     args = ap.parse_args(argv)

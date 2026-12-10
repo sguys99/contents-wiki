@@ -10,7 +10,11 @@ from process_media import normalize_scenes
 
 
 def lens(scenes):
-    return [round(b - a, 2) for a, b in scenes]
+    return [round(b - a, 3) for a, b in scenes]
+
+
+def merge(cuts, duration):
+    return normalize_scenes(cuts, duration, min_len=1.5)  # 병합 규칙은 읽기 쉬운 1.5초로 본다
 
 
 def check(scenes, duration, min_len=1.5, max_len=8.0):
@@ -23,50 +27,61 @@ def check(scenes, duration, min_len=1.5, max_len=8.0):
 
 
 def test_exactly_min_kept():
-    assert normalize_scenes([1.5, 4.0], 6.0) == [(0, 1.5), (1.5, 4.0), (4.0, 6.0)]
+    assert merge([1.5, 4.0], 6.0) == [(0, 1.5), (1.5, 4.0), (4.0, 6.0)]
 
 
 def test_below_min_merged():
     # 첫 장면 1.49초 → 다음 장면과 병합
-    assert normalize_scenes([1.49, 4.0], 6.0) == [(0, 4.0), (4.0, 6.0)]
+    assert merge([1.49, 4.0], 6.0) == [(0, 4.0), (4.0, 6.0)]
 
 
 def test_middle_short_merges_into_shorter_neighbor():
-    assert normalize_scenes([3.0, 4.0], 6.0) == [(0, 3.0), (3.0, 6.0)]  # 이전 3.0 > 다음 2.0
-    assert normalize_scenes([2.0, 3.0], 7.0) == [(0, 3.0), (3.0, 7.0)]  # 이전 2.0 < 다음 4.0
-    assert normalize_scenes([2.0, 3.0], 5.0) == [(0, 3.0), (3.0, 5.0)]  # 같으면 이전
+    assert merge([3.0, 4.0], 6.0) == [(0, 3.0), (3.0, 6.0)]  # 이전 3.0 > 다음 2.0
+    assert merge([2.0, 3.0], 7.0) == [(0, 3.0), (3.0, 7.0)]  # 이전 2.0 < 다음 4.0
+    assert merge([2.0, 3.0], 5.0) == [(0, 3.0), (3.0, 5.0)]  # 같으면 이전
 
 
 def test_short_last_merges_back():
-    assert normalize_scenes([3.0, 5.0], 6.0) == [(0, 3.0), (3.0, 6.0)]
+    assert merge([3.0, 5.0], 6.0) == [(0, 3.0), (3.0, 6.0)]
 
 
 def test_consecutive_short_scenes():
-    out = normalize_scenes([2.0, 2.5, 3.0, 3.5, 4.0], 7.0)
+    out = merge([2.0, 2.5, 3.0, 3.5, 4.0], 7.0)
     check(out, 7.0)
     assert out == [(0, 2.0), (2.0, 4.0), (4.0, 7.0)]
 
 
 def test_exactly_max_kept_and_just_over_split():
-    assert normalize_scenes([], 8.0) == [(0, 8.0)]
-    assert normalize_scenes([], 8.01) == [(0, 4.0), (4.0, 8.01)]
+    assert merge([], 8.0) == [(0, 8.0)]
+    assert merge([], 8.01) == [(0, 4.005), (4.005, 8.01)]
 
 
 def test_long_split_equal_parts():
-    out = normalize_scenes([], 16.5)
+    out = merge([], 16.5)
     assert out == [(0, 5.5), (5.5, 11.0), (11.0, 16.5)]
-    out = normalize_scenes([2.0], 18.0)  # 2.0 + 16.0 → 16초 장면은 8초 2개
+    out = merge([2.0], 18.0)  # 2.0 + 16.0 → 16초 장면은 8초 2개
     assert out == [(0, 2.0), (2.0, 10.0), (10.0, 18.0)]
 
 
 def test_no_cuts_and_cuts_outside_range():
-    assert normalize_scenes([], 5.0) == [(0, 5.0)]
-    assert normalize_scenes([0, 5.0, 7.0, -1], 5.0) == [(0, 5.0)]
+    assert merge([], 5.0) == [(0, 5.0)]
+    assert merge([0, 5.0, 7.0, -1], 5.0) == [(0, 5.0)]
 
 
 def test_shorter_than_min_is_one_scene():
-    assert normalize_scenes([0.5], 1.2) == [(0, 1.2)]
-    assert normalize_scenes([], 0) == []
+    assert merge([0.5], 1.2) == [(0, 1.2)]
+    assert merge([], 0) == []
+
+
+def test_default_min_len_keeps_fast_cuts_and_merges_flashes():
+    # 실제 릴스: 0.7초 장면은 살린다
+    cuts = [7.6, 10.666667, 12.0, 12.7, 14.0]
+    assert normalize_scenes(cuts, 15.233) == [(0, 7.6), (7.6, 10.667), (10.667, 12.0), (12.0, 12.7),
+                                              (12.7, 14.0), (14.0, 15.233)]
+    # 번쩍임(2프레임)과 0.3초 간격 연속 팝업은 나누지 않는다
+    assert normalize_scenes([3.0, 3.067], 6.0) == [(0, 3.0), (3.0, 6.0)]
+    out = normalize_scenes([2.0, 2.3, 2.6, 2.9], 6.0)
+    assert len(out) <= 4 and all(n >= 0.5 for n in lens(out))
 
 
 def test_random_coverage_property():
@@ -75,7 +90,7 @@ def test_random_coverage_property():
         duration = round(rng.uniform(0.3, 90), 3)
         cuts = [rng.uniform(-1, duration + 1) for _ in range(rng.randint(0, 40))]
         out = normalize_scenes(cuts, duration)
-        check(out, duration)
+        check(out, duration, min_len=0.5)
         assert out == normalize_scenes(list(reversed(cuts)), duration)
 
 
@@ -87,6 +102,129 @@ def test_credible_segments_filters_hallucination():
     assert pm.credible_segments([{**seg, "text": "같은 말"}] * 3) == []
     kept = pm.credible_segments([{**seg, "text": " 올리브유를 둘러요"}])
     assert [s["text"] for s in kept] == ["올리브유를 둘러요"]
+
+
+def frame_count(video):
+    out = subprocess.run(["ffprobe", "-v", "error", "-count_frames", "-select_streams", "v", "-show_entries",
+                          "stream=nb_read_frames", "-of", "csv=p=0", str(video)],
+                         check=True, capture_output=True, text=True).stdout
+    return int(out.strip().strip(","))
+
+
+@pytest.mark.skipif(not shutil.which("ffmpeg"), reason="ffmpeg 없음")
+def test_clips_have_no_next_scene_frame(tmp_path):
+    # 30fps에서 1/30초 격자 컷은 ms로 나누어떨어지지 않는다(내림 1.533, 올림 3.067). 프레임 밝기 = 장면 번호
+    video = tmp_path / "v.mp4"
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i", "color=c=black:s=64x64:r=30:d=4.5",
+                    "-vf", "geq=lum='if(lt(N,46),40,if(lt(N,92),120,200))':cb=128:cr=128",
+                    "-c:v", "libx264", "-crf", "10", "-pix_fmt", "yuv420p", str(video)], check=True)
+    counts, uniform = [], []
+    for k, (a, b) in enumerate([(0, 1.533), (1.533, 3.067), (3.067, 4.5)]):
+        clip = tmp_path / f"{k}.mp4"
+        pm.extract_clip(video, a, b, clip, pm.probe(video)["fps"])
+        gray = subprocess.run(["ffmpeg", "-v", "error", "-i", str(clip), "-vf", "scale=1:1", "-pix_fmt", "gray",
+                               "-fps_mode", "passthrough", "-f", "rawvideo", "-"],
+                              check=True, capture_output=True).stdout
+        counts.append(len(gray))
+        uniform.append(max(gray) - min(gray) < 10)
+    assert counts == [46, 46, 43] and all(uniform)
+
+
+def line(text, conf=1.0):
+    return {"text": text, "confidence": conf, "bbox": [0, 0, 1, 1]}
+
+
+def test_pick_text_frames_new_captions_only():
+    base = [line("바실라키스 에스테이트", 0.5), line("EG200"), line("초기수확", 0.5)]
+    samples = [
+        [line("바실라키스 에스테이트", 0.5), line("EG200")],        # 대표에 다 있음
+        [line("초기수확", 0.5), line("폴리페놀UP", 0.5)],           # 새 자막
+        [line("TODUCT OF GREEGE"), line("이름", 0.5)],              # 라벨 오독
+        [line("바실라키스 에스테이트"), line("MG200"), line("중기수")],  # 덜 나온 자막
+        [line("중기수확", 0.5), line("부드러움UP", 0.5)],           # 다 나온 자막
+    ]
+    assert pm.pick_text_frames(samples, base) == [1, 4]
+    assert pm.pick_text_frames([], base) == []
+
+
+def test_covered_tolerates_misread_but_not_different_short_caption():
+    assert pm.covered("평소에많이", ["평소에많이먹거든"])            # 타자 효과
+    assert pm.covered("일단난아님터", ["일단난아님"])                # 6자 중 1자 오독
+    assert not pm.covered("중기수확", ["초기수확"])
+    assert not pm.covered("평소에많이먹거든", ["평소에"])
+
+
+def test_sample_times_inside_scene():
+    assert pm.sample_times(12.0, 12.7, 0.5) == [12.35]
+    assert pm.sample_times(0, 0.3, 0.5) == [0.15]
+    out = pm.sample_times(7.6, 10.667, 0.5)
+    assert len(out) == 6 and all(7.6 < t < 10.667 for t in out)
+
+
+def _fake_frames(monkeypatch, sizes):
+    """호출 순서(중간, 표본…)대로 sizes 바이트짜리 파일을 만든다. None이면 프레임 없음."""
+    it = iter(sizes)
+    times = []
+
+    def fake(video, t, out):
+        times.append(t)
+        n = next(it)
+        if n is not None:
+            out.write_bytes(b"x" * n)
+    monkeypatch.setattr(pm, "extract_keyframe", fake)
+    return times
+
+
+def test_scene_frames_replaces_weak_midpoint(tmp_path, monkeypatch):
+    times = _fake_frames(monkeypatch, [40, 100, 70, 90])  # 중간이 최대의 60% 미만
+    t, path, extra = pm.scene_frames(tmp_path / "v.mp4", 0, 1.5, 0.5, False, tmp_path)
+    assert t == times[1] == 0.25 and path.stat().st_size == 100 and extra == []
+    _fake_frames(monkeypatch, [61, 100, 70, None])
+    assert pm.scene_frames(tmp_path / "v.mp4", 0, 1.5, 0.5, False, tmp_path)[0] == 0.75  # 중간 유지
+    _fake_frames(monkeypatch, [None, None, None, None])
+    with pytest.raises(RuntimeError, match="프레임"):
+        pm.scene_frames(tmp_path / "none" / "v.mp4", 9, 10.5, 0.5, False, tmp_path)
+
+
+def test_scene_frames_ocr_failure_keeps_keyframe(tmp_path, monkeypatch):
+    _fake_frames(monkeypatch, [100, 100, 100])
+    monkeypatch.setattr(pm, "ocr_image", lambda p: 1 / 0)
+    t, path, extra = pm.scene_frames(tmp_path / "v.mp4", 0, 1.0, 0.5, True, tmp_path)
+    assert t == 0.5 and path.is_file() and extra == []
+
+
+@pytest.mark.skipif(not shutil.which("ffmpeg"), reason="ffmpeg 없음")
+def test_text_frames_files_json_and_ocr(tmp_path, monkeypatch):
+    # 색이 안 바뀌는 4초 한 장면에서 3초 뒤에만 자막이 나오는 상황 (OCR은 프레임 밝기로 흉내)
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i", "color=c=gray:s=90x160:r=10:d=4",
+                    "-vf", "geq=lum='if(lt(N,30),110,130)':cb=128:cr=128", "-c:v", "libx264", "-pix_fmt", "yuv420p",
+                    str(tmp_path / "video.mp4")], check=True)
+
+    def fake_ocr(path):
+        with pm.Image.open(path) as im:
+            return [line("새로운 자막")] if im.convert("L").getpixel((5, 5)) > 121 else []
+    monkeypatch.setattr(pm, "ocr_image", fake_ocr)
+    pm.process(tmp_path, {}, whisper=False)
+    [s] = json.loads((tmp_path / "scenes.json").read_text())
+    [f] = s["text_frames"]
+    assert f["path"] == f"keyframes/scene-01-t{f['time']:05.2f}.jpg" and 3 <= f["time"] < 4
+    items = json.loads((tmp_path / "ocr.json").read_text())["items"]
+    assert list(items) == [s["keyframe"], f["path"]] and items[f["path"]]["text"] == "새로운 자막"
+    assert sorted(p.name for p in (tmp_path / "keyframes").iterdir()) == sorted(p.split("/")[1] for p in items)
+    # 추가 프레임도 시트에 한 칸을 차지한다
+    with pm.Image.open(tmp_path / "contact-sheet.jpg") as im:
+        assert im.width == 2 * (pm.THUMB_W + 8) + 8
+
+
+@pytest.mark.skipif(not shutil.which("ffmpeg"), reason="ffmpeg 없음")
+def test_keep_audio_leaves_audio_and_transcript(tmp_path):
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i", "color=c=gray:s=64x64:r=10:d=1",
+                    "-f", "lavfi", "-i", "sine=duration=1", "-pix_fmt", "yuv420p", str(tmp_path / "video.mp4")], check=True)
+    (tmp_path / "audio.m4a").write_bytes(b"orig")
+    (tmp_path / "transcript.srt").write_text("orig")
+    out = pm.process(tmp_path, {"media": [{"dir": ".", "speech": True}]}, ocr=False, keep_audio=True)
+    assert out["media"][0]["speech"] is True and out["speech"] is True
+    assert (tmp_path / "audio.m4a").read_bytes() == b"orig" and (tmp_path / "transcript.srt").read_text() == "orig"
 
 
 @pytest.mark.skipif(not shutil.which("ffmpeg"), reason="ffmpeg 없음")
@@ -114,6 +252,9 @@ def test_process_synthetic_video(tmp_path):
     assert [round(s["start"]) for s in scenes] == [0, 3, 8]
     for s in scenes:
         assert (unit / s["keyframe"]).is_file() and (unit / s["clip"]).is_file()
+        assert s["text_frames"] == [] and s["start"] < s["keyframe_time"] < s["end"]
+    # 클립 프레임 수 = 장면 프레임 수 (다음 장면 프레임이 섞이지 않음)
+    assert [frame_count(unit / s["clip"]) for s in scenes] == [75, 125, 100]
     assert len(list((unit / "clips").iterdir())) == len(scenes)
     assert (unit / "audio.m4a").is_file() and (unit / "contact-sheet.jpg").is_file()
     # 단색 키프레임 3장 → OCR 키는 남고 텍스트는 비어 있다

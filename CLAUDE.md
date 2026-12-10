@@ -19,14 +19,14 @@ Notion DB(큐) / 사용자 URL
 ## 운영 규칙
 
 1. **raw는 불변.** 수집된 원문·이미지·영상은 수정·요약·번역하지 않는다. 재수집은 사용자 지시가 있을 때만 (`--force`).
-2. **위키는 raw에 근거한다.** 게시물·인플루언서 서술과 인용은 raw에 있어야 한다. 제품·회사 정보(`wiki/products/`, `wiki/company/`)는 회사 제공 자료 `references/`에 근거하고 출처 링크(`[[references/{파일}.pdf#page=N]]`)를 단다. 자료끼리 어긋나면 최신 상세페이지 > 브랜드 소개서 > 회사 공통 자료 순으로 우선하고 나머지 값은 각주로 남긴다. 웹 검색으로 빈틈을 메우지 않는다. 수집 외 목적의 WebFetch 금지 (요약기라 원문이 남지 않음).
+2. **위키는 raw에 근거한다.** 게시물·인플루언서 서술과 인용은 raw에 있어야 한다(예외: 원문 주장이 회사 자료와 어긋날 때의 "확인 필요" 메모, templates.md 1.2). 제품·회사 정보(`wiki/products/`, `wiki/company/`)는 회사 제공 자료 `references/`에 근거하고 출처 링크(`[[references/{파일}.pdf#page=N]]`)를 단다. 자료끼리 어긋나면 최신 상세페이지 > 브랜드 소개서 > 회사 공통 자료 순으로 우선하고 나머지 값은 각주로 남긴다. 웹 검색으로 빈틈을 메우지 않는다. 수집 외 목적의 WebFetch 금지 (요약기라 원문이 남지 않음).
 3. **위키 먼저, 부족하면 raw 재독.** 질의 응답과 재생성은 `index.md`(grep) → `wiki/` → `raw/` 순서로 참조한다.
 4. **자료가 없으면 없다고 말한다.**
 5. **index.md는 스크립트로만 갱신한다.**
 6. **커밋/푸시는 사용자 지시가 있을 때만.**
 7. **언어**: 본문은 한글, 식별자(파일명, YAML key, slug)는 영문 소문자. 예외: 인스타 shortcode는 원형 유지 (명명 규칙 참고).
 8. **레포는 private 유지** (인플루언서 실명, 로그인 쿠키 경로를 다룸).
-9. **링크는 Vault 루트 기준 전체 경로 wikilink.** `[[wiki/influencers/spspxm123]]`, `[[wiki/products/trofico-4drops]]`, 이미지 임베드 `![[raw/blog/{stem}/images/007.jpg]]`. Markdown 링크 대신 wikilink (`.obsidian/app.json`: `newLinkFormat: absolute`, `useMarkdownLinks: false`).
+9. **링크는 Vault 루트 기준 전체 경로 wikilink.** `[[wiki/influencers/spspxm123]]`, `[[wiki/products/trofico-4drops]]`, 이미지 임베드 `![[raw/blog/{stem}/images/007.jpg]]`. 표 안에서는 짧은 별칭을 붙인다(`[[전체/경로\|짧은 이름]]`, templates.md 0절). Markdown 링크 대신 wikilink (`.obsidian/app.json`: `newLinkFormat: absolute`, `useMarkdownLinks: false`).
 10. **허브의 auto 구역은 스크립트 전용.** `<!-- auto:start -->` ~ `<!-- auto:end -->` 사이는 `build_index.py`만 갱신한다. 손으로 고치지 않는다. 구역 밖 서술은 사람/Claude가 편집한다.
 11. **인용은 원문 그대로** (`> "..."`). 오탈자도 고치지 않는다. 출처 위치(문단·슬라이드 번호·영상 시각)를 함께 적는다. OCR(`ocr.json`)은 검색 보조용이므로 인용 전에 이미지를 직접 보고 확인한다.
 12. **비밀정보 미저장.** 쿠키 파일·토큰을 레포에 저장하지 않는다. 인스타는 `--cookies-from-browser chrome`으로만 읽는다.
@@ -54,7 +54,7 @@ contents-wiki/              # 레포 루트 = Obsidian Vault
 └── docs/plan.md
 ```
 
-- 릴스는 음성 없이 음악 + 화면 자막인 경우가 많다. 영상 내용은 `contact-sheet.jpg` → `ocr.json` → 필요한 장면의 `keyframes/`만 개별 열람 순으로 파악한다.
+- 릴스는 음성 없이 음악 + 화면 자막인 경우가 많다. 영상 내용은 `contact-sheet.jpg` → `ocr.json` → `keyframes/` 전부(자막 프레임 `scene-NN-t*.jpg` 포함) 순으로 파악하고, 빠진 자막이 의심되면 `video.mp4`에서 프레임을 확인한다.
 - `raw/`의 jpg/png/webp/gif/mp4/m4a는 Git LFS로 추적된다 (`.gitattributes`).
 - `references/`는 `.gitignore` 대상이다(약 600MB, IR 자료 포함). 다른 PC에서는 제품 페이지의 references 임베드가 깨지는 것이 정상이다. 새 자료를 받으면 이 폴더에 넣고 제품·회사 페이지를 갱신한다.
 
@@ -157,10 +157,11 @@ contents-wiki/              # 레포 루트 = Obsidian Vault
 | `uv run python scripts/ingest.py <url>` | 단건 수집 (`--force`, `--notion-meta`, `--skip-media`). 종료 코드 0 수집·skip / 1 실패 | 사용 가능 |
 | `uv run python scripts/ingest.py --batch <FILE> [--limit N]` | 일괄 수집 (JSONL 줄마다 `{"url", "notion_meta"}`, 새 시도 10건 단위). 종료 코드 0 성공 / 1 실패 있음 / 3 계정 제한 의심 중단 | 사용 가능 |
 | `uv run python scripts/ingest.py --check URL... \| --check --batch FILE [--json]` | 수집 상태 확인 (위키완료/수집완료/실패/미수집 = Phase 5 Notion `수집 상태` 값, + URL 오류). 네트워크·쓰기 없음 | 사용 가능 |
+| `uv run python scripts/ingest.py --reprocess-media STEM` | 수집된 게시물의 키프레임·클립·OCR을 저장된 영상으로 다시 만든다(원본·캡션 그대로, 네트워크 없음). 사용자 승인이 있을 때만 | 사용 가능 |
 | `uv run python scripts/process_media.py <dir>` | 폴더 단위 미디어 재처리 확인용 (`--no-whisper`, `--no-ocr`). raw 폴더에 직접 돌리지 않는다(meta.json 미갱신) | 사용 가능 |
 | `uv run python scripts/new_post.py <stem>` | 게시물 위키 골격 생성(meta.json 값 채움) + 인플루언서 허브 연결·생성 (`--influencer SLUG`, `--force`) | 사용 가능 |
 | `uv run python scripts/build_index.py` | `index.md`와 허브 auto 구역 재생성 (`--check`: 쓰지 않고 최신 여부만 확인, 최신 아니면 종료 코드 1) | 사용 가능 |
-| `uv run python scripts/lint_wiki.py` | 위키 완료 게이트 (schema.md 5절 L1~L26, 오류 있으면 종료 코드 1, `--strict`는 경고도 실패) | 사용 가능 |
+| `uv run python scripts/lint_wiki.py` | 위키 완료 게이트 (schema.md 5절 L1~L28, 오류 있으면 종료 코드 1, `--strict`는 경고도 실패) | 사용 가능 |
 
 ## 작업 진행 기록
 

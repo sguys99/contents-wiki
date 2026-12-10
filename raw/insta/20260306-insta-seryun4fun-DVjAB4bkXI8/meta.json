@@ -54,12 +54,12 @@
       "height": 1280,
       "has_audio": true,
       "speech": false,
-      "scene_count": 9
+      "scene_count": 12
     }
   ],
   "speech": false,
   "ocr": {
-    "count": 10,
-    "with_text": 9
+    "count": 15,
+    "with_text": 15
   }
 }

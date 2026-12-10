@@ -7,8 +7,17 @@
     릴스·단일 영상        out_dir/video.mp4
     캐러셀 영상 슬라이드  out_dir/slide-NN/video.mp4
     블로그 삽입 영상      out_dir/video-NN/video.mp4
-단위마다: audio.m4a(오디오 있을 때), transcript.srt, scenes.json, keyframes/scene-NN.jpg,
-clips/scene-NN.mp4(원본 해상도, libx264 CRF 18), contact-sheet.jpg.
+단위마다: audio.m4a(오디오 있을 때), transcript.srt, scenes.json, keyframes/scene-NN.jpg(장면 대표),
+keyframes/scene-NN-tSS.SS.jpg(장면 안에서 새 글자가 나온 프레임), clips/scene-NN.mp4(원본 해상도,
+libx264 CRF 18), contact-sheet.jpg.
+
+장면(scenes.json): [{id, start, end, keyframe, keyframe_time, clip, text_frames: [{time, path}]}]
+    시각은 초, 소수 셋째 자리. start~end가 MIN_SCENE(0.5초) 미만이면 이웃과 합치고 8초를 넘으면 나눈다.
+    keyframe은 장면 중간 프레임. 중간이 빈 벽·암전처럼 밋밋하면(JPEG 크기가 장면 안 최대의 WEAK_FRAME배
+    미만) 크기가 가장 큰 표본으로 바꾼다.
+    text_frames: 장면을 SAMPLE_STEP(0.5초) 간격으로 훑어(영상당 약 MAX_SAMPLES장을 넘지 않게 간격을 늘림)
+    OCR하고, 대표 키프레임과 이미 고른 프레임에 없는 한글 줄이 있는 프레임만 남긴다. 파일 이름의 SS.SS는
+    영상 시작부터 잰 초. 영문만 바뀐 프레임은 남기지 않는다(병 라벨 오독이 대부분). OCR을 끄면 비어 있다.
 
 ingest.py는 tmp 폴더에서 process(out_dir, meta)를 부르고 그 폴더를 stem 이름으로 옮기므로,
 반환값과 파일 안의 경로는 모두 단위 폴더(또는 out_dir) 기준 상대 경로다.
@@ -19,12 +28,15 @@ ingest.py는 tmp 폴더에서 process(out_dir, meta)를 부르고 그 폴더를 
     음악 위 환각으로 보고 버린다. 남은 세그먼트만 srt에 쓴다.
 PROCESS_MEDIA_NO_WHISPER=1 또는 process(..., whisper=False)면 전사를 건너뛴다 (speech=null).
 
-OCR (영상이 없는 블로그·캐러셀도 실행): images/*(GIF는 첫 프레임), cover.*, 단위별 keyframes/scene-NN.jpg
+OCR (영상이 없는 블로그·캐러셀도 실행): images/*(GIF는 첫 프레임), cover.*, 단위별 keyframes/scene-*.jpg
 → out_dir/ocr.json 하나. {"engine", "items": {상대경로: {"text", "lines": [{text, confidence, bbox}]}}}
     bbox = [x, y, w, h] 0~1, 좌상단 원점 (Vision은 좌하단 원점이라 뒤집는다). 줄은 위→아래, 같은 줄은 왼→오른.
     confidence < OCR_MIN_CONF(0.3) 줄은 버린다. 글자 없는 항목도 키를 남긴다(빈 text). 실패 항목은 "error" 키.
     meta에는 {ocr: {count, with_text}}만 넣는다. ocr.json은 검색·협찬 감지 보조용이고 인용 전엔 이미지를 직접 본다.
 PROCESS_MEDIA_NO_OCR=1 또는 process(..., ocr=False)면 OCR을 건너뛴다.
+
+process(..., keep_audio=True): audio.m4a·transcript.srt를 건드리지 않고 전사 결과(speech, note)는 meta["media"]의
+기존 값을 쓴다. 이미 수집된 raw를 다시 처리하는 ingest.py --reprocess-media 전용.
 """
 
 import argparse
@@ -35,12 +47,19 @@ import re
 import shutil
 import subprocess
 import sys
+import tempfile
+from difflib import SequenceMatcher
+from fractions import Fraction
 from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
 
 WHISPER_MODEL = "mlx-community/whisper-large-v3-turbo"
 SCENE_THRESHOLD = 0.3
+MIN_SCENE = 0.5  # 빠른 릴스 컷(0.7초대)은 살리고, 번쩍임·연속 팝업처럼 이보다 짧은 조각은 합친다
+SAMPLE_STEP = 0.5  # 화면 자막을 찾으려고 장면 안을 훑는 간격(초)
+MAX_SAMPLES = 120  # 영상 하나에서 훑는 프레임 수 한도 (60초를 넘으면 간격이 늘어난다)
+WEAK_FRAME = 0.6
 THUMB_W = 360
 FONT = "/System/Library/Fonts/AppleSDGothicNeo.ttc"
 OCR_ENGINE = "ocrmac vision ko-KR,en-US"
@@ -75,7 +94,11 @@ def probe(video: Path) -> dict:
     if duration <= 0:
         raise RuntimeError(f"영상 길이를 알 수 없음: {video}")
     # shortcut: 회전 메타데이터(세로 촬영 rotate=90)는 반영 안 함, 인스타 영상에서 보이면 추가
-    return {"duration": duration, "width": v.get("width"), "height": v.get("height"),
+    try:
+        fps = float(Fraction(v.get("avg_frame_rate") or "0"))
+    except (ValueError, ZeroDivisionError):
+        fps = 0.0
+    return {"duration": duration, "fps": fps or 30.0, "width": v.get("width"), "height": v.get("height"),
             "has_audio": a is not None, "audio_codec": a.get("codec_name") if a else None}
 
 
@@ -144,17 +167,17 @@ def detect_cuts(video: Path) -> list[float]:
     return [float(t) for t in re.findall(r"pts_time:\s*([\d.]+)", p.stderr)]
 
 
-def normalize_scenes(cuts: list[float], duration: float, min_len=1.5, max_len=8.0) -> list[tuple[float, float]]:
-    """장면 경계를 0.01초 격자에서 보정한다.
+def normalize_scenes(cuts: list[float], duration: float, min_len=MIN_SCENE, max_len=8.0) -> list[tuple[float, float]]:
+    """장면 경계를 0.001초 격자에서 보정한다.
     - min_len 미만 장면은 이웃과 합친다: 첫 장면은 다음, 마지막 장면은 이전, 가운데는 더 짧은 이웃
       (같으면 이전). 앞에서부터 하나씩 합치고 다시 본다. 영상 전체가 min_len보다 짧으면 한 장면.
     - max_len 초과 장면은 ceil(길이/max_len)개로 균등 분할한다 (조각 ≥ max_len/2라 min_len을 지킨다).
     반환 장면은 [0, duration]을 빈틈없이 덮는다."""
-    total = round(duration * 100)
+    total = round(duration * 1000)
     if total <= 0:
         return []
-    lo, hi = round(min_len * 100), round(max_len * 100)
-    bounds = sorted({0, total} | {round(c * 100) for c in cuts if 0 < round(c * 100) < total})
+    lo, hi = round(min_len * 1000), round(max_len * 1000)
+    bounds = sorted({0, total} | {round(c * 1000) for c in cuts if 0 < round(c * 1000) < total})
     scenes = [[a, b] for a, b in zip(bounds, bounds[1:])]
 
     while len(scenes) > 1:
@@ -175,7 +198,7 @@ def normalize_scenes(cuts: list[float], duration: float, min_len=1.5, max_len=8.
     for a, b in scenes:
         n = -(-(b - a) // hi)
         pts = [a + round(k * (b - a) / n) for k in range(n)] + [b]
-        out += [(x / 100, y / 100) for x, y in zip(pts, pts[1:])]
+        out += [(x / 1000, y / 1000) for x, y in zip(pts, pts[1:])]
     return out
 
 
@@ -183,46 +206,124 @@ def extract_keyframe(video: Path, t: float, out: Path) -> None:
     run(["ffmpeg", "-y", "-v", "error", "-ss", f"{t:.3f}", "-i", str(video), "-frames:v", "1", "-q:v", "2", str(out)])
 
 
-def extract_clip(video: Path, start: float, end: float, out: Path) -> None:
-    run(["ffmpeg", "-y", "-v", "error", "-ss", f"{start:.3f}", "-i", str(video), "-t", f"{end - start:.3f}",
+def extract_clip(video: Path, start: float, end: float, out: Path, fps: float = 30.0) -> None:
+    # 컷 시각 = 다음 장면 첫 프레임의 시각. 시작을 1/4프레임 앞당기고 길이를 1/4프레임 줄여야 시각 반올림
+    # 오차가 있어도 시작 프레임은 들어가고 다음 장면 프레임은 빠진다. (-t는 -ss가 아니라 첫 프레임부터 잰다)
+    q = 0.25 / fps
+    run(["ffmpeg", "-y", "-v", "error", "-ss", f"{max(0.0, start - q):.4f}", "-i", str(video),
+         "-t", f"{end - start - q:.4f}",
          "-map", "0:v:0", "-map", "0:a:0?", "-c:v", "libx264", "-crf", "18", "-preset", "medium",
          "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", str(out)])
 
 
+def sample_times(start: float, end: float, step: float) -> list[float]:
+    n = max(1, round((end - start) / step))
+    return [round(start + (k + 0.5) * (end - start) / n, 3) for k in range(n)]
+
+
+def squash(text: str) -> str:
+    return re.sub(r"[^가-힣a-z0-9]", "", text.lower())
+
+
+def is_caption(line: dict) -> bool:
+    """자막으로 볼 만한 OCR 줄인지: 한글 3자 이상, 또는 2자이고 신뢰도가 높음(무늬 오독은 대개 짧고 낮다)."""
+    n = len(re.findall(r"[가-힣]", line["text"]))
+    return n >= 3 or n == 2 and line["confidence"] >= 0.9
+
+
+def covered(text: str, seen: list[str]) -> bool:
+    """squash한 줄이 이미 본 줄의 일부(타자 효과로 덜 나온 자막 포함)이거나 6자에 1자꼴 이하로만 다른지."""
+    for s in seen:
+        if text in s:
+            return True
+        hit = sum(m.size for m in SequenceMatcher(None, text, s, autojunk=False).get_matching_blocks())
+        if len(text) - hit <= len(text) // 6 and len(text) <= len(s) * 1.5:
+            return True
+    return False
+
+
+def pick_text_frames(samples: list[list[dict]], base: list[dict]) -> list[int]:
+    """표본 프레임별 OCR 줄에서 대표 키프레임(base)에 없는 자막이 나온 프레임 번호를 고른다.
+    새 글자가 가장 많은 프레임부터 고르므로 덜 나온 자막보다 다 나온 자막이 남는다."""
+    seen = [squash(ln["text"]) for ln in base]
+    picked = []
+    while True:
+        gains = [sum(len(squash(ln["text"])) * ln["confidence"] for ln in lines
+                     if is_caption(ln) and not covered(squash(ln["text"]), seen)) for lines in samples]
+        if not any(gains):
+            return sorted(picked)
+        i = gains.index(max(gains))
+        picked.append(i)
+        seen += [squash(ln["text"]) for ln in samples[i]]
+
+
+def scene_frames(video: Path, start: float, end: float, step: float, ocr: bool, tmp: Path) -> tuple[float, Path, list]:
+    """장면의 대표 프레임과 새 자막 프레임: (대표 시각, 대표 파일, [(시각, 파일)]). 파일은 tmp 안."""
+    mid = (start + end) / 2
+    shots = []
+    for t in [mid, *sample_times(start, end, step)]:
+        path = tmp / f"{len(shots):03d}-{start:.3f}.jpg"
+        extract_keyframe(video, t, path)
+        if path.is_file():  # 오디오가 영상보다 길면 끝부분에는 프레임이 없다
+            shots.append((t, path))
+    if not shots:
+        raise RuntimeError(f"프레임을 뽑지 못함: {start:.2f}~{end:.2f}초")
+    best = max(shots, key=lambda s: s[1].stat().st_size)
+    rep = best if shots[0][1].stat().st_size < best[1].stat().st_size * WEAK_FRAME else shots[0]
+    if not ocr:
+        return *rep, []
+    rest = [s for s in shots if s is not rep]
+    try:
+        picked = pick_text_frames([ocr_image(p) for _, p in rest], ocr_image(rep[1]))
+    except Exception as e:  # OCR 실패로 수집 전체를 버리지 않는다
+        print(f"자막 프레임 찾기 실패 ({start:.2f}~{end:.2f}초): {type(e).__name__}: {e}", file=sys.stderr)
+        picked = []
+    return *rep, sorted(rest[i] for i in picked)
+
+
 def mmss(t: float) -> str:
-    s = int(t)
-    return f"{s // 60:02d}:{s % 60:02d}"
+    tenths = round(t * 10)
+    return f"{tenths // 600:02d}:{tenths // 10 % 60:02d}.{tenths % 10}"
 
 
 def contact_sheet(unit: Path, scenes: list[dict], out: Path) -> None:
+    """장면 대표 키프레임(검은 글씨: 번호, 시작–끝) 뒤에 그 장면의 자막 프레임(파란 글씨: 번호, t시각)을 잇는다."""
     try:
         font = ImageFont.truetype(FONT, 22)
     except OSError:
         font = ImageFont.load_default(size=22)
-    thumbs = []
+    tiles = []
     for s in scenes:
-        im = Image.open(unit / s["keyframe"]).convert("RGB")
+        tiles.append((s["keyframe"], f"{s['id']:02d}  {mmss(s['start'])}–{mmss(s['end'])}", "black"))
+        tiles += [(f["path"], f"{s['id']:02d}  t {mmss(f['time'])}", "#0050c8") for f in s["text_frames"]]
+    thumbs = []
+    for path, _, _ in tiles:
+        im = Image.open(unit / path).convert("RGB")
         thumbs.append(im.resize((THUMB_W, max(1, round(im.height * THUMB_W / im.width))), Image.LANCZOS))
-    cols = min(len(thumbs), 4 if len(thumbs) <= 12 else 5)
-    rows = math.ceil(len(thumbs) / cols)
+    n = len(thumbs)
+    cols = min(n, 4 if n <= 12 else 5 if n <= 30 else 8)
+    rows = math.ceil(n / cols)
     th, label_h, gap = max(t.height for t in thumbs), 36, 8
     sheet = Image.new("RGB", (cols * (THUMB_W + gap) + gap, rows * (th + label_h + gap) + gap), "#e4e4e4")
     draw = ImageDraw.Draw(sheet)
-    for k, (s, t) in enumerate(zip(scenes, thumbs)):
+    for k, ((_, label, color), t) in enumerate(zip(tiles, thumbs)):
         x, y = gap + k % cols * (THUMB_W + gap), gap + k // cols * (th + label_h + gap)
         sheet.paste(t, (x, y))
-        draw.text((x + 4, y + th + 6), f"{s['id']:02d}  {mmss(s['start'])}–{mmss(s['end'])}", fill="black", font=font)
+        draw.text((x + 4, y + th + 6), label, fill=color, font=font)
     sheet.save(out, quality=85, optimize=True)
 
 
-def process_unit(unit: Path, whisper: bool = True) -> dict:
+def process_unit(unit: Path, whisper: bool = True, ocr: bool = True, prev: dict | None = None) -> dict:
+    """prev(기존 meta["media"] 항목)를 주면 오디오·전사 파일은 그대로 두고 그 값을 물려받는다."""
     video = unit / "video.mp4"
     info = probe(video)
     entry = {"duration": round(info["duration"], 2), "width": info["width"], "height": info["height"],
              "has_audio": info["has_audio"], "speech": False}
 
     srt = unit / "transcript.srt"
-    if info["has_audio"]:
+    if prev is not None:
+        entry |= {k: prev[k] for k in ("speech", "note") if k in prev}
+    elif info["has_audio"]:
         extract_audio(video, unit / "audio.m4a", info["audio_codec"])
         if not whisper:
             entry["speech"] = None
@@ -240,13 +341,22 @@ def process_unit(unit: Path, whisper: bool = True) -> dict:
     for d in ("keyframes", "clips"):  # 재처리 때 이전 장면 파일이 남지 않게
         shutil.rmtree(unit / d, ignore_errors=True)
         (unit / d).mkdir()
+    step = max(SAMPLE_STEP, info["duration"] / MAX_SAMPLES)
     scenes = []
-    for i, (start, end) in enumerate(spans, 1):
-        s = {"id": i, "start": round(start, 2), "end": round(end, 2),
-             "keyframe": f"keyframes/scene-{i:02d}.jpg", "clip": f"clips/scene-{i:02d}.mp4"}
-        extract_keyframe(video, (start + end) / 2, unit / s["keyframe"])
-        extract_clip(video, start, end, unit / s["clip"])
-        scenes.append(s)
+    with tempfile.TemporaryDirectory() as td:
+        for i, (start, end) in enumerate(spans, 1):
+            s = {"id": i, "start": start, "end": end,
+                 "keyframe": f"keyframes/scene-{i:02d}.jpg", "keyframe_time": None,
+                 "clip": f"clips/scene-{i:02d}.mp4", "text_frames": []}
+            t, path, extra = scene_frames(video, start, end, step, ocr, Path(td))
+            s["keyframe_time"] = round(t, 3)
+            shutil.copyfile(path, unit / s["keyframe"])
+            for t, path in extra:
+                f = {"time": t, "path": f"keyframes/scene-{i:02d}-t{t:05.2f}.jpg"}
+                shutil.copyfile(path, unit / f["path"])
+                s["text_frames"].append(f)
+            extract_clip(video, start, end, unit / s["clip"], info["fps"])
+            scenes.append(s)
     (unit / "scenes.json").write_text(json.dumps(scenes, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     contact_sheet(unit, scenes, unit / "contact-sheet.jpg")
     entry["scene_count"] = len(scenes)
@@ -279,7 +389,7 @@ def ocr_targets(out_dir: Path, units: list[Path]) -> list[Path]:
     imgs = sorted(p for p in (out_dir / "images").glob("*") if p.suffix.lower() in IMAGE_EXTS)
     imgs += sorted(p for p in out_dir.glob("cover.*") if p.suffix.lower() in IMAGE_EXTS)
     for unit in units:
-        imgs += sorted((unit / "keyframes").glob("scene-*.jpg"))
+        imgs += sorted((unit / "keyframes").glob("scene-*.jpg"), key=lambda p: p.stem)
     return imgs
 
 
@@ -306,7 +416,8 @@ def find_units(out_dir: Path) -> list[Path]:
     return units
 
 
-def process(out_dir: Path, meta: dict | None = None, whisper: bool | None = None, ocr: bool | None = None) -> dict:
+def process(out_dir: Path, meta: dict | None = None, whisper: bool | None = None, ocr: bool | None = None,
+            keep_audio: bool = False) -> dict:
     """ingest.py 계약. meta에 합칠 {media, duration, speech}(영상 있을 때)와 {ocr}(OCR 대상 있을 때)를 돌려준다."""
     out_dir = Path(out_dir)
     if whisper is None:
@@ -314,14 +425,16 @@ def process(out_dir: Path, meta: dict | None = None, whisper: bool | None = None
     if ocr is None:
         ocr = os.environ.get("PROCESS_MEDIA_NO_OCR") != "1"
     units = find_units(out_dir)
+    prev = {m["dir"]: m for m in (meta or {}).get("media", [])} if keep_audio else {}
     result = {}
     media = []
     for unit in units:
+        rel = unit.relative_to(out_dir).as_posix()
         try:
-            entry = process_unit(unit, whisper)
+            entry = process_unit(unit, whisper, ocr, prev.get(rel))
         except Exception as e:
-            raise RuntimeError(f"{unit.relative_to(out_dir).as_posix()}: {e}") from e
-        media.append({"dir": unit.relative_to(out_dir).as_posix(), **entry})
+            raise RuntimeError(f"{rel}: {e}") from e
+        media.append({"dir": rel, **entry})
     if media:
         flags = [m["speech"] for m in media]
         speech = True if True in flags else (None if None in flags else False)

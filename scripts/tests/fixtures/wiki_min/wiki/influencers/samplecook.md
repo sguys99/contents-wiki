@@ -19,5 +19,5 @@ handles: {blog: samplecook, insta: null}
 
 | 게시일 | 플랫폼/포맷 | 제품 | 유형 | 캠페인 | 경로 | 위키 |
 |---|---|---|---|---|---|---|
-| 2025-10-20 | blog/blog-post | [[wiki/products/trofico-4drops]] | recipe | 1 | 네이버 카페 | [[wiki/posts/20251020-blog-samplecook-224000000001]] |
+| 2025-10-20 | blog/blog-post | [[wiki/products/trofico-4drops\|4DROPS]] | recipe | 1 | 네이버 카페 | [[wiki/posts/20251020-blog-samplecook-224000000001\|251020 samplecook]] |
 <!-- auto:end -->

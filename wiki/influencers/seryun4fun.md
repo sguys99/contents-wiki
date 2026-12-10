@@ -19,5 +19,5 @@ handles: {blog: null, insta: seryun4fun}
 
 | 게시일 | 플랫폼/포맷 | 제품 | 유형 | 캠페인 | 경로 | 위키 |
 |---|---|---|---|---|---|---|
-| 2026-03-06 | insta/reel | [[wiki/products/vassilakis-eg200]], [[wiki/products/vassilakis-mg200]] | promo | 18 | 쇼핑커넥트 | [[wiki/posts/20260306-insta-seryun4fun-DVjAB4bkXI8]] |
+| 2026-03-06 | insta/reel | [[wiki/products/vassilakis-eg200\|EG200]], [[wiki/products/vassilakis-mg200\|MG200]] | promo | 18 | 쇼핑커넥트 | [[wiki/posts/20260306-insta-seryun4fun-DVjAB4bkXI8\|260306 seryun4fun]] |
 <!-- auto:end -->

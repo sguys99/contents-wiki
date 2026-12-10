@@ -5,6 +5,7 @@
     uv run python scripts/ingest.py --batch FILE [--limit N] [--force] [--skip-media] [--raw-root raw]
     uv run python scripts/ingest.py --check URL [URL ...] [--json] [--raw-root raw]
     uv run python scripts/ingest.py --check --batch FILE [--json] [--raw-root raw]
+    uv run python scripts/ingest.py --reprocess-media STEM [--raw-root raw]   # 사용자 승인이 있을 때만
 
 단건(URL): 종료 코드 0 = 수집 또는 skip, 1 = 실패.
 
@@ -34,6 +35,12 @@
     종료 코드: 0 = 실패 없음(한도로 멈춘 경우 포함), 1 = 실패 1건 이상 또는 FILE 형식 오류,
               2 = 인자 오류(argparse 기본값), 3 = 계정 제한 의심으로 중단(사용자 확인 전 재실행 금지).
 
+미디어 재처리(--reprocess-media STEM, reprocess_media): 사용자가 그 게시물의 재처리를 승인했을 때만 쓴다
+    (raw는 불변이 원칙). 저장된 video.mp4로 파생 파일(키프레임·클립·scenes.json·contact-sheet·ocr.json)만
+    다시 만든다. 네트워크 없음, 재전사 없음. 작업 사본에서 처리하고 그 밖의 파일(영상·오디오·전사·캡션·이미지·source)의
+    sha256이 같을 때만 폴더를 바꿔 넣는다. meta.json은 media·duration·speech·ocr와 disclosure_hint의
+    ocr·transcript 항목만 바뀐다. 영상이 있고 미디어 처리까지 끝난 게시물만 된다. 종료 코드 0 / 1.
+
 흐름: parse_url → find_existing(있고 --force 아니면 "skip: {stem}") → fetch(raw/{platform}/.tmp-{postid})
 → 게시일 KST 변환(없으면 수집일, date_source: collected) → make_stem → process_media(--skip-media면 생략)
 → disclosure_hint(제목·캡션·본문 + ocr.json + transcript.srt에서 키워드와 위치) → meta.json → tmp를 raw/{platform}/{stem}으로 rename. --force일 때 기존 폴더는 새 수집이 끝난 뒤에만 지운다.
@@ -61,6 +68,7 @@ process_media.process(out_dir: Path, meta: dict) -> dict  (선택)
 """
 
 import argparse
+import hashlib
 import importlib
 import json
 import re
@@ -401,6 +409,56 @@ def ingest(url: str, raw_root="raw", force=False, notion_meta=None, skip_media=F
             shutil.rmtree(tmp)
 
 
+# 재처리가 다시 만드는 파일. 나머지는 바이트가 그대로여야 한다.
+_DERIVED = re.compile(r"(^|/)(keyframes/.*|clips/.*|scenes\.json|contact-sheet\.jpg)$|^(ocr|meta)\.json$")
+
+
+def _original_hashes(folder: Path) -> dict:
+    files = {p.relative_to(folder).as_posix(): p for p in folder.rglob("*") if p.is_file()}
+    return {k: hashlib.sha256(p.read_bytes()).hexdigest() for k, p in files.items() if not _DERIVED.search(k)}
+
+
+def reprocess_media(stem: str, raw_root="raw") -> Path:
+    """수집된 게시물의 영상 파생 파일을 저장된 영상으로 다시 만든다. 사용자 승인이 있을 때만 쓴다(모듈 docstring)."""
+    raw_root = Path(raw_root)
+    dest = next((raw_root / p / stem for p, rx in STEM_RE.items()
+                 if rx.match(stem) and (raw_root / p / stem / "meta.json").is_file()), None)
+    if dest is None:
+        raise ValueError(f"수집된 게시물이 아님: {stem}")
+    meta = json.loads((dest / "meta.json").read_text(encoding="utf-8"))
+    if not meta.get("media"):
+        raise ValueError(f"처리된 영상이 없음(meta.json에 media 없음): {stem}")
+    tmp = dest.with_name(f".tmp-{meta['postid']}")
+    backup = dest.with_name(f".old-{meta['postid']}")
+    if backup.exists():
+        raise RuntimeError(f"이전 작업의 백업이 남아 있음, 먼저 확인할 것: {backup}")
+    if tmp.exists():
+        shutil.rmtree(tmp)
+    try:
+        shutil.copytree(dest, tmp)
+        result = load_media()(tmp, meta, ocr=True, keep_audio=True)
+        meta |= {k: result[k] for k in ("media", "duration", "speech", "ocr") if k in result}
+        hints = [h for h in meta.get("disclosure_hint") or [] if not h["source"].startswith(("ocr:", "transcript:"))]
+        meta["disclosure_hint"] = hints + find_disclosure({}, tmp)
+        (tmp / "meta.json").write_text(json.dumps(meta, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        before, after = _original_hashes(dest), _original_hashes(tmp)
+        if before != after:
+            diff = sorted(k for k in before.keys() | after.keys() if before.get(k) != after.get(k))
+            raise RuntimeError(f"원본 파일이 바뀌어 반영하지 않음: {', '.join(diff)}")
+        dest.rename(backup)
+        try:
+            tmp.rename(dest)
+        except Exception:
+            backup.rename(dest)
+            raise
+        shutil.rmtree(backup)
+    finally:
+        if tmp.exists():
+            shutil.rmtree(tmp)
+    print(dest)
+    return dest
+
+
 BATCH_LIMIT = 10  # CLAUDE.md "일괄 처리는 10건 단위로 끊는다"
 INSTA_FAIL_STREAK = 3  # 인스타 연속 실패 = 계정 제한 징후
 EXIT_OK, EXIT_FAILED, EXIT_BLOCKED = 0, 1, 3  # 2는 argparse 인자 오류
@@ -589,6 +647,8 @@ def main(argv=None) -> int:
     src = ap.add_mutually_exclusive_group(required=True)
     src.add_argument("url", nargs="*", default=[], help="게시물 URL 1개 (--check에서는 여러 개)")
     src.add_argument("--batch", metavar="FILE", help='JSONL 큐: 한 줄에 {"url": ..., "notion_meta": {...}|null}')
+    src.add_argument("--reprocess-media", metavar="STEM",
+                     help="수집된 게시물의 영상 파생 파일만 로컬에서 다시 만든다 (사용자 승인이 있을 때만)")
     ap.add_argument("--check", action="store_true", help="수집하지 않고 수집 상태만 확인 (네트워크·쓰기 없음)")
     ap.add_argument("--json", action="store_true", help="--check 결과를 JSON 배열로 출력")
     ap.add_argument("--limit", type=int, help=f"--batch에서 새로 시도할 최대 건수 (기본 {BATCH_LIMIT})")
@@ -597,6 +657,15 @@ def main(argv=None) -> int:
     ap.add_argument("--skip-media", action="store_true", help="process_media 단계 생략")
     ap.add_argument("--raw-root", default="raw", help="raw 폴더 (--check는 그 부모를 위키 루트로 본다)")
     args = ap.parse_args(argv)
+    if args.reprocess_media:
+        if (args.check or args.json or args.force or args.skip_media or args.notion_meta or args.limit is not None):
+            ap.error("--reprocess-media는 --raw-root와만 함께 쓴다")
+        try:
+            reprocess_media(args.reprocess_media, args.raw_root)
+        except Exception as e:
+            print(f"실패: {type(e).__name__}: {e}", file=sys.stderr)
+            return EXIT_FAILED
+        return EXIT_OK
     if args.check:
         bad = [name for name, on in (("--force", args.force), ("--limit", args.limit is not None),
                                      ("--notion-meta", args.notion_meta), ("--skip-media", args.skip_media)) if on]

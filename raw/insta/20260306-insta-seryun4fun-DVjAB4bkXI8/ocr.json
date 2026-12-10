@@ -322,16 +322,16 @@
       ]
     },
     "keyframes/scene-04.jpg": {
-      "text": "요즘 먹는\n그리스 올리브오일\nextra virgin olive oil\nvoll sopoveikn\ntoroneiki\nvariets\nTREGAINGAMANOU KATA BROTOMILY JUIS ADOB\nIOCT OF GREECE / EAAHNIKO TIPOION / ELAON\nvassila Fallsf ate\nBARLY HARVEST\nmponjins orysoushe\netanpeuto mapotro\nCOLF EXTLAGION\nKoroneiki variety\nacaso\nCJ\nTAGETIOHOOT ON GNERGE\nAATINIKO TIPE\nEstate\nLIT CASTLINS\nMassilakis",
+      "text": "요즘 먹는\n그리스 올리브오일\nextra virgin olive oil\nwoinln sopoven\nvarigi\nRCT OF OREECE TEAAHNIKO TPOION / ELAO\nTHE ANGANAMOE RATA MPORME TIPAY AnO BE\nOEITY/EAa, MOROntA 200ml a\nvassilarnhsfate\nBARLY HARVEST\nmponjins orysoushe\neeapent. mapoevo\nCOLF EXTIAGION\nKoroneiki vartery\nBarcha8o\nEstate\nVassllalkis",
       "lines": [
         {
           "text": "요즘 먹는",
           "confidence": 1.0,
           "bbox": [
             0.386,
-            0.2029,
-            0.228,
-            0.0364
+            0.203,
+            0.2279,
+            0.0362
           ]
         },
         {
@@ -339,9 +339,9 @@
           "confidence": 1.0,
           "bbox": [
             0.2747,
-            0.2412,
-            0.4423,
-            0.0443
+            0.2413,
+            0.4422,
+            0.044
           ]
         },
         {
@@ -350,67 +350,67 @@
           "bbox": [
             0.1995,
             0.3802,
-            0.2588,
-            0.0858
+            0.2572,
+            0.0854
           ]
         },
         {
-          "text": "voll sopoveikn",
+          "text": "woinln sopoven",
           "confidence": 0.5,
           "bbox": [
-            0.2262,
-            0.4209,
-            0.1408,
-            0.0436
+            0.2235,
+            0.42,
+            0.1443,
+            0.0462
           ]
         },
         {
-          "text": "toroneiki",
+          "text": "varigi",
           "confidence": 0.5,
           "bbox": [
-            0.2356,
-            0.4087,
-            0.0822,
-            0.0237
+            0.3124,
+            0.4227,
+            0.0575,
+            0.0266
           ]
         },
         {
-          "text": "variets",
+          "text": "RCT OF OREECE TEAAHNIKO TPOION / ELAO",
           "confidence": 0.5,
           "bbox": [
-            0.3094,
-            0.4231,
-            0.0722,
-            0.0278
+            -0.0055,
+            0.5259,
+            0.3113,
+            0.1053
           ]
         },
         {
-          "text": "TREGAINGAMANOU KATA BROTOMILY JUIS ADOB",
+          "text": "THE ANGANAMOE RATA MPORME TIPAY AnO BE",
           "confidence": 0.5,
           "bbox": [
-            -0.0005,
-            0.5361,
-            0.2849,
-            0.0923
+            -0.0034,
+            0.5338,
+            0.2987,
+            0.1009
           ]
         },
         {
-          "text": "IOCT OF GREECE / EAAHNIKO TIPOION / ELAON",
+          "text": "OEITY/EAa, MOROntA 200ml a",
           "confidence": 0.5,
           "bbox": [
-            0.0012,
-            0.528,
-            0.3012,
-            0.0992
+            -0.001,
+            0.5463,
+            0.2566,
+            0.0815
           ]
         },
         {
-          "text": "vassila Fallsf ate",
+          "text": "vassilarnhsfate",
           "confidence": 0.5,
           "bbox": [
-            0.0396,
-            0.503,
-            0.271,
+            0.0397,
+            0.5029,
+            0.2734,
             0.0923
           ]
         },
@@ -418,9 +418,9 @@
           "text": "BARLY HARVEST",
           "confidence": 1.0,
           "bbox": [
-            0.0785,
-            0.5274,
-            0.1683,
+            0.0801,
+            0.5275,
+            0.1665,
             0.0555
           ]
         },
@@ -435,73 +435,43 @@
           ]
         },
         {
-          "text": "etanpeuto mapotro",
+          "text": "eeapent. mapoevo",
           "confidence": 0.5,
           "bbox": [
             0.6798,
-            0.5695,
-            0.1922,
-            0.0778
+            0.5699,
+            0.1962,
+            0.0789
           ]
         },
         {
-          "text": "COLF EXTLAGION",
+          "text": "COLF EXTIAGION",
           "confidence": 0.5,
           "bbox": [
-            0.6889,
-            0.5622,
-            0.1322,
-            0.0456
+            0.6888,
+            0.5619,
+            0.1321,
+            0.0466
           ]
         },
         {
-          "text": "Koroneiki variety",
-          "confidence": 1.0,
-          "bbox": [
-            0.6972,
-            0.5555,
-            0.1355,
-            0.0477
-          ]
-        },
-        {
-          "text": "acaso",
+          "text": "Koroneiki vartery",
           "confidence": 0.5,
           "bbox": [
-            0.6907,
-            0.5862,
-            0.1033,
-            0.0384
+            0.6944,
+            0.5549,
+            0.1398,
+            0.0493
           ]
         },
         {
-          "text": "CJ",
+          "text": "Barcha8o",
           "confidence": 0.5,
           "bbox": [
-            0.6306,
-            0.6406,
-            0.0382,
-            0.0156
-          ]
-        },
-        {
-          "text": "TAGETIOHOOT ON GNERGE",
-          "confidence": 0.5,
-          "bbox": [
-            0.6607,
-            0.6056,
-            0.197,
-            0.0751
-          ]
-        },
-        {
-          "text": "AATINIKO TIPE",
-          "confidence": 0.5,
-          "bbox": [
-            0.6683,
-            0.6159,
-            0.09,
-            0.0319
+            0.6751,
+            0.5826,
+            0.1184,
+            0.042
           ]
         },
         {
@@ -515,23 +485,13 @@
           ]
         },
         {
-          "text": "LIT CASTLINS",
+          "text": "Vassllalkis",
           "confidence": 0.5,
           "bbox": [
-            0.7031,
-            0.6816,
-            0.089,
-            0.0392
-          ]
-        },
-        {
-          "text": "Massilakis",
-          "confidence": 1.0,
-          "bbox": [
-            0.7076,
-            0.656,
-            0.1194,
-            0.0557
+            0.7078,
+            0.6552,
+            0.1201,
+            0.0566
           ]
         }
       ]
@@ -612,8 +572,369 @@
       ]
     },
     "keyframes/scene-06.jpg": {
-      "text": "",
-      "lines": []
+      "text": "바실라키스 에스테이트\n엑스트라 버진 올리브오일\nEG200\n초기수확\nextra virgin olive oll\n155\nPariety\nRapeuxo naplevo eadinoo\nTOliAla KopuvEIKn\n3 Estate\nRVEST\nNIRO TIPOION/ELHOEST",
+      "lines": [
+        {
+          "text": "바실라키스 에스테이트",
+          "confidence": 0.5,
+          "bbox": [
+            0.2,
+            0.1781,
+            0.6,
+            0.0406
+          ]
+        },
+        {
+          "text": "엑스트라 버진 올리브오일",
+          "confidence": 1.0,
+          "bbox": [
+            0.1667,
+            0.2203,
+            0.6639,
+            0.0422
+          ]
+        },
+        {
+          "text": "EG200",
+          "confidence": 1.0,
+          "bbox": [
+            0.4218,
+            0.2665,
+            0.1593,
+            0.0343
+          ]
+        },
+        {
+          "text": "초기수확",
+          "confidence": 0.5,
+          "bbox": [
+            0.1639,
+            0.4312,
+            0.1806,
+            0.0281
+          ]
+        },
+        {
+          "text": "extra virgin olive oll",
+          "confidence": 1.0,
+          "bbox": [
+            0.3721,
+            0.6112,
+            0.2259,
+            0.0202
+          ]
+        },
+        {
+          "text": "155",
+          "confidence": 1.0,
+          "bbox": [
+            0.6167,
+            0.6109,
+            0.025,
+            0.0109
+          ]
+        },
+        {
+          "text": "Pariety",
+          "confidence": 0.5,
+          "bbox": [
+            0.4917,
+            0.6328,
+            0.0583,
+            0.0094
+          ]
+        },
+        {
+          "text": "Rapeuxo naplevo eadinoo",
+          "confidence": 0.5,
+          "bbox": [
+            0.3889,
+            0.6391,
+            0.1972,
+            0.0125
+          ]
+        },
+        {
+          "text": "TOliAla KopuvEIKn",
+          "confidence": 0.5,
+          "bbox": [
+            0.4222,
+            0.6516,
+            0.1278,
+            0.0094
+          ]
+        },
+        {
+          "text": "3 Estate",
+          "confidence": 1.0,
+          "bbox": [
+            0.4917,
+            0.7719,
+            0.1028,
+            0.0203
+          ]
+        },
+        {
+          "text": "RVEST",
+          "confidence": 0.5,
+          "bbox": [
+            0.4972,
+            0.7875,
+            0.0611,
+            0.0125
+          ]
+        },
+        {
+          "text": "NIRO TIPOION/ELHOEST",
+          "confidence": 0.5,
+          "bbox": [
+            0.4978,
+            0.7923,
+            0.1306,
+            0.0248
+          ]
+        }
+      ]
+    },
+    "keyframes/scene-06-t08.88.jpg": {
+      "text": "바실라키스 에스테이트\n엑스트라 버진 올리브오일\nEG200\n초기수확\n폴리페놀UP",
+      "lines": [
+        {
+          "text": "바실라키스 에스테이트",
+          "confidence": 0.5,
+          "bbox": [
+            0.2,
+            0.1781,
+            0.6,
+            0.0406
+          ]
+        },
+        {
+          "text": "엑스트라 버진 올리브오일",
+          "confidence": 1.0,
+          "bbox": [
+            0.1667,
+            0.2203,
+            0.6639,
+            0.0422
+          ]
+        },
+        {
+          "text": "EG200",
+          "confidence": 1.0,
+          "bbox": [
+            0.4218,
+            0.2665,
+            0.1592,
+            0.0342
+          ]
+        },
+        {
+          "text": "초기수확",
+          "confidence": 0.5,
+          "bbox": [
+            0.1611,
+            0.4297,
+            0.1833,
+            0.0297
+          ]
+        },
+        {
+          "text": "폴리페놀UP",
+          "confidence": 0.5,
+          "bbox": [
+            0.6027,
+            0.6264,
+            0.2029,
+            0.0269
+          ]
+        }
+      ]
+    },
+    "keyframes/scene-06-t10.41.jpg": {
+      "text": "바실라키스\n마이 올리브오일\nMG200\n중기수확\nDIV\n부드러움UP\noll\nextra Virgin\nforoncilli raricty\nhirinAcnos\nMpeako naplev\nA\nmo1a6o\nEtron ty we\n155\nVassilkis\nBstale\n200mle",
+      "lines": [
+        {
+          "text": "바실라키스",
+          "confidence": 0.5,
+          "bbox": [
+            0.3442,
+            0.1774,
+            0.3311,
+            0.042
+          ]
+        },
+        {
+          "text": "마이 올리브오일",
+          "confidence": 1.0,
+          "bbox": [
+            0.2887,
+            0.2198,
+            0.4198,
+            0.0433
+          ]
+        },
+        {
+          "text": "MG200",
+          "confidence": 1.0,
+          "bbox": [
+            0.4167,
+            0.2672,
+            0.1694,
+            0.0344
+          ]
+        },
+        {
+          "text": "중기수확",
+          "confidence": 0.5,
+          "bbox": [
+            0.1611,
+            0.4297,
+            0.1833,
+            0.0297
+          ]
+        },
+        {
+          "text": "DIV",
+          "confidence": 0.5,
+          "bbox": [
+            0.3583,
+            0.6078,
+            0.1,
+            0.0297
+          ]
+        },
+        {
+          "text": "부드러움UP",
+          "confidence": 0.5,
+          "bbox": [
+            0.6056,
+            0.6266,
+            0.2028,
+            0.0266
+          ]
+        },
+        {
+          "text": "oll",
+          "confidence": 0.5,
+          "bbox": [
+            0.3972,
+            0.6422,
+            0.0972,
+            0.0359
+          ]
+        },
+        {
+          "text": "extra Virgin",
+          "confidence": 1.0,
+          "bbox": [
+            0.4472,
+            0.675,
+            0.1417,
+            0.0156
+          ]
+        },
+        {
+          "text": "foroncilli raricty",
+          "confidence": 0.5,
+          "bbox": [
+            0.4464,
+            0.7007,
+            0.1133,
+            0.0137
+          ]
+        },
+        {
+          "text": "hirinAcnos",
+          "confidence": 0.5,
+          "bbox": [
+            0.4583,
+            0.7094,
+            0.0972,
+            0.0094
+          ]
+        },
+        {
+          "text": "Mpeako naplev",
+          "confidence": 0.5,
+          "bbox": [
+            0.4625,
+            0.7141,
+            0.1423,
+            0.0208
+          ]
+        },
+        {
+          "text": "A",
+          "confidence": 0.5,
+          "bbox": [
+            0.3917,
+            0.7156,
+            0.0528,
+            0.0297
+          ]
+        },
+        {
+          "text": "mo1a6o",
+          "confidence": 0.5,
+          "bbox": [
+            0.4638,
+            0.7295,
+            0.0779,
+            0.0113
+          ]
+        },
+        {
+          "text": "Etron ty we",
+          "confidence": 0.5,
+          "bbox": [
+            0.4583,
+            0.7453,
+            0.1,
+            0.0094
+          ]
+        },
+        {
+          "text": "155",
+          "confidence": 1.0,
+          "bbox": [
+            0.4028,
+            0.7828,
+            0.0389,
+            0.0125
+          ]
+        },
+        {
+          "text": "Vassilkis",
+          "confidence": 0.5,
+          "bbox": [
+            0.5141,
+            0.7778,
+            0.0802,
+            0.0196
+          ]
+        },
+        {
+          "text": "Bstale",
+          "confidence": 1.0,
+          "bbox": [
+            0.5194,
+            0.7938,
+            0.05,
+            0.0109
+          ]
+        },
+        {
+          "text": "200mle",
+          "confidence": 1.0,
+          "bbox": [
+            0.4556,
+            0.8172,
+            0.0667,
+            0.0109
+          ]
+        }
+      ]
     },
     "keyframes/scene-07.jpg": {
       "text": "올리브오일 듬뿍~",
@@ -622,150 +943,395 @@
           "text": "올리브오일 듬뿍~",
           "confidence": 0.5,
           "bbox": [
-            0.2944,
-            0.2234,
-            0.4194,
-            0.0375
+            0.2889,
+            0.2219,
+            0.425,
+            0.0437
           ]
         }
       ]
     },
     "keyframes/scene-08.jpg": {
-      "text": "bbuchi",
+      "text": "화이트발사",
       "lines": [
         {
-          "text": "bbuchi",
+          "text": "화이트발사",
           "confidence": 0.5,
           "bbox": [
-            0.4416,
-            0.3052,
-            0.2024,
-            0.1811
+            0.2111,
+            0.2219,
+            0.2778,
+            0.0437
           ]
         }
       ]
     },
     "keyframes/scene-09.jpg": {
-      "text": "스\n200mle\n그리스 올리브오일\nextra virgin olive oil\nkorong\napuno napleo miabo\nmistla xopovakn\nROACT OF GRESCEDEAAHNIKO TT\nNE OCANTIN/RAD IOSOmEE 27\nRPONInS OETAOTIGHT\nON/ELAIKS\nonle",
+      "text": "화이트발사믹+후추팍팍",
       "lines": [
         {
-          "text": "스",
+          "text": "화이트발사믹+후추팍팍",
           "confidence": 0.5,
           "bbox": [
-            0.2389,
-            0.3781,
-            0.0361,
-            0.0203
+            0.2111,
+            0.2187,
+            0.5722,
+            0.0469
+          ]
+        }
+      ]
+    },
+    "keyframes/scene-10.jpg": {
+      "text": "( 참외샐러드(\nbbuchi\nwww.opeppeck\nIim Your pep",
+      "lines": [
+        {
+          "text": "( 참외샐러드(",
+          "confidence": 0.5,
+          "bbox": [
+            0.2511,
+            0.2101,
+            0.4979,
+            0.059
+          ]
+        },
+        {
+          "text": "bbuchi",
+          "confidence": 0.5,
+          "bbox": [
+            0.4872,
+            0.6851,
+            0.2955,
+            0.1735
+          ]
+        },
+        {
+          "text": "www.opeppeck",
+          "confidence": 1.0,
+          "bbox": [
+            0.6253,
+            0.7641,
+            0.0866,
+            0.052
+          ]
+        },
+        {
+          "text": "Iim Your pep",
+          "confidence": 0.5,
+          "bbox": [
+            0.4444,
+            0.7719,
+            0.1042,
+            0.0586
+          ]
+        }
+      ]
+    },
+    "keyframes/scene-11.jpg": {
+      "text": "Frico\nLESTERM GARE\nEDAM\nEDAM\nMILD\nLacoma\nFxclusive\n모든 음식에 함께하는\nICE des DELX)\nmour de fromagen",
+      "lines": [
+        {
+          "text": "Frico",
+          "confidence": 1.0,
+          "bbox": [
+            0.5191,
+            0.0281,
+            0.2092,
+            0.0502
+          ]
+        },
+        {
+          "text": "LESTERM GARE",
+          "confidence": 0.5,
+          "bbox": [
+            0.0042,
+            0.0633,
+            0.115,
+            0.0316
+          ]
+        },
+        {
+          "text": "EDAM",
+          "confidence": 0.5,
+          "bbox": [
+            0.8167,
+            0.0781,
+            0.0583,
+            0.0156
+          ]
+        },
+        {
+          "text": "EDAM",
+          "confidence": 0.5,
+          "bbox": [
+            0.6167,
+            0.1061,
+            0.0609,
+            0.0169
+          ]
+        },
+        {
+          "text": "MILD",
+          "confidence": 0.5,
+          "bbox": [
+            0.6306,
+            0.1172,
+            0.0389,
+            0.0109
+          ]
+        },
+        {
+          "text": "Lacoma",
+          "confidence": 1.0,
+          "bbox": [
+            0.4104,
+            0.35,
+            0.0598,
+            0.0174
+          ]
+        },
+        {
+          "text": "Fxclusive",
+          "confidence": 1.0,
+          "bbox": [
+            0.389,
+            0.3592,
+            0.0931,
+            0.0262
+          ]
+        },
+        {
+          "text": "모든 음식에 함께하는",
+          "confidence": 1.0,
+          "bbox": [
+            0.2417,
+            0.4766,
+            0.5139,
+            0.0391
+          ]
+        },
+        {
+          "text": "ICE des DELX)",
+          "confidence": 0.5,
+          "bbox": [
+            0.4789,
+            0.8896,
+            0.328,
+            0.124
+          ]
+        },
+        {
+          "text": "mour de fromagen",
+          "confidence": 1.0,
+          "bbox": [
+            0.4861,
+            0.9314,
+            0.1784,
+            0.0691
+          ]
+        }
+      ]
+    },
+    "keyframes/scene-12.jpg": {
+      "text": "votroos\n200mle\nC\nVasilabs\n그리스 올리브오일\nextra virgin olive oil\napeuno maplevo caiciabo\nkoroneiki\nnoxiAla xopavekn\nyancty\n155\nran\nMillie\nVassilakis Dstate\nBARLY HARVEST\nPROOTCTOF CREEGE/ EAAHNIKO TE\nneolins ouyoubts\nSIT OUANTIT/ KAO NOSTEA 2!\nHON/ EL40125\nohle",
+      "lines": [
+        {
+          "text": "votroos",
+          "confidence": 0.5,
+          "bbox": [
+            0.1865,
+            0.4201,
+            0.0491,
+            0.0349
           ]
         },
         {
           "text": "200mle",
           "confidence": 1.0,
           "bbox": [
-            0.135,
-            0.4518,
-            0.0425,
-            0.0283
+            0.0712,
+            0.4408,
+            0.0533,
+            0.0351
+          ]
+        },
+        {
+          "text": "C",
+          "confidence": 0.5,
+          "bbox": [
+            0.1194,
+            0.4453,
+            0.0222,
+            0.0125
+          ]
+        },
+        {
+          "text": "Vasilabs",
+          "confidence": 0.5,
+          "bbox": [
+            0.1532,
+            0.4484,
+            0.0608,
+            0.0371
           ]
         },
         {
           "text": "그리스 올리브오일",
           "confidence": 1.0,
           "bbox": [
-            0.1936,
-            0.452,
-            0.6083,
-            0.0918
+            0.2746,
+            0.4752,
+            0.448,
+            0.0464
           ]
         },
         {
           "text": "extra virgin olive oil",
           "confidence": 1.0,
           "bbox": [
-            0.4372,
-            0.5426,
-            0.2282,
-            0.0401
+            0.4292,
+            0.5414,
+            0.262,
+            0.0558
           ]
         },
         {
-          "text": "korong",
+          "text": "apeuno maplevo caiciabo",
           "confidence": 0.5,
           "bbox": [
-            0.4708,
-            0.5623,
-            0.0628,
-            0.0209
+            0.4348,
+            0.5775,
+            0.2273,
+            0.0408
           ]
         },
         {
-          "text": "apuno napleo miabo",
+          "text": "koroneiki",
           "confidence": 0.5,
           "bbox": [
-            0.4694,
-            0.5713,
-            0.1697,
-            0.0333
+            0.4661,
+            0.57,
+            0.09,
+            0.0226
           ]
         },
         {
-          "text": "mistla xopovakn",
+          "text": "noxiAla xopavekn",
           "confidence": 0.5,
           "bbox": [
-            0.4721,
-            0.5824,
-            0.1304,
-            0.0268
+            0.4665,
+            0.5922,
+            0.1478,
+            0.0303
           ]
         },
         {
-          "text": "ROACT OF GRESCEDEAAHNIKO TT",
+          "text": "yancty",
           "confidence": 0.5,
           "bbox": [
-            0.3458,
-            0.7172,
-            0.1986,
-            0.0423
+            0.552,
+            0.5828,
+            0.073,
+            0.0206
           ]
         },
         {
-          "text": "NE OCANTIN/RAD IOSOmEE 27",
-          "confidence": 0.5,
+          "text": "155",
+          "confidence": 1.0,
           "bbox": [
-            0.3712,
-            0.7381,
-            0.1652,
-            0.0336
+            0.7056,
+            0.5875,
+            0.0333,
+            0.0141
           ]
         },
         {
-          "text": "RPONInS OETAOTIGHT",
+          "text": "ran",
           "confidence": 0.5,
           "bbox": [
-            0.4244,
-            0.7251,
-            0.1146,
-            0.0234
+            0.7083,
+            0.5984,
+            0.025,
+            0.0094
           ]
         },
         {
-          "text": "ON/ELAIKS",
+          "text": "Millie",
           "confidence": 0.5,
           "bbox": [
-            0.5454,
-            0.7476,
-            0.0728,
-            0.0155
+            0.6861,
+            0.6344,
+            0.0361,
+            0.0094
           ]
         },
         {
-          "text": "onle",
+          "text": "Vassilakis Dstate",
+          "confidence": 1.0,
+          "bbox": [
+            0.3427,
+            0.7158,
+            0.2713,
+            0.0641
+          ]
+        },
+        {
+          "text": "BARLY HARVEST",
+          "confidence": 1.0,
+          "bbox": [
+            0.4041,
+            0.7462,
+            0.1523,
+            0.0324
+          ]
+        },
+        {
+          "text": "PROOTCTOF CREEGE/ EAAHNIKO TE",
           "confidence": 0.5,
           "bbox": [
-            0.5333,
-            0.7641,
-            0.0389,
-            0.0078
+            0.3212,
+            0.7508,
+            0.2259,
+            0.046
+          ]
+        },
+        {
+          "text": "neolins ouyoubts",
+          "confidence": 0.5,
+          "bbox": [
+            0.4106,
+            0.7575,
+            0.1366,
+            0.0289
+          ]
+        },
+        {
+          "text": "SIT OUANTIT/ KAO NOSTEA 2!",
+          "confidence": 0.5,
+          "bbox": [
+            0.349,
+            0.776,
+            0.1939,
+            0.0364
+          ]
+        },
+        {
+          "text": "HON/ EL40125",
+          "confidence": 0.5,
+          "bbox": [
+            0.5479,
+            0.7845,
+            0.0899,
+            0.0183
+          ]
+        },
+        {
+          "text": "ohle",
+          "confidence": 0.5,
+          "bbox": [
+            0.5389,
+            0.8031,
+            0.0444,
+            0.0094
           ]
         }
       ]

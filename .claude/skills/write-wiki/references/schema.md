@@ -1,7 +1,7 @@
 # 위키 frontmatter 스키마
 
 `wiki/` 아래 모든 페이지의 YAML frontmatter 규칙. 위키를 쓰는 Claude와 `scripts/lint_wiki.py`·`build_index.py`(Phase 3)의 기준 문서다.
-본문 섹션 골격, auto 구역 표 형식, 재활용 포인트 표는 [templates.md](templates.md)를 따른다. 이 문서는 frontmatter와 lint 검사 목록(5절, 본문 검사 L22~L24 포함)을 다룬다.
+본문 섹션 골격, auto 구역 표 형식, 재활용 포인트 표는 [templates.md](templates.md)를 따른다. 이 문서는 frontmatter와 lint 검사 목록(5절, 본문 검사 L22~L24·L27·L28 포함)을 다룬다.
 
 허용값은 여기서 다시 정의하지 않는다. `content_type`은 `CLAUDE.md` "분류 체계" 표, 제품 slug는 `wiki/products/*.md` 파일명 목록(= `CLAUDE.md` "제품 slug 목록")이 기준이다.
 
@@ -13,7 +13,7 @@
 4. **정의되지 않은 키 금지**: 표에 없는 키는 lint 오류다. 새 키가 필요하면 이 문서를 먼저 고치고 lint도 함께 고친다.
 5. **날짜**: `YYYY-MM-DD`, 따옴표 없이 쓴다 (`2025-10-20`). 한국 시간(Asia/Seoul) 기준 날짜다. PyYAML은 따옴표 없는 날짜를 `datetime.date`로 읽으므로 lint는 `str(value)`가 `^\d{4}-\d{2}-\d{2}$`에 맞는지로 검사한다.
 6. **리스트**: 값이 없으면 `[]`. 리스트 키에 `null`을 쓰지 않는다.
-7. **wikilink**: Vault 루트 기준 전체 경로. `[[wiki/influencers/{slug}]]`, `[[wiki/products/{slug}]]`, `[[wiki/posts/{stem}]]`. 확장자(`.md`)와 alias(`|`)는 붙이지 않는다.
+7. **wikilink (frontmatter)**: Vault 루트 기준 전체 경로. `[[wiki/influencers/{slug}]]`, `[[wiki/products/{slug}]]`, `[[wiki/posts/{stem}]]`. 확장자(`.md`)와 별칭(`|`)은 붙이지 않는다. 본문 표 안의 별칭은 templates.md 0절.
 8. **YAML 따옴표 주의**
    - wikilink 값은 반드시 큰따옴표로 감싼다: `influencer: "[[wiki/influencers/spspxm123]]"`. 따옴표가 없으면 `[[...]]`가 중첩 리스트로 파싱된다.
    - Claude가 쓰는 자유 텍스트(`title`, `dish`, `display_name`, `brand`, `name`)는 항상 큰따옴표로 감싼다. `:`·`#`·`[`로 시작하는 문자열이 섞여도 깨지지 않게 하기 위해서다. 값 안의 큰따옴표는 `\"`로 쓴다.
@@ -41,7 +41,7 @@
 | `products` | list[str] | Y | 제품 slug 리스트, 없으면 `[]` | 판단 (Notion 태그 참고) | wikilink 아님. raw에서 확인된 제품만 |
 | `content_type` | str | Y | `CLAUDE.md` 분류표 값 1개 | 판단 | 게시물 중심 성격 |
 | `tags` | list[str] | Y | 자유 태그, 없으면 `[]` | 판단 | 요리명, 재료, 상황 등 보조 분류 |
-| `dish` | str | 조건 | 큰따옴표 문자열 | 판단 | 대표 요리명. `recipe`일 때만 값, 그 외 null (C1) |
+| `dish` | str | 조건 | 큰따옴표 문자열 | 판단 | 대표 요리명. `recipe`이거나 `## 레시피` 섹션이 있으면 값, 그 외 null (C1) |
 | `campaign_no` | int | N | 양의 정수 | Notion `번호` | Notion 행 없으면 null |
 | `route` | str | N | Notion 값 그대로 (`네이버 카페` 등) | Notion `경로` | Notion 행 없으면 null |
 | `sponsored_qty` | int | N | 양의 정수 | Notion `협찬 수량` | Notion 행 없거나 숫자가 아니면 null |
@@ -202,7 +202,7 @@ sources: ["references/VANAPLACE Introduction.pdf", "references/바나플레이�
 
 | ID | 조건 | 규칙 |
 |---|---|---|
-| C1 | `content_type == recipe` | `dish`는 null이 아닌 문자열. 그 외 `content_type`이면 `dish: null` |
+| C1 | 항상 | `content_type == recipe`이면 `dish` 필수. 그 외 유형은 본문에 `## 레시피` 섹션이 있을 때만 `dish` 필수, 없으면 `dish: null` (`## 먹는 법`만 있으면 null) |
 | C2 | `platform == blog` | `format == blog-post` |
 | C3 | `platform == insta` | `format` ∈ {`carousel`, `reel`, `single-image`} |
 | C4 | `date_source == collected` | `published_at == collected_at` |
@@ -255,7 +255,7 @@ stem 정규식 (블로그 blogId에는 `-`가 들어갈 수 있으나 logNo는 �
 
 실행: `uv run python scripts/lint_wiki.py [--strict] [--root DIR]`. 발견마다 한 줄 `ERROR L7 wiki/posts/x.md: 메시지` / `WARN L12 ...: 메시지`(경로 → ID 순), 끝에 `오류 N · 경고 M`. 오류가 있으면(`--strict`면 경고도) 종료 코드 1. 코드에서는 `lint_wiki.lint(root)`가 `Finding(level, rule, path, message)` 목록을 돌려준다. L11은 메시지가 `C1: ...`처럼 조건부 규칙 ID로 시작한다.
 
-본문 링크 공통 (L4, L5, L24): 임베드 `![[...]]`와 링크 `[[...]]`를 모두 검사한다. alias(`|`, 표 안 `\|` 포함)와 `#` 뒤(`#page=N`, `#헤딩`)는 떼고 경로를 본다. 펜스 코드 블록과 인라인 코드 안의 링크는 검사하지 않는다. 검사 대상은 `wiki/` 페이지 본문이다(`index.md`는 L19가 본다).
+본문 링크 공통 (L4, L5, L24): 임베드 `![[...]]`와 링크 `[[...]]`를 모두 검사한다. 별칭(`|`, 표 안 `\|` 포함)과 `#` 뒤(`#page=N`, `#헤딩`)는 떼고 경로를 본다. 펜스 코드 블록과 인라인 코드 안의 링크는 검사하지 않는다. 검사 대상은 `wiki/` 페이지 본문이다(`index.md`는 L19가 본다).
 
 | ID | 대상 | 검사 |
 |---|---|---|
@@ -282,7 +282,9 @@ stem 정규식 (블로그 blogId에는 `-`가 들어갈 수 있으나 logNo는 �
 | L20 | 허브 | auto 구역 마커가 정확히 1쌍 (마커 형식은 templates.md). 구역 뒤에 각주 정의(`[^n]: ...`, 들여쓴 이어지는 줄) 아닌 줄이 있으면 경고 |
 | L21 | 회사 | `slug`가 파일명과 같고 `sources`의 각 경로가 `references/`로 시작하며 실재 (`references/` 없으면 경고) |
 | L22 | 게시물 | 본문에 필수 섹션 `## 요약`, `## 구성 분석`, `## 재활용 포인트`, `## 대표 이미지`가 있고 비어 있지 않음 (templates.md 1.1). `content_type: recipe`이면 `## 레시피`, `products`가 `[]`가 아니면 `## 제품 언급과 셀링포인트`도 필수. 게시물에 auto 마커가 없음. "비어 있음" = 빈 줄, 표 머리행·구분선, 빈 목록 항목(`1.`), `- 라벨:` 자리표시, `(포맷별 흐름 표)`, 하위 헤딩 외에 내용이 없음 |
-| L23 | 게시물 | (경고) 본문 품질: 재활용 포인트 표 데이터 행 3개 미만, 대표 이미지 임베드가 3~6장 밖(`single-image`는 1장이 아님), 대표 이미지에 영상·음성 임베드, 필수가 아닌 `## ` 섹션이 비었거나 "없음"만 있음(templates.md 0절), 골격 자리표시 `(포맷별 흐름 표)`, 빈 목록 항목, 뒤가 빈 `- 훅:` 같은 항목(하위 목록이나 데이터 행 있는 표가 바로 뒤따르면 정상), 데이터 행 없는 표, frontmatter에 남은 `#` 주석(new_post.py 골격) |
-| L24 | 전체 페이지 | 본문 wikilink 대상이 `wiki/`·`raw/`·`references/`로 시작하는 Vault 루트 기준 전체 경로 (CLAUDE.md 운영 규칙 9). `[[wiki/...md]]`처럼 확장자를 붙이거나 같은 페이지 헤딩 링크 `[[#...]]`, 내부 파일로 가는 Markdown 링크 `[..](path)`도 오류(`http(s)`·`mailto`는 허용). 표 줄 안의 alias는 경고 (templates.md 0절) |
+| L23 | 게시물 | (경고) 본문 품질: 재활용 포인트 표 데이터 행 3개 미만, 대표 이미지 임베드가 3~6장 밖(`single-image`는 1장이 아님), 대표 이미지에 영상·음성 임베드(릴스는 keyframes·cover에서 고름), 필수가 아닌 `## ` 섹션이 비었거나 "없음"만 있음(templates.md 0절), 골격 자리표시 `(포맷별 흐름 표)`, 빈 목록 항목, 뒤가 빈 `- 훅:` 같은 항목(하위 목록이나 데이터 행 있는 표가 바로 뒤따르면 정상), 데이터 행 없는 표, frontmatter에 남은 `#` 주석(new_post.py 골격) |
+| L24 | 전체 페이지 | 본문 wikilink 대상이 `wiki/`·`raw/`·`references/`로 시작하는 Vault 루트 기준 전체 경로 (CLAUDE.md 운영 규칙 9). `[[wiki/...md]]`처럼 확장자를 붙이거나 같은 페이지 헤딩 링크 `[[#...]]`, 내부 파일로 가는 Markdown 링크 `[..](path)`도 오류(`http(s)`·`mailto`는 허용). 표 줄 안의 이스케이프하지 않은 `|`는 오류, 별칭 없는 링크는 경고(페이지당 한 줄, 임베드 제외) (templates.md 0절) |
 | L25 | 설정 | `CLAUDE.md` "분류 체계" 표 값 집합 == `wiki_common.CONTENT_TYPES`, "제품 slug 목록" 집합 == `wiki/products/*.md` 파일명 집합. 표·목록을 고칠 때 코드·허브를 함께 고치게 한다. 섹션이나 값 줄을 못 찾아도 오류 (표 행은 첫 칸이 `` `값` ``, 목록은 `` - `slug`: ``) |
 | L26 | 게시물 | frontmatter의 기계적 값이 raw meta.json과 같음 (`new_post.mechanical_values()`로 대조, L9 통과 시). `stem`·`platform`·`format`·`url`·`published_at`·`date_source`가 다르면 오류, `title`·`collected_at`·`metrics`·`campaign_no`·`route`·`sponsored_qty`·`notion_url`이 다르면 경고(사용자 승인 `--force` 재수집 뒤 갱신 누락이나 손 편집을 잡는다) |
+| L27 | 게시물 | 인용 대조 (L9 통과 시). 블록 인용 `> "원문" (위치)`와 재활용 포인트 카피 행 중 위치가 `본문 N문단`·`캡션 N줄`(`N~M`, `캡션 N줄 M문장` 포함)인 것이 raw의 content.md·caption.txt 그 위치에 글자 그대로 있음(조각은 부분 문자열, 여러 줄은 줄바꿈까지). 글자·위치가 다르거나, 범위가 실제보다 넓거나, 위치 형식이 틀리면 오류. 블록 인용에 큰따옴표나 위치가 없거나 카피 행에 큰따옴표가 없으면 경고. 이미지·슬라이드·장면·시각 위치는 보지 않는다 |
+| L28 | 게시물 | (경고) `## 해시태그`가 원문 해시태그(content.md·caption.txt의 `#단어` 순서·중복 그대로, 이어서 원문에 없는 meta `hashtags`)와 다름 |

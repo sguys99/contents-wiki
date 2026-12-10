@@ -88,6 +88,10 @@ def test_golden_content_spot_checks():
     assert "recipe 1 · review 1 · promo 0" in index
     assert f"`{TODO}`" in index  # 위키 미작성
     assert "기록: 1건" in index  # raw/_failed.md 1행
+    assert f"| [[wiki/posts/{REEL}\\|260105 dailyoil.kim]] |" in index
+    no_label = index.split("## 협찬 표기 없는 게시물", 1)[1].split("\n## ", 1)[0]
+    false_part, null_part = no_label.split("### 확인 불가")
+    assert "없음" in false_part and REEL not in false_part and REEL in null_part  # 릴스는 disclosure: null
     trofico = read(EXPECTED / "wiki/products/trofico-4drops.md")
     assert f"- 토마토 카프레제 — [[wiki/posts/{BLOG}]]" in trofico
     assert trofico.rstrip().endswith("[^1]: fixture용 요약. 실제 허브는 references 출처 링크를 단다.")
@@ -133,6 +137,8 @@ MUTATIONS = [
     ("L9-meta-removed", f"raw/insta/{REEL}/meta.json", None, None, True, ("L9", ERROR), {"L9"}),
     ("L10-unquoted-influencer", REEL_MD, 'influencer: "[[wiki/influencers/dailyoil.kim]]"',
      "influencer: [[wiki/influencers/dailyoil.kim]]", True, ("L10", ERROR), {"L10", "L3"}),
+    ("L11-C1-recipe-section-dish", REEL_MD, "## 구성 분석\n", "## 레시피\n1. 참외를 썬다.\n\n## 구성 분석\n", True,
+     ("L11", ERROR), {"L11"}),
     ("L11-C1-recipe-dish-null", BLOG_MD, 'dish: "토마토 카프레제"', "dish: null", True, ("L11", ERROR), {"L11"}),
     ("L11-C5-stem-date", BLOG_MD, "published_at: 2025-10-20", "published_at: 2025-10-21", True,
      ("L11", ERROR), {"L11", "L26"}),
@@ -146,6 +152,12 @@ MUTATIONS = [
      "## 게시물과 레시피\n<!-- auto:start -->\n<!-- auto:end -->\n<!-- auto:start -->\n", True,
      ("L20", ERROR), {"L20"}),
     ("L22-missing-summary", BLOG_MD, "## 요약\n", "## 개요\n", True, ("L22", ERROR), {"L22"}),
+    ("L24-table-pipe", BLOG_MD, "images/001.jpg\\|이미지 001]]", "images/001.jpg|이미지 001]]", True, ("L24", ERROR), {"L24"}),
+    ("L24-table-no-alias", BLOG_MD, "images/001.jpg\\|이미지 001]]", "images/001.jpg]]", True, ("L24", WARN), set()),
+    ("L27-quote-typo", BLOG_MD, '> "뚜껑 열자마자', '> "뚜껑을 열자마자', True, ("L27", ERROR), {"L27"}),
+    ("L27-multiline-quote", BLOG_MD, "> 제일 맛있더라구요", "> 제일 맛있더라고요", True, ("L27", ERROR), {"L27"}),
+    ("L27-copy-location", REEL_MD, "알싸해요\" | 캡션 3줄 |", "알싸해요\" | 캡션 1줄 |", True, ("L27", ERROR), {"L27"}),
+    ("L28-hashtag-order", BLOG_MD, "#카프레제 #올리브오일", "#올리브오일 #카프레제", True, ("L28", WARN), set()),
     ("L24-short-link", BLOG_MD, "[[wiki/products/trofico-4drops]] (본문 2문단에서 확인)",
      "[[trofico-4drops]] (본문 2문단에서 확인)", True, ("L24", ERROR), {"L24"}),
     ("L25-claude-md-drift", "CLAUDE.md", "| `info` | 건강·식품 정보 전달 중심 |\n", "", True, ("L25", ERROR), {"L25"}),
@@ -239,7 +251,7 @@ samplecook이 공복에 4DROPS를 한 달 먹은 후기다. 첫 주, 2주차, �
 ## 재활용 포인트
 | 유형 | 소재 | 위치 | 활용 아이디어 |
 |---|---|---|---|
-| 이미지 | 아침 식탁 위 병 | [[raw/blog/{TODO}/images/001.jpg]] | 캐러셀 커버 |
+| 이미지 | 아침 식탁 위 병 | [[raw/blog/{TODO}/images/001.jpg\\|이미지 001]] | 캐러셀 커버 |
 | 카피 | "생각보다 목넘김이 부드러워요" | 본문 2문단 | 광고 소재 헤드라인 |
 | 구성 | 기간별 소감 흐름 | 흐름 표 1~5문단 | 후기형 블로그 구조 |
 
@@ -247,6 +259,9 @@ samplecook이 공복에 4DROPS를 한 달 먹은 후기다. 첫 주, 2주차, �
 ![[raw/blog/{TODO}/images/001.jpg]]
 ![[raw/blog/{TODO}/images/002.jpg]]
 ![[raw/blog/{TODO}/images/003.jpg]]
+
+## 해시태그
+#공복올리브오일
 """
 
 
@@ -269,5 +284,5 @@ def test_new_post_scaffold_then_complete(vault):
     write(vault / rel, fm + "\n" + TODO_BODY)
     rebuild(vault)
     assert lint(vault) == []
-    assert f"[[wiki/posts/{TODO}]]" in read(vault / "wiki/influencers/samplecook.md")
+    assert f"[[wiki/posts/{TODO}\\|251101 samplecook]]" in read(vault / "wiki/influencers/samplecook.md")
     assert f"`{TODO}`" not in read(vault / "index.md")  # 위키 미작성에서 빠짐

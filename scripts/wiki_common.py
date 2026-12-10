@@ -5,6 +5,8 @@
 - raw 아카이브 목록: parse_stem, iter_raw_archives
 - auto 구역 마커: AUTO_START, AUTO_END, find_auto_blocks, replace_auto_block
 - wikilink 값 해석: link_target, link_slug
+- 표 안 링크: table_link, post_alias, product_alias (별칭 규칙은 templates.md 0절)
+- 원문 텍스트: blog_paragraphs, original_hashtags
 - 허용값 상수: PLATFORMS, FORMATS, CONTENT_TYPES, PRODUCT_TAGS (기준 문서는 CLAUDE.md 분류표·Notion 태그표, schema.md)
 
 파일 내용은 read_text_exact로 읽는다. Path.read_text는 줄바꿈(\r\n)을 바꿔 읽으므로
@@ -234,6 +236,60 @@ def link_slug(value, folder: str) -> str | None:
         return None
     slug = t[len(prefix):]
     return slug if slug and "/" not in slug else None
+
+
+def table_link(target: str, alias: str) -> str:
+    """표 칸에 넣는 wikilink `[[전체/경로\\|짧은 이름]]`. 표에서는 별칭의 `|`를 이스케이프해야 칸이 갈라지지 않는다."""
+    return f"[[{target}\\|{alias.replace('|', ' ')}]]"
+
+
+def post_alias(stem: str) -> str:
+    """게시물 별칭 `YYMMDD handle`. stem 형식이 아니면 stem 그대로."""
+    p = parse_stem(stem)
+    return f"{p.date[2:]} {p.handle}" if p else stem
+
+
+def product_alias(slug: str, fm: dict | None) -> str:
+    """제품 별칭: 허브 frontmatter name. 발사믹은 name(Dark·White)이 브랜드끼리 겹쳐 brand를 앞에 붙인다."""
+    fm = fm or {}
+    name, brand = fm.get("name"), fm.get("brand")
+    if not isinstance(name, str) or not name.strip():
+        return slug
+    if fm.get("category") == "발사믹 식초" and isinstance(brand, str) and brand.strip():
+        return f"{brand.strip()} {name.strip()}"
+    return name.strip()
+
+
+# ---------------------------------------------------------------- 원문 텍스트
+
+# URL의 #조각(/#x, &#x)은 빼고, 붙여 쓴 태그(#a#b)는 나눈다
+_HASHTAG_RE = re.compile(r"(?<![/&])#(\w+)")
+
+
+def find_hashtags(text: str) -> list[str]:
+    """`#단어`를 나온 순서·중복 그대로 (# 없이)."""
+    return _HASHTAG_RE.findall(text)
+
+
+def blog_paragraphs(content_md: str) -> list[str]:
+    """content.md의 텍스트 블록 목록 (`본문 N문단` = [N-1], 마커 블록 제외). 인용 블록의 줄 앞 `> `는 뗀다."""
+    from fetch_blog import MARKER_RE  # 형식의 기준은 수집기. requests·bs4를 부르므로 쓸 때만 import
+
+    blocks = (b.strip() for b in content_md.split("\n\n"))
+    return [re.sub(r"(?m)^> ?", "", b) for b in blocks if b and not MARKER_RE.match(b)]
+
+
+def original_hashtags(raw_dir: Path, meta: dict | None) -> list[str]:
+    """원문 해시태그를 순서·중복 그대로. 원문 텍스트에 없는 meta hashtags(블로그 태그 영역)는 뒤에 붙인다."""
+    tags = []
+    for name in ("content.md", "caption.txt"):
+        p = Path(raw_dir) / name
+        if p.is_file():
+            text = read_text_exact(p)
+            tags += find_hashtags("\n\n".join(blog_paragraphs(text)) if name == "content.md" else text)
+    known = set(tags)
+    extra = (str(t).strip("#").strip() for t in (meta or {}).get("hashtags") or [])
+    return tags + [t for t in extra if t and t not in known]
 
 
 # ---------------------------------------------------------------- auto 구역

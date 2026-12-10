@@ -19,5 +19,5 @@ handles: {blog: null, insta: dailyoil.kim}
 
 | 게시일 | 플랫폼/포맷 | 제품 | 유형 | 캠페인 | 경로 | 위키 |
 |---|---|---|---|---|---|---|
-| 2026-01-05 | insta/reel | [[wiki/products/vassilakis-eg200]] | review | - | - | [[wiki/posts/20260105-insta-dailyoil.kim-C0aBcDeFgHi]] |
+| 2026-01-05 | insta/reel | [[wiki/products/vassilakis-eg200\|EG200]] | review | - | - | [[wiki/posts/20260105-insta-dailyoil.kim-C0aBcDeFgHi\|260105 dailyoil.kim]] |
 <!-- auto:end -->

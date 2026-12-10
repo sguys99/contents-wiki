@@ -51,6 +51,21 @@ PRODUCTS = {
 }
 
 
+CONTENT_MD = """공복 올레샷
+
+![image 001](images/001.jpg)
+
+첫 줄 "따옴표" 문장이에요
+둘째 줄은 *별표* | 파이프
+
+풀향이 확 올라와요
+
+> 인용 컴포넌트
+
+#공복올레샷 #4DROPS
+"""
+
+
 def post_fm(stem=STEM, **kw):
     platform = stem.split("-")[1]
     handle = stem.split("-")[2] if platform == "blog" else "spspxm123"
@@ -99,7 +114,8 @@ def post_body(stem=STEM, images=3):
 > "풀향이 확 올라와요" (본문 3문단)
 
 ## 구성 분석
-- 훅: > "공복 올레샷" (본문 1문단)
+- 훅: 제목과 첫 문단
+  > "공복 올레샷" (본문 1문단)
 - 흐름:
 
 | 문단·이미지 | 내용 |
@@ -112,7 +128,7 @@ def post_body(stem=STEM, images=3):
 ## 재활용 포인트
 | 유형 | 소재 | 위치 | 활용 아이디어 |
 |---|---|---|---|
-| 이미지 | 병 클로즈업, 자연광 | [[{raw}/images/001.jpg]] | 상세페이지 사용 장면 |
+| 이미지 | 병 클로즈업, 자연광 | [[{raw}/images/001.jpg\\|이미지 001]] | 상세페이지 사용 장면 |
 | 카피 | "풀향이 확 올라와요" | 본문 3문단 | 광고 소재 헤드라인 |
 | 구성 | 완성 컷으로 시작 | 흐름 표 1~2문단 | 자사 블로그 글 구조 |
 
@@ -160,6 +176,8 @@ def put_raw(root, stem=STEM, notion=True, images=3, **meta_kw):
                           "product_tags": ["트로피코"], "product_slugs": ["trofico-4drops"]}
     meta.update(meta_kw)
     (d / "meta.json").write_text(json.dumps(meta, ensure_ascii=False), encoding="utf-8")
+    if platform == "blog":
+        (d / "content.md").write_text(CONTENT_MD, encoding="utf-8")
     for i in range(1, images + 1):
         (d / "images" / f"{i:03d}.jpg").write_bytes(b"jpg")
     return d
@@ -396,13 +414,27 @@ def test_l24_short_paths_and_extension(root):
     assert not found(fs, "L4")  # 확장자가 붙어도 파일은 있으니 L4는 아님
 
 
-def test_l24_alias_in_table_warns(root):
-    body = post_body().replace("| 구성 | 완성 컷으로 시작 |",
-                               "| 구성 | [[wiki/products/trofico-4drops\\|4DROPS]] 완성 컷으로 시작 |")
+@pytest.mark.parametrize("link,level,text", [
+    ("[[wiki/products/trofico-4drops\\|4DROPS]]", None, None),
+    ("[[wiki/products/trofico-4drops]]", WARN, "별칭이 없다"),
+    ("[[wiki/products/trofico-4drops\\|]]", WARN, "별칭이 없다"),
+    ("[[wiki/products/trofico-4drops|4DROPS]]", ERROR, "칸을 가른다"),
+    ("`[[wiki/products/trofico-4drops]]`", None, None),
+])
+def test_l24_alias_in_table(root, link, level, text):
+    body = post_body().replace("| 구성 | 완성 컷으로 시작 |", f"| 구성 | {link} 완성 컷으로 시작 |")
     put_post(root, body=body)
     fs = lint_after(root)
-    assert_found(fs, "L24", level=WARN, path=POST, text="표 안에서는 alias")
-    assert not found(fs, "L4")  # `\|` 앞 백슬래시는 떼고 경로 확인
+    if level is None:
+        assert fs == []  # `\|` 앞 백슬래시는 떼고 경로 확인
+    else:
+        assert len(assert_found(fs, "L24", level=level, path=POST, text=text)) == 1
+        assert not found(fs, "L4")
+
+
+def test_l24_no_alias_outside_table_is_fine(root):
+    add_to_body(root, "\n[[wiki/products/trofico-4drops]] 표 밖 링크\n")
+    assert lint_after(root) == []
 
 
 # ---------------------------------------------------------------- L6 ~ L10
@@ -454,6 +486,13 @@ def test_c1_recipe_needs_dish_and_others_null(root):
     assert c_hits(root, "C1")
     put_post(root, content_type="review", dish='"샐러드"')
     assert c_hits(root, "C1")
+    recipe = "\n## 레시피\n| 재료 | 분량 | 비고 |\n|---|---|---|\n| 참외 | 원문에 없음 | |\n\n1. 썬다.\n"
+    put_post(root, content_type="review", body=post_body() + recipe)  # 레시피 섹션이 있으면 dish 필수
+    assert c_hits(root, "C1")
+    put_post(root, content_type="review", dish='"참외샐러드"', body=post_body() + recipe)
+    assert lint_after(root) == []
+    put_post(root, content_type="review", body=post_body() + "\n## 먹는 법\n- **올레샷**: 한 스푼 (본문 1문단)\n")
+    assert lint_after(root) == []  # 먹는 법만 있으면 dish: null
     put_post(root, content_type="recipe", dish='"샐러드"',
              body=post_body() + "\n## 레시피\n| 재료 | 분량 | 비고 |\n|---|---|---|\n| 토마토 | 2개 | |\n\n1. 썬다.\n")
     assert lint_after(root) == []
@@ -740,6 +779,98 @@ def test_l25_real_claude_md_parses():
     assert problems == []
     assert set(types) == set(lint_wiki.CONTENT_TYPES)
     assert len(slugs) == 7
+
+
+# ---------------------------------------------------------------- L27 인용 대조, L28 해시태그
+
+def quote_body(quote):
+    return post_body().replace('> "풀향이 확 올라와요" (본문 3문단)', quote)
+
+
+def copy_body(text, where):
+    return post_body().replace('| 카피 | "풀향이 확 올라와요" | 본문 3문단 |', f"| 카피 | {text} | {where} |")
+
+
+@pytest.mark.parametrize("quote", [
+    '> "확 올라와요" (본문 3문단)',  # 조각
+    '> "첫 줄 "따옴표" 문장이에요\n> 둘째 줄은 *별표* | 파이프" (본문 2문단)',  # 여러 줄, 원문의 큰따옴표
+    '> "둘째 줄은 \\*별표\\*" (본문 2문단)',  # 마크다운 이스케이프
+    '> "인용 컴포넌트" (본문 4문단)',  # content.md의 `> `는 떼고 본다
+    '> "둘째 줄은 *별표* | 파이프\n>\n> 풀향이" (본문 2~3문단)',
+    '> "첫 줄" (본문 2문단)\n> "풀향이" (본문 3문단)',  # 빈 줄 없이 이어진 인용 두 개
+    '> "병 라벨 글자" (이미지 007)',  # 대상 아님
+    '> "자막" (장면 2, 00:03~00:05)',
+    '> [!note] 콜아웃\n> 인용 아님',
+    '```\n> "코드 블록" (본문 3문단)\n```',
+])
+def test_l27_quote_ok(root, quote):
+    put_post(root, body=quote_body(quote))
+    assert lint_after(root) == []
+
+
+@pytest.mark.parametrize("quote,text", [
+    ('> "풀향이 확 올라와여" (본문 3문단)', "글자 그대로 있지 않다"),
+    ('> "풀향이 확 올라와요" (본문 1문단)', "원문은 본문 3문단에 있다"),
+    ('> "풀향이  확 올라와요" (본문 3문단)', "띄어쓰기"),
+    ('> "첫 줄 "따옴표" 문장이에요 둘째 줄은" (본문 2문단)', "띄어쓰기·줄바꿈"),
+    ('> "풀향이" (본문 30문단)', "전체 5문단"),
+    ('> "풀향이" (본문 2~3문단)', "범위가 실제보다 넓다. 원문은 본문 3문단"),
+    ('> "풀향이" (캡션 1줄)', "caption.txt이(가) 없다"),
+    ('> "풀향이" (본문 끝)', "형식이 틀리다"),
+    ('> "풀향이" (본문3문단)', "형식이 틀리다"),
+])
+def test_l27_quote_mismatch(root, quote, text):
+    put_post(root, body=quote_body(quote))
+    assert len(assert_found(lint_after(root), "L27", path=POST, text=text)) == 1
+
+
+@pytest.mark.parametrize("quote", ['> "풀향이 확 올라와요"', "> 풀향이 확 올라와요 (본문 3문단)"])
+def test_l27_quote_format_warns(root, quote):
+    put_post(root, body=quote_body(quote))
+    fs = lint_after(root)
+    assert_found(fs, "L27", level=WARN, path=POST, text="형식이 아니다")
+    assert not found(fs, "L27")
+
+
+def test_l27_copy_rows(root):
+    for text, where in [('"풀향이"', "본문 3문단"), ('"첫 줄 "따옴표" 문장이에요"', "본문 2문단"),
+                        ('"별표* \\| 파이프"', "본문 2문단"), ('"풀향이" → "공복"', "본문 3문단, 본문 1문단"),
+                        ('"자막 글자"', "장면 1, 00:00~00:02")]:
+        put_post(root, body=copy_body(text, where))
+        assert lint_after(root) == [], text
+    put_post(root, body=copy_body('"풀향기"', "본문 3문단"))
+    assert_found(lint_after(root), "L27", path=POST, text='카피 "풀향기"')
+    put_post(root, body=copy_body('"풀향이" → "없는 말"', "본문 3문단"))
+    assert_found(lint_after(root), "L27", path=POST, text='카피 "없는 말"')
+    put_post(root, body=copy_body("풀향이", "본문 3문단"))
+    assert_found(lint_after(root), "L27", level=WARN, path=POST, text="큰따옴표")
+
+
+def test_l27_caption_lines_and_sentences(tmp_path):
+    (tmp_path / "caption.txt").write_text(
+        "#협찬 건강 챙기세요!TROFICO 산도 0.5% 오일은 신선해요. 부드러워요 #올리브\n\n둘째\n셋째 줄\n", encoding="utf-8")
+    raw = lint_wiki.RawText(tmp_path)
+
+    def why(quote, where):
+        return raw.mismatch(quote, lint_wiki._LOC_RE.search(where))
+
+    assert why("둘째\n셋째", "캡션 3~4줄") is None
+    assert "캡션 3~4줄" in why("둘째\n셋째", "캡션 3줄")
+    assert "전체 4줄" in why("둘째", "캡션 5줄")
+    assert why("건강 챙기세요!", "캡션 1줄 1문장") is None
+    assert why("산도 0.5% 오일은", "캡션 1줄 2문장") is None  # 숫자 사이 점은 문장 끝이 아님
+    assert why("부드러워요", "캡션 1줄 3문장") is None
+    assert "문장 번호" in why("부드러워요", "캡션 1줄 2문장")
+    assert "전체 3문장" in why("부드러워요", "캡션 1줄 4문장")
+
+
+def test_l28_hashtags(root):
+    raw = root / "raw/blog" / STEM / "content.md"
+    raw.write_text(CONTENT_MD.replace("#4DROPS", "#4DROPS #공복올레샷"), encoding="utf-8")
+    assert_found(lint_after(root), "L28", level=WARN, path=POST, text="#공복올레샷 #4DROPS #공복올레샷")
+    raw.write_text(CONTENT_MD, encoding="utf-8")
+    put_post(root, body=post_body().split("## 해시태그")[0])
+    assert_found(lint_after(root), "L28", level=WARN, path=POST, text="(0개)")
 
 
 # ---------------------------------------------------------------- new_post 골격

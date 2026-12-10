@@ -59,19 +59,19 @@ notion_tag: null
 ## 제품 이미지
 | 이미지 | 내용 | 활용 메모 |
 |---|---|---|
-| [[references/img/Castelli Iotti/연출컷/다크_01.jpg]], [[references/img/Castelli Iotti/다크발사믹_01.jpg]] | 다크 단독, 베이지 배경, 플로팅 컷 | 누끼에 가까운 대표 컷. 연출컷 폴더 쪽이 고해상도 원본 |
-| [[references/img/Castelli Iotti/연출컷/다크_02.jpg]], [[references/img/Castelli Iotti/다크발사믹_02.jpg]], [[references/img/Castelli Iotti/다크_02.jpg]] | 은색 트레이, 유리컵에 따른 발사믹, 적포도, 밝은 배경 | 색감과 질감을 보여 주는 컷. 다크_02는 1:1 크롭 |
-| [[references/img/Castelli Iotti/연출컷/다크_03.jpg]], [[references/img/Castelli Iotti/다크발사믹_03.jpg]], [[references/img/Castelli Iotti/다크_03.jpg]] | 짙은 회색 배경, 레드와인 잔, 스테이크, 양송이, 아스파라거스, 카프레제 꼬치 | 가을·겨울과 스테이크 페어링 무드 |
-| [[references/img/Castelli Iotti/연출컷/2종_01.jpg]], [[references/img/Castelli Iotti/발사믹-2종.jpg]], [[references/img/Castelli Iotti/발사믹-2종-(small).jpg]], [[references/img/Castelli Iotti/발사믹2종_01.jpg]] | 다크·화이트 2종이 트레이에 나란히, 바질 잎 | 2종 대표 컷. (small)은 더 넓은 프레이밍 |
-| [[references/img/Castelli Iotti/연출컷/2종_02.jpg]], [[references/img/Castelli Iotti/발사믹-2종_02.jpg]], [[references/img/Castelli Iotti/발사믹2종_02.jpg]] | 2종 테이블 연출. 화이트 쪽에 무화과·부라타 샐러드, 다크 쪽에 스테이크 | 연출컷은 가로(6720x4480)라 와이드 배너용. 두 제품의 용도 대비 |
-| [[references/img/Castelli Iotti/연출컷/2종_03.jpg]], [[references/img/Castelli Iotti/발사믹-2종_03.jpg]] | 다크를 앞에 둔 2종 클로즈업. 스테이크, 방울토마토, 양송이 | 클로징 컷 |
-| [[references/img/Castelli Iotti/detail_01.jpg]] | 상세 1: 표지와 4대 원칙 아이콘 카드 | 브랜드 개요 |
-| [[references/img/Castelli Iotti/detail_02.jpg]] | 상세 2: 4대 연대표, 직영 포도밭, 나무 배럴 숙성 | 스토리 |
-| [[references/img/Castelli Iotti/detail_03.jpg]] | 상세 3: 첨가물 없는 제조, 생산과정 5단계 | 공정 |
-| [[references/img/Castelli Iotti/detail_04.jpg]] | 상세 4: 다크·화이트 스펙표, 레이더 차트, 테이스팅 노트 | 스펙과 맛 노트 기준 자료 |
-| [[references/img/Castelli Iotti/detail_05.jpg]] | 상세 5: 다크 페어링 9종, 화이트 페어링 6종 | 페어링 카드뉴스 |
-| [[references/img/Castelli Iotti/detail_06.jpg]] | 상세 6: 다크 vs 화이트 비교표, 큐레이션 노트, 클로징 | 비교 콘텐츠 기준 자료 |
-| [[references/img/Castelli Iotti/detail_07.jpg]] | 상세 7: 식품표시사항, 영양정보 | 법정 표기. 오기 있음[^2] |
+| [[references/img/Castelli Iotti/연출컷/다크_01.jpg\|연출컷/다크_01.jpg]], [[references/img/Castelli Iotti/다크발사믹_01.jpg\|다크발사믹_01.jpg]] | 다크 단독, 베이지 배경, 플로팅 컷 | 누끼에 가까운 대표 컷. 연출컷 폴더 쪽이 고해상도 원본 |
+| [[references/img/Castelli Iotti/연출컷/다크_02.jpg\|연출컷/다크_02.jpg]], [[references/img/Castelli Iotti/다크발사믹_02.jpg\|다크발사믹_02.jpg]], [[references/img/Castelli Iotti/다크_02.jpg\|다크_02.jpg]] | 은색 트레이, 유리컵에 따른 발사믹, 적포도, 밝은 배경 | 색감과 질감을 보여 주는 컷. 다크_02는 1:1 크롭 |
+| [[references/img/Castelli Iotti/연출컷/다크_03.jpg\|연출컷/다크_03.jpg]], [[references/img/Castelli Iotti/다크발사믹_03.jpg\|다크발사믹_03.jpg]], [[references/img/Castelli Iotti/다크_03.jpg\|다크_03.jpg]] | 짙은 회색 배경, 레드와인 잔, 스테이크, 양송이, 아스파라거스, 카프레제 꼬치 | 가을·겨울과 스테이크 페어링 무드 |
+| [[references/img/Castelli Iotti/연출컷/2종_01.jpg\|연출컷/2종_01.jpg]], [[references/img/Castelli Iotti/발사믹-2종.jpg\|발사믹-2종.jpg]], [[references/img/Castelli Iotti/발사믹-2종-(small).jpg\|발사믹-2종-(small).jpg]], [[references/img/Castelli Iotti/발사믹2종_01.jpg\|발사믹2종_01.jpg]] | 다크·화이트 2종이 트레이에 나란히, 바질 잎 | 2종 대표 컷. (small)은 더 넓은 프레이밍 |
+| [[references/img/Castelli Iotti/연출컷/2종_02.jpg\|연출컷/2종_02.jpg]], [[references/img/Castelli Iotti/발사믹-2종_02.jpg\|발사믹-2종_02.jpg]], [[references/img/Castelli Iotti/발사믹2종_02.jpg\|발사믹2종_02.jpg]] | 2종 테이블 연출. 화이트 쪽에 무화과·부라타 샐러드, 다크 쪽에 스테이크 | 연출컷은 가로(6720x4480)라 와이드 배너용. 두 제품의 용도 대비 |
+| [[references/img/Castelli Iotti/연출컷/2종_03.jpg\|연출컷/2종_03.jpg]], [[references/img/Castelli Iotti/발사믹-2종_03.jpg\|발사믹-2종_03.jpg]] | 다크를 앞에 둔 2종 클로즈업. 스테이크, 방울토마토, 양송이 | 클로징 컷 |
+| [[references/img/Castelli Iotti/detail_01.jpg\|detail_01.jpg]] | 상세 1: 표지와 4대 원칙 아이콘 카드 | 브랜드 개요 |
+| [[references/img/Castelli Iotti/detail_02.jpg\|detail_02.jpg]] | 상세 2: 4대 연대표, 직영 포도밭, 나무 배럴 숙성 | 스토리 |
+| [[references/img/Castelli Iotti/detail_03.jpg\|detail_03.jpg]] | 상세 3: 첨가물 없는 제조, 생산과정 5단계 | 공정 |
+| [[references/img/Castelli Iotti/detail_04.jpg\|detail_04.jpg]] | 상세 4: 다크·화이트 스펙표, 레이더 차트, 테이스팅 노트 | 스펙과 맛 노트 기준 자료 |
+| [[references/img/Castelli Iotti/detail_05.jpg\|detail_05.jpg]] | 상세 5: 다크 페어링 9종, 화이트 페어링 6종 | 페어링 카드뉴스 |
+| [[references/img/Castelli Iotti/detail_06.jpg\|detail_06.jpg]] | 상세 6: 다크 vs 화이트 비교표, 큐레이션 노트, 클로징 | 비교 콘텐츠 기준 자료 |
+| [[references/img/Castelli Iotti/detail_07.jpg\|detail_07.jpg]] | 상세 7: 식품표시사항, 영양정보 | 법정 표기. 오기 있음[^2] |
 
 ![[references/img/Castelli Iotti/다크발사믹_01.jpg]]
 ![[references/img/Castelli Iotti/다크발사믹_03.jpg]]

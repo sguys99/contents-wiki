@@ -234,7 +234,7 @@ def test_body_skeleton_blog(tmp_path):
     put_meta(tmp_path, blog_meta())
     body = body_of(new_post.new_post(BLOG_STEM, tmp_path)["post"])
     heads = re.findall(r"^## (.+)$", body, re.M)
-    assert heads == ["요약", "제품 언급과 셀링포인트", "레시피", "구성 분석", "재활용 포인트", "대표 이미지", "해시태그"]
+    assert heads == ["요약", "제품 언급과 셀링포인트", "레시피", "먹는 법", "구성 분석", "재활용 포인트", "대표 이미지", "해시태그"]
     assert "| 재료 | 분량 | 비고 |" in body
     assert "| 유형 | 소재 | 위치 | 활용 아이디어 |" in body
     assert "| 문단·이미지 | 내용 |" in body
@@ -252,6 +252,30 @@ def test_body_flow_header_by_format(tmp_path):
     body = body_of(new_post.new_post(CAROUSEL_STEM, tmp_path)["post"])
     assert "| 슬라이드 | 화면 | 텍스트 |" in body
     assert "\n## 해시태그\n\n#협찬 #올리브오일\n" in body
+
+
+def test_scaffold_sections_match_template(tmp_path):
+    put_meta(tmp_path, blog_meta())
+    body = body_of(new_post.new_post(BLOG_STEM, tmp_path)["post"])
+    block = TEMPLATES.read_text(encoding="utf-8").split("### 1.1 골격", 1)[1].split("```markdown", 1)[1].split("```", 1)[0]
+    assert re.findall(r"^## .+$", body, re.M) == re.findall(r"^## .+$", block, re.M)
+
+
+def test_hashtags_keep_original_order_and_duplicates(tmp_path):
+    put_meta(tmp_path, blog_meta(hashtags=["공복올레샷", "저산도", "태그영역"]))
+    raw = tmp_path / "raw" / "blog" / BLOG_STEM
+    (raw / "content.md").write_text("[link: 제목 #가짜](https://x.com/#frag)\n\n본문 https://x.com/#frag 끝\n\n"
+                                    "#공복올레샷 #저산도 #공복올레샷\n", encoding="utf-8")
+    body = body_of(new_post.new_post(BLOG_STEM, tmp_path)["post"])
+    assert body.rstrip().endswith("## 해시태그\n\n#공복올레샷 #저산도 #공복올레샷 #태그영역")
+
+
+def test_hashtags_from_caption(tmp_path):
+    put_meta(tmp_path, carousel_meta())
+    raw = tmp_path / "raw" / "insta" / CAROUSEL_STEM
+    (raw / "caption.txt").write_text("#협찬 맛있어요 #올리브오일#협찬\n", encoding="utf-8")
+    body = body_of(new_post.new_post(CAROUSEL_STEM, tmp_path)["post"])
+    assert body.rstrip().endswith("#협찬 #올리브오일 #협찬")
 
 
 # ---------------------------------------------------------------- 허브

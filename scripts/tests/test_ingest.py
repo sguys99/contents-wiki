@@ -256,6 +256,76 @@ def test_ingest_disclosure_skip_media_text_only(tmp_path, fetcher):
     assert {h["source"] for h in meta["disclosure_hint"]} == {"caption", "text"}
 
 
+def make_reel(root):
+    d = root / "insta" / STEM
+    (d / "keyframes").mkdir(parents=True)
+    (d / "source").mkdir()
+    for name in ("video.mp4", "audio.m4a", "caption.txt", "source/yt-dlp.json", "keyframes/scene-09.jpg", "ocr.json"):
+        (d / name).write_text(name)
+    meta = {"stem": STEM, "postid": STEM.rsplit("-", 1)[1], "title": "제목",
+            "media": [{"dir": ".", "speech": False, "scene_count": 9}], "duration": 1.0, "speech": False,
+            "ocr": {"count": 1, "with_text": 0}, "caption": "캡션",
+            "disclosure_hint": [{"keyword": "협찬", "source": "caption"},
+                                {"keyword": "광고", "source": "ocr:keyframes/scene-09.jpg"}]}
+    (d / "meta.json").write_text(json.dumps(meta, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    return d, meta
+
+
+def fake_reprocess(out, meta, ocr, keep_audio):
+    assert ocr and keep_audio and meta["media"]
+    ingest.shutil.rmtree(out / "keyframes")
+    (out / "keyframes").mkdir()
+    (out / "keyframes" / "scene-01-t00.50.jpg").write_text("new")
+    (out / "ocr.json").write_text(json.dumps({"items": {"keyframes/scene-01-t00.50.jpg": {"text": "체험단", "lines": []}}}))
+    return {"media": [{"dir": ".", "speech": False, "scene_count": 12}], "duration": 1.0, "speech": False,
+            "ocr": {"count": 1, "with_text": 1}, "title": "덮어쓰면 안 됨"}
+
+
+def test_reprocess_media_updates_only_derived(tmp_path, monkeypatch, capsys):
+    d, meta = make_reel(tmp_path)
+    monkeypatch.setattr(ingest, "load_media", lambda: fake_reprocess)
+    before = ingest._original_hashes(d)
+    assert set(before) == {"video.mp4", "audio.m4a", "caption.txt", "source/yt-dlp.json"}
+    assert ingest.main(["--reprocess-media", STEM, "--raw-root", str(tmp_path)]) == 0
+    assert ingest._original_hashes(d) == before
+    assert [p.name for p in (d / "keyframes").iterdir()] == ["scene-01-t00.50.jpg"]
+    new = json.loads((d / "meta.json").read_text(encoding="utf-8"))
+    assert list(new) == list(meta)
+    assert {k for k in meta if new[k] != meta[k]} == {"media", "ocr", "disclosure_hint"}
+    assert [h["source"] for h in new["disclosure_hint"]] == ["caption", "ocr:keyframes/scene-01-t00.50.jpg"]
+    assert not list((tmp_path / "insta").glob(".*")) and not (tmp_path / "_failed.md").exists()
+
+
+@pytest.mark.parametrize("breaker", ["touch", "raise"])
+def test_reprocess_media_failure_keeps_old(tmp_path, monkeypatch, breaker):
+    d, _ = make_reel(tmp_path)
+    old = {p: p.read_bytes() for p in d.rglob("*") if p.is_file()}
+
+    def bad(out, meta, ocr, keep_audio):
+        if breaker == "raise":
+            raise RuntimeError("boom")
+        (out / "audio.m4a").write_text("changed")
+        return {}
+    monkeypatch.setattr(ingest, "load_media", lambda: bad)
+    assert ingest.main(["--reprocess-media", STEM, "--raw-root", str(tmp_path)]) == 1
+    assert {p: p.read_bytes() for p in d.rglob("*") if p.is_file()} == old
+    assert not list((tmp_path / "insta").glob(".*"))
+
+
+def test_reprocess_media_rejects(tmp_path):
+    with pytest.raises(ValueError, match="수집된 게시물이 아님"):
+        ingest.reprocess_media(STEM, tmp_path)
+    with pytest.raises(ValueError, match="수집된 게시물이 아님"):
+        ingest.reprocess_media("../insta/" + STEM, tmp_path)
+    d, meta = make_reel(tmp_path)
+    (d / "meta.json").write_text(json.dumps({**meta, "media": []}))
+    with pytest.raises(ValueError, match="처리된 영상이 없음"):
+        ingest.reprocess_media(STEM, tmp_path)
+    for extra in (["--force"], ["--check"], ["--limit", "1"], [URL]):
+        with pytest.raises(SystemExit):
+            ingest.main(["--reprocess-media", STEM, *extra])
+
+
 def test_find_disclosure_dedupes(tmp_path):
     (tmp_path / "transcript.srt").write_text("1\n00:00:00,000 --> 00:00:01,000\n협찬\n\n2\n00:00:01,000 --> 00:00:02,000\n협찬\n",
                                             encoding="utf-8")

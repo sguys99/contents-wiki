@@ -6,7 +6,7 @@
 - frontmatter: templates.md 1.1 키 순서. meta.json에서 기계적으로 정해지는 값은 채우고,
   판단 키(content_type, tags, dish, disclosure)는 null/[]로 둔다. products는 Notion 태그 slug를 초기 후보로 넣는다.
   YAML 표기는 schema.md 1.8(자유 텍스트·wikilink는 큰따옴표, stem·slug·URL·경로는 따옴표 없이, 리스트·map은 flow).
-- 본문: templates.md 1.1 섹션 골격. 흐름 표 헤더는 포맷에 맞춰 넣고, 해시태그는 meta hashtags로 채운다.
+- 본문: templates.md 1.1 섹션 골격. 흐름 표 헤더는 포맷에 맞춰 넣고, 해시태그는 원문(content.md·caption.txt) 순서·중복 그대로 채운다.
 - 인플루언서 허브: handles[platform]이 이 handle인 허브를 쓴다. 없으면 wiki/influencers/{handle}.md를 새로 만든다.
   단, display_name(Notion 이름/채널)이 같은 허브가 있으면 같은 사람일 수 있으므로 만들지 않고 --influencer를 안내한다.
   --influencer SLUG: 그 허브를 쓰고, handles[platform]이 null이면 이 handle로 채운다(그 줄만 고침).
@@ -22,7 +22,15 @@ from pathlib import Path
 
 import yaml
 
-from wiki_common import AUTO_END, AUTO_START, PLATFORMS, STEM_RE, FrontmatterError, split_frontmatter
+from wiki_common import (
+    AUTO_END,
+    AUTO_START,
+    PLATFORMS,
+    STEM_RE,
+    FrontmatterError,
+    original_hashtags,
+    split_frontmatter,
+)
 from wiki_common import read_frontmatter as _read_frontmatter
 
 # templates.md 1.1 골격의 키 순서 (schema.md 2.1)
@@ -156,7 +164,8 @@ def mechanical_values(meta: dict) -> dict:
     }
 
 
-def render_post(meta: dict, stem: str, platform: str, influencer_slug: str) -> str:
+def render_post(meta: dict, stem: str, platform: str, influencer_slug: str, hashtags=None) -> str:
+    """게시물 골격. hashtags: 원문 해시태그 목록(original_hashtags). 생략하면 meta hashtags."""
     v = mechanical_values(meta)
     notion = meta.get("notion") or {}
     notion_url, campaign_no, route, sponsored_qty = v["notion_url"], v["campaign_no"], v["route"], v["sponsored_qty"]
@@ -177,7 +186,7 @@ def render_post(meta: dict, stem: str, platform: str, influencer_slug: str) -> s
         f"influencer: {yq(f'[[wiki/influencers/{influencer_slug}]]')}",
         "# products: Notion 협찬 제품 태그에서 옮긴 초기 후보. raw에서 확인한 제품으로 고친다 (write-wiki 스킬)",
         f"products: {yflow_list(products)}",
-        "# content_type, tags, dish, disclosure: Claude가 raw를 읽고 채운다 (write-wiki 스킬 '분류 판단 기준')",
+        "# content_type, tags, dish, disclosure: Claude가 raw를 읽고 채운다 (write-wiki 스킬 4절 '판단 키')",
         "content_type: null",
         "tags: []",
         "dish: null",
@@ -203,6 +212,8 @@ def render_post(meta: dict, stem: str, platform: str, influencer_slug: str) -> s
         "",
         "1.",
         "",
+        "## 먹는 법",
+        "",
         "## 구성 분석",
         "",
         "- 훅:",
@@ -221,7 +232,8 @@ def render_post(meta: dict, stem: str, platform: str, influencer_slug: str) -> s
         "## 대표 이미지",
         "",
     ]
-    tags = [str(t).lstrip("#") for t in (meta.get("hashtags") or []) if str(t).strip("#").strip()]
+    tags = [str(t).lstrip("#") for t in (meta.get("hashtags") or []) if str(t).strip("#").strip()] \
+        if hashtags is None else list(hashtags)
     if tags:
         body += ["## 해시태그", "", " ".join("#" + t for t in tags), ""]
     return "---\n" + "\n".join(fm) + "\n---\n\n" + "\n".join(body).rstrip("\n") + "\n"
@@ -380,7 +392,8 @@ def new_post(stem: str, root=".", influencer=None, force=False) -> dict:
 
     existed = post_path.exists()
     post_path.parent.mkdir(parents=True, exist_ok=True)
-    post_path.write_text(render_post(meta, stem, platform, slug), encoding="utf-8")
+    hashtags = original_hashtags(meta_path.parent, meta)
+    post_path.write_text(render_post(meta, stem, platform, slug, hashtags), encoding="utf-8")
     return {"post": post_path, "post_action": "overwrite" if existed else "create",
             "hub": hub_path, "hub_action": action, "notes": notes}
 

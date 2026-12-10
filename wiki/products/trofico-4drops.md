@@ -60,20 +60,20 @@ notion_tag: 트로피코
 ## 제품 이미지
 | 이미지 | 내용 | 활용 메모 |
 |---|---|---|
-| [[references/img/Trofico/100ml_누끼_앞.png]] | 100ml 정면 누끼 | 합성용 기본 소스 |
-| [[references/img/Trofico/500ml_누끼_앞.png]] | 500ml 정면 누끼 | 합성용 기본 소스 |
-| [[references/img/Trofico/100ml_누끼_뒤.png]] | 100ml 뒷면 누끼, 영문 라벨·바코드 | 라벨 근거 자료 |
-| [[references/img/Trofico/500ml_누끼_뒤.png]] | 500ml 뒷면 누끼, 영문 라벨·바코드 | 캡 아래에 로트번호와 유통기한(TR408500 270524 EXP:05/26)이 인쇄돼 있다. 재생성 때 숫자를 가리거나 잘라낼 것 |
-| [[references/img/Trofico/100ml_box.jpg]] | 아이보리 배경, 100ml 병과 단상자 | 라이트·미니멀 무드, 패키지 노출 |
-| [[references/img/Trofico/500ml_box.jpg]] | 아이보리 배경, 500ml 병과 단상자, 유리 디스펜서 | 라이트·미니멀 무드, 패키지 노출 |
-| [[references/img/Trofico/100ml_bottle.jpg]] | 다크 배경, 100ml 병이 현무암 위에 놓인 연출컷 | 다크·러스틱 무드 |
-| [[references/img/Trofico/500ml_bottle.jpg]] | 다크 배경, 500ml 병과 고목·화산석 연출컷 | 다크·러스틱 무드. 캡이 은회색으로 보여 실제 캡 색은 확인 필요 |
-| [[references/img/Trofico/500ml+100ml.jpg]] | 다크 배경, 500ml·100ml 두 병 연출컷 | 라인업·사이즈 비교 |
-| [[references/img/Trofico/01_상세페이지_트로피코.jpg]] | 상세 1: 오일 드립 히어로컷, "맛을 설계합니다", 블렌딩 철학 | 브랜드 철학 도입부 |
-| [[references/img/Trofico/02_상세페이지_트로피코.jpg]] | 상세 2: 위스키 비유, 4개 산지 지도, 실험실 컷, 맛 노트, 파스타·샐러드 | 산지 지도는 설명 카드로 재사용 |
-| [[references/img/Trofico/03_상세페이지_트로피코.jpg]] | 상세 3: 공장 탱크, 9리터 중 6리터, 질소 저장, 연구원 컷 | 공정 신뢰 콘텐츠 근거 |
-| [[references/img/Trofico/04_상세페이지_트로피코.jpg]] | 상세 4: 아이콘 4개, 박람회 부스, 수상 배지 6개, 인증 로고 | 수상·인증 배지 소스 |
-| [[references/img/Trofico/05_상세페이지_트로피코.jpg]] | 상세 5: 품질 수치, COA, 안전성 검사, 영양정보, 상품정보고시 | 수치 인포그래픽 원천 |
+| [[references/img/Trofico/100ml_누끼_앞.png\|100ml_누끼_앞.png]] | 100ml 정면 누끼 | 합성용 기본 소스 |
+| [[references/img/Trofico/500ml_누끼_앞.png\|500ml_누끼_앞.png]] | 500ml 정면 누끼 | 합성용 기본 소스 |
+| [[references/img/Trofico/100ml_누끼_뒤.png\|100ml_누끼_뒤.png]] | 100ml 뒷면 누끼, 영문 라벨·바코드 | 라벨 근거 자료 |
+| [[references/img/Trofico/500ml_누끼_뒤.png\|500ml_누끼_뒤.png]] | 500ml 뒷면 누끼, 영문 라벨·바코드 | 캡 아래에 로트번호와 유통기한(TR408500 270524 EXP:05/26)이 인쇄돼 있다. 재생성 때 숫자를 가리거나 잘라낼 것 |
+| [[references/img/Trofico/100ml_box.jpg\|100ml_box.jpg]] | 아이보리 배경, 100ml 병과 단상자 | 라이트·미니멀 무드, 패키지 노출 |
+| [[references/img/Trofico/500ml_box.jpg\|500ml_box.jpg]] | 아이보리 배경, 500ml 병과 단상자, 유리 디스펜서 | 라이트·미니멀 무드, 패키지 노출 |
+| [[references/img/Trofico/100ml_bottle.jpg\|100ml_bottle.jpg]] | 다크 배경, 100ml 병이 현무암 위에 놓인 연출컷 | 다크·러스틱 무드 |
+| [[references/img/Trofico/500ml_bottle.jpg\|500ml_bottle.jpg]] | 다크 배경, 500ml 병과 고목·화산석 연출컷 | 다크·러스틱 무드. 캡이 은회색으로 보여 실제 캡 색은 확인 필요 |
+| [[references/img/Trofico/500ml+100ml.jpg\|500ml+100ml.jpg]] | 다크 배경, 500ml·100ml 두 병 연출컷 | 라인업·사이즈 비교 |
+| [[references/img/Trofico/01_상세페이지_트로피코.jpg\|01_상세페이지_트로피코.jpg]] | 상세 1: 오일 드립 히어로컷, "맛을 설계합니다", 블렌딩 철학 | 브랜드 철학 도입부 |
+| [[references/img/Trofico/02_상세페이지_트로피코.jpg\|02_상세페이지_트로피코.jpg]] | 상세 2: 위스키 비유, 4개 산지 지도, 실험실 컷, 맛 노트, 파스타·샐러드 | 산지 지도는 설명 카드로 재사용 |
+| [[references/img/Trofico/03_상세페이지_트로피코.jpg\|03_상세페이지_트로피코.jpg]] | 상세 3: 공장 탱크, 9리터 중 6리터, 질소 저장, 연구원 컷 | 공정 신뢰 콘텐츠 근거 |
+| [[references/img/Trofico/04_상세페이지_트로피코.jpg\|04_상세페이지_트로피코.jpg]] | 상세 4: 아이콘 4개, 박람회 부스, 수상 배지 6개, 인증 로고 | 수상·인증 배지 소스 |
+| [[references/img/Trofico/05_상세페이지_트로피코.jpg\|05_상세페이지_트로피코.jpg]] | 상세 5: 품질 수치, COA, 안전성 검사, 영양정보, 상품정보고시 | 수치 인포그래픽 원천 |
 
 ![[references/img/Trofico/500ml+100ml.jpg]]
 
@@ -89,8 +89,8 @@ _(게시물 누적 후 작성)_
 
 | 게시일 | 플랫폼/포맷 | 인플루언서 | 유형 | 요리/주제 | 위키 |
 |---|---|---|---|---|---|
-| 2026-01-09 | insta/carousel | [[wiki/influencers/easy_meal_]] | review | \#협찬 하루에 한스푼으로 건강 챙기세요!TROFICO 그리스 엑스트라버진… | [[wiki/posts/20260109-insta-easy_meal_-DTR3GVDk1C7]] |
-| 2025-10-27 | blog/blog-post | [[wiki/influencers/spspxm123]] | review | 엑스트라버진 올리브오일 공복 올리브유 올레샷 트로피코 오일 먹는법 | [[wiki/posts/20251027-blog-spspxm123-224054896987]] |
+| 2026-01-09 | insta/carousel | [[wiki/influencers/easy_meal_\|easy_meal_]] | review | 하루에 한스푼으로 건강 챙기세요! | [[wiki/posts/20260109-insta-easy_meal_-DTR3GVDk1C7\|260109 easy_meal_]] |
+| 2025-10-27 | blog/blog-post | [[wiki/influencers/spspxm123\|spspxm123]] | review | 엑스트라버진 올리브오일 공복 올리브유 올레샷 트로피코 오일 먹는법 | [[wiki/posts/20251027-blog-spspxm123-224054896987\|251027 spspxm123]] |
 <!-- auto:end -->
 
 [^1]: 0.28%는 COA 실측값(05 상세페이지)이다. 라벨·소개서 표기는 "산도 ≤0.5%"(엑스트라버진 기준 0.8% 대비)다. [[references/TROFICO_4DROPS_소개서.pdf#page=10]], [[references/img/Trofico/500ml_누끼_뒤.png]]

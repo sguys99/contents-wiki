@@ -160,10 +160,11 @@ def test_index_table_sort_counts_escape(repo):
 
     rows = [ln for ln in section(idx, "게시물").splitlines() if ln.startswith("| 20")]
     assert [r.split(" | ")[6] for r in rows] == [
-        f"[[wiki/posts/{REEL}]]", f"[[wiki/posts/{SAMEDAY}]]", f"[[wiki/posts/{CAROUSEL}]]", f"[[wiki/posts/{BLOG}]]"]
+        f"[[wiki/posts/{REEL}\\|260306 seryun4fun]]", f"[[wiki/posts/{SAMEDAY}\\|260109 aaa]]",
+        f"[[wiki/posts/{CAROUSEL}\\|260109 easy_meal_]]", f"[[wiki/posts/{BLOG}\\|251027 spspxm123]]"]
     blog = rows[3]
-    assert "[[wiki/influencers/spspxm123]]" in blog
-    assert "[[wiki/products/trofico-4drops]], [[wiki/products/vassilakis-eg200]]" in blog
+    assert "| [[wiki/influencers/spspxm123\\|spspxm123]] |" in blog
+    assert "[[wiki/products/trofico-4drops\\|trofico-4drops]], [[wiki/products/vassilakis-eg200\\|vassilakis-eg200]]" in blog
     assert "토마토 \\| 샐러드" in blog and f"[원본](https://example.com/{BLOG})" in blog
     assert "가" * 40 + "…" in rows[0] and "가" * 41 not in rows[0]
     assert rows[0].split(" | ")[3] == "-"  # 제품 없음
@@ -177,6 +178,53 @@ def test_index_table_sort_counts_escape(repo):
             "[[wiki/products/vassilakis-mg200]] 0 · 제품 없음 1") in s
     assert "recipe 1 · review 2 · promo 0 · lifestyle 0 · gift 0 · info 0 · 미기입 1" in s
     assert "- 인플루언서: 4명" in s
+
+
+def test_index_without_disclosure(repo):
+    put_post(repo, BLOG, disclosure="true")
+    idx = build_index.render_all(repo)[0]["index.md"]
+    no_label, unknown = section(idx, "협찬 표기 없는 게시물").split("### 확인 불가")
+    assert no_label.strip().endswith("없음") and unknown.strip().endswith("없음")
+
+    put_post(repo, REEL, disclosure="false")
+    put_post(repo, CAROUSEL, disclosure="null")
+    idx = build_index.render_all(repo)[0]["index.md"]
+    no_label, unknown = section(idx, "협찬 표기 없는 게시물").split("### 확인 불가")
+    assert REEL in no_label and CAROUSEL not in no_label and BLOG not in no_label
+    assert CAROUSEL in unknown and REEL not in unknown and BLOG not in unknown
+
+
+@pytest.mark.parametrize("title,expected", [
+    ("#협찬 하루에 한스푼으로 건강 챙기세요!TROFICO 그리스 엑스트라버진 올리브오일은 신선해요. #올리브오일#그리스",
+     "하루에 한스푼으로 건강 챙기세요!"),
+    ("토마토 샐러드 #올리브오일 #샐러드", "토마토 샐러드"),
+    ("#광고 #협찬 산도 0.5% 오일", "산도 0.5% 오일"),
+    ("오늘은 #올리브오일 한 스푼", "오늘은 #올리브오일 한 스푼"),
+    ("#협찬 #올리브오일", "#협찬 #올리브오일"),  # 해시태그뿐이면 그대로
+    ("가" * 50, "가" * 40 + "…"),
+    ("짧은 제목. 두 문장이지만 40자 이하", "짧은 제목. 두 문장이지만 40자 이하"),
+])
+def test_short_title(title, expected):
+    assert build_index.short_title(title) == expected
+
+
+def test_dish_of_non_recipe_post_only_in_recipe_list(repo):
+    put_post(repo, REEL, content_type="promo", dish='"참외샐러드"', title='"오일 소개 #협찬"')
+    files, _ = build_index.render_all(repo)
+    inner = inner_of(files["wiki/products/trofico-4drops.md"])
+    assert "| 오일 소개 |" in inner and "| 참외샐러드 |" not in inner
+    assert f"- 참외샐러드 — [[wiki/posts/{REEL}]]" in inner
+
+
+def test_table_link_aliases():
+    assert wiki_common.table_link("wiki/posts/x", "a|b") == "[[wiki/posts/x\\|a b]]"
+    assert wiki_common.post_alias(CAROUSEL) == "260109 easy_meal_"
+    assert wiki_common.post_alias("이상한-stem") == "이상한-stem"
+    oil = {"name": "EG200", "brand": "Vassilakis", "category": "엑스트라버진 올리브오일"}
+    vinegar = {"name": "Dark", "brand": "Valeri", "category": "발사믹 식초"}
+    assert wiki_common.product_alias("vassilakis-eg200", oil) == "EG200"
+    assert wiki_common.product_alias("valeri-dark", vinegar) == "Valeri Dark"
+    assert wiki_common.product_alias("x", None) == "x"
 
 
 def test_index_pending_and_failed(repo):
@@ -238,7 +286,7 @@ def test_influencer_hub_block(repo):
     inner = inner_of(files["wiki/influencers/spspxm123.md"])
     assert inner.startswith("게시물 3건 · 캠페인 번호: 1, 16 · 경로: 김형록 지인, 네이버 카페\n\n")
     assert "| 게시일 | 플랫폼/포맷 | 제품 | 유형 | 캠페인 | 경로 | 위키 |" in inner
-    assert "| 2025-10-27 | blog/blog-post | [[wiki/products/trofico-4drops]] | review | 16 | 네이버 카페 |" in inner
+    assert "| 2025-10-27 | blog/blog-post | [[wiki/products/trofico-4drops\\|trofico-4drops]] | review | 16 | 네이버 카페 |" in inner
     assert inner_of(files["wiki/influencers/seryun4fun.md"]) == "_(게시물 없음)_\n"
 
 

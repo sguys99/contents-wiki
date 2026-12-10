@@ -63,24 +63,24 @@ notion_tag: null
 ## 제품 이미지
 | 이미지 | 내용 | 활용 메모 |
 |---|---|---|
-| [[references/img/Valeri/발레리 발사믹 연출컷/다크발사믹.JPG]] | 병 단독, 흰 배경 선반 | 썸네일·합성용 |
-| [[references/img/Valeri/발레리 발사믹 연출컷/다크발사믹_푸드연출.JPG]] | 회색 배경, 병과 스테이크·마늘·통후추·소스보트 | 페어링 대표컷 |
-| [[references/img/Valeri/발레리 발사믹 연출컷/다크발사믹set.jpg]] | 병과 원통형 케이스, 흰 배경 | Dark Tube 구성 |
-| [[references/img/Valeri/발레리 발사믹 연출컷/다크발사믹_연출.JPG]] | 병과 원통형 케이스, 석재 받침, 적포도 | Dark Tube 구성. 소개서 표지 컷 |
-| [[references/img/Valeri/발레리 발사믹 연출컷/2종 푸드연출_크롭.jpg]] | 다크와 화이트 병, 스테이크·무화과 접시 (크롭) | 화이트 병이 함께 나옴. 미취급 제품 주의 |
-| [[references/img/Valeri/발레리 발사믹 연출컷/2종 푸드연출_풀샷.jpg]] | 위와 같은 장면, 풀샷 | 화이트 병이 함께 나옴 |
-| [[references/img/Valeri/발레리 발사믹 연출컷/전체_연출_01.jpg]] | 다크·화이트 병과 케이스 2개, 가로형 | 화이트 병이 함께 나옴 |
-| [[references/img/Valeri/2026.10.21. 다크 상세페이지/detail_06.jpg]] | 10.21판 스펙표, 맛 프로필 차트, 향 3단계 | 최신판 |
-| [[references/img/Valeri/2026.10.21. 다크 상세페이지/detail_07.jpg]] | 10.21판 "발레리 가문이 빚은 다크 발사믹", 스펙 비교표 | 최신판 |
-| [[references/img/Valeri/2026.10.21. 다크 상세페이지/detail_08.jpg]] | 10.21판 페어링 가이드, 음식 9컷 | 최신판 |
-| [[references/img/Valeri/2026.10.21. 다크 상세페이지/detail_09.jpg]] | 10.21판 바나플레이스 큐레이션 노트 | 최신판 |
-| [[references/img/Valeri/2026.10.21. 다크 상세페이지/detail_10.jpg]] | 10.21판 표시사항·영양정보 | 최신판 표시사항 |
-| [[references/img/Valeri/2026.09.29 발레리발사믹/detail_01.jpg]] | 09.29판 인트로, 다크·화이트 병, 4가지 특징 아이콘 | 화이트 포함판 |
-| [[references/img/Valeri/2026.09.29 발레리발사믹/detail_02.jpg]] | 라벨 속 로마 주화, 이름의 두 뿌리, 가문 연표·옛 사진 | 브랜드 스토리 |
-| [[references/img/Valeri/2026.09.29 발레리발사믹/detail_03.jpg]] | 모데나 지역사, 다락방 숙성실(눈 덮인 배럴) | 가문 DOP 이야기[^2] |
-| [[references/img/Valeri/2026.09.29 발레리발사믹/detail_04.jpg]] | 원료·품종표, 생산과정 6단계 | 공정 설명 |
-| [[references/img/Valeri/2026.09.29 발레리발사믹/detail_05.jpg]] | 인증·수상(훈장, Custode balsamico 증서 등) | 개인·가문 대상[^2] |
-| [[references/img/Valeri/2026.09.29 발레리발사믹/detail_06.jpg]] ~ detail_10.jpg | 09.29판 다크·화이트 스펙, 비교표, 페어링, 표시사항 | 10.21판이 우선 |
+| [[references/img/Valeri/발레리 발사믹 연출컷/다크발사믹.JPG\|다크발사믹.JPG]] | 병 단독, 흰 배경 선반 | 썸네일·합성용 |
+| [[references/img/Valeri/발레리 발사믹 연출컷/다크발사믹_푸드연출.JPG\|다크발사믹_푸드연출.JPG]] | 회색 배경, 병과 스테이크·마늘·통후추·소스보트 | 페어링 대표컷 |
+| [[references/img/Valeri/발레리 발사믹 연출컷/다크발사믹set.jpg\|다크발사믹set.jpg]] | 병과 원통형 케이스, 흰 배경 | Dark Tube 구성 |
+| [[references/img/Valeri/발레리 발사믹 연출컷/다크발사믹_연출.JPG\|다크발사믹_연출.JPG]] | 병과 원통형 케이스, 석재 받침, 적포도 | Dark Tube 구성. 소개서 표지 컷 |
+| [[references/img/Valeri/발레리 발사믹 연출컷/2종 푸드연출_크롭.jpg\|2종 푸드연출_크롭.jpg]] | 다크와 화이트 병, 스테이크·무화과 접시 (크롭) | 화이트 병이 함께 나옴. 미취급 제품 주의 |
+| [[references/img/Valeri/발레리 발사믹 연출컷/2종 푸드연출_풀샷.jpg\|2종 푸드연출_풀샷.jpg]] | 위와 같은 장면, 풀샷 | 화이트 병이 함께 나옴 |
+| [[references/img/Valeri/발레리 발사믹 연출컷/전체_연출_01.jpg\|전체_연출_01.jpg]] | 다크·화이트 병과 케이스 2개, 가로형 | 화이트 병이 함께 나옴 |
+| [[references/img/Valeri/2026.10.21. 다크 상세페이지/detail_06.jpg\|10.21/detail_06.jpg]] | 10.21판 스펙표, 맛 프로필 차트, 향 3단계 | 최신판 |
+| [[references/img/Valeri/2026.10.21. 다크 상세페이지/detail_07.jpg\|10.21/detail_07.jpg]] | 10.21판 "발레리 가문이 빚은 다크 발사믹", 스펙 비교표 | 최신판 |
+| [[references/img/Valeri/2026.10.21. 다크 상세페이지/detail_08.jpg\|10.21/detail_08.jpg]] | 10.21판 페어링 가이드, 음식 9컷 | 최신판 |
+| [[references/img/Valeri/2026.10.21. 다크 상세페이지/detail_09.jpg\|10.21/detail_09.jpg]] | 10.21판 바나플레이스 큐레이션 노트 | 최신판 |
+| [[references/img/Valeri/2026.10.21. 다크 상세페이지/detail_10.jpg\|10.21/detail_10.jpg]] | 10.21판 표시사항·영양정보 | 최신판 표시사항 |
+| [[references/img/Valeri/2026.09.29 발레리발사믹/detail_01.jpg\|09.29/detail_01.jpg]] | 09.29판 인트로, 다크·화이트 병, 4가지 특징 아이콘 | 화이트 포함판 |
+| [[references/img/Valeri/2026.09.29 발레리발사믹/detail_02.jpg\|09.29/detail_02.jpg]] | 라벨 속 로마 주화, 이름의 두 뿌리, 가문 연표·옛 사진 | 브랜드 스토리 |
+| [[references/img/Valeri/2026.09.29 발레리발사믹/detail_03.jpg\|09.29/detail_03.jpg]] | 모데나 지역사, 다락방 숙성실(눈 덮인 배럴) | 가문 DOP 이야기[^2] |
+| [[references/img/Valeri/2026.09.29 발레리발사믹/detail_04.jpg\|09.29/detail_04.jpg]] | 원료·품종표, 생산과정 6단계 | 공정 설명 |
+| [[references/img/Valeri/2026.09.29 발레리발사믹/detail_05.jpg\|09.29/detail_05.jpg]] | 인증·수상(훈장, Custode balsamico 증서 등) | 개인·가문 대상[^2] |
+| [[references/img/Valeri/2026.09.29 발레리발사믹/detail_06.jpg\|09.29/detail_06.jpg]] ~ detail_10.jpg | 09.29판 다크·화이트 스펙, 비교표, 페어링, 표시사항 | 10.21판이 우선 |
 
 ![[references/img/Valeri/발레리 발사믹 연출컷/다크발사믹.JPG]]
 

@@ -29,8 +29,11 @@ from wiki_common import (
     iter_raw_archives,
     link_slug,
     load_pages,
+    post_alias,
+    product_alias,
     read_text_exact,
     replace_auto_block,
+    table_link,
     write_text_exact,
 )
 
@@ -69,6 +72,18 @@ def truncate(s: str, n: int = TOPIC_MAX) -> str:
     return s if len(s) <= n else s[:n].rstrip() + "…"
 
 
+_TAG = r"#[^\s#]+"
+
+
+def short_title(title: str) -> str:
+    """주제 칸용 제목: 앞뒤 해시태그를 떼고, 길면 첫 문장까지만, 그래도 길면 자른다. frontmatter title은 원문 그대로다."""
+    s = re.sub(rf"^(?:{_TAG}\s*)+", "", title)
+    s = re.sub(rf"(?:\s*{_TAG})+$", "", s).strip() or title
+    if len(s) > TOPIC_MAX and (m := re.match(rf"(.{{8,{TOPIC_MAX - 1}}}?[.!?])(?!\d)", s)):
+        return m.group(1)
+    return truncate(s)
+
+
 def row(cells) -> str:
     return "| " + " | ".join(cells) + " |"
 
@@ -82,8 +97,9 @@ def table(header: list[str], rows: list[list[str]]) -> list[str]:
 class Post:
     """렌더링용으로 정리한 게시물 값. 형식이 틀린 값은 '없음'으로 다룬다 (검사는 lint 몫)."""
 
-    def __init__(self, page: Page):
+    def __init__(self, page: Page, product_names: dict[str, str] | None = None):
         fm = page.fm or {}
+        self.product_names = product_names or {}
         self.stem = page.name
         self.published = _text(fm.get("published_at"))
         self.platform = _text(fm.get("platform"))
@@ -101,6 +117,7 @@ class Post:
         self.campaign_no = _text(fm.get("campaign_no"))
         self.route = _text(fm.get("route"))
         self.url = _text(fm.get("url"))
+        self.disclosure = fm.get("disclosure")
 
     @property
     def platform_format(self) -> str | None:
@@ -110,15 +127,28 @@ class Post:
 
     @property
     def topic(self) -> str | None:
-        t = self.dish or self.title
-        return truncate(t) if t else None
+        """recipe는 요리명, 그 외는 짧은 제목. recipe가 아닌 글의 dish(곁들인 요리)는 허브 레시피 목록에만 나온다."""
+        if self.dish and (self.content_type == "recipe" or not self.title):
+            return truncate(self.dish)
+        return short_title(self.title) if self.title else None
 
     @property
     def wiki_link(self) -> str:
         return f"[[wiki/posts/{self.stem}]]"
 
-    def product_links(self) -> str:
-        return ", ".join(f"[[wiki/products/{s}]]" for s in self.products) or EMPTY
+    # 아래 세 개는 표 칸용 (짧은 별칭)
+
+    def wiki_cell(self) -> str:
+        return table_link(f"wiki/posts/{self.stem}", post_alias(self.stem))
+
+    def influencer_cell(self) -> str:
+        if self.influencer is None:
+            return cell(self.influencer_link)
+        return table_link(f"wiki/influencers/{self.influencer}", self.influencer)
+
+    def product_cell(self) -> str:
+        return ", ".join(table_link(f"wiki/products/{s}", self.product_names.get(s, s))
+                         for s in self.products) or EMPTY
 
     def source_link(self) -> str:
         return f"[원본]({self.url.replace('|', '%7C').replace(' ', '%20')})" if self.url else EMPTY
@@ -132,11 +162,12 @@ def sort_posts(items, date_of=lambda x: x.published, stem_of=lambda x: x.stem):
 
 def load_posts(root: Path, warnings: list[str]) -> list[Post]:
     posts = []
+    names = {pg.name: product_alias(pg.name, pg.fm) for pg in load_pages(root, "product")}
     for page in load_pages(root, "post"):
         if page.fm is None:
             warnings.append(f"{page.rel}: {page.error}, 인덱스에서 뺌")
             continue
-        posts.append(Post(page))
+        posts.append(Post(page, names))
     return sort_posts(posts)
 
 
@@ -184,6 +215,14 @@ def count_failed(root: Path) -> int | None:
     return n
 
 
+def disclosure_table(posts: list[Post]) -> list[str]:
+    if not posts:
+        return ["없음"]
+    return table(["게시일", "플랫폼/포맷", "인플루언서", "제품", "위키", "원본"],
+                 [[cell(p.published), cell(p.platform_format), p.influencer_cell(), p.product_cell(),
+                   p.wiki_cell(), p.source_link()] for p in posts])
+
+
 def render_index(root: Path, posts: list[Post], product_slugs: list[str], warnings: list[str]) -> str:
     out = [INDEX_HEADER, "", "# 게시물 인덱스", "", "## 요약", ""]
     out.append(f"- 총 게시물: {len(posts)}건")
@@ -213,11 +252,18 @@ def render_index(root: Path, posts: list[Post], product_slugs: list[str], warnin
     if posts:
         out += table(
             ["게시일", "플랫폼/포맷", "인플루언서", "제품", "유형", "요리/주제", "위키", "원본"],
-            [[cell(p.published), cell(p.platform_format), cell(p.influencer_link), p.product_links(),
-              cell(p.content_type), cell(no_tag(p.topic)), p.wiki_link, p.source_link()] for p in posts],
+            [[cell(p.published), cell(p.platform_format), p.influencer_cell(), p.product_cell(),
+              cell(p.content_type), cell(no_tag(p.topic)), p.wiki_cell(), p.source_link()] for p in posts],
         )
     else:
         out.append(NO_POSTS)
+    out.append("")
+
+    out += ["## 협찬 표기 없는 게시물", "", "raw에서 협찬·광고 표기를 찾지 못한 게시물(`disclosure: false`). "
+            "인스타 앱의 \"유료 광고\" 라벨은 raw에 남지 않아 따로 확인해야 한다.", ""]
+    out += disclosure_table([p for p in posts if p.disclosure is False])
+    out += ["", "### 확인 불가", "", "raw로는 표기 여부를 알 수 없는 게시물(`disclosure: null`).", ""]
+    out += disclosure_table([p for p in posts if p.disclosure is None])
     out.append("")
 
     out += ["## 위키 미작성", "", "raw에 수집됐지만 `wiki/posts/{stem}.md`가 없는 게시물.", ""]
@@ -267,8 +313,8 @@ def render_influencer_block(slug: str, posts: list[Post]) -> str:
            f" · 경로: {_join_unique(p.route for p in mine)}", ""]
     out += table(
         ["게시일", "플랫폼/포맷", "제품", "유형", "캠페인", "경로", "위키"],
-        [[cell(p.published), cell(p.platform_format), p.product_links(), cell(p.content_type),
-          cell(p.campaign_no), cell(p.route), p.wiki_link] for p in mine],
+        [[cell(p.published), cell(p.platform_format), p.product_cell(), cell(p.content_type),
+          cell(p.campaign_no), cell(p.route), p.wiki_cell()] for p in mine],
     )
     return "\n".join(out) + "\n"
 
@@ -280,8 +326,8 @@ def render_product_block(slug: str, posts: list[Post]) -> str:
     # 앞의 빈 줄: auto 마커(HTML 주석) 바로 다음 줄의 표는 Obsidian 편집 모드에서 렌더링되지 않는다.
     out = [""] + table(
         ["게시일", "플랫폼/포맷", "인플루언서", "유형", "요리/주제", "위키"],
-        [[cell(p.published), cell(p.platform_format), cell(p.influencer_link), cell(p.content_type),
-          cell(no_tag(p.topic)), p.wiki_link] for p in mine],
+        [[cell(p.published), cell(p.platform_format), p.influencer_cell(), cell(p.content_type),
+          cell(no_tag(p.topic)), p.wiki_cell()] for p in mine],
     )
     recipes = [p for p in mine if p.dish]
     if recipes:

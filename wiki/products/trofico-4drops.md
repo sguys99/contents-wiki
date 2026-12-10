@@ -86,7 +86,9 @@ _(게시물 누적 후 작성)_
 
 ## 게시물과 레시피
 <!-- auto:start -->
-_(게시물 없음)_
+| 게시일 | 플랫폼/포맷 | 인플루언서 | 유형 | 요리/주제 | 위키 |
+|---|---|---|---|---|---|
+| 2025-10-27 | blog/blog-post | [[wiki/influencers/spspxm123]] | review | 엑스트라버진 올리브오일 공복 올리브유 올레샷 트로피코 오일 먹는법 | [[wiki/posts/20251027-blog-spspxm123-224054896987]] |
 <!-- auto:end -->
 
 [^1]: 0.28%는 COA 실측값(05 상세페이지)이다. 라벨·소개서 표기는 "산도 ≤0.5%"(엑스트라버진 기준 0.8% 대비)다. [[references/TROFICO_4DROPS_소개서.pdf#page=10]], [[references/img/Trofico/500ml_누끼_뒤.png]]

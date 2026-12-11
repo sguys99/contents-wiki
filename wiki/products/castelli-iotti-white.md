@@ -76,7 +76,7 @@ notion_tag: null
 ![[references/img/Castelli Iotti/발사믹-2종_02.jpg]]
 
 ## 인플루언서가 강조한 포인트
-_(게시물 누적 후 작성)_
+_(협찬 게시물 없음, 2026-12-11 기준. 게시물이 생기면 templates.md 3절 형식으로 작성)_
 
 ## 게시물과 레시피
 <!-- auto:start -->

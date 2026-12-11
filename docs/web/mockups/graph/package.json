@@ -1,0 +1,13 @@
+{
+  "name": "vanaplace-wiki-graph-mockups",
+  "private": true,
+  "type": "module",
+  "description": "그래프 시안 G1·G2·G5 배치 계산 (Phase 7-3). node layout.mjs로 layout-g*.json을 만든다",
+  "scripts": {
+    "layout": "node layout.mjs",
+    "check": "node layout.mjs --check"
+  },
+  "dependencies": {
+    "d3-force": "3.0.1"
+  }
+}

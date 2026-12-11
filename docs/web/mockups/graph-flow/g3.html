@@ -1,0 +1,466 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="인플루언서, 게시물, 제품을 세 열과 띠로 이은 협찬 게시물 흐름 그래프 시안">
+<meta name="robots" content="noindex, nofollow">
+<title>흐름 그래프 시안 G3</title>
+<link rel="icon" href="../../../../site/public/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="common.css">
+<script>
+  // 첫 그리기 전에 저장된 테마를 읽어 깜박임을 막는다(스크린샷 도구가 먼저 넣은 값은 그대로)
+  try { var m = localStorage.getItem("vp-graph-theme"); if (m && m !== "system" && !document.documentElement.hasAttribute("data-theme")) document.documentElement.setAttribute("data-theme", m); } catch (e) {}
+</script>
+</head>
+<body>
+<a class="skip" href="#chart">그림으로 건너뛰기</a>
+<header class="bar">
+  <a class="wordmark" href="g3.html" aria-label="VANAPLACE 웹 위키"></a>
+  <span class="bar-title">관계 그래프 시안</span>
+  <nav class="views" aria-label="그래프 시안">
+    <a href="g3.html" aria-current="page">흐름</a>
+    <a href="g4.html">계절</a>
+  </nav>
+  <button class="btn btn-quiet" id="theme" type="button">테마</button>
+</header>
+<main class="wrap">
+  <div class="head">
+    <h1>흐름: 인플루언서, 게시물, 제품</h1>
+    <p>누가 어떤 포맷으로 어떤 제품을 다뤘는지 띠로 잇습니다. 막대는 같은 포맷 안에서 본 좋아요입니다.</p>
+  </div>
+  <div class="toolbar" id="toolbar" role="region" aria-label="검색과 필터"></div>
+  <div class="stage" id="stage">
+    <div class="chart-wrap" id="chart" tabindex="-1">
+      <svg class="chart" id="svg" role="group" aria-label="인플루언서, 게시물, 제품 흐름 그림. 화살표로 옮기고 Enter로 고릅니다"></svg>
+      <div class="empty" id="empty" hidden>
+        <p>조건에 맞는 게시물이 없습니다.</p>
+        <p><button class="btn" type="button" id="clear">필터 지우기</button></p>
+      </div>
+      <div class="legend" id="legend"></div>
+    </div>
+    <aside class="panel" id="panel" aria-label="고른 항목 상세"></aside>
+  </div>
+  <section class="list" id="list" hidden aria-label="목록 판"></section>
+  <footer class="basis" id="basis"></footer>
+</main>
+<div id="live" class="vh" aria-live="polite"></div>
+<noscript><p class="wrap">이 그림은 스크립트가 켜져 있어야 보입니다. 같은 내용은 위키의 인플루언서·제품 페이지에 있습니다.</p></noscript>
+
+<script type="module">
+import { $, h, s, boot, neighbors, postMark, shapeLegend, productClass, num, truncate, FORMAT_KO, TYPE_KO, defaultState, writeHash, tipFor } from "./common.js";
+
+const P = 22;          // 게시물 행 간격(데스크톱)
+const GROUP_GAP = 10;  // 인플루언서 묶음 사이
+const UNIT = 8;        // 인플루언서→게시물 띠 두께
+const T2 = 6;          // 게시물→제품 띠 두께
+const MP = 44;         // 모바일 행 높이(누르는 영역 44px)
+const MUNIT = 4;       // 모바일 띠 두께 단위
+const expanded = new Set(); // 모바일에서 펼친 인플루언서
+
+let ctxRef = null;
+let nav = { cols: [], cur: null };
+let els = new Map();
+let bands = [];
+let tip = null;
+
+function sortGroups(model, st, posts) {
+  const groups = new Map();
+  for (const p of posts) { if (!groups.has(p.inf.id)) groups.set(p.inf.id, []); groups.get(p.inf.id).push(p); }
+  const list = [...groups].map(([id, ps]) => ({ inf: model.infById.get(id), posts: ps }));
+  const best = (g) => Math.max(...g.posts.map((p) => p.likePct ?? 0));
+  const last = (g) => Math.max(...g.posts.map((p) => p.d));
+  // 1차 기준: 제품 조합(바실라키스만, 둘 다, 트로피코만). 띠가 덜 엇갈린다
+  const mix = (g) => { const set = new Set(g.posts.flatMap((p) => p.products.map((x) => x.split("-")[0]))); return set.size > 1 ? 1 : set.has("vassilakis") ? 0 : 2; };
+  const cmp0 = {
+    count: (a, b) => b.posts.length - a.posts.length || last(b) - last(a) || a.inf.slug.localeCompare(b.inf.slug),
+    likes: (a, b) => best(b) - best(a) || a.inf.slug.localeCompare(b.inf.slug),
+    recent: (a, b) => last(b) - last(a) || a.inf.slug.localeCompare(b.inf.slug),
+    name: (a, b) => a.inf.slug.localeCompare(b.inf.slug),
+  }[st.sort];
+  const cmp = (a, b) => mix(a) - mix(b) || cmp0(a, b);
+  list.sort(cmp);
+  for (const g of list) g.posts.sort(st.sort === "likes" ? (a, b) => (b.likePct ?? 0) - (a.likePct ?? 0) || a.d - b.d : (a, b) => a.d - b.d || a.platform.localeCompare(b.platform));
+  return list;
+}
+
+// 두 세로 구간을 잇는 띠(가로 방향 3차 곡선)
+function ribbon(x0, y0a, y0b, x1, y1a, y1b) {
+  const mx = (x0 + x1) / 2;
+  return `M${x0},${y0a}C${mx},${y0a} ${mx},${y1a} ${x1},${y1a}L${x1},${y1b}C${mx},${y1b} ${mx},${y0b} ${x0},${y0b}Z`;
+}
+
+function nodeG(id, label, extraClass = "") {
+  return s("g", { "data-node": id, "data-k": id, role: "button", tabindex: "-1", "aria-label": label, class: extraClass });
+}
+
+function fitText(t, text, max) {
+  t.textContent = text;
+  if (t.getComputedTextLength() <= max) return;
+  let lo = 0, hi = text.length;
+  while (lo < hi) { const mid = (lo + hi + 1) >> 1; t.textContent = text.slice(0, mid) + "…"; if (t.getComputedTextLength() <= max) lo = mid; else hi = mid - 1; }
+  t.textContent = text.slice(0, lo) + "…";
+}
+
+function colorFor(st, p) { return st.color === "type" ? ["c-" + p.type] : ["c-none"]; }
+function bandClassProduct(st, slug) { return st.color === "product" ? productClass(slug) : "ink"; }
+function bandClassAuthor(st, p) { return st.color === "type" ? "c-" + p.type : "ink"; }
+
+function postLabel(p) {
+  return `${p.date} ${p.influencer} ${FORMAT_KO[p.format]}, ${TYPE_KO[p.type]}, 제품 ${p.products.map((x) => ctxRef.model.prodBySlug.get(x)?.name).join(", ")}, ${p.platform === "blog" ? "공감" : "좋아요"} ${num(p.likes)}`;
+}
+
+function render(ctx, posts, hits, why) {
+  ctxRef = ctx;
+  const { model, st } = ctx;
+  const wrap = $("#chart");
+  const svg = $("#svg");
+  const W = Math.round(wrap.clientWidth);
+  $("#empty").hidden = posts.length > 0;
+  svg.style.display = posts.length ? "" : "none";
+  els = new Map(); bands = []; nav = { cols: [], cur: nav.cur };
+  svg.replaceChildren();
+  if (!tip) tip = tipFor(wrap);
+  drawLegend(ctx);
+  if (!posts.length) return;
+  const groups = sortGroups(model, st, posts);
+  if (W < 600) drawMobile(ctx, svg, W, groups, posts, why, hits); else drawDesktop(ctx, svg, W, groups, posts);
+  wire(ctx, svg);
+  applyFocus(ctx, hits);
+}
+
+function drawDesktop(ctx, svg, W, groups, posts) {
+  const { model, st } = ctx;
+  const xInf = Math.round(Math.min(210, W * 0.2));
+  const xPost = xInf + 6 + 60;
+  const xProd = W - 132;
+  const postW = Math.min(460, xProd - xPost - 96);
+  const top = 40;
+  // y 배치
+  let y = top;
+  const rowY = new Map();
+  const grpBox = [];
+  for (const g of groups) {
+    const y0 = y;
+    g.posts.forEach((p) => { rowY.set(p.id, y + P / 2); y += P; });
+    grpBox.push({ g, y0, y1: y });
+    y += GROUP_GAP;
+  }
+  const H = Math.max(y + 20, 400);
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  svg.setAttribute("width", W); svg.setAttribute("height", H);
+
+  // 열 머리
+  const infCount = groups.length;
+  svg.append(
+    s("text", { class: "t-head", x: xInf + 6, y: 16, "text-anchor": "end", text: `인플루언서 ${infCount}명` }),
+    s("text", { class: "t-head", x: xPost + 30, y: 16, text: `게시물 ${posts.length}건` }),
+    s("text", { class: "t-muted", x: xPost + postW, y: 16, "text-anchor": "end", text: "좋아요, 포맷 안" }),
+    s("text", { class: "t-head", x: xProd, y: 16, text: "제품" }),
+    s("line", { class: "grid", x1: 0, x2: W, y1: 26, y2: 26 }),
+  );
+  const gBands = s("g", {});
+  const gNodes = s("g", {});
+  svg.append(gBands, gNodes);
+
+  // 제품 노드: 이어진 행의 평균 높이로 순서와 자리를 정하고 겹치지 않게 민다
+  const prodLinks = new Map();
+  for (const p of posts) for (const x of p.products) if (st.products.has(x)) { if (!prodLinks.has(x)) prodLinks.set(x, []); prodLinks.get(x).push(p); }
+  const prods = [...prodLinks].map(([slug, ps]) => {
+    ps.sort((a, b) => rowY.get(a.id) - rowY.get(b.id));
+    const h0 = ps.length * T2;
+    const bary = ps.reduce((a, p) => a + rowY.get(p.id), 0) / ps.length;
+    return { prod: model.prodBySlug.get(slug), slug, ps, h: h0, y: bary - h0 / 2 };
+  }).sort((a, b) => a.y - b.y || a.slug.localeCompare(b.slug));
+  const minGap = 64;
+  for (let i = 0; i < prods.length; i++) {
+    if (i === 0) prods[i].y = Math.max(prods[i].y, top);
+    else prods[i].y = Math.max(prods[i].y, prods[i - 1].y + Math.max(prods[i - 1].h, 60) + minGap);
+  }
+  const overflow = prods.length ? prods[prods.length - 1].y + prods[prods.length - 1].h - (H - 20) : 0;
+  if (overflow > 0) for (let i = prods.length - 1; i >= 0; i--) { prods[i].y -= overflow; if (i > 0) prods[i - 1].y = Math.min(prods[i - 1].y, prods[i].y - Math.max(prods[i - 1].h, 60) - minGap); }
+  const slot = new Map(); // `${post}|${slug}` → 제품 쪽 y
+  for (const pr of prods) pr.ps.forEach((p, k) => slot.set(p.id + "|" + pr.slug, pr.y + k * T2));
+
+  // 인플루언서와 띠
+  const colInf = [], colPost = [], colProd = [];
+  for (const { g, y0, y1 } of grpBox) {
+    const n = g.posts.length;
+    const nh = n * UNIT;
+    const ny = (y0 + y1) / 2 - nh / 2;
+    const gi = nodeG(g.inf.id, `인플루언서 ${g.inf.slug}, 게시물 ${n}건`);
+    gi.append(
+      s("rect", { class: "hit", x: 0, y: y0, width: xInf + 6, height: y1 - y0 }),
+      s("rect", { class: "node-bar c-none", x: xInf, y: ny, width: 6, height: nh }),
+    );
+    const t = s("text", { x: xInf - 10, y: (y0 + y1) / 2 + 4.5, "text-anchor": "end" });
+    t.append(s("tspan", { class: "t-strong", text: g.inf.slug }), s("tspan", { class: "t-muted", dx: 6, text: `${n}건` }));
+    gi.append(t);
+    gNodes.append(gi); els.set(g.inf.id, gi); colInf.push(g.inf.id);
+    g.posts.forEach((p, k) => {
+      const ry = rowY.get(p.id);
+      const b = s("path", { class: "band " + bandClassAuthor(st, p), "data-k": "band", d: ribbon(xInf + 6, ny + k * UNIT, ny + (k + 1) * UNIT, xPost, ry - UNIT / 2, ry + UNIT / 2) });
+      gBands.append(b); bands.push({ el: b, a: g.inf.id, b: p.id });
+    });
+  }
+
+  // 게시물 행
+  const xTitle = xPost + 30 + 86 + 64;
+  const xLikeBar = xPost + postW - 70;
+  for (const { g } of grpBox) for (const p of g.posts) {
+    const ry = rowY.get(p.id);
+    const gp = nodeG(p.id, postLabel(p));
+    gp.append(s("rect", { class: "row-bg", x: xPost, y: ry - P / 2 + 1, width: postW, height: P - 2 }));
+    gp.append(postMark(p, xPost + 16, ry, 5.5, colorFor(st, p)));
+    gp.append(s("text", { x: xPost + 30, y: ry + 4.5, text: p.date }));
+    gp.append(s("text", { class: "t-muted", x: xPost + 30 + 86, y: ry + 4.5, text: FORMAT_KO[p.format] }));
+    const tt = s("text", { x: xTitle, y: ry + 4.5 });
+    gp.append(tt);
+    const maxLen = model.fmtMax[p.format] || 1;
+    const bw = p.likes ? Math.max(1.5, 36 * (p.likes / maxLen)) : 0;
+    gp.append(s("rect", { class: "bar-like", x: xLikeBar, y: ry - 2, width: bw, height: 4, rx: 1 }));
+    gp.append(s("text", { x: xPost + postW - 4, y: ry + 4.5, "text-anchor": "end", text: num(p.likes) }));
+    gNodes.append(gp); els.set(p.id, gp); colPost.push(p.id);
+    gp._title = [tt, p.short, xLikeBar - 10 - xTitle];
+    // 짝 게시물(같은 협찬 번호의 블로그·인스타): 왼쪽 점선
+    if (p.pair && rowY.has(p.pair) && rowY.get(p.pair) > ry) {
+      const y2 = rowY.get(p.pair);
+      const pl = s("path", { class: "pair", "data-k": "band", d: `M${xPost + 7},${ry}H${xPost + 4}V${y2}H${xPost + 7}` });
+      gNodes.append(pl); bands.push({ el: pl, a: p.id, b: p.pair, pair: true });
+    }
+    // 게시물 → 제품
+    const mine = p.products.filter((x) => st.products.has(x) && prodLinks.has(x));
+    mine.forEach((x, k) => {
+      const ya = ry - (mine.length * T2) / 2 + k * T2;
+      const yb = slot.get(p.id + "|" + x);
+      const b = s("path", { class: "band " + bandClassProduct(st, x), "data-k": "band", d: ribbon(xPost + postW, ya, ya + T2, xProd, yb, yb + T2) });
+      gBands.append(b); bands.push({ el: b, a: p.id, b: "product:" + x });
+    });
+  }
+
+  // 제품 노드
+  for (const pr of prods) {
+    const gp = nodeG(pr.prod.id, `제품 ${pr.prod.brand} ${pr.prod.name}, 게시물 ${pr.ps.length}건`);
+    gp.append(
+      s("rect", { class: "hit", x: xProd, y: pr.y - 4, width: W - xProd, height: Math.max(pr.h, 60) + 8 }),
+      s("rect", { class: "node-bar " + (st.color === "product" ? productClass(pr.slug) : "c-none"), x: xProd, y: pr.y, width: 10, height: pr.h }),
+      s("text", { class: "t-title", x: xProd + 18, y: pr.y + 14, text: pr.prod.name }),
+      s("text", { class: "t-muted", x: xProd + 18, y: pr.y + 33, text: pr.prod.brand }),
+      s("text", { x: xProd + 18, y: pr.y + 51, text: `${pr.ps.length}건` }),
+    );
+    gNodes.append(gp); els.set(pr.prod.id, gp); colProd.push(pr.prod.id);
+  }
+  nav.cols = [colInf, colPost, colProd];
+  // 제목 자르기는 그린 뒤 실제 글자 폭으로
+  for (const id of colPost) { const [t, text, max] = els.get(id)._title; fitText(t, text, max); }
+}
+
+function drawMobile(ctx, svg, W, groups, posts, why, hits) {
+  const { model, st } = ctx;
+  const xProd = W - 10;
+  const xRowEnd = W - 96;
+  const top = 34;
+  // 고른 항목이나 검색 결과가 있는 묶음은 펼친다
+  const sel = st.node ? model.all.get(st.node) : null;
+  if (sel?.kind === "post") expanded.add(sel.inf.id);
+  if (sel?.kind === "influencer" && why === "init") expanded.add(sel.id);
+  // 검색에 걸린 게시물이 있는 묶음은 검색하는 동안만 펼친다
+  const isOpen = (g) => expanded.has(g.inf.id) || (!!hits && g.posts.some((p) => hits.has(p.id)));
+  let y = top;
+  const rows = [];
+  for (const g of groups) {
+    rows.push({ kind: "inf", g, y, hgt: MP });
+    y += MP;
+    if (isOpen(g)) for (const p of g.posts) { rows.push({ kind: "post", p, g, y, hgt: 40 }); y += 40; }
+  }
+  // 제품 쪽: 각 행이 제품으로 보내는 띠(접힌 묶음은 게시물 수만큼 두껍게)
+  const links = []; // {row, slug, w}
+  for (const r of rows) {
+    if (r.kind === "inf" && !isOpen(r.g)) {
+      const cnt = {};
+      r.g.posts.forEach((p) => p.products.forEach((x) => { if (st.products.has(x)) cnt[x] = (cnt[x] || 0) + 1; }));
+      Object.keys(cnt).sort().forEach((x) => links.push({ r, slug: x, w: cnt[x] * MUNIT }));
+    }
+    if (r.kind === "post") r.p.products.filter((x) => st.products.has(x)).forEach((x) => links.push({ r, slug: x, w: MUNIT }));
+  }
+  const bySlug = new Map();
+  for (const l of links) { if (!bySlug.has(l.slug)) bySlug.set(l.slug, []); bySlug.get(l.slug).push(l); }
+  const prods = [...bySlug].map(([slug, ls]) => {
+    const hh = ls.reduce((a, l) => a + l.w, 0);
+    const bary = ls.reduce((a, l) => a + (l.r.y + l.r.hgt / 2) * l.w, 0) / hh;
+    return { slug, prod: model.prodBySlug.get(slug), ls, h: hh, y: bary - hh / 2 };
+  }).sort((a, b) => a.y - b.y || a.slug.localeCompare(b.slug));
+  for (let i = 0; i < prods.length; i++) prods[i].y = Math.max(prods[i].y, i ? prods[i - 1].y + prods[i - 1].h + 44 : top + 24);
+  const H = Math.max(y + 16, prods.length ? prods[prods.length - 1].y + prods[prods.length - 1].h + 16 : 0);
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  svg.setAttribute("width", W); svg.setAttribute("height", H);
+  svg.append(
+    s("text", { class: "t-head", x: 0, y: 16, text: `인플루언서 ${groups.length}명, 게시물 ${posts.length}건` }),
+    s("text", { class: "t-head", x: W, y: 16, "text-anchor": "end", text: "제품" }),
+    s("line", { class: "grid", x1: 0, x2: W, y1: 26, y2: 26 }),
+  );
+  const gBands = s("g", {}), gNodes = s("g", {});
+  svg.append(gBands, gNodes);
+  const colRows = [], colProd = [];
+  for (const r of rows) {
+    if (r.kind === "inf") {
+      const open = isOpen(r.g);
+      const gi = nodeG(r.g.inf.id, `인플루언서 ${r.g.inf.slug}, 게시물 ${r.g.posts.length}건, ${open ? "펼침" : "접힘"}`);
+      gi.setAttribute("aria-expanded", String(open));
+      gi.append(s("rect", { class: "row-bg", x: 0, y: r.y + 1, width: xRowEnd, height: r.hgt - 2 }));
+      gi.append(s("path", { class: "axis", d: open ? `M6,${r.y + 19}l5,5l5,-5` : `M8,${r.y + 17}l5,5l-5,5`, fill: "none" }));
+      const t = s("text", { x: 24, y: r.y + r.hgt / 2 + 5 });
+      t.append(s("tspan", { class: "t-strong", text: truncate(r.g.inf.slug, 16) }), s("tspan", { class: "t-muted", dx: 6, text: `${r.g.posts.length}건` }));
+      gi.append(t);
+      // 접힌 묶음: 게시물 포맷을 작은 표식으로
+      if (!open) r.g.posts.forEach((p, k) => gi.append(postMark(p, xRowEnd - 12 - (r.g.posts.length - 1 - k) * 13, r.y + r.hgt / 2, 4.5, colorFor(st, p))));
+      gi.append(s("line", { class: "grid", x1: 0, x2: xRowEnd, y1: r.y + r.hgt, y2: r.y + r.hgt }));
+      gNodes.append(gi); els.set(r.g.inf.id, gi); colRows.push(r.g.inf.id);
+    } else {
+      const p = r.p;
+      const gp = nodeG(p.id, postLabel(p));
+      const cy = r.y + r.hgt / 2;
+      gp.append(s("rect", { class: "row-bg", x: 16, y: r.y + 1, width: xRowEnd - 16, height: r.hgt - 2 }));
+      gp.append(postMark(p, 32, cy, 5.5, colorFor(st, p)));
+      gp.append(s("text", { x: 46, y: cy + 4.5, text: p.date }));
+      gp.append(s("text", { class: "t-muted", x: 46 + 90, y: cy + 4.5, text: FORMAT_KO[p.format] }));
+      gp.append(s("text", { x: xRowEnd - 6, y: cy + 4.5, "text-anchor": "end", text: num(p.likes) }));
+      gNodes.append(gp); els.set(p.id, gp); colRows.push(p.id);
+      const b = s("path", { class: "band " + bandClassAuthor(st, p), "data-k": "band", d: `M16,${r.y + 4}h3v${r.hgt - 8}h-3z` });
+      gBands.append(b); bands.push({ el: b, a: r.g.inf.id, b: p.id });
+    }
+  }
+  for (const pr of prods) {
+    let yy = pr.y;
+    pr.ls.sort((a, b) => a.r.y - b.r.y);
+    for (const l of pr.ls) {
+      const cy = l.r.y + l.r.hgt / 2;
+      const mine = links.filter((x) => x.r === l.r);
+      const tot = mine.reduce((a, x) => a + x.w, 0);
+      const off = mine.slice(0, mine.indexOf(l)).reduce((a, x) => a + x.w, 0);
+      const ya = cy - tot / 2 + off;
+      const b = s("path", { class: "band " + bandClassProduct(st, pr.slug), "data-k": "band", d: ribbon(xRowEnd, ya, ya + l.w, xProd, yy, yy + l.w) });
+      gBands.append(b);
+      const from = l.r.kind === "inf" ? l.r.g.inf.id : l.r.p.id;
+      bands.push({ el: b, a: from, b: pr.prod.id, alsoPosts: l.r.kind === "inf" ? l.r.g.posts.map((p) => p.id) : null });
+      yy += l.w;
+    }
+    const gp = nodeG(pr.prod.id, `제품 ${pr.prod.brand} ${pr.prod.name}, 게시물 ${pr.ls.reduce((a, l) => a + l.w / MUNIT, 0)}건`);
+    gp.append(
+      s("rect", { class: "hit", x: xRowEnd + 20, y: pr.y - 22, width: W - xRowEnd - 20, height: pr.h + 22 }),
+      s("rect", { class: "node-bar " + (st.color === "product" ? productClass(pr.slug) : "c-none"), x: xProd, y: pr.y, width: 10, height: pr.h }),
+      s("text", { class: "t-strong halo", x: W, y: pr.y - 6, "text-anchor": "end", text: pr.prod.name }),
+    );
+    gNodes.append(gp); els.set(pr.prod.id, gp); colProd.push(pr.prod.id);
+  }
+  nav.cols = [colRows, colProd];
+}
+
+function drawLegend(ctx) {
+  const { model, st } = ctx;
+  const none = model.products.filter((p) => !p.posts.length);
+  const btns = none.map((p) => { const b = h("button", { type: "button", class: "btn btn-quiet", text: `${p.brand} ${p.name}` }); b.addEventListener("click", () => ctx.select(p.id, { from: "panel" })); return b; });
+  $("#legend").replaceChildren(
+    ...shapeLegend(),
+    h("span", { class: "item" }, st.color === "product" ? "띠 색: 제품, 표식 색: 없음" : "띠와 표식 색: 유형, 제품 띠: 회색"),
+    h("span", { class: "item" }, "점선: 같은 협찬 번호의 블로그·인스타 짝"),
+    h("span", { class: "note" }, `좋아요 막대는 포맷마다 따로 잰 길이입니다(블로그 최대 ${model.fmtMax["blog-post"]}, 캐러셀 최대 ${model.fmtMax.carousel}, 릴스 최대 ${model.fmtMax.reel}). 포맷이 다르면 비교하지 않습니다.`),
+    h("span", { class: "note" }, `협찬 게시물이 없는 제품 ${none.length}종: `, ...btns),
+  );
+}
+
+function wire(ctx, svg) {
+  const { model, st } = ctx;
+  // 키보드 이동 대상: 고른 노드, 없으면 첫 열 첫 항목
+  const all = nav.cols.flat();
+  const cur = all.includes(st.node) ? st.node : all.includes(nav.cur) ? nav.cur : all[0];
+  nav.cur = cur;
+  for (const [id, el] of els) el.setAttribute("tabindex", id === cur ? "0" : "-1");
+  for (const [id, el] of els) {
+    el.classList.toggle("is-sel", id === st.node);
+    el.addEventListener("pointerenter", () => applyFocus(ctx, null, id));
+    el.addEventListener("pointerleave", () => applyFocus(ctx, ctx.lastHits));
+    el.addEventListener("focus", () => { nav.cur = id; applyFocus(ctx, null, id); });
+    el.addEventListener("blur", () => applyFocus(ctx, ctx.lastHits));
+    el.addEventListener("click", () => activate(ctx, id));
+  }
+  svg.onkeydown = (e) => {
+    const id = nav.cur;
+    const ci = nav.cols.findIndex((c) => c.includes(id));
+    if (ci < 0) return;
+    const col = nav.cols[ci];
+    const i = col.indexOf(id);
+    let next = null;
+    if (e.key === "ArrowDown") next = col[Math.min(col.length - 1, i + 1)];
+    else if (e.key === "ArrowUp") next = col[Math.max(0, i - 1)];
+    else if (e.key === "Home") next = col[0];
+    else if (e.key === "End") next = col[col.length - 1];
+    else if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+      const tc = nav.cols[ci + (e.key === "ArrowRight" ? 1 : -1)];
+      if (tc) {
+        const nb = neighbors(model, id);
+        const y0 = els.get(id).getBBox().y;
+        const cands = tc.filter((x) => nb.has(x));
+        const pool = cands.length ? cands : tc;
+        next = pool.reduce((a, b) => (Math.abs(els.get(b).getBBox().y - y0) < Math.abs(els.get(a).getBBox().y - y0) ? b : a));
+      }
+    } else if (e.key === "Enter" || e.key === " ") { e.preventDefault(); activate(ctx, id, true); return; }
+    else return;
+    e.preventDefault();
+    if (next && next !== id) { els.get(id).setAttribute("tabindex", "-1"); els.get(next).setAttribute("tabindex", "0"); els.get(next).focus(); }
+  };
+  ctx.focusChart = () => els.get(nav.cur)?.focus();
+  ctx.firstHit = (hits) => all.find((x) => hits.has(x));
+}
+
+function activate(ctx, id, fromKey = false) {
+  const n = ctx.model.all.get(id);
+  if (n.kind === "influencer" && $("#chart").clientWidth < 600) { if (expanded.has(id)) expanded.delete(id); else expanded.add(id); }
+  nav.cur = id;
+  ctx.select(id, { from: "chart", focus: false });
+  requestAnimationFrame(() => { if (fromKey || document.activeElement === document.body) els.get(id)?.focus({ preventScroll: true }); });
+}
+
+function applyFocus(ctx, hits, hoverId) {
+  const { model, st } = ctx;
+  if (hits !== undefined && hoverId === undefined) ctx.lastHits = hits;
+  let set = null;
+  if (hoverId) set = neighbors(model, hoverId);
+  else if (hits) set = hits;
+  else if (st.node) set = neighbors(model, st.node);
+  const svg = $("#svg");
+  svg.classList.toggle("has-focus", !!set);
+  if (!set) return;
+  for (const [id, el] of els) el.classList.toggle("on", set.has(id));
+  for (const b of bands) {
+    const on = set.has(b.a) && set.has(b.b) || (b.alsoPosts && set.has(b.b) && b.alsoPosts.some((x) => set.has(x)) && set.has(b.a));
+    b.el.classList.toggle("on", !!on);
+  }
+}
+
+// 정렬 고르기
+function sortControl(ctx) {
+  const sel = h("select", { class: "sel", id: "sort", "aria-label": "정렬" },
+    h("option", { value: "count", text: "게시물 수" }),
+    h("option", { value: "likes", text: "좋아요(포맷 안 순위)" }),
+    h("option", { value: "recent", text: "최근 게시일" }),
+    h("option", { value: "name", text: "이름" }));
+  sel.value = ctx.st.sort;
+  sel.addEventListener("change", () => { ctx.st.sort = sel.value; writeHash(ctx.model, ctx.st); ctx.rerender("sort"); });
+  return h("div", { class: "tool-row" }, h("label", { class: "lbl", for: "sort", text: "정렬" }), sel);
+}
+
+const ctx = await boot({
+  render: (c, posts, hits, why, info) => { c.lastHits = hits; render(c, posts, hits, why, info); },
+  toolbarExtra: sortControl,
+  captionFor: (n) => (k) => `게시물 ${k}건`,
+  title: "흐름 그래프 시안 G3",
+});
+$("#clear").addEventListener("click", () => {
+  const d = defaultState(ctx.model);
+  Object.assign(ctx.st, { products: d.products, platforms: d.platforms, types: d.types, from: null, to: null, q: "" });
+  writeHash(ctx.model, ctx.st); ctx.rerender("filter");
+});
+</script>
+</body>
+</html>

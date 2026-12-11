@@ -57,3 +57,10 @@ site/dist/
 site/.astro/
 site/.env
 site/.env.*
+
+# 시안 도구 의존성
+docs/web/mockups/tools/node_modules/
+docs/web/mockups/**/node_modules/
+
+# hallmark sloplint --render 스크린샷·기록 (시안 점검 산출물)
+.hallmark/

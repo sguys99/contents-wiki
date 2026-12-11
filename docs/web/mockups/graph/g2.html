@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="회사, 제품, 게시물, 인플루언서를 동심원으로 놓은 관계 그래프 시안 (바나플레이스 웹 위키 7-3, 내부용)">
+<title>관계 그래프 G2 동심원 (시안 7-3)</title>
+<script>(() => { try { const t = localStorage.getItem("vp-theme"); if ((t === "light" || t === "dark") && !document.documentElement.hasAttribute("data-theme")) document.documentElement.setAttribute("data-theme", t); } catch {} })();</script>
+<link rel="icon" href="../../../../site/public/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="common.css">
+</head>
+<body>
+<a class="skip" href="#stage">그래프로 건너뛰기</a>
+<header class="bar">
+  <h1 class="bar__title">관계 그래프</h1>
+  <nav aria-label="그래프 시안">
+    <ul class="bar__views">
+      <li><a href="g1.html">G1 올리브 숲</a></li>
+      <li><a href="g2.html" aria-current="page">G2 동심원</a></li>
+      <li><a href="g5.html">G5 식탁</a></li>
+    </ul>
+  </nav>
+  <span class="bar__spacer"></span>
+  <div class="search" role="search">
+    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+    <label class="sr-only" for="search">그래프에서 찾기</label>
+    <input id="search" type="search" autocomplete="off" placeholder="제품, 게시물, 인플루언서 찾기" role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
+    <ul id="search-results" class="search__results" role="listbox" aria-label="찾은 노드" hidden></ul>
+  </div>
+  <div class="bar__tools">
+    <button type="button" class="btn btn--icon only-narrow" data-rail-toggle aria-expanded="false" aria-controls="rail"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 5h20"/><path d="M6 12h12"/><path d="M9 19h6"/></svg><span class="sr-only">범례와 필터</span></button>
+    <button type="button" class="btn" data-mode-toggle aria-pressed="false"><span class="lbl">목록 판</span></button>
+  </div>
+  <div class="seg theme" role="group" aria-label="테마">
+    <button type="button" class="btn btn--icon" data-theme-set="light" aria-pressed="false" aria-label="라이트"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></button>
+    <button type="button" class="btn btn--icon" data-theme-set="dark" aria-pressed="false" aria-label="다크"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg></button>
+    <button type="button" class="btn btn--icon" data-theme-set="system" aria-pressed="false" aria-label="시스템 설정"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg></button>
+  </div>
+</header>
+<main class="app">
+  <aside class="rail" id="rail" aria-label="범례와 필터">
+    <p class="lede">가운데 회사에서 제품, 게시물, 인플루언서 순으로 고리가 넓어집니다.</p>
+  </aside>
+  <section class="stage" id="stage" tabindex="-1" aria-label="그래프 판">
+    <svg class="graph" role="group" tabindex="-1" aria-label="관계 그래프"></svg>
+    <p class="stage__crumb" id="crumb" hidden></p>
+    <p class="stage__hint">끌어서 옮기고 휠로 확대합니다. 노드를 누르면 연결이 진해지고 상세가 열립니다. 키보드는 Tab으로 들어와 화살표로 옮깁니다.</p>
+    <div class="stage__tools" role="group" aria-label="확대">
+      <button type="button" class="btn btn--icon" data-zoom="in" aria-label="확대"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="M12 5v14"/></svg></button>
+      <button type="button" class="btn btn--icon" data-zoom="out" aria-label="축소"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/></svg></button>
+      <button type="button" class="btn btn--icon" data-zoom="fit" aria-label="화면에 맞춤"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg></button>
+    </div>
+  </section>
+  <section class="list" id="list" aria-label="목록 판" hidden></section>
+  <aside class="panel" id="panel" aria-label="상세" hidden></aside>
+</main>
+<p id="live" class="sr-only" aria-live="polite"></p>
+<noscript><p class="nojs">이 시안은 스크립트로 그래프를 그립니다. 스크립트를 켜고 레포 루트에서 정적 서버로 열어 주세요.</p></noscript>
+<script>
+window.GRAPH_VIEW = {
+  id: "g2",
+  title: "G2 동심원",
+  layout: "layout-g2.json",
+  kinds: ["company", "product", "overview", "post", "influencer"],
+  edges: ["carries", "features", "authored", "pair"],
+  optionalEdges: { source: { on: false } },
+  color: "product",
+  labelZoom: { influencer: 1.3, post: 2.2 },
+  lede: "가운데 회사에서 제품, 게시물, 인플루언서 순으로 고리가 바깥으로 넓어집니다. 부채꼴 안은 게시일 순(시계 방향)입니다. 제품을 누르면 그 제품의 게시물만 한 바퀴로 펼칩니다.",
+  focus: null,
+  firstCursor(app) { return app.byId.get("company:vanaplace"); },
+  fitExtra(app) { const r = app.layout.radii.influencer + 70; return [-r, -r, r, r]; },
+  guides(app) {
+    const L = app.layout, R = L.radii, v = this;
+    const cx = app.sx(0), cy = app.sy(0);
+    const circ = (r) => `<circle class="guide" cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${(r * app.k).toFixed(1)}"/>`;
+    const pt = (a, r) => [cx + Math.cos((a * Math.PI) / 180) * r * app.k, cy + Math.sin((a * Math.PI) / 180) * r * app.k];
+    const anchorOf = (a) => { const c = Math.cos((a * Math.PI) / 180); return c > 0.3 ? "start" : c < -0.3 ? "end" : "middle"; };
+    let s = "";
+    if (!v.focus) {
+      s += circ(R.product) + circ(R.post) + circ(R.influencer);
+      for (const [key, [a0, a1]] of Object.entries(L.sectors)) {
+        const m = (a0 + a1) / 2;
+        const [x, y] = pt(m, R.influencer + 46);
+        app.guideBox(x, y + 4, L.sector_labels[key], 13, anchorOf(m));
+        s += `<text class="guide-text guide-text--strong" x="${x.toFixed(1)}" y="${(y + 4).toFixed(1)}" text-anchor="${anchorOf(m)}">${L.sector_labels[key]}</text>`;
+        for (const a of [a0, a1]) { const [x0, y0] = pt(a, R.product - 30); const [x1, y1] = pt(a, R.influencer + 24); s += `<line class="guide" x1="${x0.toFixed(1)}" y1="${y0.toFixed(1)}" x2="${x1.toFixed(1)}" y2="${y1.toFixed(1)}" style="stroke-dasharray:2 4"/>`; }
+      }
+      s += app.caption(app.nodes.filter((n) => n.kind === "overview").map((n) => n.id), "종합 페이지");
+    } else {
+      const f = L.focus[v.focus];
+      s += circ(R.post) + circ(R.influencer);
+      for (const m of f.months) {
+        const [x0, y0] = pt(m.angle, R.post - 14); const [x1, y1] = pt(m.angle, R.post + 14);
+        s += `<line class="guide" x1="${x0.toFixed(1)}" y1="${y0.toFixed(1)}" x2="${x1.toFixed(1)}" y2="${y1.toFixed(1)}" style="stroke:var(--rule-strong)"/>`;
+        const [tx, ty] = pt(m.angle + 4, R.product + 40);
+        const n0 = app.guideBoxes.length;
+        app.guideBox(tx, ty + 4, m.month, 13, "middle");
+        const b = app.guideBoxes[n0];
+        if (app.guideBoxes.slice(0, n0).some((o) => b[0] < o[2] && b[2] > o[0] && b[1] < o[3] && b[3] > o[1])) { app.guideBoxes.pop(); continue; }
+        s += `<text class="guide-text" x="${tx.toFixed(1)}" y="${(ty + 4).toFixed(1)}" text-anchor="middle">${m.month}</text>`;
+      }
+      if (!f.count) s += `<text class="guide-text guide-text--strong" x="${cx.toFixed(1)}" y="${(cy + 48).toFixed(1)}" text-anchor="middle">협찬 게시물 0건</text>`;
+    }
+    return s;
+  },
+  enter(app, pid) {
+    if (this.focus === pid) return;
+    this.focus = pid;
+    const f = app.layout.focus[pid];
+    const hidden = new Set(app.nodes.filter((n) => !f.pos[n.id]).map((n) => n.id));
+    app.moveTo(f.pos, hidden, () => app.fit(true));
+    const n = app.byId.get(pid);
+    const crumb = document.getElementById("crumb");
+    crumb.innerHTML = `<span>${app.graphHelpers.esc(n.name)} 고리: 게시물 ${f.count}건, 12시부터 시계 방향으로 게시일 순</span><button type="button" class="btn" data-unfocus>전체 고리로</button>`;
+    crumb.hidden = false;
+    app.announce(`${n.name} 고리만 펼침, 게시물 ${f.count}건`);
+  },
+  leave(app) {
+    if (!this.focus) return;
+    this.focus = null;
+    const home = Object.fromEntries(app.nodes.map((n) => [n.id, n.home]));
+    app.moveTo(home, new Set(), () => app.fit(true));
+    document.getElementById("crumb").hidden = true;
+    app.announce("전체 고리");
+  },
+  onSelect(app, id) {
+    const n = id && app.byId.get(id);
+    if (n && n.kind === "product") this.enter(app, id);
+    else if (n && this.focus && app.hiddenIds.has(id)) this.leave(app);
+  },
+  onEscape(app) { this.leave(app); },
+  onClick(app, e) {
+    if (e.target.closest("[data-unfocus]")) { app.select(null); this.leave(app); }
+  },
+  productAction(app, n) {
+    return `<p>그래프가 이 제품의 게시물 ${n.d.post_count}건만 한 바퀴로 펼쳐집니다. <button type="button" class="btn" data-unfocus>전체 고리로</button></p>`;
+  },
+  setup(app) { app.graphHelpers = window.graphHelpers; },
+};
+</script>
+<script src="common.js"></script>
+</body>
+</html>

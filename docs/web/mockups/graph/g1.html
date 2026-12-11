@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="제품을 닻으로 둔 협찬 게시물 관계 그래프 시안 (바나플레이스 웹 위키 7-3, 내부용)">
+<title>관계 그래프 G1 올리브 숲 (시안 7-3)</title>
+<script>(() => { try { const t = localStorage.getItem("vp-theme"); if ((t === "light" || t === "dark") && !document.documentElement.hasAttribute("data-theme")) document.documentElement.setAttribute("data-theme", t); } catch {} })();</script>
+<link rel="icon" href="../../../../site/public/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="common.css">
+</head>
+<body>
+<a class="skip" href="#stage">그래프로 건너뛰기</a>
+<header class="bar">
+  <h1 class="bar__title">관계 그래프</h1>
+  <nav aria-label="그래프 시안">
+    <ul class="bar__views">
+      <li><a href="g1.html" aria-current="page">G1 올리브 숲</a></li>
+      <li><a href="g2.html">G2 동심원</a></li>
+      <li><a href="g5.html">G5 식탁</a></li>
+    </ul>
+  </nav>
+  <span class="bar__spacer"></span>
+  <div class="search" role="search">
+    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+    <label class="sr-only" for="search">그래프에서 찾기</label>
+    <input id="search" type="search" autocomplete="off" placeholder="제품, 게시물, 인플루언서 찾기" role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
+    <ul id="search-results" class="search__results" role="listbox" aria-label="찾은 노드" hidden></ul>
+  </div>
+  <div class="bar__tools">
+    <button type="button" class="btn btn--icon only-narrow" data-rail-toggle aria-expanded="false" aria-controls="rail"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 5h20"/><path d="M6 12h12"/><path d="M9 19h6"/></svg><span class="sr-only">범례와 필터</span></button>
+    <button type="button" class="btn" data-mode-toggle aria-pressed="false"><span class="lbl">목록 판</span></button>
+  </div>
+  <div class="seg theme" role="group" aria-label="테마">
+    <button type="button" class="btn btn--icon" data-theme-set="light" aria-pressed="false" aria-label="라이트"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></button>
+    <button type="button" class="btn btn--icon" data-theme-set="dark" aria-pressed="false" aria-label="다크"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg></button>
+    <button type="button" class="btn btn--icon" data-theme-set="system" aria-pressed="false" aria-label="시스템 설정"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg></button>
+  </div>
+</header>
+<main class="app">
+  <aside class="rail" id="rail" aria-label="범례와 필터">
+    <p class="lede">제품을 닻으로 두고 게시물이 둘레에, 인플루언서가 바깥에 모이는 조감 화면입니다.</p>
+  </aside>
+  <section class="stage" id="stage" tabindex="-1" aria-label="그래프 판">
+    <svg class="graph" role="group" tabindex="-1" aria-label="관계 그래프"></svg>
+    <p class="stage__crumb" id="crumb" hidden></p>
+    <p class="stage__hint">끌어서 옮기고 휠로 확대합니다. 노드를 누르면 연결이 진해지고 상세가 열립니다. 키보드는 Tab으로 들어와 화살표로 옮깁니다.</p>
+    <div class="stage__tools" role="group" aria-label="확대">
+      <button type="button" class="btn btn--icon" data-zoom="in" aria-label="확대"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="M12 5v14"/></svg></button>
+      <button type="button" class="btn btn--icon" data-zoom="out" aria-label="축소"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/></svg></button>
+      <button type="button" class="btn btn--icon" data-zoom="fit" aria-label="화면에 맞춤"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg></button>
+    </div>
+  </section>
+  <section class="list" id="list" aria-label="목록 판" hidden></section>
+  <aside class="panel" id="panel" aria-label="상세" hidden></aside>
+</main>
+<p id="live" class="sr-only" aria-live="polite"></p>
+<noscript><p class="nojs">이 시안은 스크립트로 그래프를 그립니다. 스크립트를 켜고 레포 루트에서 정적 서버로 열어 주세요.</p></noscript>
+<script>
+window.GRAPH_VIEW = {
+  id: "g1",
+  title: "G1 올리브 숲",
+  layout: "layout-g1.json",
+  kinds: ["company", "product", "overview", "post", "influencer"],
+  edges: ["features", "authored", "pair"],
+  optionalEdges: { carries: { on: false }, source: { on: false } },
+  portrait: true,
+  color: "product",
+  labelZoom: { influencer: 1.25, post: 2.2 },
+  lede: "제품을 닻으로 두고 게시물이 둘레에, 인플루언서가 바깥에 모이는 조감 화면입니다. 왼쪽 아래 점선 사각형은 게시물이 없는 발사믹 4종입니다.",
+  guides(app) {
+    return app.caption(app.layout.groups.balsamic.ids, "게시물 없는 제품 4종") +
+      app.caption(app.nodes.filter((n) => n.kind === "overview").map((n) => n.id), "종합 페이지");
+  },
+  railExtra(app) {
+    return `<p>회사–제품 선(7개)과 종합 페이지 근거 선(157개)은 화면을 가로질러 기본으로 끕니다. 연결선 범례에서 켭니다.</p>`;
+  },
+};
+</script>
+<script src="common.js"></script>
+</body>
+</html>

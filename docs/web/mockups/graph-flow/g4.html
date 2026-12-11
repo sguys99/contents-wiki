@@ -1,0 +1,570 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="협찬 게시물을 게시일과 제품 레인 위에 놓은 계절 그래프 시안">
+<meta name="robots" content="noindex, nofollow">
+<title>계절 그래프 시안 G4</title>
+<link rel="icon" href="../../../../site/public/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="common.css">
+<script>
+  try { var m = localStorage.getItem("vp-graph-theme"); if (m && m !== "system" && !document.documentElement.hasAttribute("data-theme")) document.documentElement.setAttribute("data-theme", m); } catch (e) {}
+</script>
+</head>
+<body>
+<a class="skip" href="#chart">그림으로 건너뛰기</a>
+<header class="bar">
+  <a class="wordmark" href="g3.html" aria-label="VANAPLACE 웹 위키"></a>
+  <span class="bar-title">관계 그래프 시안</span>
+  <nav class="views" aria-label="그래프 시안">
+    <a href="g3.html">흐름</a>
+    <a href="g4.html" aria-current="page">계절</a>
+  </nav>
+  <button class="btn btn-quiet" id="theme" type="button">테마</button>
+</header>
+<main class="wrap">
+  <div class="head">
+    <h1>계절: 게시일과 제품 레인</h1>
+    <p>게시물을 게시일 위에 제품과 포맷별로 놓았습니다. 원 크기는 같은 포맷 안에서 본 좋아요입니다.</p>
+  </div>
+  <div class="toolbar" id="toolbar" role="region" aria-label="검색과 필터"></div>
+  <div class="stage" id="stage">
+    <div class="chart-wrap" id="chart" tabindex="-1">
+      <svg class="chart" id="svg" role="group" aria-label="게시일별 제품 레인 그림. 화살표로 옮기고 Enter로 고릅니다"></svg>
+      <svg class="chart brush-svg" id="brush" role="group" aria-label="기간 고르기. 양 끝 손잡이를 화살표로 옮깁니다"></svg>
+      <div class="empty" id="empty" hidden>
+        <p>조건에 맞는 게시물이 없습니다.</p>
+        <p><button class="btn" type="button" id="clear">필터 지우기</button></p>
+      </div>
+      <div class="legend" id="legend"></div>
+      <section class="clusters" aria-labelledby="cl-h">
+        <h2 id="cl-h">게시 구간</h2>
+        <p class="cl-note">게시일 간격이 14일보다 긴 곳에서 나눈 구간입니다. 공식 협찬 회차 자료는 위키에 없어 협찬 번호와 경로를 함께 적었습니다.</p>
+        <div id="cl-table"></div>
+      </section>
+    </div>
+    <aside class="panel" id="panel" aria-label="고른 항목 상세"></aside>
+  </div>
+  <section class="list" id="list" hidden aria-label="목록 판"></section>
+  <footer class="basis" id="basis"></footer>
+</main>
+<div id="live" class="vh" aria-live="polite"></div>
+<noscript><p class="wrap">이 그림은 스크립트가 켜져 있어야 보입니다. 같은 내용은 위키의 종합 페이지 performance에 있습니다.</p></noscript>
+
+<script type="module">
+import { $, h, s, boot, neighbors, postMark, shapeLegend, productClass, num, truncate, FORMAT_KO, FORMAT_ORDER, TYPE_KO, defaultState, writeHash, tipFor, postTip, day, iso, short, announce } from "./common.js";
+
+const FMT_SHORT = { "blog-post": "블로그", carousel: "캐러셀", reel: "릴스" };
+let els = new Map();
+let pairs = [];
+let nav = { lanes: [], cur: null };
+let tip = null;
+
+const isMobile = () => $("#chart").clientWidth < 600;
+const gapOn = (st) => (st.gap ? st.gap === "on" : isMobile());
+
+// 레인: 보이는 게시물의 제품 조합(필터에서 고른 제품만). EG200과 MG200은 34건 모두 함께 협찬이라 한 레인이 된다
+function lanesOf(model, st, posts) {
+  const map = new Map();
+  for (const p of posts) {
+    const prods = p.products.filter((x) => st.products.has(x));
+    const key = prods.join("+");
+    if (!map.has(key)) map.set(key, { key, prods: prods.map((x) => model.prodBySlug.get(x)), posts: [] });
+    map.get(key).posts.push(p);
+  }
+  const order = (l) => Math.min(...l.prods.map((p) => model.products.indexOf(p)));
+  return [...map.values()].sort((a, b) => order(a) - order(b) || a.key.localeCompare(b.key)).map((l) => ({
+    ...l,
+    subs: FORMAT_ORDER.map((f) => ({ fmt: f, posts: l.posts.filter((p) => p.format === f).sort((a, b) => a.d - b.d || a.stem.localeCompare(b.stem)) })).filter((x) => x.posts.length),
+  }));
+}
+
+const radius = (model, p, rmax) => 3 + (rmax - 3) * Math.sqrt((p.likes || 0) / (model.fmtMax[p.format] || 1));
+
+// 시간 척도. 접기면 구간마다 조각, 아니면 한 줄
+function timeScale(model, st, len, collapsed, gapPx) {
+  const all = model.posts;
+  const dmin = Math.min(...all.map((p) => p.d)), dmax = Math.max(...all.map((p) => p.d));
+  const from = st.from ? day(st.from) : dmin, to = st.to ? day(st.to) : dmax;
+  if (!collapsed) {
+    const pad = Math.max(2, (to - from) * 0.02);
+    const d0 = from - pad, d1 = to + pad;
+    return { segs: [{ d0, d1, p0: 0, p1: len }], f: (d) => ((d - d0) / (d1 - d0)) * len, linear: true, d0, d1 };
+  }
+  const cl = model.clusters.filter((c) => c.end >= from && c.start <= to).map((c) => ({ c, d0: Math.max(c.start, from) - 2, d1: Math.min(c.end, to) + 2 }));
+  const avail = len - gapPx * (cl.length - 1);
+  const wsum = cl.reduce((a, x) => a + (x.d1 - x.d0) + 6, 0);
+  let pos = 0;
+  const segs = cl.map((x) => { const w = (avail * ((x.d1 - x.d0) + 6)) / wsum; const seg = { ...x, p0: pos, p1: pos + w }; pos += w + gapPx; return seg; });
+  const f = (d) => { const sg = segs.find((g) => d >= g.d0 && d <= g.d1) || segs.reduce((a, g) => (Math.abs(g.d0 - d) < Math.abs(a.d0 - d) ? g : a)); return sg.p0 + ((d - sg.d0) / (sg.d1 - sg.d0)) * (sg.p1 - sg.p0); };
+  return { segs, f, linear: false };
+}
+
+// 결정적 피하기 배치: 시간 축 위치는 고정, 가로지르는 축으로 먼저 비키고 자리가 없으면 시간 축으로 조금 민다
+function dodge(items, bound) {
+  const placed = [];
+  for (const it of items) {
+    let done = false;
+    for (let t = 0; t <= 40 && !done; t++) {
+      const toff = t === 0 ? 0 : (t % 2 ? 1 : -1) * Math.ceil(t / 2) * 2;
+      for (let k = 0; k <= 2 * bound && !done; k++) {
+        const c = k === 0 ? 0 : (k % 2 ? 1 : -1) * Math.ceil(k / 2);
+        if (Math.abs(c) + it.r > bound) continue;
+        const ok = placed.every((q) => Math.hypot(q.t - (it.t + toff), q.c - c) >= q.r + it.r + 1.5);
+        if (ok) { it.t += toff; it.c = c; done = true; }
+      }
+    }
+    if (!done) it.c = 0;
+    placed.push(it);
+  }
+  return placed;
+}
+
+function render(ctx, posts, hits, why) {
+  const { model, st } = ctx;
+  const wrap = $("#chart");
+  const svg = $("#svg");
+  const W = Math.round(wrap.clientWidth);
+  if (!tip) tip = tipFor(wrap);
+  $("#empty").hidden = posts.length > 0;
+  svg.style.display = posts.length ? "" : "none";
+  svg.replaceChildren();
+  els = new Map(); pairs = []; nav = { lanes: [], cur: nav.cur };
+  drawLegend(ctx);
+  drawClusterTable(ctx);
+  if (!posts.length) { $("#brush").replaceChildren(); return; }
+  const lanes = lanesOf(model, st, posts);
+  if (W < 600) drawVertical(ctx, svg, W, lanes); else drawHorizontal(ctx, svg, W, lanes);
+  drawBrush(ctx, W);
+  wire(ctx);
+  applyFocus(ctx, hits);
+}
+
+function laneTitle(l) { return l.prods.map((p) => p.name).join(" + "); }
+function laneBrand(l) { return [...new Set(l.prods.map((p) => p.brand))].join(", "); }
+
+function markFor(ctx, p, x, y, r) {
+  const { model, st } = ctx;
+  const cls = st.color === "type" ? ["c-" + p.type] : p.products.filter((x2) => st.products.has(x2)).map(productClass);
+  const g = s("g", { "data-node": p.id, "data-k": p.id, role: "button", tabindex: "-1", "aria-label": `${p.date} ${p.influencer} ${FORMAT_KO[p.format]}, ${p.short}, ${TYPE_KO[p.type]}, ${p.platform === "blog" ? "공감" : "좋아요"} ${num(p.likes)}` });
+  g.append(s("circle", { class: "hit", cx: x, cy: y, r: Math.max(r + 3, 9) }));
+  g.append(postMark(p, x, y, r, cls));
+  g._xy = [x, y, r];
+  return g;
+}
+
+function drawHorizontal(ctx, svg, W, lanes) {
+  const { model, st } = ctx;
+  const labelW = 168;
+  const x0 = labelW + 12, x1 = W - 14;
+  const collapsed = gapOn(st);
+  const sc = timeScale(model, st, x1 - x0, collapsed, 40);
+  const X = (d) => x0 + sc.f(d);
+  const RMAX = 13;
+  // 레인 높이: 피하기 배치 결과로 정한다
+  const subLayouts = [];
+  for (const l of lanes) for (const sb of l.subs) {
+    const items = sb.posts.map((p) => ({ p, t: X(p.d), c: 0, r: radius(model, p, RMAX) }));
+    dodge(items, 34);
+    const ext = Math.max(...items.map((it) => Math.abs(it.c) + it.r));
+    subLayouts.push({ l, sb, items, half: Math.max(18, ext + 5) });
+  }
+  // 구간 이름표 줄 수
+  const labels = [];
+  for (const c of model.clusters) {
+    const a = Math.max(c.start, sc.linear ? sc.d0 : -Infinity), b = Math.min(c.end, sc.linear ? sc.d1 : Infinity);
+    if (sc.linear && (c.end < sc.d0 || c.start > sc.d1)) continue;
+    if (!sc.linear && !sc.segs.some((g) => g.c === c)) continue;
+    const seg = sc.linear ? null : sc.segs.find((g) => g.c === c);
+    const xa = seg ? x0 + seg.p0 : X(a - 1.5), xb = seg ? x0 + seg.p1 : X(b + 1.5);
+    const w = 236;
+    labels.push({ c, xa, xb, x: Math.min(xa, x1 - w), w, tier: 0 });
+  }
+  labels.sort((a, b) => a.x - b.x);
+  const ends = [];
+  for (const lb of labels) { let t = 0; while (ends[t] != null && lb.x < ends[t] + 12) t++; lb.tier = t; ends[t] = lb.x + lb.w; }
+  const tiers = Math.max(1, ...labels.map((l) => l.tier + 1));
+  const top = 16 + tiers * 56;
+  let y = top;
+  const laneBoxes = [];
+  for (const l of lanes) {
+    const box = { l, y0: y, subs: [] };
+    y += 34; // 레인 머리
+    for (const sl of subLayouts.filter((x) => x.l === l)) { box.subs.push({ ...sl, y0: y, yc: y + sl.half }); y += sl.half * 2; }
+    box.y1 = y; y += 14;
+    laneBoxes.push(box);
+  }
+  const plotBottom = y;
+  const H = plotBottom + 40;
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.setAttribute("width", W); svg.setAttribute("height", H);
+  const gBg = s("g", {}), gGrid = s("g", {}), gMarks = s("g", {}), gTop = s("g", {});
+  svg.append(gBg, gGrid, gTop, gMarks);
+
+  // 구간 띠와 이름표
+  for (const lb of labels) {
+    gBg.append(s("rect", { class: "season", x: lb.xa, y: top - 6, width: Math.max(6, lb.xb - lb.xa), height: plotBottom - top + 6 }));
+    const ty = 4 + lb.tier * 56;
+    const g = s("g", {});
+    g.append(s("line", { class: "axis", x1: lb.xa, x2: lb.xa, y1: ty + 2, y2: top - 6 }));
+    if (lb.x < lb.xa) g.append(s("line", { class: "axis", x1: lb.x, x2: lb.xa, y1: ty + 2, y2: ty + 2 }));
+    g.append(s("text", { class: "t-head halo", x: lb.x + 6, y: ty + 16, text: lb.c.label }));
+    g.append(s("text", { class: "t-muted halo", x: lb.x + 6, y: ty + 32, text: lb.c.range }));
+    g.append(s("text", { class: "t-muted halo", x: lb.x + 6, y: ty + 48, text: `${lb.c.n}건, 협찬 번호 ${lb.c.noMin}~${lb.c.noMax}${lb.c.anniversary ? `, 1주년 언급 ${lb.c.anniversary}건` : ""}` }));
+    gTop.append(g);
+  }
+  // 접은 공백 표시
+  if (!sc.linear) for (let i = 1; i < sc.segs.length; i++) {
+    const a = sc.segs[i - 1], b = sc.segs[i];
+    const xm = x0 + (a.p1 + b.p0) / 2;
+    gGrid.append(s("path", { class: "axis", d: `M${xm - 5},${plotBottom + 2}l4,-8M${xm + 1},${plotBottom + 2}l4,-8`, fill: "none" }));
+    gGrid.append(s("text", { class: "t-muted", x: xm, y: plotBottom + 30, "text-anchor": "middle", text: `${Math.round(b.c.start - a.c.end)}일 공백` }));
+  }
+  // 날짜 눈금
+  const ticks = [];
+  if (sc.linear) {
+    const span = sc.d1 - sc.d0;
+    if (span > 75) {
+      for (let d = Math.ceil(sc.d0); d <= sc.d1; d++) { const s2 = iso(d); if (s2.endsWith("-01")) ticks.push({ d, text: s2.slice(5, 7) === "01" || !ticks.length ? `${s2.slice(0, 4)}년 ${+s2.slice(5, 7)}월` : `${+s2.slice(5, 7)}월`, grid: true }); }
+    } else {
+      const step = span > 30 ? 7 : span > 12 ? 3 : 1;
+      for (let d = Math.ceil(sc.d0); d <= sc.d1; d++) if ((d - Math.ceil(sc.d0)) % step === 0) ticks.push({ d, text: ticks.length ? short(iso(d)) : iso(d), grid: true });
+    }
+  } else {
+    for (const g of sc.segs) {
+      const ds = [...new Set(g.c.posts.map((p) => p.d))].filter((d) => d >= g.d0 && d <= g.d1).sort((a, b) => a - b);
+      let last = -Infinity;
+      for (const d of ds) { const x = X(d); if (x - last >= 48) { ticks.push({ d, text: short(iso(d)), grid: false }); last = x; } }
+    }
+  }
+  for (const t of ticks) {
+    const x = X(t.d);
+    if (x < x0 - 1 || x > x1 + 1) continue;
+    if (t.grid) gGrid.append(s("line", { class: "grid", x1: x, x2: x, y1: top - 6, y2: plotBottom }));
+    gGrid.append(s("line", { class: "axis", x1: x, x2: x, y1: plotBottom, y2: plotBottom + 5 }));
+    gGrid.append(s("text", { x, y: plotBottom + 19, "text-anchor": "middle", text: t.text }));
+  }
+  gGrid.append(s("line", { class: "axis", x1: x0, x2: x1, y1: plotBottom, y2: plotBottom }));
+
+  // 레인과 표식
+  for (const box of laneBoxes) {
+    const l = box.l;
+    gGrid.append(s("line", { class: "grid", x1: 0, x2: x1, y1: box.y0, y2: box.y0 }));
+    // 레인 머리: 제품 이름(누르면 제품 상세)
+    let lx = 0;
+    for (const p of l.prods) {
+      const g = s("g", { "data-node": p.id, "data-k": p.id, role: "button", tabindex: "-1", "aria-label": `제품 ${p.brand} ${p.name}` });
+      const t = s("text", { class: "t-title", x: lx + 16, y: box.y0 + 22, text: p.name });
+      g.append(s("rect", { class: "node-bar " + (st.color === "product" ? productClass(p.slug) : "c-none"), x: lx, y: box.y0 + 11, width: 10, height: 12 }), t);
+      gTop.append(g);
+      els.set(p.id, g);
+      lx += 16 + p.name.length * 9.5 + 22;
+    }
+    gTop.append(s("text", { class: "t-muted", x: lx, y: box.y0 + 22, text: `${laneBrand(l)}, ${l.posts.length}건${l.prods.length > 1 ? ", 모두 두 제품 함께" : ""}` }));
+    const navLane = [];
+    for (const sub of box.subs) {
+      gGrid.append(s("line", { class: "grid", x1: x0, x2: x1, y1: sub.yc, y2: sub.yc, "stroke-dasharray": "1 4" }));
+      gTop.append(s("text", { x: labelW, y: sub.yc + 4.5, "text-anchor": "end", text: `${FORMAT_KO[sub.sb.fmt]} ${sub.sb.posts.length}건` }));
+      const row = [];
+      for (const it of sub.items) {
+        const g = markFor(ctx, it.p, it.t, sub.yc + it.c, it.r);
+        gMarks.append(g); els.set(it.p.id, g); row.push(it.p.id);
+      }
+      navLane.push(row);
+    }
+    nav.lanes.push(...navLane);
+  }
+  drawPairs(ctx, gBg);
+}
+
+function drawVertical(ctx, svg, W, lanes) {
+  const { model, st } = ctx;
+  const axisW = 46;
+  const cols = lanes.flatMap((l) => l.subs.map((sb) => ({ l, sb })));
+  const colW = (W - axisW) / cols.length;
+  const collapsed = gapOn(st);
+  const RMAX = Math.min(10, colW / 2 - 3);
+  // 세로 길이: 접기면 구간마다 날짜당 14px
+  const PPD = collapsed ? 14 : 6;
+  const dmin = Math.min(...model.posts.map((p) => p.d)), dmax = Math.max(...model.posts.map((p) => p.d));
+  const from = st.from ? day(st.from) : dmin, to = st.to ? day(st.to) : dmax;
+  const head = 58;
+  let segs;
+  const SEG_HEAD = 46;
+  if (collapsed) {
+    let y = head;
+    segs = model.clusters.filter((c) => c.end >= from && c.start <= to).map((c) => {
+      const d0 = Math.max(c.start, from) - 1.5, d1 = Math.min(c.end, to) + 1.5;
+      const y0 = y + SEG_HEAD; const y1 = y0 + Math.max(60, (d1 - d0) * PPD);
+      y = y1 + 10;
+      return { c, d0, d1, y0, y1, hy: y0 - SEG_HEAD };
+    });
+  } else {
+    const d0 = from - 2, d1 = to + 2;
+    segs = [{ c: null, d0, d1, y0: head + 8, y1: head + 8 + (d1 - d0) * PPD }];
+  }
+  const Y = (d) => { const g = segs.find((x) => d >= x.d0 && d <= x.d1) || segs[0]; return g.y0 + ((d - g.d0) / (g.d1 - g.d0)) * (g.y1 - g.y0); };
+  const H = segs[segs.length - 1].y1 + 16;
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.setAttribute("width", W); svg.setAttribute("height", H);
+  const gBg = s("g", {}), gGrid = s("g", {}), gMarks = s("g", {}), gTop = s("g", {});
+  svg.append(gBg, gGrid, gTop, gMarks);
+  // 머리: 레인(제품) 이름과 포맷
+  let cx = axisW;
+  for (const l of lanes) {
+    const w = l.subs.length * colW;
+    const g = s("g", { "data-node": l.prods[0].id, "data-k": l.prods[0].id, role: "button", tabindex: "-1", "aria-label": `제품 ${l.prods.map((p) => p.brand + " " + p.name).join(", ")}` });
+    g.append(s("rect", { class: "node-bar " + (st.color === "product" ? productClass(l.prods[0].slug) : "c-none"), x: cx + 2, y: 8, width: 8, height: 12 }));
+    if (l.prods[1]) g.append(s("rect", { class: "node-bar " + (st.color === "product" ? productClass(l.prods[1].slug) : "c-none"), x: cx + 11, y: 8, width: 8, height: 12 }));
+    g.append(s("text", { class: "t-strong", x: cx + (l.prods[1] ? 24 : 15), y: 19, text: truncate(laneTitle(l), Math.floor(w / 9)) }));
+    gTop.append(g); els.set(l.prods[0].id, g);
+    for (let i = 0; i < l.subs.length; i++) {
+      gTop.append(s("text", { class: "t-muted", x: cx + i * colW + colW / 2, y: 42, "text-anchor": "middle", text: FMT_SHORT[l.subs[i].fmt] }));
+      if (i) gGrid.append(s("line", { class: "grid", x1: cx + i * colW, x2: cx + i * colW, y1: 50, y2: H, "stroke-dasharray": "1 4" }));
+    }
+    gGrid.append(s("line", { class: "axis", x1: cx, x2: cx, y1: 4, y2: H }));
+    cx += w;
+  }
+  gGrid.append(s("line", { class: "grid", x1: 0, x2: W, y1: 50, y2: 50 }));
+  // 구간 머리와 날짜
+  for (const g of segs) {
+    if (g.c) {
+      gBg.append(s("rect", { class: "season", x: axisW, y: g.y0 - 4, width: W - axisW, height: g.y1 - g.y0 + 8 }));
+      gTop.append(s("text", { class: "t-head", x: 0, y: g.hy + 18, text: `${g.c.label}  ${g.c.range}` }));
+      gTop.append(s("text", { class: "t-muted", x: 0, y: g.hy + 36, text: `${g.c.n}건, 협찬 번호 ${g.c.noMin}~${g.c.noMax}${g.c.anniversary ? `, 1주년 언급 ${g.c.anniversary}건` : ""}` }));
+      const ds = [...new Set(g.c.posts.map((p) => p.d))].filter((d) => d >= g.d0 && d <= g.d1).sort((a, b) => a - b);
+      let last = -Infinity;
+      for (const d of ds) { const y = Y(d); if (y - last >= 16) { gGrid.append(s("text", { x: 0, y: y + 4.5, text: short(iso(d)) })); last = y; } }
+    } else {
+      for (let d = Math.ceil(g.d0); d <= g.d1; d++) { const s2 = iso(d); if (s2.endsWith("-01")) { const y = Y(d); gGrid.append(s("line", { class: "grid", x1: axisW, x2: W, y1: y, y2: y })); gGrid.append(s("text", { x: 0, y: y + 4.5, text: s2.slice(0, 7) })); } }
+    }
+  }
+  // 표식
+  cols.forEach((col, i) => {
+    const xc = axisW + i * colW + colW / 2;
+    const items = col.sb.posts.map((p) => ({ p, t: Y(p.d), c: 0, r: radius(model, p, RMAX) }));
+    dodge(items, colW / 2 - 2);
+    const row = [];
+    for (const it of items) { const g = markFor(ctx, it.p, xc + it.c, it.t, it.r); gMarks.append(g); els.set(it.p.id, g); row.push(it.p.id); }
+    nav.lanes.push(row);
+  });
+  drawPairs(ctx, gBg);
+}
+
+// 같은 협찬 번호의 블로그·인스타 짝: 고르거나 가리킬 때만 점선으로
+function drawPairs(ctx, layer) {
+  const seen = new Set();
+  for (const [id, g] of els) {
+    const p = ctx.model.byId.get(id);
+    if (!p?.pair || seen.has(p.pair) || !els.has(p.pair)) continue;
+    seen.add(id);
+    const [ax, ay] = g._xy, [bx, by] = els.get(p.pair)._xy;
+    const line = s("line", { class: "pair pair-g4", x1: ax, y1: ay, x2: bx, y2: by });
+    layer.append(line);
+    pairs.push({ el: line, a: id, b: p.pair });
+  }
+}
+
+// 기간 브러시(데스크톱): 전체 기간 위에서 범위를 끌어 고른다. 손잡이는 키보드로도 옮긴다
+function drawBrush(ctx, W) {
+  const { model, st } = ctx;
+  const svg = $("#brush");
+  svg.replaceChildren();
+  if (W < 600) { svg.style.display = "none"; return; }
+  svg.style.display = "";
+  const x0 = 180, x1 = W - 14, Hb = 58;
+  svg.setAttribute("viewBox", `0 0 ${W} ${Hb}`); svg.setAttribute("width", W); svg.setAttribute("height", Hb);
+  const dmin = Math.min(...model.posts.map((p) => p.d)) - 4, dmax = Math.max(...model.posts.map((p) => p.d)) + 4;
+  const X = (d) => x0 + ((d - dmin) / (dmax - dmin)) * (x1 - x0);
+  const D = (x) => Math.round(dmin + ((x - x0) / (x1 - x0)) * (dmax - dmin));
+  svg.append(s("text", { x: 168, y: 26, "text-anchor": "end", class: "t-head", text: "기간" }));
+  svg.append(s("text", { x: 168, y: 43, "text-anchor": "end", class: "t-muted", text: "끌어서 고르기" }));
+  for (const c of model.clusters) svg.append(s("rect", { class: "season", x: X(c.start - 1), y: 8, width: Math.max(4, X(c.end + 1) - X(c.start - 1)), height: 28 }));
+  for (const p of model.posts) svg.append(s("line", { class: "tick-post", x1: X(p.d), x2: X(p.d), y1: 14, y2: 30 }));
+  svg.append(s("line", { class: "axis", x1: x0, x2: x1, y1: 36, y2: 36 }));
+  for (let d = Math.ceil(dmin); d <= dmax; d++) { const s2 = iso(d); if (s2.endsWith("-01")) { svg.append(s("line", { class: "axis", x1: X(d), x2: X(d), y1: 36, y2: 40 })); svg.append(s("text", { x: X(d), y: 54, "text-anchor": "middle", text: s2.slice(5, 7) === "01" ? s2.slice(0, 7) : `${+s2.slice(5, 7)}월` })); } }
+  let a = st.from ? day(st.from) : dmin + 4, b = st.to ? day(st.to) : dmax - 4;
+  const win = s("rect", { class: "brush-win", x: X(a - 1), y: 6, width: Math.max(4, X(b + 1) - X(a - 1)), height: 32 });
+  svg.append(win);
+  const handle = (which) => {
+    const g = s("g", { class: "brush-h", role: "slider", tabindex: "0", "aria-label": which === "a" ? "기간 시작" : "기간 끝", "aria-valuemin": iso(dmin + 4), "aria-valuemax": iso(dmax - 4) });
+    g.append(s("rect", { class: "hit", x: -10, y: 2, width: 20, height: 40 }), s("rect", { class: "brush-grip", x: -3, y: 10, width: 6, height: 24, rx: 1 }));
+    svg.append(g);
+    return g;
+  };
+  const ha = handle("a"), hb = handle("b");
+  const place = () => {
+    win.setAttribute("x", X(a - 1)); win.setAttribute("width", Math.max(4, X(b + 1) - X(a - 1)));
+    ha.setAttribute("transform", `translate(${X(a - 1)},0)`); hb.setAttribute("transform", `translate(${X(b + 1)},0)`);
+    ha.setAttribute("aria-valuenow", iso(a)); ha.setAttribute("aria-valuetext", iso(a));
+    hb.setAttribute("aria-valuenow", iso(b)); hb.setAttribute("aria-valuetext", iso(b));
+  };
+  place();
+  let raf = 0;
+  const commit = (final) => {
+    const full = a <= dmin + 4 && b >= dmax - 4;
+    st.from = full ? null : iso(a); st.to = full ? null : iso(b);
+    cancelAnimationFrame(raf);
+    raf = requestAnimationFrame(() => { writeHash(model, st); ctx.rerender("brush", { keepBrush: true }); if (final) announce(`기간 ${iso(a)}부터 ${iso(b)}까지`); });
+  };
+  const lo = dmin + 4, hi = dmax - 4;
+  const key = (which) => (e) => {
+    const step = e.shiftKey ? 7 : 1;
+    let dlt = 0;
+    if (e.key === "ArrowLeft" || e.key === "ArrowDown") dlt = -step;
+    else if (e.key === "ArrowRight" || e.key === "ArrowUp") dlt = step;
+    else if (e.key === "Home") dlt = -9999; else if (e.key === "End") dlt = 9999;
+    else return;
+    e.preventDefault();
+    if (which === "a") a = Math.max(lo, Math.min(b, a + dlt)); else b = Math.min(hi, Math.max(a, b + dlt));
+    place(); commit(true);
+    requestAnimationFrame(() => requestAnimationFrame(() => $(`#brush .brush-h[aria-label="${which === "a" ? "기간 시작" : "기간 끝"}"]`)?.focus()));
+  };
+  ha.addEventListener("keydown", key("a")); hb.addEventListener("keydown", key("b"));
+  // 끌기
+  const toLocal = (e) => { const r = svg.getBoundingClientRect(); return ((e.clientX - r.left) / r.width) * W; };
+  let drag = null;
+  svg.addEventListener("pointerdown", (e) => {
+    const x = toLocal(e);
+    if (x < x0 - 10) return;
+    const da = Math.abs(x - X(a - 1)), db = Math.abs(x - X(b + 1));
+    if (da < 12) drag = { m: "a" }; else if (db < 12) drag = { m: "b" };
+    else if (x > X(a - 1) && x < X(b + 1)) drag = { m: "move", x, a, b };
+    else drag = { m: "new", start: D(x) };
+    svg.setPointerCapture(e.pointerId);
+  });
+  svg.addEventListener("pointermove", (e) => {
+    if (!drag) return;
+    const d = Math.max(lo, Math.min(hi, D(toLocal(e))));
+    if (drag.m === "a") a = Math.min(d, b); else if (drag.m === "b") b = Math.max(d, a);
+    else if (drag.m === "new") { a = Math.min(drag.start, d); b = Math.max(drag.start, d); }
+    else { const dd = Math.round(((toLocal(e) - drag.x) / (x1 - x0)) * (dmax - dmin)); const w = drag.b - drag.a; a = Math.max(lo, Math.min(hi - w, drag.a + dd)); b = a + w; }
+    place();
+  });
+  const end = () => { if (drag) { drag = null; commit(true); } };
+  svg.addEventListener("pointerup", end); svg.addEventListener("pointercancel", end);
+}
+
+function drawLegend(ctx) {
+  const { model, st } = ctx;
+  const sizeKey = (fmt) => {
+    const mx = model.fmtMax[fmt];
+    const r1 = 3, r2 = 13;
+    const svg = s("svg", { width: 2 * r2 + 34, height: 2 * r2 + 2, viewBox: `0 ${-r2 - 1} ${2 * r2 + 34} ${2 * r2 + 2}`, "aria-hidden": "true" });
+    svg.append(s("circle", { class: "mk-ring c-none", cx: r1 + 1, cy: 0, r: r1 }), s("circle", { class: "mk-ring c-none", cx: 2 * r1 + 10 + r2, cy: 0, r: r2 }));
+    return h("span", { class: "item" }, `${FORMAT_KO[fmt]}`, svg, h("span", { class: "num", text: `0 ~ ${mx}` }));
+  };
+  const none = model.products.filter((p) => !p.posts.length);
+  const btns = none.map((p) => { const b = h("button", { type: "button", class: "btn btn-quiet", text: `${p.brand} ${p.name}` }); b.addEventListener("click", () => ctx.select(p.id, { from: "panel" })); return b; });
+  $("#legend").replaceChildren(
+    ...shapeLegend(),
+    h("span", { class: "item" }, st.color === "product" ? "색: 제품, 두 제품이면 반씩" : "색: 유형"),
+    h("span", { class: "item" }, "점선: 고른 게시물의 블로그·인스타 짝"),
+    h("span", { class: "note" }, "원 크기(넓이)는 포맷마다 따로 잽니다. 블로그 공감과 인스타 좋아요는 다른 지표라 포맷이 다르면 비교하지 않습니다."),
+    sizeKey("blog-post"), sizeKey("carousel"), sizeKey("reel"),
+    h("span", { class: "note" }, `협찬 게시물이 없는 제품 ${none.length}종: `, ...btns),
+  );
+}
+
+function drawClusterTable(ctx) {
+  const { model, st } = ctx;
+  const rows = model.clusters.map((c) => {
+    const on = st.from === c.from && st.to === c.to;
+    const b = h("button", { type: "button", class: "btn", "aria-pressed": String(on), text: on ? "전체 보기" : "이 구간 보기" });
+    b.addEventListener("click", () => { if (on) { st.from = null; st.to = null; } else { st.from = c.from; st.to = c.to; } writeHash(model, st); ctx.rerender("period"); $("#chart").scrollIntoView({ block: "start" }); });
+    const routes = Object.entries(c.routes).map(([k, v]) => `${k} ${v}`).join(", ");
+    return h("tr", {},
+      h("th", { scope: "row", class: "first" }, c.label),
+      h("td", { "data-l": "기간" }, c.range),
+      h("td", { class: "r", "data-l": "게시물" }, `${c.n}건`),
+      h("td", { class: "r", "data-l": "협찬 번호" }, `${c.noMin}~${c.noMax}`),
+      h("td", { "data-l": "경로" }, routes),
+      h("td", { class: "r", "data-l": "1주년 언급" }, c.anniversary ? `${c.anniversary}건` : "없음"),
+      h("td", {}, b));
+  });
+  $("#cl-table").replaceChildren(h("table", {},
+    h("thead", {}, h("tr", {}, ["구간", "기간", "게시물", "협찬 번호", "경로", "1주년 언급", ""].map((t, i) => h("th", { scope: "col", class: [2, 3, 5].includes(i) ? "r" : null }, t || h("span", { class: "vh", text: "보기" }))))),
+    h("tbody", {}, rows)));
+}
+
+function wire(ctx) {
+  const { model, st } = ctx;
+  const all = nav.lanes.flat();
+  const cur = all.includes(st.node) ? st.node : all.includes(nav.cur) ? nav.cur : all[0];
+  nav.cur = cur;
+  for (const [id, el] of els) {
+    el.setAttribute("tabindex", id === cur ? "0" : "-1");
+    el.classList.toggle("is-sel", id === st.node);
+    const p = model.byId.get(id);
+    el.addEventListener("pointerenter", () => { applyFocus(ctx, null, id); if (p && el._xy) tip.show(postTip(model, p), el._xy[0], el._xy[1] - el._xy[2]); });
+    el.addEventListener("pointerleave", () => { applyFocus(ctx, ctx.lastHits); tip.hide(); });
+    el.addEventListener("focus", () => { nav.cur = id; applyFocus(ctx, null, id); });
+    el.addEventListener("blur", () => applyFocus(ctx, ctx.lastHits));
+    el.addEventListener("click", () => { nav.cur = id; tip.hide(); ctx.select(id, { from: "chart" }); requestAnimationFrame(() => els.get(id)?.focus({ preventScroll: true })); });
+    el.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); ctx.select(id, { from: "chart" }); requestAnimationFrame(() => els.get(id)?.focus({ preventScroll: true })); return; }
+      const li = nav.lanes.findIndex((r) => r.includes(id));
+      let next = null;
+      if (li < 0) { if (e.key.startsWith("Arrow")) next = all[0]; }
+      else {
+        const row = nav.lanes[li], i = row.indexOf(id);
+        const vertical = isMobile();
+        const along = vertical ? ["ArrowUp", "ArrowDown"] : ["ArrowLeft", "ArrowRight"];
+        const across = vertical ? ["ArrowLeft", "ArrowRight"] : ["ArrowUp", "ArrowDown"];
+        if (e.key === along[1]) next = row[Math.min(row.length - 1, i + 1)];
+        else if (e.key === along[0]) next = row[Math.max(0, i - 1)];
+        else if (e.key === "Home") next = row[0];
+        else if (e.key === "End") next = row[row.length - 1];
+        else if (across.includes(e.key)) {
+          let lj = li + (e.key === across[1] ? 1 : -1);
+          while (nav.lanes[lj] && !nav.lanes[lj].length) lj += e.key === across[1] ? 1 : -1;
+          const tr = nav.lanes[lj];
+          if (tr) { const d0 = model.byId.get(id).d; next = tr.reduce((a, b) => (Math.abs(model.byId.get(b).d - d0) < Math.abs(model.byId.get(a).d - d0) ? b : a)); }
+        }
+      }
+      if (!next) return;
+      e.preventDefault();
+      if (next !== id) { el.setAttribute("tabindex", "-1"); els.get(next).setAttribute("tabindex", "0"); els.get(next).focus(); }
+    });
+  }
+  ctx.focusChart = () => els.get(nav.cur)?.focus();
+  ctx.firstHit = (hits) => all.find((x) => hits.has(x)) || [...hits].find((x) => els.has(x));
+}
+
+function applyFocus(ctx, hits, hoverId) {
+  const { model, st } = ctx;
+  if (hits !== undefined && hoverId === undefined) ctx.lastHits = hits;
+  let set = null;
+  if (hoverId) set = neighbors(model, hoverId);
+  else if (hits) set = hits;
+  else if (st.node) set = neighbors(model, st.node);
+  const svg = $("#svg");
+  svg.classList.toggle("has-focus", !!set);
+  for (const pr of pairs) pr.el.classList.toggle("on", !!set && set.has(pr.a) && set.has(pr.b) && (set === hits || [pr.a, pr.b].includes(hoverId || st.node)));
+  if (!set) return;
+  for (const [id, el] of els) el.classList.toggle("on", set.has(id));
+}
+
+// 빈 기간 접기
+function gapControl(ctx) {
+  const b = h("button", { type: "button", class: "btn", id: "gap" });
+  const sync = () => { const on = gapOn(ctx.st); b.setAttribute("aria-pressed", String(on)); b.textContent = "빈 기간 접기"; };
+  b.addEventListener("click", () => { ctx.st.gap = gapOn(ctx.st) ? "off" : "on"; writeHash(ctx.model, ctx.st); sync(); ctx.rerender("gap"); });
+  ctx.syncGap = sync;
+  queueMicrotask(sync);
+  return b;
+}
+
+const ctx = await boot({
+  render: (c, posts, hits, why, info) => { c.lastHits = hits; render(c, posts, hits, why, info); c.syncGap?.(); },
+  toolbarExtra: gapControl,
+  captionFor: () => (k) => `게시물 ${k}건, 게시일 순`,
+  title: "계절 그래프 시안 G4",
+});
+$("#clear").addEventListener("click", () => {
+  const d = defaultState(ctx.model);
+  Object.assign(ctx.st, { products: d.products, platforms: d.platforms, types: d.types, from: null, to: null, q: "" });
+  writeHash(ctx.model, ctx.st); ctx.rerender("filter");
+});
+</script>
+</body>
+</html>

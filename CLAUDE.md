@@ -66,9 +66,10 @@ contents-wiki/              # 레포 루트 = Obsidian Vault
 
 | 자료 | 용도 | 위키 반영 |
 |---|---|---|
-| https://www.aman.com/ | 회사가 좋아하는 사진·디자인 톤앤매너 | `wiki/company/vanaplace.md` 톤앤매너 > 비주얼 톤, 이미지 선별 기준(templates.md) |
+| https://www.aman.com/ | 회사가 좋아하는 사진·디자인 톤앤매너 | `wiki/company/vanaplace.md` 톤앤매너 > 비주얼 톤, 이미지 선별 기준(templates.md), 웹 위키 디자인 기준(plan.md Phase 7, `DESIGN.md`) |
 | https://vanaplace.com/ | 자사몰. 브랜드 메시지, 판매가, 상품 번호(`shop_view/?idx=N`) | 검토만 함. references 스냅샷 저장 여부 사용자 확인 대기 |
 | Google Drive 공유 드라이브 `VANAPLACE` (ID `0APYfftdsejbRUk9PVA`) | 회사 문서 저장소. 상세페이지·연출컷 원본, 시음회 회차별 자료, 인스타 시안 | 검토만 함. 필요한 파일을 references/에 내려받을지 사용자 확인 대기 |
+| https://sguys99.github.io/ai-wiki/ , https://github.com/sguys99/ai-wiki | 웹 위키 페이지와 관계 그래프(`/graph/`)의 예시 (2026-12-11 지정). 설계 절차 `docs/graph-design-plan.md`, `docs/graph-spec/`, `DESIGN.md` | plan.md Phase 7 (7.0 관찰, 7.4 그래프). 절차와 기능만 참고하고 화면 모양은 바나플레이스 톤앤매너로 새로 만든다 |
 | https://github.com/sguys99/olive-tasting | 시음회 시음노트 웹페이지. 제품 요약(출처 포함), 향미 태그, 문구 규칙 | 검토만 함 |
 
 - 비용·인사 파일(수입 비용표, 근무시간 등)은 위키에 옮기지 않는다.

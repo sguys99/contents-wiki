@@ -60,7 +60,7 @@ raw: raw/insta/20260112-insta-lalajipbop-DTaI-5kkrAh/
 > "두바이 100C 2024에서는 골드 등급을
 > 수상!" (캡션 23~24줄)
 
-캡션의 "슈퍼리얼 테이스트 어워드"와 "100C"는 원문 표기다. 제품 페이지의 2024 Superior Taste Award, 런던 IOOC 2024 플래티넘, 두바이 IOOC 2024 골드와 내용은 같다.
+확인 필요: 회사 자료의 대회 이름은 Superior Taste Award와 런던 IOOC 2024(플래티넘), 두바이 IOOC 2024(골드)다. 원문의 "슈퍼리얼", "100C"는 잘못 적은 이름으로 보인다. [[wiki/products/trofico-4drops]]
 
 **공복 섭취와 토마토 궁합의 건강 효과** (건강 문구)
 > "하루를 건강하게 시작할 수 있답니다." (캡션 33줄)

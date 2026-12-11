@@ -10,7 +10,7 @@
 render_all(root)는 디스크에 쓰지 않는 순수 함수다. lint_wiki.py L19가 이 결과를 디스크와 비교한다.
 출력은 결정적이다 (시각 없음, 정렬: 게시일 내림차순 → stem 오름차순).
 
-생성 형식은 templates.md 4절, index.md 구성은 docs/plan.md 5.7.
+생성 형식과 index.md 구성은 templates.md 4절, 구조 지도는 docs/architecture.md 3절.
 """
 
 import argparse

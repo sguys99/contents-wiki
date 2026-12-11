@@ -128,7 +128,7 @@ handles: {blog: spspxm123, insta: samplecook}
 
 ### 2.3 제품 허브 (`wiki/products/{slug}.md`, `type: product`)
 
-값의 초기 출처는 `docs/plan.md` 4절 표다. 1-4에서 사용자 확인 후 이 페이지들이 기준이 된다.
+값의 초기 출처는 정리 전 `docs/plan.md` 4절 표(커밋 `b1d5453`)다. 1-4에서 사용자 확인 후 이 페이지들이 기준이 된다.
 
 | 키 | 타입 | 필수 | 허용값·형식 | 출처 | 설명 |
 |---|---|---|---|---|---|

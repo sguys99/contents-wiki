@@ -48,7 +48,7 @@
 
 Fetcher 계약 (scripts/fetch_blog.py, scripts/fetch_insta.py):
     fetch(info: dict, out_dir: Path) -> dict
-    - info: parse_url() 결과 + "force". out_dir: 비어 있는 작업 폴더. 파일 배치는 docs/plan.md 5.2.
+    - info: parse_url() 결과 + "force". out_dir: 비어 있는 작업 폴더. 파일 배치는 docs/architecture.md 2절.
     - 반환 필수 키:
         handle        str. blogId / 인스타 계정명 (ingest가 소문자화)
         format        "blog-post" | "carousel" | "reel" | "single-image"

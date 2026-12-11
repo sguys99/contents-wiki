@@ -4,7 +4,7 @@
 Tier 2 Playwright(시스템 Chrome, 헤드리스) 렌더 HTML을 같은 parse_post()로 다시 파싱한다.
 page-full.png는 항상 Playwright로 찍는다(실패해도 수집은 계속, extraction.notes에 기록).
 
-out_dir 배치 (docs/plan.md 5.2):
+out_dir 배치 (docs/architecture.md 2절):
     content.md        본문만 (제목은 meta.json title)
     images/001.jpg …  본문 이미지 원본. 확장자는 원본 그대로(jpg/png/gif/webp), GIF도 그대로 저장
     page-full.png     모바일 페이지 전체 스크린샷

@@ -43,7 +43,7 @@ contents-wiki/          # 레포 루트 = Obsidian Vault
 │   └── company/        # 회사 개요, 브랜드 메시지, 톤앤매너
 ├── scripts/            # 수집·미디어 처리·index 생성·lint 스크립트
 ├── .claude/skills/     # ingest-post, write-wiki 등 스킬
-└── docs/plan.md        # 구축 계획과 진행 현황
+└── docs/              # 진행 현황(plan.md), 결정, 구조 지도, 웹 위키 계획, 완료 기록
 ```
 
 ## 참고

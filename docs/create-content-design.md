@@ -1,7 +1,7 @@
 # create-content 설계 (Phase 6-6 초안)
 
 > 작성일: 2026-12-11 · 상태: 설계 + 스킬 초안 + 샘플 1건, 사용자 검토 대기
-> 결정 근거: plan.md 6-6 사용자 결정(2026-12-11) — 설계 문서·스킬 초안·샘플 1건까지, 인스타 형식은 전역 스킬 ig-reel·ig-carousel·ig-caption에 넘기는 구조
+> 결정 근거: 6-6 사용자 결정(`docs/archive/phase-6.md`, `docs/decisions.md`)(2026-12-11) — 설계 문서·스킬 초안·샘플 1건까지, 인스타 형식은 전역 스킬 ig-reel·ig-carousel·ig-caption에 넘기는 구조
 
 ## 1. 목적
 
@@ -59,7 +59,7 @@ CLAUDE.md 운영 규칙 3(위키 먼저, raw는 나중)에 맞춘다.
 - **글자 위치**: 사진 위에 글자를 얹지 않는다. 캐러셀·광고처럼 글자가 필요한 포맷은 사진 아래 크림 띠나 여백에 둔다(정사각 사진은 1080×1080 + 270px 띠).
 - **다른 PC**: `references/`(gitignore)와 `raw/**/clips/`(gitignore)는 없을 수 있다. 없으면 고르지 않고 보고한다. 클립 재생성은 사용자 승인 후 `ingest.py --reprocess-media`.
 - **파일을 복사·생성하지 않는다**: 경로만 링크한다. 렌더 파일은 사용자가 문구를 승인한 뒤 `render/`에.
-- 2차 활용권은 "전부 허용"(plan.md 2절)이라 인플루언서 사진을 쓸 수 있다. 출처 표기 방식은 11절 질문.
+- 2차 활용권은 "전부 허용"(`docs/decisions.md` 1절)이라 인플루언서 사진을 쓸 수 있다. 출처 표기 방식은 11절 질문.
 
 ## 7. 산출물 위치와 구조
 
@@ -131,4 +131,4 @@ ig-carousel·ig-caption·ig-reel은 사용자 전역 스킬(`~/.claude/skills/`,
 
 - CLAUDE.md 폴더 구조·스킬 표·주요 명령에 `outputs/`, `create-content`, `check_draft.py` 추가
 - 11절 결정 반영(`.gitignore`, banned-terms.md, formats.md 1절 출처 표기)
-- 블로그·릴스·상세페이지·광고 샘플 각 1건으로 골격 검증, plan.md 6-6 체크
+- 블로그·릴스·상세페이지·광고 샘플 각 1건으로 골격 검증, `docs/plan.md` "사용자 검토·확인 대기" 해소

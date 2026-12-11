@@ -1,6 +1,6 @@
 """인스타그램 게시물 수집기. ingest.py의 fetcher 계약 `fetch(info, out_dir) -> dict`를 구현한다.
 
-Tier (docs/plan.md 6.2). InstaBlocked는 폴백하지 않고 바로 올린다:
+Tier (docs/architecture.md 1절). InstaBlocked는 폴백하지 않고 바로 올린다:
     /p/ (캐러셀·단일 이미지·단일 영상)  1 gallery-dl → 2 yt-dlp → 3 Playwright(미구현, 아래 참고)
     /reel/                              1 yt-dlp → 2 gallery-dl
 쿠키는 `--cookies-from-browser chrome`(Chrome Default 프로필)으로만 읽는다. 쿠키 파일을 만들지 않는다.

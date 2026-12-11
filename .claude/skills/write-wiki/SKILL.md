@@ -7,8 +7,19 @@ description: 수집된 raw/{blog|insta}/{stem}/ 아카이브를 읽고 wiki/post
 
 raw 아카이브 1건을 게시물 페이지 1개로 정리한다. 규칙의 기준은 아래 두 문서이고, 이 문서는 그 규칙을 지키는 작업 순서다. 둘과 어긋나면 기준 문서와 `CLAUDE.md`를 따른다.
 
-- [references/schema.md](references/schema.md): frontmatter 키·허용값, 조건부 규칙 C1~C8, lint 항목 L1~L29
-- [references/templates.md](references/templates.md): 본문 골격, 섹션별 작성 기준, 출처 위치 표기, 허브 골격
+- [references/schema.md](references/schema.md): frontmatter 키·허용값, 조건부 규칙 C1~C8, lint 항목 L1~L29 (약 290줄)
+- [references/templates.md](references/templates.md): 본문 골격, 섹션별 작성 기준, 출처 위치 표기, 허브·종합 페이지 골격 (약 460줄)
+- [references/example-blog-post.md](references/example-blog-post.md): 가상 블로그 게시물 완성 예시. 형식이 헷갈릴 때만
+
+두 기준 문서는 통째로 읽지 않는다. 지금 단계에 필요한 절만 찾아 읽는다(`grep -n '^##' references/templates.md`로 위치를 보고 `offset`/`limit`). lint 메시지에 절 번호(`templates.md 1.2`, `L23`)가 나오면 그 절만 다시 연다.
+
+| 단계 (이 문서 절) | templates.md | schema.md |
+|---|---|---|
+| 판단 키 (4절) | | 2.1 게시물, 3 조건부 규칙 |
+| 본문 작성 (5절) | 0 공통 규칙, 1.2 섹션별 작성 기준 (1.1 골격은 new_post가 이미 채움) | |
+| 허브 갱신 (6절) | 2 인플루언서 허브, 3 제품 허브 (auto 구역은 4) | 2.2·2.3 (허브 frontmatter를 고칠 때만) |
+| 종합 페이지 반영 (6절) | 6과 해당 6.x 하나 | 2.4 |
+| 완료 게이트 (7절) | lint가 가리킨 절 | 5 lint 검사 항목 중 걸린 L 번호 행 |
 
 지켜야 할 원칙 (CLAUDE.md 운영 규칙 요약): raw는 고치지 않는다. 위키의 모든 서술과 인용은 raw에 근거한다(예외는 templates.md 1.2의 "확인 필요" 메모뿐). 웹 검색으로 빈틈을 메우지 않고, 없으면 "원문에 없음"이라 쓴다. 커밋은 사용자 지시가 있을 때만.
 
@@ -132,7 +143,7 @@ uv run python scripts/new_post.py <stem>
 
 ## 5. 본문 작성
 
-섹션별 기준, 인용·위치·표 안 링크 형식은 모두 templates.md 0절과 1.2를 따른다(완성 예시 1.3). 쓰는 순서:
+섹션별 기준, 인용·위치·표 안 링크 형식은 모두 templates.md 0절과 1.2를 따른다(완성 예시 `references/example-blog-post.md`). 쓰는 순서:
 
 1. 구성 분석의 흐름 표를 먼저 채워 원문 전체를 훑는다.
 2. 제품 언급과 셀링포인트, 해당하면 레시피·먹는 법을 쓴다. 인용한 주장(수치, 인증, 제품 비교)은 제품 페이지 `wiki/products/{slug}.md`와 대조해 어긋나면 "확인 필요" 메모를 단다.

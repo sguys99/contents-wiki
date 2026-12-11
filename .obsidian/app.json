@@ -3,7 +3,8 @@
     "scripts/",
     ".venv/",
     "docs/",
-    ".claude/"
+    ".claude/",
+    "site/"
   ],
   "newLinkFormat": "absolute",
   "useMarkdownLinks": false,

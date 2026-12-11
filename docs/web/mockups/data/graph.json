@@ -1,0 +1,5724 @@
+{
+ "basis": {
+  "generated_at": "2026-12-12T01:11:49+09:00",
+  "latest_published_at": "2026-06-28",
+  "latest_collected_at": "2026-12-11",
+  "source_commit": "0d61d8f8fd5b36e2dac0f16cc70b2e664b81a339",
+  "media_base": "../../../",
+  "path_rules": "path=레포 루트 기준, src=시안 HTML(docs/web/mockups/) 기준, thumb=시안 HTML 기준(.cache/thumbs, --thumbs 실행 시에만)"
+ },
+ "counts": {
+  "nodes": 151,
+  "nodes_without_tags": 100,
+  "edges": 610,
+  "edges_without_tags": 334,
+  "by_node_kind": {
+   "company": 1,
+   "product": 7,
+   "overview": 3,
+   "influencer": 32,
+   "post": 57,
+   "tag": 51
+  },
+  "by_edge_kind": {
+   "carries": 7,
+   "authored": 57,
+   "features": 91,
+   "pair": 22,
+   "source": 157,
+   "tagged": 276
+  }
+ },
+ "legend_note": "좋아요는 collected_at 시점 스냅샷이고 게시물마다 경과일이 달라 같은 포맷 안에서만 비교한다 (wiki/overviews/performance.md 기준과 한계)",
+ "nodes": [
+  {
+   "id": "company:vanaplace",
+   "kind": "company",
+   "label": "VANAPLACE (바나플레이스)",
+   "wiki": "wiki/company/vanaplace.md"
+  },
+  {
+   "id": "product:castelli-iotti-dark",
+   "kind": "product",
+   "label": "Dark",
+   "brand": "Castelli Iotti",
+   "category": "발사믹 식초",
+   "post_count": 0,
+   "image": {
+    "path": "references/img/Castelli Iotti/다크발사믹_01.jpg",
+    "src": "../../../references/img/Castelli Iotti/다크발사믹_01.jpg",
+    "thumb": ".cache/thumbs/references/img/Castelli Iotti/다크발사믹_01.jpg.webp",
+    "w": 750,
+    "h": 1125
+   },
+   "wiki": "wiki/products/castelli-iotti-dark.md"
+  },
+  {
+   "id": "product:castelli-iotti-white",
+   "kind": "product",
+   "label": "White",
+   "brand": "Castelli Iotti",
+   "category": "발사믹 식초",
+   "post_count": 0,
+   "image": {
+    "path": "references/img/Castelli Iotti/화이트발사믹_01.jpg",
+    "src": "../../../references/img/Castelli Iotti/화이트발사믹_01.jpg",
+    "thumb": ".cache/thumbs/references/img/Castelli Iotti/화이트발사믹_01.jpg.webp",
+    "w": 750,
+    "h": 1125
+   },
+   "wiki": "wiki/products/castelli-iotti-white.md"
+  },
+  {
+   "id": "product:trofico-4drops",
+   "kind": "product",
+   "label": "4DROPS",
+   "brand": "Trofico (4Drops)",
+   "category": "엑스트라버진 올리브오일",
+   "post_count": 23,
+   "image": {
+    "path": "references/img/Trofico/500ml+100ml.jpg",
+    "src": "../../../references/img/Trofico/500ml+100ml.jpg",
+    "thumb": ".cache/thumbs/references/img/Trofico/500ml+100ml.jpg.webp",
+    "w": 2659,
+    "h": 3989
+   },
+   "wiki": "wiki/products/trofico-4drops.md"
+  },
+  {
+   "id": "product:valeri-dark-tube",
+   "kind": "product",
+   "label": "Dark Tube",
+   "brand": "Valeri",
+   "category": "발사믹 식초",
+   "post_count": 0,
+   "image": {
+    "path": "references/img/Valeri/발레리 발사믹 연출컷/다크발사믹set.jpg",
+    "src": "../../../references/img/Valeri/발레리 발사믹 연출컷/다크발사믹set.jpg",
+    "thumb": ".cache/thumbs/references/img/Valeri/발레리 발사믹 연출컷/다크발사믹set.jpg.webp",
+    "w": 4480,
+    "h": 6720
+   },
+   "wiki": "wiki/products/valeri-dark-tube.md"
+  },
+  {
+   "id": "product:valeri-dark",
+   "kind": "product",
+   "label": "Dark",
+   "brand": "Valeri",
+   "category": "발사믹 식초",
+   "post_count": 0,
+   "image": {
+    "path": "references/img/Valeri/발레리 발사믹 연출컷/다크발사믹.JPG",
+    "src": "../../../references/img/Valeri/발레리 발사믹 연출컷/다크발사믹.JPG",
+    "thumb": ".cache/thumbs/references/img/Valeri/발레리 발사믹 연출컷/다크발사믹.JPG.webp",
+    "w": 3951,
+    "h": 5638
+   },
+   "wiki": "wiki/products/valeri-dark.md"
+  },
+  {
+   "id": "product:vassilakis-eg200",
+   "kind": "product",
+   "label": "EG200",
+   "brand": "Vassilakis",
+   "category": "엑스트라버진 올리브오일",
+   "post_count": 34,
+   "image": {
+    "path": "references/img/Vassilakis/EG200.jpg",
+    "src": "../../../references/img/Vassilakis/EG200.jpg",
+    "thumb": ".cache/thumbs/references/img/Vassilakis/EG200.jpg.webp",
+    "w": 4480,
+    "h": 6720
+   },
+   "wiki": "wiki/products/vassilakis-eg200.md"
+  },
+  {
+   "id": "product:vassilakis-mg200",
+   "kind": "product",
+   "label": "MG200",
+   "brand": "Vassilakis",
+   "category": "엑스트라버진 올리브오일",
+   "post_count": 34,
+   "image": {
+    "path": "references/img/Vassilakis/MG200.jpg",
+    "src": "../../../references/img/Vassilakis/MG200.jpg",
+    "thumb": ".cache/thumbs/references/img/Vassilakis/MG200.jpg.webp",
+    "w": 4480,
+    "h": 6720
+   },
+   "wiki": "wiki/products/vassilakis-mg200.md"
+  },
+  {
+   "id": "overview:hooks-and-copy",
+   "kind": "overview",
+   "label": "훅·카피 모음",
+   "source_count": 57,
+   "wiki": "wiki/overviews/hooks-and-copy.md"
+  },
+  {
+   "id": "overview:performance",
+   "kind": "overview",
+   "label": "성과 스냅샷",
+   "source_count": 57,
+   "wiki": "wiki/overviews/performance.md"
+  },
+  {
+   "id": "overview:recipes",
+   "kind": "overview",
+   "label": "레시피 모음",
+   "source_count": 43,
+   "wiki": "wiki/overviews/recipes.md"
+  },
+  {
+   "id": "influencer:byobyoblog",
+   "kind": "influencer",
+   "label": "byobyoblog",
+   "display_name": "맛잘알 뵤뵤의 간편레시피ෆ",
+   "handles": {
+    "blog": "byobyoblog",
+    "insta": null
+   },
+   "post_count": 1,
+   "wiki": "wiki/influencers/byobyoblog.md"
+  },
+  {
+   "id": "influencer:candor_",
+   "kind": "influencer",
+   "label": "candor_",
+   "display_name": "주리링의 건강한 의미부여",
+   "handles": {
+    "blog": "candor_",
+    "insta": "jazzu.look"
+   },
+   "post_count": 2,
+   "wiki": "wiki/influencers/candor_.md"
+  },
+  {
+   "id": "influencer:ccma243",
+   "kind": "influencer",
+   "label": "ccma243",
+   "display_name": "박지영",
+   "handles": {
+    "blog": "ccma243",
+    "insta": null
+   },
+   "post_count": 1,
+   "wiki": "wiki/influencers/ccma243.md"
+  },
+  {
+   "id": "influencer:dalcomcat_",
+   "kind": "influencer",
+   "label": "dalcomcat_",
+   "display_name": "dalcom_cat",
+   "handles": {
+    "blog": "dalcomcat_",
+    "insta": "dalcom_cat"
+   },
+   "post_count": 2,
+   "wiki": "wiki/influencers/dalcomcat_.md"
+  },
+  {
+   "id": "influencer:damibyeol",
+   "kind": "influencer",
+   "label": "damibyeol",
+   "display_name": "damibyeol",
+   "handles": {
+    "blog": "damibyeol",
+    "insta": "damibyeol"
+   },
+   "post_count": 2,
+   "wiki": "wiki/influencers/damibyeol.md"
+  },
+  {
+   "id": "influencer:dldudfks0818",
+   "kind": "influencer",
+   "label": "dldudfks0818",
+   "display_name": "이영란",
+   "handles": {
+    "blog": "dldudfks0818",
+    "insta": null
+   },
+   "post_count": 1,
+   "wiki": "wiki/influencers/dldudfks0818.md"
+  },
+  {
+   "id": "influencer:easy_meal_",
+   "kind": "influencer",
+   "label": "easy_meal_",
+   "display_name": "냠냠간단요리-Yum Yum Easy Meal",
+   "handles": {
+    "blog": "jjii-hhee0505",
+    "insta": "easy_meal_"
+   },
+   "post_count": 2,
+   "wiki": "wiki/influencers/easy_meal_.md"
+  },
+  {
+   "id": "influencer:elefixie",
+   "kind": "influencer",
+   "label": "elefixie",
+   "display_name": "엘리펀트 엘여사",
+   "handles": {
+    "blog": "elefixie",
+    "insta": "ttong74"
+   },
+   "post_count": 2,
+   "wiki": "wiki/influencers/elefixie.md"
+  },
+  {
+   "id": "influencer:flysteady_0127",
+   "kind": "influencer",
+   "label": "flysteady_0127",
+   "display_name": "강하영",
+   "handles": {
+    "blog": "flysteady_0127",
+    "insta": null
+   },
+   "post_count": 1,
+   "wiki": "wiki/influencers/flysteady_0127.md"
+  },
+  {
+   "id": "influencer:hellodany_",
+   "kind": "influencer",
+   "label": "hellodany_",
+   "display_name": "뷰티패션 인플루언서 헬로다니",
+   "handles": {
+    "blog": "hellodany_",
+    "insta": "damat.zip"
+   },
+   "post_count": 2,
+   "wiki": "wiki/influencers/hellodany_.md"
+  },
+  {
+   "id": "influencer:hyetnee",
+   "kind": "influencer",
+   "label": "hyetnee",
+   "display_name": "혲니 hyetnee",
+   "handles": {
+    "blog": "hyetnee",
+    "insta": "dive.into.u"
+   },
+   "post_count": 2,
+   "wiki": "wiki/influencers/hyetnee.md"
+  },
+  {
+   "id": "influencer:i_love_living",
+   "kind": "influencer",
+   "label": "i_love_living",
+   "display_name": "예쁘게살림하는 여자의 살림놀이터",
+   "handles": {
+    "blog": "i_love_living",
+    "insta": "i_love_living1114"
+   },
+   "post_count": 2,
+   "wiki": "wiki/influencers/i_love_living.md"
+  },
+  {
+   "id": "influencer:isu2399",
+   "kind": "influencer",
+   "label": "isu2399",
+   "display_name": "tourrye",
+   "handles": {
+    "blog": "isu2399",
+    "insta": "tourrye"
+   },
+   "post_count": 2,
+   "wiki": "wiki/influencers/isu2399.md"
+  },
+  {
+   "id": "influencer:jh99716",
+   "kind": "influencer",
+   "label": "jh99716",
+   "display_name": "라라의 맛있는 집밥",
+   "handles": {
+    "blog": "jh99716",
+    "insta": "lalajipbop"
+   },
+   "post_count": 4,
+   "wiki": "wiki/influencers/jh99716.md"
+  },
+  {
+   "id": "influencer:jun880512",
+   "kind": "influencer",
+   "label": "jun880512",
+   "display_name": "먹부림일기",
+   "handles": {
+    "blog": "jun880512",
+    "insta": "daesikga_88"
+   },
+   "post_count": 2,
+   "wiki": "wiki/influencers/jun880512.md"
+  },
+  {
+   "id": "influencer:kim-hyunhak",
+   "kind": "influencer",
+   "label": "kim-hyunhak",
+   "display_name": "김현학 푸드디렉터",
+   "handles": {
+    "blog": "kim-hyunhak",
+    "insta": "iamfoodstylist"
+   },
+   "post_count": 2,
+   "wiki": "wiki/influencers/kim-hyunhak.md"
+  },
+  {
+   "id": "influencer:king940",
+   "kind": "influencer",
+   "label": "king940",
+   "display_name": "다이앤의 맛있는 이야기",
+   "handles": {
+    "blog": "king940",
+    "insta": null
+   },
+   "post_count": 1,
+   "wiki": "wiki/influencers/king940.md"
+  },
+  {
+   "id": "influencer:lovelytime5",
+   "kind": "influencer",
+   "label": "lovelytime5",
+   "display_name": "냥이랑 집에 꿀바르기",
+   "handles": {
+    "blog": "lovelytime5",
+    "insta": "lovelytime5"
+   },
+   "post_count": 2,
+   "wiki": "wiki/influencers/lovelytime5.md"
+  },
+  {
+   "id": "influencer:minnni7",
+   "kind": "influencer",
+   "label": "minnni7",
+   "display_name": "oldies but goodies",
+   "handles": {
+    "blog": "minnni7",
+    "insta": "cook_hee_table_"
+   },
+   "post_count": 2,
+   "wiki": "wiki/influencers/minnni7.md"
+  },
+  {
+   "id": "influencer:mjh4408",
+   "kind": "influencer",
+   "label": "mjh4408",
+   "display_name": "낚핑tv (부부낚시)",
+   "handles": {
+    "blog": "mjh4408",
+    "insta": "fishingcampingtv"
+   },
+   "post_count": 2,
+   "wiki": "wiki/influencers/mjh4408.md"
+  },
+  {
+   "id": "influencer:momo__young",
+   "kind": "influencer",
+   "label": "momo__young",
+   "display_name": "안소영",
+   "handles": {
+    "blog": "momo__young",
+    "insta": null
+   },
+   "post_count": 2,
+   "wiki": "wiki/influencers/momo__young.md"
+  },
+  {
+   "id": "influencer:quilly2432",
+   "kind": "influencer",
+   "label": "quilly2432",
+   "display_name": "허브타임",
+   "handles": {
+    "blog": "quilly2432",
+    "insta": null
+   },
+   "post_count": 1,
+   "wiki": "wiki/influencers/quilly2432.md"
+  },
+  {
+   "id": "influencer:renai_jin",
+   "kind": "influencer",
+   "label": "renai_jin",
+   "display_name": "책읽는 엄마곰의 마곰이네도서관",
+   "handles": {
+    "blog": "renai_jin",
+    "insta": "kimjinhee1872"
+   },
+   "post_count": 2,
+   "wiki": "wiki/influencers/renai_jin.md"
+  },
+  {
+   "id": "influencer:seryun4fun",
+   "kind": "influencer",
+   "label": "seryun4fun",
+   "display_name": "fun for me",
+   "handles": {
+    "blog": "seryuni",
+    "insta": "seryun4fun"
+   },
+   "post_count": 2,
+   "wiki": "wiki/influencers/seryun4fun.md"
+  },
+  {
+   "id": "influencer:spoonb",
+   "kind": "influencer",
+   "label": "spoonb",
+   "display_name": "스푼비 : 리빙 & 먹로그",
+   "handles": {
+    "blog": "spoonb",
+    "insta": "spoonb.home"
+   },
+   "post_count": 3,
+   "wiki": "wiki/influencers/spoonb.md"
+  },
+  {
+   "id": "influencer:spspxm123",
+   "kind": "influencer",
+   "label": "spspxm123",
+   "display_name": "이혜민",
+   "handles": {
+    "blog": "spspxm123",
+    "insta": null
+   },
+   "post_count": 1,
+   "wiki": "wiki/influencers/spspxm123.md"
+  },
+  {
+   "id": "influencer:ssohe5003",
+   "kind": "influencer",
+   "label": "ssohe5003",
+   "display_name": "ee_oss",
+   "handles": {
+    "blog": "ssohe5003",
+    "insta": "ee_oss"
+   },
+   "post_count": 2,
+   "wiki": "wiki/influencers/ssohe5003.md"
+  },
+  {
+   "id": "influencer:tnals1033",
+   "kind": "influencer",
+   "label": "tnals1033",
+   "display_name": "쉬운요리 | 5분집밥 | 가족요리",
+   "handles": {
+    "blog": "tnals1033",
+    "insta": null
+   },
+   "post_count": 1,
+   "wiki": "wiki/influencers/tnals1033.md"
+  },
+  {
+   "id": "influencer:wh35blue",
+   "kind": "influencer",
+   "label": "wh35blue",
+   "display_name": "wh35blue",
+   "handles": {
+    "blog": "wh35blue",
+    "insta": "wh35blue"
+   },
+   "post_count": 2,
+   "wiki": "wiki/influencers/wh35blue.md"
+  },
+  {
+   "id": "influencer:whiteyam-1262",
+   "kind": "influencer",
+   "label": "whiteyam-1262",
+   "display_name": "SEON JI WON",
+   "handles": {
+    "blog": "whiteyam-1262",
+    "insta": null
+   },
+   "post_count": 1,
+   "wiki": "wiki/influencers/whiteyam-1262.md"
+  },
+  {
+   "id": "influencer:wjdfla7929",
+   "kind": "influencer",
+   "label": "wjdfla7929",
+   "display_name": "요리주머니의 레시피 하우스",
+   "handles": {
+    "blog": "wjdfla7929",
+    "insta": null
+   },
+   "post_count": 1,
+   "wiki": "wiki/influencers/wjdfla7929.md"
+  },
+  {
+   "id": "influencer:wlsdud5744",
+   "kind": "influencer",
+   "label": "wlsdud5744",
+   "display_name": "1004.9k",
+   "handles": {
+    "blog": "wlsdud5744",
+    "insta": "1004.9k"
+   },
+   "post_count": 2,
+   "wiki": "wiki/influencers/wlsdud5744.md"
+  },
+  {
+   "id": "post:20260628-blog-dalcomcat_-224329684176",
+   "kind": "post",
+   "label": "260628 dalcomcat_",
+   "title": "160년 그리스산 엑스트라버진 올리브오일추천 바실라키스 세트",
+   "platform": "blog",
+   "format": "blog-post",
+   "content_type": "review",
+   "products": [
+    "vassilakis-eg200",
+    "vassilakis-mg200"
+   ],
+   "influencer": "dalcomcat_",
+   "date": "2026-06-28",
+   "likes": 9,
+   "comments": 4,
+   "image": {
+    "path": "raw/blog/20260628-blog-dalcomcat_-224329684176/images/018.jpg",
+    "src": "../../../raw/blog/20260628-blog-dalcomcat_-224329684176/images/018.jpg",
+    "thumb": ".cache/thumbs/raw/blog/20260628-blog-dalcomcat_-224329684176/images/018.jpg.webp",
+    "w": 900,
+    "h": 1200
+   },
+   "summary_first_sentence": "네이버 블로거 `dalcomcat_`(블로그 이름 달콤캣)이 협찬받은 바실라키스 EG200 + MG200 200ml 세트를 아침 루틴에 쓰며 쓴 후기다.",
+   "wiki": "wiki/posts/20260628-blog-dalcomcat_-224329684176.md"
+  },
+  {
+   "id": "post:20260628-blog-damibyeol-224329612817",
+   "kind": "post",
+   "label": "260628 damibyeol",
+   "title": "올리브오일 추천!",
+   "platform": "blog",
+   "format": "blog-post",
+   "content_type": "review",
+   "products": [
+    "vassilakis-eg200",
+    "vassilakis-mg200"
+   ],
+   "influencer": "damibyeol",
+   "date": "2026-06-28",
+   "likes": 3,
+   "comments": 2,
+   "image": {
+    "path": "raw/blog/20260628-blog-damibyeol-224329612817/images/010.jpg",
+    "src": "../../../raw/blog/20260628-blog-damibyeol-224329612817/images/010.jpg",
+    "thumb": ".cache/thumbs/raw/blog/20260628-blog-damibyeol-224329612817/images/010.jpg.webp",
+    "w": 900,
+    "h": 1200
+   },
+   "summary_first_sentence": "네이버 블로거 damibyeol이 협찬받은 바실라키스 EG200 + MG200 200ml 세트를 소개한 후기다.",
+   "wiki": "wiki/posts/20260628-blog-damibyeol-224329612817.md"
+  },
+  {
+   "id": "post:20260628-blog-hyetnee-224329552136",
+   "kind": "post",
+   "label": "260628 hyetnee",
+   "title": "루꼴라 샐러드",
+   "platform": "blog",
+   "format": "blog-post",
+   "content_type": "recipe",
+   "products": [
+    "vassilakis-eg200",
+    "vassilakis-mg200"
+   ],
+   "influencer": "hyetnee",
+   "date": "2026-06-28",
+   "likes": 4,
+   "comments": 0,
+   "image": {
+    "path": "raw/blog/20260628-blog-hyetnee-224329552136/images/007.jpg",
+    "src": "../../../raw/blog/20260628-blog-hyetnee-224329552136/images/007.jpg",
+    "thumb": ".cache/thumbs/raw/blog/20260628-blog-hyetnee-224329552136/images/007.jpg.webp",
+    "w": 900,
+    "h": 1200
+   },
+   "summary_first_sentence": "네이버 블로거 hyetnee(글 속 이름 혲니)가 협찬받은 바실라키스 EG200 + MG200 200ml 세트를 레시피 두 가지로 소개한 글이다.",
+   "wiki": "wiki/posts/20260628-blog-hyetnee-224329552136.md"
+  },
+  {
+   "id": "post:20260628-blog-kim-hyunhak-224329703225",
+   "kind": "post",
+   "label": "260628 kim-hyunhak",
+   "title": "<넾다세일> 엑스트라버진올리브오일 1주년 할인전!",
+   "platform": "blog",
+   "format": "blog-post",
+   "content_type": "review",
+   "products": [
+    "vassilakis-eg200",
+    "vassilakis-mg200"
+   ],
+   "influencer": "kim-hyunhak",
+   "date": "2026-06-28",
+   "likes": 23,
+   "comments": 2,
+   "image": {
+    "path": "raw/blog/20260628-blog-kim-hyunhak-224329703225/images/010.jpg",
+    "src": "../../../raw/blog/20260628-blog-kim-hyunhak-224329703225/images/010.jpg",
+    "thumb": ".cache/thumbs/raw/blog/20260628-blog-kim-hyunhak-224329703225/images/010.jpg.webp",
+    "w": 2000,
+    "h": 3000
+   },
+   "summary_first_sentence": "아이엠푸드스타일리스트 대표 김현학(블로그 kim-hyunhak)이 바나플레이스의 그리스산 라인업(TROFICO & 바실라키스)을 소개한 협찬 후기다.",
+   "wiki": "wiki/posts/20260628-blog-kim-hyunhak-224329703225.md"
+  },
+  {
+   "id": "post:20260628-blog-wlsdud5744-224329931521",
+   "kind": "post",
+   "label": "260628 wlsdud5744",
+   "title": "그리스의 햇살을 담은 프리미엄 한 방울, 바나플레이스 바실라키스 올리브오…",
+   "platform": "blog",
+   "format": "blog-post",
+   "content_type": "review",
+   "products": [
+    "vassilakis-eg200",
+    "vassilakis-mg200"
+   ],
+   "influencer": "wlsdud5744",
+   "date": "2026-06-28",
+   "likes": 1,
+   "comments": 0,
+   "image": {
+    "path": "raw/blog/20260628-blog-wlsdud5744-224329931521/images/003.jpg",
+    "src": "../../../raw/blog/20260628-blog-wlsdud5744-224329931521/images/003.jpg",
+    "thumb": ".cache/thumbs/raw/blog/20260628-blog-wlsdud5744-224329931521/images/003.jpg.webp",
+    "w": 900,
+    "h": 1200
+   },
+   "summary_first_sentence": "네이버 블로거 wlsdud5744(블로그 이름 여신)가 협찬받은 바실라키스 세트로 아침 공복 올리브유 루틴을 소개한 짧은 후기다.",
+   "wiki": "wiki/posts/20260628-blog-wlsdud5744-224329931521.md"
+  },
+  {
+   "id": "post:20260628-insta-1004.9k-DaIZqCRAVbV",
+   "kind": "post",
+   "label": "260628 1004.9k",
+   "title": "#협찬",
+   "platform": "insta",
+   "format": "carousel",
+   "content_type": "review",
+   "products": [
+    "vassilakis-eg200",
+    "vassilakis-mg200"
+   ],
+   "influencer": "wlsdud5744",
+   "date": "2026-06-28",
+   "likes": 55,
+   "comments": null,
+   "image": {
+    "path": "raw/insta/20260628-insta-1004.9k-DaIZqCRAVbV/images/01.jpg",
+    "src": "../../../raw/insta/20260628-insta-1004.9k-DaIZqCRAVbV/images/01.jpg",
+    "thumb": ".cache/thumbs/raw/insta/20260628-insta-1004.9k-DaIZqCRAVbV/images/01.jpg.webp",
+    "w": 2160,
+    "h": 2880
+   },
+   "summary_first_sentence": "인스타 계정 `1004.9k`가 협찬받은 바실라키스 EG200 + MG200 200ml 세트를 사진 9장과 짧은 영상 3개로 소개한 캐러셀이다.",
+   "wiki": "wiki/posts/20260628-insta-1004.9k-DaIZqCRAVbV.md"
+  },
+  {
+   "id": "post:20260628-insta-damibyeol-DaHkB0Jk_vS",
+   "kind": "post",
+   "label": "260628 damibyeol",
+   "title": "#제품제공",
+   "platform": "insta",
+   "format": "carousel",
+   "content_type": "promo",
+   "products": [
+    "vassilakis-eg200",
+    "vassilakis-mg200"
+   ],
+   "influencer": "damibyeol",
+   "date": "2026-06-28",
+   "likes": 13,
+   "comments": null,
+   "image": {
+    "path": "raw/insta/20260628-insta-damibyeol-DaHkB0Jk_vS/images/04.jpg",
+    "src": "../../../raw/insta/20260628-insta-damibyeol-DaHkB0Jk_vS/images/04.jpg",
+    "thumb": ".cache/thumbs/raw/insta/20260628-insta-damibyeol-DaHkB0Jk_vS/images/04.jpg.webp",
+    "w": 1440,
+    "h": 1920
+   },
+   "summary_first_sentence": "인스타 계정 damibyeol이 제공받은 바실라키스 EG200 + MG200 200ml 세트를 사진 4장으로 소개한 캐러셀이다.",
+   "wiki": "wiki/posts/20260628-insta-damibyeol-DaHkB0Jk_vS.md"
+  },
+  {
+   "id": "post:20260628-insta-dive.into.u-DaIZ8qYGXVa",
+   "kind": "post",
+   "label": "260628 dive.into.u",
+   "title": "천연 위고비",
+   "platform": "insta",
+   "format": "carousel",
+   "content_type": "recipe",
+   "products": [
+    "vassilakis-eg200",
+    "vassilakis-mg200"
+   ],
+   "influencer": "hyetnee",
+   "date": "2026-06-28",
+   "likes": 3,
+   "comments": null,
+   "image": {
+    "path": "raw/insta/20260628-insta-dive.into.u-DaIZ8qYGXVa/images/04.jpg",
+    "src": "../../../raw/insta/20260628-insta-dive.into.u-DaIZ8qYGXVa/images/04.jpg",
+    "thumb": ".cache/thumbs/raw/insta/20260628-insta-dive.into.u-DaIZ8qYGXVa/images/04.jpg.webp",
+    "w": 1440,
+    "h": 1920
+   },
+   "summary_first_sentence": "인스타 계정 `dive.into.u`가 협찬받은 바실라키스 EG200 + MG200 200ml 세트로 만든 레시피를 사진 7장에 글자를 얹어 소개한 캐러셀이다.",
+   "wiki": "wiki/posts/20260628-insta-dive.into.u-DaIZ8qYGXVa.md"
+  },
+  {
+   "id": "post:20260628-insta-iamfoodstylist-DaHz2NSgQJM",
+   "kind": "post",
+   "label": "260628 iamfoodstylist",
+   "title": "나이들수록 꼭 라벨을 먼저 보게 되네요!",
+   "platform": "insta",
+   "format": "carousel",
+   "content_type": "review",
+   "products": [
+    "vassilakis-eg200",
+    "vassilakis-mg200"
+   ],
+   "influencer": "kim-hyunhak",
+   "date": "2026-06-28",
+   "likes": 3,
+   "comments": null,
+   "image": {
+    "path": "raw/insta/20260628-insta-iamfoodstylist-DaHz2NSgQJM/images/05.jpg",
+    "src": "../../../raw/insta/20260628-insta-iamfoodstylist-DaHz2NSgQJM/images/05.jpg",
+    "thumb": ".cache/thumbs/raw/insta/20260628-insta-iamfoodstylist-DaHz2NSgQJM/images/05.jpg.webp",
+    "w": 3072,
+    "h": 4096
+   },
+   "summary_first_sentence": "푸드디렉터 김현학의 인스타 계정 iamfoodstylist가 바실라키스 EG200과 MG200을 소개한 광고 캐러셀이다(사진 6장, 영상 1장).",
+   "wiki": "wiki/posts/20260628-insta-iamfoodstylist-DaHz2NSgQJM.md"
+  },
+  {
+   "id": "post:20260627-insta-dalcom_cat-DaFkW9DBtp8",
+   "kind": "post",
+   "label": "260627 dalcom_cat",
+   "title": "🫒",
+   "platform": "insta",
+   "format": "reel",
+   "content_type": "promo",
+   "products": [
+    "vassilakis-eg200",
+    "vassilakis-mg200"
+   ],
+   "influencer": "dalcomcat_",
+   "date": "2026-06-27",
+   "likes": 20,
+   "comments": 4,
+   "image": {
+    "path": "raw/insta/20260627-insta-dalcom_cat-DaFkW9DBtp8/keyframes/scene-15.jpg",
+    "src": "../../../raw/insta/20260627-insta-dalcom_cat-DaFkW9DBtp8/keyframes/scene-15.jpg",
+    "thumb": ".cache/thumbs/raw/insta/20260627-insta-dalcom_cat-DaFkW9DBtp8/keyframes/scene-15.jpg.webp",
+    "w": 720,
+    "h": 1280
+   },
+   "summary_first_sentence": "인스타 계정 `dalcom_cat`이 협찬받은 바실라키스 EG200 + MG200 200ml 세트를 소개한 32.5초 릴스다.",
+   "wiki": "wiki/posts/20260627-insta-dalcom_cat-DaFkW9DBtp8.md"
+  },
+  {
+   "id": "post:20260626-blog-ssohe5003-224328318405",
+   "kind": "post",
+   "label": "260626 ssohe5003",
+   "title": "엑스트라버진올리브오일 그리스 TROFICO 엑스트라버진 올리브유 바질페스…",
+   "platform": "blog",
+   "format": "blog-post",
+   "content_type": "review",
+   "products": [
+    "trofico-4drops"
+   ],
+   "influencer": "ssohe5003",
+   "date": "2026-06-26",
+   "likes": 4,
+   "comments": 1,
+   "image": {
+    "path": "raw/blog/20260626-blog-ssohe5003-224328318405/images/001.jpg",
+    "src": "../../../raw/blog/20260626-blog-ssohe5003-224328318405/images/001.jpg",
+    "thumb": ".cache/thumbs/raw/blog/20260626-blog-ssohe5003-224328318405/images/001.jpg.webp",
+    "w": 5184,
+    "h": 3456
+   },
+   "summary_first_sentence": "네이버 블로거 ssohe5003(닉네임 \"쇼이\")이 트로피코 4DROPS 100ml 두 병 구성을 쓰고 바질페스토 오일파스타를 만든 후기다.",
+   "wiki": "wiki/posts/20260626-blog-ssohe5003-224328318405.md"
+  },
+  {
+   "id": "post:20260626-insta-ee_oss-DaDGxrOk8Yq",
+   "kind": "post",
+   "label": "260626 ee_oss",
+   "title": "#협찬",
+   "platform": "insta",
+   "format": "carousel",
+   "content_type": "promo",
+   "products": [
+    "trofico-4drops"
+   ],
+   "influencer": "ssohe5003",
+   "date": "2026-06-26",
+   "likes": 3,
+   "comments": null,
+   "image": {
+    "path": "raw/insta/20260626-insta-ee_oss-DaDGxrOk8Yq/images/01.jpg",
+    "src": "../../../raw/insta/20260626-insta-ee_oss-DaDGxrOk8Yq/images/01.jpg",
+    "thumb": ".cache/thumbs/raw/insta/20260626-insta-ee_oss-DaDGxrOk8Yq/images/01.jpg.webp",
+    "w": 2733,
+    "h": 1824
+   },
+   "summary_first_sentence": "인스타 계정 ee_oss가 트로피코 4DROPS 100ml 두 병 세트를 소개한 캐러셀이다.",
+   "wiki": "wiki/posts/20260626-insta-ee_oss-DaDGxrOk8Yq.md"
+  },
+  {
+   "id": "post:20260620-blog-mjh4408-224321983170",
+   "kind": "post",
+   "label": "260620 mjh4408",
+   "title": "그리스 프리미엄 엑스트라버진 올리브오일 추천!",
+   "platform": "blog",
+   "format": "blog-post",
+   "content_type": "review",
+   "products": [
+    "vassilakis-eg200",
+    "vassilakis-mg200"
+   ],
+   "influencer": "mjh4408",
+   "date": "2026-06-20",
+   "likes": 14,
+   "comments": 1,
+   "image": {
+    "path": "raw/blog/20260620-blog-mjh4408-224321983170/images/016.jpg",
+    "src": "../../../raw/blog/20260620-blog-mjh4408-224321983170/images/016.jpg",
+    "thumb": ".cache/thumbs/raw/blog/20260620-blog-mjh4408-224321983170/images/016.jpg.webp",
+    "w": 900,
+    "h": 900
+   },
+   "summary_first_sentence": "네이버 블로그 \"낚핑tv (부부낚시)\"가 바실라키스 MG200·EG200 200ml 두 병 세트를 받아 쓴 후기다.",
+   "wiki": "wiki/posts/20260620-blog-mjh4408-224321983170.md"
+  },
+  {
+   "id": "post:20260620-insta-fishingcampingtv-DZzoYN_kqf-",
+   "kind": "post",
+   "label": "260620 fishingcampingtv",
+   "title": "낚핑TV 부부낚시 엑스트라버진 올리브오일 소개합니다.",
+   "platform": "insta",
+   "format": "carousel",
+   "content_type": "review",
+   "products": [
+    "vassilakis-eg200",
+    "vassilakis-mg200"
+   ],
+   "influencer": "mjh4408",
+   "date": "2026-06-20",
+   "likes": 123,
+   "comments": null,
+   "image": {
+    "path": "raw/insta/20260620-insta-fishingcampingtv-DZzoYN_kqf-/images/03.webp",
+    "src": "../../../raw/insta/20260620-insta-fishingcampingtv-DZzoYN_kqf-/images/03.webp",
+    "thumb": ".cache/thumbs/raw/insta/20260620-insta-fishingcampingtv-DZzoYN_kqf-/images/03.webp.webp",
+    "w": 1440,
+    "h": 1440
+   },
+   "summary_first_sentence": "인스타 계정 fishingcampingtv(낚핑TV 부부낚시)가 바실라키스 MG200·EG200 200ml 세트를 소개한 캐러셀이다.",
+   "wiki": "wiki/posts/20260620-insta-fishingcampingtv-DZzoYN_kqf-.md"
+  },
+  {
+   "id": "post:20260328-insta-daesikga_88-DWbmvkYkhXd",
+   "kind": "post",
+   "label": "260328 daesikga_88",
+   "title": "#협찬",
+   "platform": "insta",
+   "format": "carousel",
+   "content_type": "review",
+   "products": [
+    "trofico-4drops"
+   ],
+   "influencer": "jun880512",
+   "date": "2026-03-28",
+   "likes": 17,
+   "comments": null,
+   "image": {
+    "path": "raw/insta/20260328-insta-daesikga_88-DWbmvkYkhXd/images/01.jpg",
+    "src": "../../../raw/insta/20260328-insta-daesikga_88-DWbmvkYkhXd/images/01.jpg",
+    "thumb": ".cache/thumbs/raw/insta/20260328-insta-daesikga_88-DWbmvkYkhXd/images/01.jpg.webp",
+    "w": 1440,
+    "h": 1920
+   },
+   "summary_first_sentence": "인스타 계정 `daesikga_88`이 협찬받은 트로피코 4DROPS 100ml를 사진 9장으로 소개한 캐러셀이다.",
+   "wiki": "wiki/posts/20260328-insta-daesikga_88-DWbmvkYkhXd.md"
+  },
+  {
+   "id": "post:20260316-insta-jazzu.look-DV7KRemkzrx",
+   "kind": "post",
+   "label": "260316 jazzu.look",
+   "title": "지중해 식단의 첫 발걸음🇬🇷🫒 올리브오일 잘 고르기",
+   "platform": "insta",
+   "format": "reel",
+   "content_type": "info",
+   "products": [
+    "trofico-4drops"
+   ],
+   "influencer": "candor_",
+   "date": "2026-03-16",
+   "likes": 5,
+   "comments": 3,
+   "image": {
+    "path": "raw/insta/20260316-insta-jazzu.look-DV7KRemkzrx/keyframes/scene-05.jpg",
+    "src": "../../../raw/insta/20260316-insta-jazzu.look-DV7KRemkzrx/keyframes/scene-05.jpg",
+    "thumb": ".cache/thumbs/raw/insta/20260316-insta-jazzu.look-DV7KRemkzrx/keyframes/scene-05.jpg.webp",
+    "w": 1080,
+    "h": 1920
+   },
+   "summary_first_sentence": "인스타 계정 jazzu.look이 올리브오일 고르는 법을 앞세워 트로피코 4DROPS 100ml 두 병 세트를 소개한 12초 릴스다.",
+   "wiki": "wiki/posts/20260316-insta-jazzu.look-DV7KRemkzrx.md"
+  },
+  {
+   "id": "post:20260313-blog-candor_-224215265166",
+   "kind": "post",
+   "label": "260313 candor_",
+   "title": "엑스트라버진 올리브오일 TROFICO 그리스산 트로피코 올리브유 세트로…",
+   "platform": "blog",
+   "format": "blog-post",
+   "content_type": "promo",
+   "products": [
+    "trofico-4drops"
+   ],
+   "influencer": "candor_",
+   "date": "2026-03-13",
+   "likes": 10,
+   "comments": 6,
+   "image": {
+    "path": "raw/blog/20260313-blog-candor_-224215265166/images/017.jpg",
+    "src": "../../../raw/blog/20260313-blog-candor_-224215265166/images/017.jpg",
+    "thumb": ".cache/thumbs/raw/blog/20260313-blog-candor_-224215265166/images/017.jpg.webp",
+    "w": 1200,
+    "h": 900
+   },
+   "summary_first_sentence": "네이버 블로거 `candor_`(닉네임 \"주리링\")가 트로피코 4DROPS 100ml 두 병 세트를 소개하고 봄동전을 부친 글이다.",
+   "wiki": "wiki/posts/20260313-blog-candor_-224215265166.md"
+  },
+  {
+   "id": "post:20260307-blog-jun880512-224208227199",
+   "kind": "post",
+   "label": "260307 jun880512",
+   "title": "올리브오일추천 매일 먹어도 질리지 않는 TROFICO 엑스트라버진 올리브…",
+   "platform": "blog",
+   "format": "blog-post",
+   "content_type": "promo",
+   "products": [
+    "trofico-4drops"
+   ],
+   "influencer": "jun880512",
+   "date": "2026-03-07",
+   "likes": 0,
+   "comments": 0,
+   "image": {
+    "path": "raw/blog/20260307-blog-jun880512-224208227199/images/005.jpg",
+    "src": "../../../raw/blog/20260307-blog-jun880512-224208227199/images/005.jpg",
+    "thumb": ".cache/thumbs/raw/blog/20260307-blog-jun880512-224208227199/images/005.jpg.webp",
+    "w": 3024,
+    "h": 4032
+   },
+   "summary_first_sentence": "네이버 블로그 \"먹부림일기\"(닉네임 \"뷰스타 JUN\")가 트로피코 4DROPS 100ml를 소개한 글이다.",
+   "wiki": "wiki/posts/20260307-blog-jun880512-224208227199.md"
+  },
+  {
+   "id": "post:20260306-blog-hellodany_-224207243295",
+   "kind": "post",
+   "label": "260306 hellodany_",
+   "title": "혈당다이어트 관심 있다면? 트로피코 올리브오일추천 올레샷 후기",
+   "platform": "blog",
+   "format": "blog-post",
+   "content_type": "review",
+   "products": [
+    "trofico-4drops"
+   ],
+   "influencer": "hellodany_",
+   "date": "2026-03-06",
+   "likes": 26,
+   "comments": 1,
+   "image": {
+    "path": "raw/blog/20260306-blog-hellodany_-224207243295/images/012.jpg",
+    "src": "../../../raw/blog/20260306-blog-hellodany_-224207243295/images/012.jpg",
+    "thumb": ".cache/thumbs/raw/blog/20260306-blog-hellodany_-224207243295/images/012.jpg.webp",
+    "w": 900,
+    "h": 1200
+   },
+   "summary_first_sentence": "네이버 블로거 헬로다니(hellodany_)가 제공받은 트로피코 4DROPS 100ml를 식단 관리에 써 본 후기다.",
+   "wiki": "wiki/posts/20260306-blog-hellodany_-224207243295.md"
+  },
+  {
+   "id": "post:20260306-blog-jh99716-224206775746",
+   "kind": "post",
+   "label": "260306 jh99716",
+   "title": "당근라페",
+   "platform": "blog",
+   "format": "blog-post",
+   "content_type": "recipe",
+   "products": [
+    "vassilakis-eg200",
+    "vassilakis-mg200"
+   ],
+   "influencer": "jh99716",
+   "date": "2026-03-06",
+   "likes": 17,
+   "comments": 0,
+   "image": {
+    "path": "raw/blog/20260306-blog-jh99716-224206775746/images/038.jpg",
+    "src": "../../../raw/blog/20260306-blog-jh99716-224206775746/images/038.jpg",
+    "thumb": ".cache/thumbs/raw/blog/20260306-blog-jh99716-224206775746/images/038.jpg.webp",
+    "w": 900,
+    "h": 1200
+   },
+   "summary_first_sentence": "네이버 블로그 \"라라의 맛있는 집밥\"(jh99716)이 협찬받은 바실라키스 MG200·EG200 세트를 소개하고 요리에 쓴 글이다.",
+   "wiki": "wiki/posts/20260306-blog-jh99716-224206775746.md"
+  },
+  {
+   "id": "post:20260306-blog-seryuni-224206662946",
+   "kind": "post",
+   "label": "260306 seryuni",
+   "title": "건강한 그리스 올리브오일 추천 후기와 활용법 🫒✨",
+   "platform": "blog",
+   "format": "blog-post",
+   "content_type": "review",
+   "products": [
+    "vassilakis-eg200",
+    "vassilakis-mg200"
+   ],
+   "influencer": "seryun4fun",
+   "date": "2026-03-06",
+   "likes": 1,
+   "comments": 2,
+   "image": {
+    "path": "raw/blog/20260306-blog-seryuni-224206662946/images/013.jpg",
+    "src": "../../../raw/blog/20260306-blog-seryuni-224206662946/images/013.jpg",
+    "thumb": ".cache/thumbs/raw/blog/20260306-blog-seryuni-224206662946/images/013.jpg.webp",
+    "w": 1361,
+    "h": 1814
+   },
+   "summary_first_sentence": "네이버 블로그 seryuni(블로그 닉네임 녹슨소녀)가 협찬받은 바실라키스 EG200·MG200 세트를 소개한 후기다.",
+   "wiki": "wiki/posts/20260306-blog-seryuni-224206662946.md"
+  },
+  {
+   "id": "post:20260306-blog-spoonb-224207031506",
+   "kind": "post",
+   "label": "260306 spoonb",
+   "title": "요리 풍미 바꾸는 엑스트라버진올리브오일 찾으시나요?",
+   "platform": "blog",
+   "format": "blog-post",
+   "content_type": "review",
+   "products": [
+    "vassilakis-eg200",
+    "vassilakis-mg200"
+   ],
+   "influencer": "spoonb",
+   "date": "2026-03-06",
+   "likes": 7,
+   "comments": 2,
+   "image": {
+    "path": "raw/blog/20260306-blog-spoonb-224207031506/images/002.jpg",
+    "src": "../../../raw/blog/20260306-blog-spoonb-224207031506/images/002.jpg",
+    "thumb": ".cache/thumbs/raw/blog/20260306-blog-spoonb-224207031506/images/002.jpg.webp",
+    "w": 2000,
+    "h": 2000
+   },
+   "summary_first_sentence": "네이버 블로거 스푼비(spoonb)가 바실라키스 EG200과 MG200 세트를 소개하고 써 본 글이다.",
+   "wiki": "wiki/posts/20260306-blog-spoonb-224207031506.md"
+  },
+  {
+   "id": "post:20260306-insta-cook_hee_table_-DVi8iHLkwj8",
+   "kind": "post",
+   "label": "260306 cook_hee_table_",
+   "title": "요즘 데일리 홈쿡 루틴에 빠질 수 없는",
+   "platform": "insta",
+   "format": "carousel",
+   "content_type": "review",
+   "products": [
+    "vassilakis-eg200",
+    "vassilakis-mg200"
+   ],
+   "influencer": "minnni7",
+   "date": "2026-03-06",
+   "likes": 11,
+   "comments": null,
+   "image": {
+    "path": "raw/insta/20260306-insta-cook_hee_table_-DVi8iHLkwj8/images/08.jpg",
+    "src": "../../../raw/insta/20260306-insta-cook_hee_table_-DVi8iHLkwj8/images/08.jpg",
+    "thumb": ".cache/thumbs/raw/insta/20260306-insta-cook_hee_table_-DVi8iHLkwj8/images/08.jpg.webp",
+    "w": 1440,
+    "h": 1440
+   },
+   "summary_first_sentence": "인스타 계정 `cook_hee_table_`(표시 이름 \"미니민의 쿠킹 테이블\")이 바실라키스 MG200·EG200 200ml 두 병 세트를 사진 8장으로 소개한 캐러셀이다.",
+   "wiki": "wiki/posts/20260306-insta-cook_hee_table_-DVi8iHLkwj8.md"
+  },
+  {
+   "id": "post:20260306-insta-damat.zip-DVi6kBaExWY",
+   "kind": "post",
+   "label": "260306 damat.zip",
+   "title": "#제품제공",
+   "platform": "insta",
+   "format": "carousel",
+   "content_type": "review",
+   "products": [
+    "trofico-4drops"
+   ],
+   "influencer": "hellodany_",
+   "date": "2026-03-06",
+   "likes": 3,
+   "comments": null,
+   "image": {
+    "path": "raw/insta/20260306-insta-damat.zip-DVi6kBaExWY/images/04.jpg",
+    "src": "../../../raw/insta/20260306-insta-damat.zip-DVi6kBaExWY/images/04.jpg",
+    "thumb": ".cache/thumbs/raw/insta/20260306-insta-damat.zip-DVi6kBaExWY/images/04.jpg.webp",
+    "w": 1440,
+    "h": 1760
+   },
+   "summary_first_sentence": "인스타 계정 damat.zip(표시 이름 \"다다맛집\")이 제품을 제공받아 트로피코 4DROPS 100ml를 올레샷으로 먹는 법을 소개한 캐러셀이다.",
+   "wiki": "wiki/posts/20260306-insta-damat.zip-DVi6kBaExWY.md"
+  },
+  {
+   "id": "post:20260306-insta-lalajipbop-DVi-5NAEtK2",
+   "kind": "post",
+   "label": "260306 lalajipbop",
+   "title": "#협찬",
+   "platform": "insta",
+   "format": "reel",
+   "content_type": "promo",
+   "products": [
+    "vassilakis-eg200",
+    "vassilakis-mg200"
+   ],
+   "influencer": "jh99716",
+   "date": "2026-03-06",
+   "likes": 57,
+   "comments": 2,
+   "image": {
+    "path": "raw/insta/20260306-insta-lalajipbop-DVi-5NAEtK2/cover.jpg",
+    "src": "../../../raw/insta/20260306-insta-lalajipbop-DVi-5NAEtK2/cover.jpg",
+    "thumb": ".cache/thumbs/raw/insta/20260306-insta-lalajipbop-DVi-5NAEtK2/cover.jpg.webp",
+    "w": 720,
+    "h": 1280
+   },
+   "summary_first_sentence": "인스타 계정 lalajipbop(표시 이름 \"라라의 맛있는 집밥\")이 협찬받은 바실라키스 MG200과 EG200 200ml 세트를 소개한 49.8초 릴스다.",
+   "wiki": "wiki/posts/20260306-insta-lalajipbop-DVi-5NAEtK2.md"
+  },
+  {
+   "id": "post:20260306-insta-seryun4fun-DVjAB4bkXI8",
+   "kind": "post",
+   "label": "260306 seryun4fun",
+   "title": "그리스 올리브오일 🫒 맛있어서 소개드림",
+   "platform": "insta",
+   "format": "reel",
+   "content_type": "promo",
+   "products": [
+    "vassilakis-eg200",
+    "vassilakis-mg200"
+   ],
+   "influencer": "seryun4fun",
+   "date": "2026-03-06",
+   "likes": 13,
+   "comments": 0,
+   "image": {
+    "path": "raw/insta/20260306-insta-seryun4fun-DVjAB4bkXI8/keyframes/scene-02.jpg",
+    "src": "../../../raw/insta/20260306-insta-seryun4fun-DVjAB4bkXI8/keyframes/scene-02.jpg",
+    "thumb": ".cache/thumbs/raw/insta/20260306-insta-seryun4fun-DVjAB4bkXI8/keyframes/scene-02.jpg.webp",
+    "w": 720,
+    "h": 1280
+   },
+   "summary_first_sentence": "인스타 계정 seryun4fun이 바실라키스 EG200과 MG200 200ml 두 병 세트를 소개한 18.7초 릴스다.",
+   "wiki": "wiki/posts/20260306-insta-seryun4fun-DVjAB4bkXI8.md"
+  },
+  {
+   "id": "post:20260306-insta-spoonb.home-DVieXKlD3d_",
+   "kind": "post",
+   "label": "260306 spoonb.home",
+   "title": "🫒요리 맛 바꾸는 올리브유💚",
+   "platform": "insta",
+   "format": "carousel",
+   "content_type": "review",
+   "products": [
+    "vassilakis-eg200",
+    "vassilakis-mg200"
+   ],
+   "influencer": "spoonb",
+   "date": "2026-03-06",
+   "likes": 20,
+   "comments": null,
+   "image": {
+    "path": "raw/insta/20260306-insta-spoonb.home-DVieXKlD3d_/images/04.jpg",
+    "src": "../../../raw/insta/20260306-insta-spoonb.home-DVieXKlD3d_/images/04.jpg",
+    "thumb": ".cache/thumbs/raw/insta/20260306-insta-spoonb.home-DVieXKlD3d_/images/04.jpg.webp",
+    "w": 1440,
+    "h": 1440
+   },
+   "summary_first_sentence": "인스타 계정 spoonb.home(표시 이름 \"SpoonB 스푼비\")이 바실라키스 EG200·MG200 200ml 두 병 세트를 사진 7장과 4초 영상 1개(슬라이드 2)로 소개한 캐러셀이다.",
+   "wiki": "wiki/posts/20260306-insta-spoonb.home-DVieXKlD3d_.md"
+  },
+  {
+   "id": "post:20260303-blog-minnni7-224202786289",
+   "kind": "post",
+   "label": "260303 minnni7",
+   "title": "엑스트라버진올리브오일 추천 TROFICO 바실라키스 올리브오일",
+   "platform": "blog",
+   "format": "blog-post",
+   "content_type": "review",
+   "products": [
+    "vassilakis-eg200",
+    "vassilakis-mg200"
+   ],
+   "influencer": "minnni7",
+   "date": "2026-03-03",
+   "likes": 2,
+   "comments": 0,
+   "image": {
+    "path": "raw/blog/20260303-blog-minnni7-224202786289/images/012.jpg",
+    "src": "../../../raw/blog/20260303-blog-minnni7-224202786289/images/012.jpg",
+    "thumb": ".cache/thumbs/raw/blog/20260303-blog-minnni7-224202786289/images/012.jpg.webp",
+    "w": 900,
+    "h": 900
+   },
+   "summary_first_sentence": "네이버 블로그 minnni7(블로그 닉네임 미니민)이 협찬받은 바실라키스 EG200·MG200 세트를 소개한 짧은 후기다.",
+   "wiki": "wiki/posts/20260303-blog-minnni7-224202786289.md"
+  },
+  {
+   "id": "post:20260228-blog-i_love_living-224199395357",
+   "kind": "post",
+   "label": "260228 i_love_living",
+   "title": "토마토 달걀 볶음",
+   "platform": "blog",
+   "format": "blog-post",
+   "content_type": "recipe",
+   "products": [
+    "trofico-4drops"
+   ],
+   "influencer": "i_love_living",
+   "date": "2026-02-28",
+   "likes": 9,
+   "comments": 0,
+   "image": {
+    "path": "raw/blog/20260228-blog-i_love_living-224199395357/images/012.jpg",
+    "src": "../../../raw/blog/20260228-blog-i_love_living-224199395357/images/012.jpg",
+    "thumb": ".cache/thumbs/raw/blog/20260228-blog-i_love_living-224199395357/images/012.jpg.webp",
+    "w": 700,
+    "h": 933
+   },
+   "summary_first_sentence": "네이버 블로그 i_love_living(블로그 닉네임 예쁘게 살림하는 여자)이 협찬받은 트로피코 4DROPS 100ml로 와인 안주 두 가지를 만든 레시피 글이다.",
+   "wiki": "wiki/posts/20260228-blog-i_love_living-224199395357.md"
+  },
+  {
+   "id": "post:20260228-blog-lovelytime5-224199152316",
+   "kind": "post",
+   "label": "260228 lovelytime5",
+   "title": "그리스 올리브유 바실라키스 풍미좋은 올리브오일 추천",
+   "platform": "blog",
+   "format": "blog-post",
+   "content_type": "review",
+   "products": [
+    "vassilakis-eg200",
+    "vassilakis-mg200"
+   ],
+   "influencer": "lovelytime5",
+   "date": "2026-02-28",
+   "likes": 6,
+   "comments": 1,
+   "image": {
+    "path": "raw/blog/20260228-blog-lovelytime5-224199152316/images/019.jpg",
+    "src": "../../../raw/blog/20260228-blog-lovelytime5-224199152316/images/019.jpg",
+    "thumb": ".cache/thumbs/raw/blog/20260228-blog-lovelytime5-224199152316/images/019.jpg.webp",
+    "w": 2656,
+    "h": 3984
+   },
+   "summary_first_sentence": "네이버 블로거 마슝이 집사(lovelytime5)가 제공받은 바실라키스 MG200+EG200 세트를 소개한 후기다.",
+   "wiki": "wiki/posts/20260228-blog-lovelytime5-224199152316.md"
+  },
+  {
+   "id": "post:20260228-blog-wh35blue-224199587899",
+   "kind": "post",
+   "label": "260228 wh35blue",
+   "title": "그리스산 엑스트라버진 올리브오일 추천",
+   "platform": "blog",
+   "format": "blog-post",
+   "content_type": "review",
+   "products": [
+    "vassilakis-eg200",
+    "vassilakis-mg200"
+   ],
+   "influencer": "wh35blue",
+   "date": "2026-02-28",
+   "likes": 1,
+   "comments": 0,
+   "image": {
+    "path": "raw/blog/20260228-blog-wh35blue-224199587899/images/017.jpg",
+    "src": "../../../raw/blog/20260228-blog-wh35blue-224199587899/images/017.jpg",
+    "thumb": ".cache/thumbs/raw/blog/20260228-blog-wh35blue-224199587899/images/017.jpg.webp",
+    "w": 2832,
+    "h": 4240
+   },
+   "summary_first_sentence": "네이버 블로거 달콤홀릭(wh35blue)이 제공받은 바실라키스 MG200+EG200 세트를 소개한 후기다.",
+   "wiki": "wiki/posts/20260228-blog-wh35blue-224199587899.md"
+  },
+  {
+   "id": "post:20260228-insta-i_love_living1114-DVTLWl2k6Dl",
+   "kind": "post",
+   "label": "260228 i_love_living1114",
+   "title": "토달볶",
+   "platform": "insta",
+   "format": "reel",
+   "content_type": "recipe",
+   "products": [
+    "trofico-4drops"
+   ],
+   "influencer": "i_love_living",
+   "date": "2026-02-28",
+   "likes": 6,
+   "comments": 1,
+   "image": {
+    "path": "raw/insta/20260228-insta-i_love_living1114-DVTLWl2k6Dl/keyframes/scene-16-t58.22.jpg",
+    "src": "../../../raw/insta/20260228-insta-i_love_living1114-DVTLWl2k6Dl/keyframes/scene-16-t58.22.jpg",
+    "thumb": ".cache/thumbs/raw/insta/20260228-insta-i_love_living1114-DVTLWl2k6Dl/keyframes/scene-16-t58.22.jpg.webp",
+    "w": 1080,
+    "h": 1920
+   },
+   "summary_first_sentence": "인스타 계정 `i_love_living1114`가 트로피코 4DROPS 100ml로 와인 안주 두 가지를 만든 64.5초 릴스다.",
+   "wiki": "wiki/posts/20260228-insta-i_love_living1114-DVTLWl2k6Dl.md"
+  },
+  {
+   "id": "post:20260228-insta-lovelytime5-DVSLfFckesg",
+   "kind": "post",
+   "label": "260228 lovelytime5",
+   "title": "#협찬",
+   "platform": "insta",
+   "format": "carousel",
+   "content_type": "review",
+   "products": [
+    "vassilakis-eg200",
+    "vassilakis-mg200"
+   ],
+   "influencer": "lovelytime5",
+   "date": "2026-02-28",
+   "likes": 60,
+   "comments": null,
+   "image": {
+    "path": "raw/insta/20260228-insta-lovelytime5-DVSLfFckesg/images/11.webp",
+    "src": "../../../raw/insta/20260228-insta-lovelytime5-DVSLfFckesg/images/11.webp",
+    "thumb": ".cache/thumbs/raw/insta/20260228-insta-lovelytime5-DVSLfFckesg/images/11.webp.webp",
+    "w": 1440,
+    "h": 1920
+   },
+   "summary_first_sentence": "인스타 계정 lovelytime5가 협찬받은 바실라키스 EG200·MG200 200ml 두 병 세트를 사진 12장과 44초 영상 1개(슬라이드 3)로 소개한 캐러셀이다.",
+   "wiki": "wiki/posts/20260228-insta-lovelytime5-DVSLfFckesg.md"
+  },
+  {
+   "id": "post:20260228-insta-wh35blue-DVTaLMsCbqP",
+   "kind": "post",
+   "label": "260228 wh35blue",
+   "title": "#협찬",
+   "platform": "insta",
+   "format": "reel",
+   "content_type": "promo",
+   "products": [
+    "vassilakis-eg200",
+    "vassilakis-mg200"
+   ],
+   "influencer": "wh35blue",
+   "date": "2026-02-28",
+   "likes": 3,
+   "comments": 1,
+   "image": {
+    "path": "raw/insta/20260228-insta-wh35blue-DVTaLMsCbqP/keyframes/scene-15.jpg",
+    "src": "../../../raw/insta/20260228-insta-wh35blue-DVTaLMsCbqP/keyframes/scene-15.jpg",
+    "thumb": ".cache/thumbs/raw/insta/20260228-insta-wh35blue-DVTaLMsCbqP/keyframes/scene-15.jpg.webp",
+    "w": 720,
+    "h": 1280
+   },
+   "summary_first_sentence": "인스타 계정 wh35blue(표시 이름 \"달콤홀릭 푸드영상 크리에이터\")가 협찬받은 바실라키스 EG200·MG200 200ml 세트를 소개한 20.6초 릴스다.",
+   "wiki": "wiki/posts/20260228-insta-wh35blue-DVTaLMsCbqP.md"
+  },
+  {
+   "id": "post:20260227-blog-renai_jin-224198594054",
+   "kind": "post",
+   "label": "260227 renai_jin",
+   "title": "TROFICO 엑스트라버진 올리브유 100ml로 건강식단으로 바꿔가고 있…",
+   "platform": "blog",
+   "format": "blog-post",
+   "content_type": "review",
+   "products": [
+    "trofico-4drops"
+   ],
+   "influencer": "renai_jin",
+   "date": "2026-02-27",
+   "likes": 9,
+   "comments": 0,
+   "image": {
+    "path": "raw/blog/20260227-blog-renai_jin-224198594054/images/009.jpg",
+    "src": "../../../raw/blog/20260227-blog-renai_jin-224198594054/images/009.jpg",
+    "thumb": ".cache/thumbs/raw/blog/20260227-blog-renai_jin-224198594054/images/009.jpg.webp",
+    "w": 900,
+    "h": 1599
+   },
+   "summary_first_sentence": "네이버 블로거 `renai_jin`(닉네임 \"책읽는엄마곰\")이 트로피코 4DROPS 100ml 두 병 구성을 받아 쓴 후기다.",
+   "wiki": "wiki/posts/20260227-blog-renai_jin-224198594054.md"
+  },
+  {
+   "id": "post:20260227-insta-kimjinhee1872-DVQ3HVIEiDe",
+   "kind": "post",
+   "label": "260227 kimjinhee1872",
+   "title": "협찬",
+   "platform": "insta",
+   "format": "reel",
+   "content_type": "review",
+   "products": [
+    "trofico-4drops"
+   ],
+   "influencer": "renai_jin",
+   "date": "2026-02-27",
+   "likes": 14,
+   "comments": 0,
+   "image": {
+    "path": "raw/insta/20260227-insta-kimjinhee1872-DVQ3HVIEiDe/keyframes/scene-09.jpg",
+    "src": "../../../raw/insta/20260227-insta-kimjinhee1872-DVQ3HVIEiDe/keyframes/scene-09.jpg",
+    "thumb": ".cache/thumbs/raw/insta/20260227-insta-kimjinhee1872-DVQ3HVIEiDe/keyframes/scene-09.jpg.webp",
+    "w": 1080,
+    "h": 1920
+   },
+   "summary_first_sentence": "인스타 계정 kimjinhee1872가 협찬받은 트로피코 4DROPS 100ml 두 병 구성을 소개한 37초 릴스다.",
+   "wiki": "wiki/posts/20260227-insta-kimjinhee1872-DVQ3HVIEiDe.md"
+  },
+  {
+   "id": "post:20260112-blog-isu2399-224144108699",
+   "kind": "post",
+   "label": "260112 isu2399",
+   "title": "TROFICO 4DROPS 엑스트라버진 올리브오일 추천 요리",
+   "platform": "blog",
+   "format": "blog-post",
+   "content_type": "review",
+   "products": [
+    "trofico-4drops"
+   ],
+   "influencer": "isu2399",
+   "date": "2026-01-12",
+   "likes": 4,
+   "comments": 1,
+   "image": {
+    "path": "raw/blog/20260112-blog-isu2399-224144108699/images/001.jpg",
+    "src": "../../../raw/blog/20260112-blog-isu2399-224144108699/images/001.jpg",
+    "thumb": ".cache/thumbs/raw/blog/20260112-blog-isu2399-224144108699/images/001.jpg.webp",
+    "w": 5712,
+    "h": 4284
+   },
+   "summary_first_sentence": "네이버 블로그 isu2399(글 속 이름 뚜례)가 공복 레몬즙·올리브오일 아침 루틴에 쓰는 오일을 트로피코 4DROPS 100ml로 바꿨다며 소개한 후기다.",
+   "wiki": "wiki/posts/20260112-blog-isu2399-224144108699.md"
+  },
+  {
+   "id": "post:20260112-blog-jh99716-224143957488",
+   "kind": "post",
+   "label": "260112 jh99716",
+   "title": "TROFICO 엑스트라버진 올리브유 / 샐러드드레싱 올리브오일 추천",
+   "platform": "blog",
+   "format": "blog-post",
+   "content_type": "review",
+   "products": [
+    "trofico-4drops"
+   ],
+   "influencer": "jh99716",
+   "date": "2026-01-12",
+   "likes": 17,
+   "comments": 0,
+   "image": {
+    "path": "raw/blog/20260112-blog-jh99716-224143957488/images/036.jpg",
+    "src": "../../../raw/blog/20260112-blog-jh99716-224143957488/images/036.jpg",
+    "thumb": ".cache/thumbs/raw/blog/20260112-blog-jh99716-224143957488/images/036.jpg.webp",
+    "w": 900,
+    "h": 1200
+   },
+   "summary_first_sentence": "네이버 블로그 \"라라의 맛있는 집밥\"(jh99716)이 협찬받은 트로피코 4DROPS 100ml 두 병 세트를 소개한 글이다.",
+   "wiki": "wiki/posts/20260112-blog-jh99716-224143957488.md"
+  },
+  {
+   "id": "post:20260112-blog-spoonb-224143993577",
+   "kind": "post",
+   "label": "260112 spoonb",
+   "title": "부드러움 끝판왕 요리에 사용하기 좋은 TROFICO 엑스트라버진 올리브오…",
+   "platform": "blog",
+   "format": "blog-post",
+   "content_type": "review",
+   "products": [
+    "trofico-4drops"
+   ],
+   "influencer": "spoonb",
+   "date": "2026-01-12",
+   "likes": 6,
+   "comments": 0,
+   "image": {
+    "path": "raw/blog/20260112-blog-spoonb-224143993577/images/017.jpg",
+    "src": "../../../raw/blog/20260112-blog-spoonb-224143993577/images/017.jpg",
+    "thumb": ".cache/thumbs/raw/blog/20260112-blog-spoonb-224143993577/images/017.jpg.webp",
+    "w": 2000,
+    "h": 2000
+   },
+   "summary_first_sentence": "네이버 블로거 스푼비(spoonb)가 트로피코 4DROPS 100ml를 아침 식사에 써 본 후기다.",
+   "wiki": "wiki/posts/20260112-blog-spoonb-224143993577.md"
+  },
+  {
+   "id": "post:20260112-insta-lalajipbop-DTaI-5kkrAh",
+   "kind": "post",
+   "label": "260112 lalajipbop",
+   "title": "#협찬",
+   "platform": "insta",
+   "format": "carousel",
+   "content_type": "review",
+   "products": [
+    "trofico-4drops"
+   ],
+   "influencer": "jh99716",
+   "date": "2026-01-12",
+   "likes": 80,
+   "comments": null,
+   "image": {
+    "path": "raw/insta/20260112-insta-lalajipbop-DTaI-5kkrAh/images/17.jpg",
+    "src": "../../../raw/insta/20260112-insta-lalajipbop-DTaI-5kkrAh/images/17.jpg",
+    "thumb": ".cache/thumbs/raw/insta/20260112-insta-lalajipbop-DTaI-5kkrAh/images/17.jpg.webp",
+    "w": 1440,
+    "h": 1920
+   },
+   "summary_first_sentence": "인스타 계정 lalajipbop(표시 이름 \"라라의 맛있는 집밥\")이 협찬받은 트로피코 4DROPS 100ml 두 병 세트를 사진 17장과 71초 영상 1개로 소개한 캐러셀이다.",
+   "wiki": "wiki/posts/20260112-insta-lalajipbop-DTaI-5kkrAh.md"
+  },
+  {
+   "id": "post:20260112-insta-tourrye-DTaS6aSkzcW",
+   "kind": "post",
+   "label": "260112 tourrye",
+   "title": "#협찬",
+   "platform": "insta",
+   "format": "carousel",
+   "content_type": "review",
+   "products": [
+    "trofico-4drops"
+   ],
+   "influencer": "isu2399",
+   "date": "2026-01-12",
+   "likes": 49,
+   "comments": null,
+   "image": {
+    "path": "raw/insta/20260112-insta-tourrye-DTaS6aSkzcW/images/02.jpg",
+    "src": "../../../raw/insta/20260112-insta-tourrye-DTaS6aSkzcW/images/02.jpg",
+    "thumb": ".cache/thumbs/raw/insta/20260112-insta-tourrye-DTaS6aSkzcW/images/02.jpg.webp",
+    "w": 1440,
+    "h": 1918
+   },
+   "summary_first_sentence": "인스타 계정 tourrye(표시 이름 \"뚜례\")가 협찬받은 트로피코 4DROPS 100ml 두 병 세트를 사진 4장과 7초 영상 1개로 소개한 캐러셀이다.",
+   "wiki": "wiki/posts/20260112-insta-tourrye-DTaS6aSkzcW.md"
+  },
+  {
+   "id": "post:20260109-blog-jjii-hhee0505-224140626915",
+   "kind": "post",
+   "label": "260109 jjii-hhee0505",
+   "title": "최고급 그리스산 TROFICO 엑스트라버진 올리브오일 리얼후기",
+   "platform": "blog",
+   "format": "blog-post",
+   "content_type": "review",
+   "products": [
+    "trofico-4drops"
+   ],
+   "influencer": "easy_meal_",
+   "date": "2026-01-09",
+   "likes": 2,
+   "comments": 0,
+   "image": {
+    "path": "raw/blog/20260109-blog-jjii-hhee0505-224140626915/images/016.jpg",
+    "src": "../../../raw/blog/20260109-blog-jjii-hhee0505-224140626915/images/016.jpg",
+    "thumb": ".cache/thumbs/raw/blog/20260109-blog-jjii-hhee0505-224140626915/images/016.jpg.webp",
+    "w": 900,
+    "h": 507
+   },
+   "summary_first_sentence": "네이버 블로그 jjii-hhee0505(닉네임 메리제인)가 협찬받은 트로피코 4DROPS 100ml 두 병을 소개한 후기다.",
+   "wiki": "wiki/posts/20260109-blog-jjii-hhee0505-224140626915.md"
+  },
+  {
+   "id": "post:20260109-insta-easy_meal_-DTR3GVDk1C7",
+   "kind": "post",
+   "label": "260109 easy_meal_",
+   "title": "하루에 한스푼으로 건강 챙기세요!",
+   "platform": "insta",
+   "format": "carousel",
+   "content_type": "review",
+   "products": [
+    "trofico-4drops"
+   ],
+   "influencer": "easy_meal_",
+   "date": "2026-01-09",
+   "likes": 41,
+   "comments": null,
+   "image": {
+    "path": "raw/insta/20260109-insta-easy_meal_-DTR3GVDk1C7/images/05.webp",
+    "src": "../../../raw/insta/20260109-insta-easy_meal_-DTR3GVDk1C7/images/05.webp",
+    "thumb": ".cache/thumbs/raw/insta/20260109-insta-easy_meal_-DTR3GVDk1C7/images/05.webp.webp",
+    "w": 1440,
+    "h": 1440
+   },
+   "summary_first_sentence": "인스타 계정 `easy_meal_`이 협찬받은 트로피코 4DROPS 100ml를 사진 6장으로 소개한 캐러셀이다.",
+   "wiki": "wiki/posts/20260109-insta-easy_meal_-DTR3GVDk1C7.md"
+  },
+  {
+   "id": "post:20260107-blog-tnals1033-224137737298",
+   "kind": "post",
+   "label": "260107 tnals1033",
+   "title": "올리브오일 유목민 정착!",
+   "platform": "blog",
+   "format": "blog-post",
+   "content_type": "review",
+   "products": [
+    "trofico-4drops"
+   ],
+   "influencer": "tnals1033",
+   "date": "2026-01-07",
+   "likes": 2,
+   "comments": 0,
+   "image": {
+    "path": "raw/blog/20260107-blog-tnals1033-224137737298/images/013.jpg",
+    "src": "../../../raw/blog/20260107-blog-tnals1033-224137737298/images/013.jpg",
+    "thumb": ".cache/thumbs/raw/blog/20260107-blog-tnals1033-224137737298/images/013.jpg.webp",
+    "w": 900,
+    "h": 1200
+   },
+   "summary_first_sentence": "네이버 블로거 온꾸리마더(tnals1033)가 협찬받은 트로피코 4DROPS 100ml 두 병을 먹어 본 후기다.",
+   "wiki": "wiki/posts/20260107-blog-tnals1033-224137737298.md"
+  },
+  {
+   "id": "post:20251228-blog-quilly2432-224125734753",
+   "kind": "post",
+   "label": "251228 quilly2432",
+   "title": "공복에 먹기 좋은 엑스트라버진 올리브오일 추천 바실라키스",
+   "platform": "blog",
+   "format": "blog-post",
+   "content_type": "review",
+   "products": [
+    "vassilakis-eg200",
+    "vassilakis-mg200"
+   ],
+   "influencer": "quilly2432",
+   "date": "2025-12-28",
+   "likes": 23,
+   "comments": 3,
+   "image": {
+    "path": "raw/blog/20251228-blog-quilly2432-224125734753/images/001.png",
+    "src": "../../../raw/blog/20251228-blog-quilly2432-224125734753/images/001.png",
+    "thumb": ".cache/thumbs/raw/blog/20251228-blog-quilly2432-224125734753/images/001.png.webp",
+    "w": 1355,
+    "h": 1154
+   },
+   "summary_first_sentence": "네이버 블로그 허브타임(quilly2432)이 협찬받은 바실라키스 EG200과 MG200 200ml를 써 본 후기다.",
+   "wiki": "wiki/posts/20251228-blog-quilly2432-224125734753.md"
+  },
+  {
+   "id": "post:20251227-blog-king940-224124172103",
+   "kind": "post",
+   "label": "251227 king940",
+   "title": "그리스 올리브오일 크레타 바실라키스 엑스트라버진 올리브유 EG200, M…",
+   "platform": "blog",
+   "format": "blog-post",
+   "content_type": "promo",
+   "products": [
+    "vassilakis-eg200",
+    "vassilakis-mg200"
+   ],
+   "influencer": "king940",
+   "date": "2025-12-27",
+   "likes": 28,
+   "comments": 3,
+   "image": {
+    "path": "raw/blog/20251227-blog-king940-224124172103/images/014.jpg",
+    "src": "../../../raw/blog/20251227-blog-king940-224124172103/images/014.jpg",
+    "thumb": ".cache/thumbs/raw/blog/20251227-blog-king940-224124172103/images/014.jpg.webp",
+    "w": 900,
+    "h": 1120
+   },
+   "summary_first_sentence": "네이버 블로거 `king940`(블로그 이름 \"다이앤의 맛있는 이야기\")이 협찬받은 바실라키스 EG200·MG200 세트를 소개한 글이다.",
+   "wiki": "wiki/posts/20251227-blog-king940-224124172103.md"
+  },
+  {
+   "id": "post:20251226-blog-byobyoblog-224122689518",
+   "kind": "post",
+   "label": "251226 byobyoblog",
+   "title": "해물 오일파스타",
+   "platform": "blog",
+   "format": "blog-post",
+   "content_type": "recipe",
+   "products": [
+    "vassilakis-eg200",
+    "vassilakis-mg200"
+   ],
+   "influencer": "byobyoblog",
+   "date": "2025-12-26",
+   "likes": 19,
+   "comments": 2,
+   "image": {
+    "path": "raw/blog/20251226-blog-byobyoblog-224122689518/images/048.jpg",
+    "src": "../../../raw/blog/20251226-blog-byobyoblog-224122689518/images/048.jpg",
+    "thumb": ".cache/thumbs/raw/blog/20251226-blog-byobyoblog-224122689518/images/048.jpg.webp",
+    "w": 900,
+    "h": 1200
+   },
+   "summary_first_sentence": "네이버 블로거 뵤뵤(byobyoblog)가 협찬받은 바실라키스 EG200과 MG200 200ml로 두 가지 요리를 만든 글이다.",
+   "wiki": "wiki/posts/20251226-blog-byobyoblog-224122689518.md"
+  },
+  {
+   "id": "post:20251226-blog-wjdfla7929-224123389179",
+   "kind": "post",
+   "label": "251226 wjdfla7929",
+   "title": "샐러드용 올리브오일 추천 바실라키스 엑스트라버진 프리미엄 올리브오일",
+   "platform": "blog",
+   "format": "blog-post",
+   "content_type": "review",
+   "products": [
+    "vassilakis-eg200",
+    "vassilakis-mg200"
+   ],
+   "influencer": "wjdfla7929",
+   "date": "2025-12-26",
+   "likes": 23,
+   "comments": 2,
+   "image": {
+    "path": "raw/blog/20251226-blog-wjdfla7929-224123389179/images/019.jpg",
+    "src": "../../../raw/blog/20251226-blog-wjdfla7929-224123389179/images/019.jpg",
+    "thumb": ".cache/thumbs/raw/blog/20251226-blog-wjdfla7929-224123389179/images/019.jpg.webp",
+    "w": 3024,
+    "h": 3024
+   },
+   "summary_first_sentence": "네이버 블로거 요리주머니(wjdfla7929)가 협찬받은 바실라키스 EG200과 MG200 200ml로 야채샐러드를 만들고 두 제품을 소개한 글이다.",
+   "wiki": "wiki/posts/20251226-blog-wjdfla7929-224123389179.md"
+  },
+  {
+   "id": "post:20251225-blog-elefixie-224122574495",
+   "kind": "post",
+   "label": "251225 elefixie",
+   "title": "그리스 크레타섬의 햇살을 담은 바실라키스 올리브오일 2종 추천",
+   "platform": "blog",
+   "format": "blog-post",
+   "content_type": "review",
+   "products": [
+    "vassilakis-eg200",
+    "vassilakis-mg200"
+   ],
+   "influencer": "elefixie",
+   "date": "2025-12-25",
+   "likes": 11,
+   "comments": 1,
+   "image": {
+    "path": "raw/blog/20251225-blog-elefixie-224122574495/images/014.jpg",
+    "src": "../../../raw/blog/20251225-blog-elefixie-224122574495/images/014.jpg",
+    "thumb": ".cache/thumbs/raw/blog/20251225-blog-elefixie-224122574495/images/014.jpg.webp",
+    "w": 1025,
+    "h": 768
+   },
+   "summary_first_sentence": "네이버 블로거 엘여사(elefixie)가 협찬받은 바실라키스 EG200과 MG200 200ml를 먹어 본 후기다.",
+   "wiki": "wiki/posts/20251225-blog-elefixie-224122574495.md"
+  },
+  {
+   "id": "post:20251225-insta-ttong74-DSsAjdxCX0M",
+   "kind": "post",
+   "label": "251225 ttong74",
+   "title": "#협찬",
+   "platform": "insta",
+   "format": "reel",
+   "content_type": "promo",
+   "products": [
+    "vassilakis-eg200",
+    "vassilakis-mg200"
+   ],
+   "influencer": "elefixie",
+   "date": "2025-12-25",
+   "likes": 3,
+   "comments": null,
+   "image": {
+    "path": "raw/insta/20251225-insta-ttong74-DSsAjdxCX0M/keyframes/scene-08.jpg",
+    "src": "../../../raw/insta/20251225-insta-ttong74-DSsAjdxCX0M/keyframes/scene-08.jpg",
+    "thumb": ".cache/thumbs/raw/insta/20251225-insta-ttong74-DSsAjdxCX0M/keyframes/scene-08.jpg.webp",
+    "w": 1080,
+    "h": 1920
+   },
+   "summary_first_sentence": "인스타 계정 ttong74(표시 이름 엘여사)가 협찬받은 바실라키스 EG200과 MG200 200ml 세트를 크리스마스 식탁 영상으로 소개한 36.5초 릴스다.",
+   "wiki": "wiki/posts/20251225-insta-ttong74-DSsAjdxCX0M.md"
+  },
+  {
+   "id": "post:20251108-blog-momo__young-224066048727",
+   "kind": "post",
+   "label": "251108 momo__young",
+   "title": "그리스 올리브유 바실라키스 올리브오일 오일파스타 후기",
+   "platform": "blog",
+   "format": "blog-post",
+   "content_type": "review",
+   "products": [
+    "vassilakis-eg200",
+    "vassilakis-mg200"
+   ],
+   "influencer": "momo__young",
+   "date": "2025-11-08",
+   "likes": 8,
+   "comments": 4,
+   "image": {
+    "path": "raw/blog/20251108-blog-momo__young-224066048727/images/016.jpg",
+    "src": "../../../raw/blog/20251108-blog-momo__young-224066048727/images/016.jpg",
+    "thumb": ".cache/thumbs/raw/blog/20251108-blog-momo__young-224066048727/images/016.jpg.webp",
+    "w": 900,
+    "h": 676
+   },
+   "summary_first_sentence": "네이버 블로거 `momo__young`(블로그 표시 이름 \"모모\")이 바실라키스 EG200·MG200 세트를 소개하고 오일파스타를 만들어 먹은 후기다.",
+   "wiki": "wiki/posts/20251108-blog-momo__young-224066048727.md"
+  },
+  {
+   "id": "post:20251103-blog-whiteyam-1262-224062986573",
+   "kind": "post",
+   "label": "251103 whiteyam-1262",
+   "title": "쉬림프 오일파스타",
+   "platform": "blog",
+   "format": "blog-post",
+   "content_type": "recipe",
+   "products": [
+    "vassilakis-eg200",
+    "vassilakis-mg200"
+   ],
+   "influencer": "whiteyam-1262",
+   "date": "2025-11-03",
+   "likes": 24,
+   "comments": 2,
+   "image": {
+    "path": "raw/blog/20251103-blog-whiteyam-1262-224062986573/images/001.jpg",
+    "src": "../../../raw/blog/20251103-blog-whiteyam-1262-224062986573/images/001.jpg",
+    "thumb": ".cache/thumbs/raw/blog/20251103-blog-whiteyam-1262-224062986573/images/001.jpg.webp",
+    "w": 900,
+    "h": 675
+   },
+   "summary_first_sentence": "네이버 블로거 토니썬(whiteyam-1262)이 협찬받은 바실라키스 EG200과 MG200 200ml로 한 상을 차린 글이다.",
+   "wiki": "wiki/posts/20251103-blog-whiteyam-1262-224062986573.md"
+  },
+  {
+   "id": "post:20251102-blog-dldudfks0818-224061910088",
+   "kind": "post",
+   "label": "251102 dldudfks0818",
+   "title": "그리스 올리브오일 바실라키스 공복 섭취 효과 추천 이유",
+   "platform": "blog",
+   "format": "blog-post",
+   "content_type": "promo",
+   "products": [
+    "vassilakis-eg200",
+    "vassilakis-mg200"
+   ],
+   "influencer": "dldudfks0818",
+   "date": "2025-11-02",
+   "likes": 13,
+   "comments": 3,
+   "image": {
+    "path": "raw/blog/20251102-blog-dldudfks0818-224061910088/images/006.jpg",
+    "src": "../../../raw/blog/20251102-blog-dldudfks0818-224061910088/images/006.jpg",
+    "thumb": ".cache/thumbs/raw/blog/20251102-blog-dldudfks0818-224061910088/images/006.jpg.webp",
+    "w": 900,
+    "h": 1200
+   },
+   "summary_first_sentence": "네이버 블로거 빵란(dldudfks0818)이 협찬받은 바실라키스 EG200과 MG200 200ml 두 병을 소개한 글이다.",
+   "wiki": "wiki/posts/20251102-blog-dldudfks0818-224061910088.md"
+  },
+  {
+   "id": "post:20251029-blog-momo__young-224055745036",
+   "kind": "post",
+   "label": "251029 momo__young",
+   "title": "엑스트라버진 올리브유 트로피코 4DROPS 그리스 올리브오일로 부담없는…",
+   "platform": "blog",
+   "format": "blog-post",
+   "content_type": "review",
+   "products": [
+    "trofico-4drops"
+   ],
+   "influencer": "momo__young",
+   "date": "2025-10-29",
+   "likes": 7,
+   "comments": 0,
+   "image": {
+    "path": "raw/blog/20251029-blog-momo__young-224055745036/images/018.jpg",
+    "src": "../../../raw/blog/20251029-blog-momo__young-224055745036/images/018.jpg",
+    "thumb": ".cache/thumbs/raw/blog/20251029-blog-momo__young-224055745036/images/018.jpg.webp",
+    "w": 900,
+    "h": 676
+   },
+   "summary_first_sentence": "네이버 블로거 `momo__young`(블로그 표시 이름 \"모모\")이 공복 올리브오일 루틴을 시작하려고 고른 트로피코 4DROPS 500ml와 100ml 후기다.",
+   "wiki": "wiki/posts/20251029-blog-momo__young-224055745036.md"
+  },
+  {
+   "id": "post:20251027-blog-spspxm123-224054896987",
+   "kind": "post",
+   "label": "251027 spspxm123",
+   "title": "엑스트라버진 올리브오일 공복 올리브유 올레샷 트로피코 오일 먹는법",
+   "platform": "blog",
+   "format": "blog-post",
+   "content_type": "review",
+   "products": [
+    "trofico-4drops"
+   ],
+   "influencer": "spspxm123",
+   "date": "2025-10-27",
+   "likes": 18,
+   "comments": 11,
+   "image": {
+    "path": "raw/blog/20251027-blog-spspxm123-224054896987/images/022.jpg",
+    "src": "../../../raw/blog/20251027-blog-spspxm123-224054896987/images/022.jpg",
+    "thumb": ".cache/thumbs/raw/blog/20251027-blog-spspxm123-224054896987/images/022.jpg.webp",
+    "w": 900,
+    "h": 1200
+   },
+   "summary_first_sentence": "네이버 블로거 spspxm123(글 속 이름 혬니)이 협찬받은 트로피코 4DROPS 500ml와 100ml를 공복 올리브유로 먹어 본 후기다.",
+   "wiki": "wiki/posts/20251027-blog-spspxm123-224054896987.md"
+  },
+  {
+   "id": "post:20251026-blog-flysteady_0127-224054431966",
+   "kind": "post",
+   "label": "251026 flysteady_0127",
+   "title": "엑스트라버진 올리브오일 [ 트로피코 ] 아침 토마토랑 건강하게 먹기 추천…",
+   "platform": "blog",
+   "format": "blog-post",
+   "content_type": "review",
+   "products": [
+    "trofico-4drops"
+   ],
+   "influencer": "flysteady_0127",
+   "date": "2025-10-26",
+   "likes": 0,
+   "comments": 1,
+   "image": {
+    "path": "raw/blog/20251026-blog-flysteady_0127-224054431966/images/013.gif",
+    "src": "../../../raw/blog/20251026-blog-flysteady_0127-224054431966/images/013.gif",
+    "thumb": ".cache/thumbs/raw/blog/20251026-blog-flysteady_0127-224054431966/images/013.gif.webp",
+    "w": 282,
+    "h": 500
+   },
+   "summary_first_sentence": "네이버 블로거 `flysteady_0127`(작성자 표시 이름 \"꽃 도ㄹㅣ S2\", 블로그 이름 \"꽃 도ㄹㅣL0g\")이 제품을 제공받은 트로피코 4DROPS 선물세트(500ml 1병 + 100ml 2병)를 소개하고 먹어 본 후기다.",
+   "wiki": "wiki/posts/20251026-blog-flysteady_0127-224054431966.md"
+  },
+  {
+   "id": "post:20251025-blog-ccma243-224053701909",
+   "kind": "post",
+   "label": "251025 ccma243",
+   "title": "그리스의 햇살을 담은 한 병, 바실라키스 올리브유",
+   "platform": "blog",
+   "format": "blog-post",
+   "content_type": "review",
+   "products": [
+    "vassilakis-eg200",
+    "vassilakis-mg200"
+   ],
+   "influencer": "ccma243",
+   "date": "2025-10-25",
+   "likes": 38,
+   "comments": 8,
+   "image": {
+    "path": "raw/blog/20251025-blog-ccma243-224053701909/images/018.jpg",
+    "src": "../../../raw/blog/20251025-blog-ccma243-224053701909/images/018.jpg",
+    "thumb": ".cache/thumbs/raw/blog/20251025-blog-ccma243-224053701909/images/018.jpg.webp",
+    "w": 3024,
+    "h": 3024
+   },
+   "summary_first_sentence": "네이버 블로거 `ccma243`(블로그 표시 이름 \"제이주부\")이 바실라키스 EG200·MG200 세트를 제공받아 며칠간 써 본 후기다.",
+   "wiki": "wiki/posts/20251025-blog-ccma243-224053701909.md"
+  },
+  {
+   "id": "tag:공복",
+   "kind": "tag",
+   "layer": "tag",
+   "label": "공복",
+   "post_count": 29
+  },
+  {
+   "id": "tag:피니싱오일",
+   "kind": "tag",
+   "layer": "tag",
+   "label": "피니싱오일",
+   "post_count": 23
+  },
+  {
+   "id": "tag:제품비교",
+   "kind": "tag",
+   "layer": "tag",
+   "label": "제품비교",
+   "post_count": 19
+  },
+  {
+   "id": "tag:샐러드",
+   "kind": "tag",
+   "layer": "tag",
+   "label": "샐러드",
+   "post_count": 16
+  },
+  {
+   "id": "tag:아침루틴",
+   "kind": "tag",
+   "layer": "tag",
+   "label": "아침루틴",
+   "post_count": 14
+  },
+  {
+   "id": "tag:샐러드드레싱",
+   "kind": "tag",
+   "layer": "tag",
+   "label": "샐러드드레싱",
+   "post_count": 13
+  },
+  {
+   "id": "tag:세트상품",
+   "kind": "tag",
+   "layer": "tag",
+   "label": "세트상품",
+   "post_count": 12
+  },
+  {
+   "id": "tag:올레샷",
+   "kind": "tag",
+   "layer": "tag",
+   "label": "올레샷",
+   "post_count": 11
+  },
+  {
+   "id": "tag:빵디핑",
+   "kind": "tag",
+   "layer": "tag",
+   "label": "빵디핑",
+   "post_count": 10
+  },
+  {
+   "id": "tag:삶은계란",
+   "kind": "tag",
+   "layer": "tag",
+   "label": "삶은계란",
+   "post_count": 8
+  },
+  {
+   "id": "tag:오일파스타",
+   "kind": "tag",
+   "layer": "tag",
+   "label": "오일파스타",
+   "post_count": 7
+  },
+  {
+   "id": "tag:선물",
+   "kind": "tag",
+   "layer": "tag",
+   "label": "선물",
+   "post_count": 6
+  },
+  {
+   "id": "tag:파스타",
+   "kind": "tag",
+   "layer": "tag",
+   "label": "파스타",
+   "post_count": 6
+  },
+  {
+   "id": "tag:언박싱",
+   "kind": "tag",
+   "layer": "tag",
+   "label": "언박싱",
+   "post_count": 5
+  },
+  {
+   "id": "tag:토마토",
+   "kind": "tag",
+   "layer": "tag",
+   "label": "토마토",
+   "post_count": 5
+  },
+  {
+   "id": "tag:고기요리",
+   "kind": "tag",
+   "layer": "tag",
+   "label": "고기요리",
+   "post_count": 4
+  },
+  {
+   "id": "tag:당근라페",
+   "kind": "tag",
+   "layer": "tag",
+   "label": "당근라페",
+   "post_count": 4
+  },
+  {
+   "id": "tag:레몬즙",
+   "kind": "tag",
+   "layer": "tag",
+   "label": "레몬즙",
+   "post_count": 4
+  },
+  {
+   "id": "tag:소용량",
+   "kind": "tag",
+   "layer": "tag",
+   "label": "소용량",
+   "post_count": 4
+  },
+  {
+   "id": "tag:올리브오일입문",
+   "kind": "tag",
+   "layer": "tag",
+   "label": "올리브오일입문",
+   "post_count": 4
+  },
+  {
+   "id": "tag:토마토마리네이드",
+   "kind": "tag",
+   "layer": "tag",
+   "label": "토마토마리네이드",
+   "post_count": 4
+  },
+  {
+   "id": "tag:부라타치즈",
+   "kind": "tag",
+   "layer": "tag",
+   "label": "부라타치즈",
+   "post_count": 3
+  },
+  {
+   "id": "tag:브런치",
+   "kind": "tag",
+   "layer": "tag",
+   "label": "브런치",
+   "post_count": 3
+  },
+  {
+   "id": "tag:브루스케타",
+   "kind": "tag",
+   "layer": "tag",
+   "label": "브루스케타",
+   "post_count": 3
+  },
+  {
+   "id": "tag:샌드위치",
+   "kind": "tag",
+   "layer": "tag",
+   "label": "샌드위치",
+   "post_count": 3
+  },
+  {
+   "id": "tag:아이스크림",
+   "kind": "tag",
+   "layer": "tag",
+   "label": "아이스크림",
+   "post_count": 3
+  },
+  {
+   "id": "tag:야채샐러드",
+   "kind": "tag",
+   "layer": "tag",
+   "label": "야채샐러드",
+   "post_count": 3
+  },
+  {
+   "id": "tag:채소구이",
+   "kind": "tag",
+   "layer": "tag",
+   "label": "채소구이",
+   "post_count": 3
+  },
+  {
+   "id": "tag:카프레제",
+   "kind": "tag",
+   "layer": "tag",
+   "label": "카프레제",
+   "post_count": 3
+  },
+  {
+   "id": "tag:냉동과일",
+   "kind": "tag",
+   "layer": "tag",
+   "label": "냉동과일",
+   "post_count": 2
+  },
+  {
+   "id": "tag:딸기",
+   "kind": "tag",
+   "layer": "tag",
+   "label": "딸기",
+   "post_count": 2
+  },
+  {
+   "id": "tag:라구파스타",
+   "kind": "tag",
+   "layer": "tag",
+   "label": "라구파스타",
+   "post_count": 2
+  },
+  {
+   "id": "tag:레몬",
+   "kind": "tag",
+   "layer": "tag",
+   "label": "레몬",
+   "post_count": 2
+  },
+  {
+   "id": "tag:루꼴라샐러드",
+   "kind": "tag",
+   "layer": "tag",
+   "label": "루꼴라샐러드",
+   "post_count": 2
+  },
+  {
+   "id": "tag:바질페스토파스타",
+   "kind": "tag",
+   "layer": "tag",
+   "label": "바질페스토파스타",
+   "post_count": 2
+  },
+  {
+   "id": "tag:병아리콩",
+   "kind": "tag",
+   "layer": "tag",
+   "label": "병아리콩",
+   "post_count": 2
+  },
+  {
+   "id": "tag:봄동전",
+   "kind": "tag",
+   "layer": "tag",
+   "label": "봄동전",
+   "post_count": 2
+  },
+  {
+   "id": "tag:선물세트",
+   "kind": "tag",
+   "layer": "tag",
+   "label": "선물세트",
+   "post_count": 2
+  },
+  {
+   "id": "tag:스테이크",
+   "kind": "tag",
+   "layer": "tag",
+   "label": "스테이크",
+   "post_count": 2
+  },
+  {
+   "id": "tag:아보카도토스트",
+   "kind": "tag",
+   "layer": "tag",
+   "label": "아보카도토스트",
+   "post_count": 2
+  },
+  {
+   "id": "tag:연말식탁",
+   "kind": "tag",
+   "layer": "tag",
+   "label": "연말식탁",
+   "post_count": 2
+  },
+  {
+   "id": "tag:오픈토스트",
+   "kind": "tag",
+   "layer": "tag",
+   "label": "오픈토스트",
+   "post_count": 2
+  },
+  {
+   "id": "tag:올리브오일고르는법",
+   "kind": "tag",
+   "layer": "tag",
+   "label": "올리브오일고르는법",
+   "post_count": 2
+  },
+  {
+   "id": "tag:올리브오일보관",
+   "kind": "tag",
+   "layer": "tag",
+   "label": "올리브오일보관",
+   "post_count": 2
+  },
+  {
+   "id": "tag:와인안주",
+   "kind": "tag",
+   "layer": "tag",
+   "label": "와인안주",
+   "post_count": 2
+  },
+  {
+   "id": "tag:요거트볼",
+   "kind": "tag",
+   "layer": "tag",
+   "label": "요거트볼",
+   "post_count": 2
+  },
+  {
+   "id": "tag:참외샐러드",
+   "kind": "tag",
+   "layer": "tag",
+   "label": "참외샐러드",
+   "post_count": 2
+  },
+  {
+   "id": "tag:천연위고비",
+   "kind": "tag",
+   "layer": "tag",
+   "label": "천연위고비",
+   "post_count": 2
+  },
+  {
+   "id": "tag:토마토달걀볶음",
+   "kind": "tag",
+   "layer": "tag",
+   "label": "토마토달걀볶음",
+   "post_count": 2
+  },
+  {
+   "id": "tag:토마토주스",
+   "kind": "tag",
+   "layer": "tag",
+   "label": "토마토주스",
+   "post_count": 2
+  },
+  {
+   "id": "tag:토스트",
+   "kind": "tag",
+   "layer": "tag",
+   "label": "토스트",
+   "post_count": 2
+  }
+ ],
+ "edges": [
+  {
+   "source": "company:vanaplace",
+   "target": "product:trofico-4drops",
+   "kind": "carries"
+  },
+  {
+   "source": "company:vanaplace",
+   "target": "product:vassilakis-eg200",
+   "kind": "carries"
+  },
+  {
+   "source": "company:vanaplace",
+   "target": "product:vassilakis-mg200",
+   "kind": "carries"
+  },
+  {
+   "source": "company:vanaplace",
+   "target": "product:castelli-iotti-dark",
+   "kind": "carries"
+  },
+  {
+   "source": "company:vanaplace",
+   "target": "product:castelli-iotti-white",
+   "kind": "carries"
+  },
+  {
+   "source": "company:vanaplace",
+   "target": "product:valeri-dark",
+   "kind": "carries"
+  },
+  {
+   "source": "company:vanaplace",
+   "target": "product:valeri-dark-tube",
+   "kind": "carries"
+  },
+  {
+   "source": "post:20260628-blog-dalcomcat_-224329684176",
+   "target": "influencer:dalcomcat_",
+   "kind": "authored"
+  },
+  {
+   "source": "post:20260628-blog-dalcomcat_-224329684176",
+   "target": "product:vassilakis-eg200",
+   "kind": "features"
+  },
+  {
+   "source": "post:20260628-blog-dalcomcat_-224329684176",
+   "target": "product:vassilakis-mg200",
+   "kind": "features"
+  },
+  {
+   "source": "post:20260628-blog-damibyeol-224329612817",
+   "target": "influencer:damibyeol",
+   "kind": "authored"
+  },
+  {
+   "source": "post:20260628-blog-damibyeol-224329612817",
+   "target": "product:vassilakis-eg200",
+   "kind": "features"
+  },
+  {
+   "source": "post:20260628-blog-damibyeol-224329612817",
+   "target": "product:vassilakis-mg200",
+   "kind": "features"
+  },
+  {
+   "source": "post:20260628-blog-hyetnee-224329552136",
+   "target": "influencer:hyetnee",
+   "kind": "authored"
+  },
+  {
+   "source": "post:20260628-blog-hyetnee-224329552136",
+   "target": "product:vassilakis-eg200",
+   "kind": "features"
+  },
+  {
+   "source": "post:20260628-blog-hyetnee-224329552136",
+   "target": "product:vassilakis-mg200",
+   "kind": "features"
+  },
+  {
+   "source": "post:20260628-blog-kim-hyunhak-224329703225",
+   "target": "influencer:kim-hyunhak",
+   "kind": "authored"
+  },
+  {
+   "source": "post:20260628-blog-kim-hyunhak-224329703225",
+   "target": "product:vassilakis-eg200",
+   "kind": "features"
+  },
+  {
+   "source": "post:20260628-blog-kim-hyunhak-224329703225",
+   "target": "product:vassilakis-mg200",
+   "kind": "features"
+  },
+  {
+   "source": "post:20260628-blog-wlsdud5744-224329931521",
+   "target": "influencer:wlsdud5744",
+   "kind": "authored"
+  },
+  {
+   "source": "post:20260628-blog-wlsdud5744-224329931521",
+   "target": "product:vassilakis-eg200",
+   "kind": "features"
+  },
+  {
+   "source": "post:20260628-blog-wlsdud5744-224329931521",
+   "target": "product:vassilakis-mg200",
+   "kind": "features"
+  },
+  {
+   "source": "post:20260628-insta-1004.9k-DaIZqCRAVbV",
+   "target": "influencer:wlsdud5744",
+   "kind": "authored"
+  },
+  {
+   "source": "post:20260628-insta-1004.9k-DaIZqCRAVbV",
+   "target": "product:vassilakis-eg200",
+   "kind": "features"
+  },
+  {
+   "source": "post:20260628-insta-1004.9k-DaIZqCRAVbV",
+   "target": "product:vassilakis-mg200",
+   "kind": "features"
+  },
+  {
+   "source": "post:20260628-insta-damibyeol-DaHkB0Jk_vS",
+   "target": "influencer:damibyeol",
+   "kind": "authored"
+  },
+  {
+   "source": "post:20260628-insta-damibyeol-DaHkB0Jk_vS",
+   "target": "product:vassilakis-eg200",
+   "kind": "features"
+  },
+  {
+   "source": "post:20260628-insta-damibyeol-DaHkB0Jk_vS",
+   "target": "product:vassilakis-mg200",
+   "kind": "features"
+  },
+  {
+   "source": "post:20260628-insta-dive.into.u-DaIZ8qYGXVa",
+   "target": "influencer:hyetnee",
+   "kind": "authored"
+  },
+  {
+   "source": "post:20260628-insta-dive.into.u-DaIZ8qYGXVa",
+   "target": "product:vassilakis-eg200",
+   "kind": "features"
+  },
+  {
+   "source": "post:20260628-insta-dive.into.u-DaIZ8qYGXVa",
+   "target": "product:vassilakis-mg200",
+   "kind": "features"
+  },
+  {
+   "source": "post:20260628-insta-iamfoodstylist-DaHz2NSgQJM",
+   "target": "influencer:kim-hyunhak",
+   "kind": "authored"
+  },
+  {
+   "source": "post:20260628-insta-iamfoodstylist-DaHz2NSgQJM",
+   "target": "product:vassilakis-eg200",
+   "kind": "features"
+  },
+  {
+   "source": "post:20260628-insta-iamfoodstylist-DaHz2NSgQJM",
+   "target": "product:vassilakis-mg200",
+   "kind": "features"
+  },
+  {
+   "source": "post:20260627-insta-dalcom_cat-DaFkW9DBtp8",
+   "target": "influencer:dalcomcat_",
+   "kind": "authored"
+  },
+  {
+   "source": "post:20260627-insta-dalcom_cat-DaFkW9DBtp8",
+   "target": "product:vassilakis-eg200",
+   "kind": "features"
+  },
+  {
+   "source": "post:20260627-insta-dalcom_cat-DaFkW9DBtp8",
+   "target": "product:vassilakis-mg200",
+   "kind": "features"
+  },
+  {
+   "source": "post:20260626-blog-ssohe5003-224328318405",
+   "target": "influencer:ssohe5003",
+   "kind": "authored"
+  },
+  {
+   "source": "post:20260626-blog-ssohe5003-224328318405",
+   "target": "product:trofico-4drops",
+   "kind": "features"
+  },
+  {
+   "source": "post:20260626-insta-ee_oss-DaDGxrOk8Yq",
+   "target": "influencer:ssohe5003",
+   "kind": "authored"
+  },
+  {
+   "source": "post:20260626-insta-ee_oss-DaDGxrOk8Yq",
+   "target": "product:trofico-4drops",
+   "kind": "features"
+  },
+  {
+   "source": "post:20260620-blog-mjh4408-224321983170",
+   "target": "influencer:mjh4408",
+   "kind": "authored"
+  },
+  {
+   "source": "post:20260620-blog-mjh4408-224321983170",
+   "target": "product:vassilakis-eg200",
+   "kind": "features"
+  },
+  {
+   "source": "post:20260620-blog-mjh4408-224321983170",
+   "target": "product:vassilakis-mg200",
+   "kind": "features"
+  },
+  {
+   "source": "post:20260620-insta-fishingcampingtv-DZzoYN_kqf-",
+   "target": "influencer:mjh4408",
+   "kind": "authored"
+  },
+  {
+   "source": "post:20260620-insta-fishingcampingtv-DZzoYN_kqf-",
+   "target": "product:vassilakis-eg200",
+   "kind": "features"
+  },
+  {
+   "source": "post:20260620-insta-fishingcampingtv-DZzoYN_kqf-",
+   "target": "product:vassilakis-mg200",
+   "kind": "features"
+  },
+  {
+   "source": "post:20260328-insta-daesikga_88-DWbmvkYkhXd",
+   "target": "influencer:jun880512",
+   "kind": "authored"
+  },
+  {
+   "source": "post:20260328-insta-daesikga_88-DWbmvkYkhXd",
+   "target": "product:trofico-4drops",
+   "kind": "features"
+  },
+  {
+   "source": "post:20260316-insta-jazzu.look-DV7KRemkzrx",
+   "target": "influencer:candor_",
+   "kind": "authored"
+  },
+  {
+   "source": "post:20260316-insta-jazzu.look-DV7KRemkzrx",
+   "target": "product:trofico-4drops",
+   "kind": "features"
+  },
+  {
+   "source": "post:20260313-blog-candor_-224215265166",
+   "target": "influencer:candor_",
+   "kind": "authored"
+  },
+  {
+   "source": "post:20260313-blog-candor_-224215265166",
+   "target": "product:trofico-4drops",
+   "kind": "features"
+  },
+  {
+   "source": "post:20260307-blog-jun880512-224208227199",
+   "target": "influencer:jun880512",
+   "kind": "authored"
+  },
+  {
+   "source": "post:20260307-blog-jun880512-224208227199",
+   "target": "product:trofico-4drops",
+   "kind": "features"
+  },
+  {
+   "source": "post:20260306-blog-hellodany_-224207243295",
+   "target": "influencer:hellodany_",
+   "kind": "authored"
+  },
+  {
+   "source": "post:20260306-blog-hellodany_-224207243295",
+   "target": "product:trofico-4drops",
+   "kind": "features"
+  },
+  {
+   "source": "post:20260306-blog-jh99716-224206775746",
+   "target": "influencer:jh99716",
+   "kind": "authored"
+  },
+  {
+   "source": "post:20260306-blog-jh99716-224206775746",
+   "target": "product:vassilakis-eg200",
+   "kind": "features"
+  },
+  {
+   "source": "post:20260306-blog-jh99716-224206775746",
+   "target": "product:vassilakis-mg200",
+   "kind": "features"
+  },
+  {
+   "source": "post:20260306-blog-seryuni-224206662946",
+   "target": "influencer:seryun4fun",
+   "kind": "authored"
+  },
+  {
+   "source": "post:20260306-blog-seryuni-224206662946",
+   "target": "product:vassilakis-eg200",
+   "kind": "features"
+  },
+  {
+   "source": "post:20260306-blog-seryuni-224206662946",
+   "target": "product:vassilakis-mg200",
+   "kind": "features"
+  },
+  {
+   "source": "post:20260306-blog-spoonb-224207031506",
+   "target": "influencer:spoonb",
+   "kind": "authored"
+  },
+  {
+   "source": "post:20260306-blog-spoonb-224207031506",
+   "target": "product:vassilakis-eg200",
+   "kind": "features"
+  },
+  {
+   "source": "post:20260306-blog-spoonb-224207031506",
+   "target": "product:vassilakis-mg200",
+   "kind": "features"
+  },
+  {
+   "source": "post:20260306-insta-cook_hee_table_-DVi8iHLkwj8",
+   "target": "influencer:minnni7",
+   "kind": "authored"
+  },
+  {
+   "source": "post:20260306-insta-cook_hee_table_-DVi8iHLkwj8",
+   "target": "product:vassilakis-eg200",
+   "kind": "features"
+  },
+  {
+   "source": "post:20260306-insta-cook_hee_table_-DVi8iHLkwj8",
+   "target": "product:vassilakis-mg200",
+   "kind": "features"
+  },
+  {
+   "source": "post:20260306-insta-damat.zip-DVi6kBaExWY",
+   "target": "influencer:hellodany_",
+   "kind": "authored"
+  },
+  {
+   "source": "post:20260306-insta-damat.zip-DVi6kBaExWY",
+   "target": "product:trofico-4drops",
+   "kind": "features"
+  },
+  {
+   "source": "post:20260306-insta-lalajipbop-DVi-5NAEtK2",
+   "target": "influencer:jh99716",
+   "kind": "authored"
+  },
+  {
+   "source": "post:20260306-insta-lalajipbop-DVi-5NAEtK2",
+   "target": "product:vassilakis-eg200",
+   "kind": "features"
+  },
+  {
+   "source": "post:20260306-insta-lalajipbop-DVi-5NAEtK2",
+   "target": "product:vassilakis-mg200",
+   "kind": "features"
+  },
+  {
+   "source": "post:20260306-insta-seryun4fun-DVjAB4bkXI8",
+   "target": "influencer:seryun4fun",
+   "kind": "authored"
+  },
+  {
+   "source": "post:20260306-insta-seryun4fun-DVjAB4bkXI8",
+   "target": "product:vassilakis-eg200",
+   "kind": "features"
+  },
+  {
+   "source": "post:20260306-insta-seryun4fun-DVjAB4bkXI8",
+   "target": "product:vassilakis-mg200",
+   "kind": "features"
+  },
+  {
+   "source": "post:20260306-insta-spoonb.home-DVieXKlD3d_",
+   "target": "influencer:spoonb",
+   "kind": "authored"
+  },
+  {
+   "source": "post:20260306-insta-spoonb.home-DVieXKlD3d_",
+   "target": "product:vassilakis-eg200",
+   "kind": "features"
+  },
+  {
+   "source": "post:20260306-insta-spoonb.home-DVieXKlD3d_",
+   "target": "product:vassilakis-mg200",
+   "kind": "features"
+  },
+  {
+   "source": "post:20260303-blog-minnni7-224202786289",
+   "target": "influencer:minnni7",
+   "kind": "authored"
+  },
+  {
+   "source": "post:20260303-blog-minnni7-224202786289",
+   "target": "product:vassilakis-eg200",
+   "kind": "features"
+  },
+  {
+   "source": "post:20260303-blog-minnni7-224202786289",
+   "target": "product:vassilakis-mg200",
+   "kind": "features"
+  },
+  {
+   "source": "post:20260228-blog-i_love_living-224199395357",
+   "target": "influencer:i_love_living",
+   "kind": "authored"
+  },
+  {
+   "source": "post:20260228-blog-i_love_living-224199395357",
+   "target": "product:trofico-4drops",
+   "kind": "features"
+  },
+  {
+   "source": "post:20260228-blog-lovelytime5-224199152316",
+   "target": "influencer:lovelytime5",
+   "kind": "authored"
+  },
+  {
+   "source": "post:20260228-blog-lovelytime5-224199152316",
+   "target": "product:vassilakis-eg200",
+   "kind": "features"
+  },
+  {
+   "source": "post:20260228-blog-lovelytime5-224199152316",
+   "target": "product:vassilakis-mg200",
+   "kind": "features"
+  },
+  {
+   "source": "post:20260228-blog-wh35blue-224199587899",
+   "target": "influencer:wh35blue",
+   "kind": "authored"
+  },
+  {
+   "source": "post:20260228-blog-wh35blue-224199587899",
+   "target": "product:vassilakis-eg200",
+   "kind": "features"
+  },
+  {
+   "source": "post:20260228-blog-wh35blue-224199587899",
+   "target": "product:vassilakis-mg200",
+   "kind": "features"
+  },
+  {
+   "source": "post:20260228-insta-i_love_living1114-DVTLWl2k6Dl",
+   "target": "influencer:i_love_living",
+   "kind": "authored"
+  },
+  {
+   "source": "post:20260228-insta-i_love_living1114-DVTLWl2k6Dl",
+   "target": "product:trofico-4drops",
+   "kind": "features"
+  },
+  {
+   "source": "post:20260228-insta-lovelytime5-DVSLfFckesg",
+   "target": "influencer:lovelytime5",
+   "kind": "authored"
+  },
+  {
+   "source": "post:20260228-insta-lovelytime5-DVSLfFckesg",
+   "target": "product:vassilakis-eg200",
+   "kind": "features"
+  },
+  {
+   "source": "post:20260228-insta-lovelytime5-DVSLfFckesg",
+   "target": "product:vassilakis-mg200",
+   "kind": "features"
+  },
+  {
+   "source": "post:20260228-insta-wh35blue-DVTaLMsCbqP",
+   "target": "influencer:wh35blue",
+   "kind": "authored"
+  },
+  {
+   "source": "post:20260228-insta-wh35blue-DVTaLMsCbqP",
+   "target": "product:vassilakis-eg200",
+   "kind": "features"
+  },
+  {
+   "source": "post:20260228-insta-wh35blue-DVTaLMsCbqP",
+   "target": "product:vassilakis-mg200",
+   "kind": "features"
+  },
+  {
+   "source": "post:20260227-blog-renai_jin-224198594054",
+   "target": "influencer:renai_jin",
+   "kind": "authored"
+  },
+  {
+   "source": "post:20260227-blog-renai_jin-224198594054",
+   "target": "product:trofico-4drops",
+   "kind": "features"
+  },
+  {
+   "source": "post:20260227-insta-kimjinhee1872-DVQ3HVIEiDe",
+   "target": "influencer:renai_jin",
+   "kind": "authored"
+  },
+  {
+   "source": "post:20260227-insta-kimjinhee1872-DVQ3HVIEiDe",
+   "target": "product:trofico-4drops",
+   "kind": "features"
+  },
+  {
+   "source": "post:20260112-blog-isu2399-224144108699",
+   "target": "influencer:isu2399",
+   "kind": "authored"
+  },
+  {
+   "source": "post:20260112-blog-isu2399-224144108699",
+   "target": "product:trofico-4drops",
+   "kind": "features"
+  },
+  {
+   "source": "post:20260112-blog-jh99716-224143957488",
+   "target": "influencer:jh99716",
+   "kind": "authored"
+  },
+  {
+   "source": "post:20260112-blog-jh99716-224143957488",
+   "target": "product:trofico-4drops",
+   "kind": "features"
+  },
+  {
+   "source": "post:20260112-blog-spoonb-224143993577",
+   "target": "influencer:spoonb",
+   "kind": "authored"
+  },
+  {
+   "source": "post:20260112-blog-spoonb-224143993577",
+   "target": "product:trofico-4drops",
+   "kind": "features"
+  },
+  {
+   "source": "post:20260112-insta-lalajipbop-DTaI-5kkrAh",
+   "target": "influencer:jh99716",
+   "kind": "authored"
+  },
+  {
+   "source": "post:20260112-insta-lalajipbop-DTaI-5kkrAh",
+   "target": "product:trofico-4drops",
+   "kind": "features"
+  },
+  {
+   "source": "post:20260112-insta-tourrye-DTaS6aSkzcW",
+   "target": "influencer:isu2399",
+   "kind": "authored"
+  },
+  {
+   "source": "post:20260112-insta-tourrye-DTaS6aSkzcW",
+   "target": "product:trofico-4drops",
+   "kind": "features"
+  },
+  {
+   "source": "post:20260109-blog-jjii-hhee0505-224140626915",
+   "target": "influencer:easy_meal_",
+   "kind": "authored"
+  },
+  {
+   "source": "post:20260109-blog-jjii-hhee0505-224140626915",
+   "target": "product:trofico-4drops",
+   "kind": "features"
+  },
+  {
+   "source": "post:20260109-insta-easy_meal_-DTR3GVDk1C7",
+   "target": "influencer:easy_meal_",
+   "kind": "authored"
+  },
+  {
+   "source": "post:20260109-insta-easy_meal_-DTR3GVDk1C7",
+   "target": "product:trofico-4drops",
+   "kind": "features"
+  },
+  {
+   "source": "post:20260107-blog-tnals1033-224137737298",
+   "target": "influencer:tnals1033",
+   "kind": "authored"
+  },
+  {
+   "source": "post:20260107-blog-tnals1033-224137737298",
+   "target": "product:trofico-4drops",
+   "kind": "features"
+  },
+  {
+   "source": "post:20251228-blog-quilly2432-224125734753",
+   "target": "influencer:quilly2432",
+   "kind": "authored"
+  },
+  {
+   "source": "post:20251228-blog-quilly2432-224125734753",
+   "target": "product:vassilakis-eg200",
+   "kind": "features"
+  },
+  {
+   "source": "post:20251228-blog-quilly2432-224125734753",
+   "target": "product:vassilakis-mg200",
+   "kind": "features"
+  },
+  {
+   "source": "post:20251227-blog-king940-224124172103",
+   "target": "influencer:king940",
+   "kind": "authored"
+  },
+  {
+   "source": "post:20251227-blog-king940-224124172103",
+   "target": "product:vassilakis-eg200",
+   "kind": "features"
+  },
+  {
+   "source": "post:20251227-blog-king940-224124172103",
+   "target": "product:vassilakis-mg200",
+   "kind": "features"
+  },
+  {
+   "source": "post:20251226-blog-byobyoblog-224122689518",
+   "target": "influencer:byobyoblog",
+   "kind": "authored"
+  },
+  {
+   "source": "post:20251226-blog-byobyoblog-224122689518",
+   "target": "product:vassilakis-eg200",
+   "kind": "features"
+  },
+  {
+   "source": "post:20251226-blog-byobyoblog-224122689518",
+   "target": "product:vassilakis-mg200",
+   "kind": "features"
+  },
+  {
+   "source": "post:20251226-blog-wjdfla7929-224123389179",
+   "target": "influencer:wjdfla7929",
+   "kind": "authored"
+  },
+  {
+   "source": "post:20251226-blog-wjdfla7929-224123389179",
+   "target": "product:vassilakis-eg200",
+   "kind": "features"
+  },
+  {
+   "source": "post:20251226-blog-wjdfla7929-224123389179",
+   "target": "product:vassilakis-mg200",
+   "kind": "features"
+  },
+  {
+   "source": "post:20251225-blog-elefixie-224122574495",
+   "target": "influencer:elefixie",
+   "kind": "authored"
+  },
+  {
+   "source": "post:20251225-blog-elefixie-224122574495",
+   "target": "product:vassilakis-eg200",
+   "kind": "features"
+  },
+  {
+   "source": "post:20251225-blog-elefixie-224122574495",
+   "target": "product:vassilakis-mg200",
+   "kind": "features"
+  },
+  {
+   "source": "post:20251225-insta-ttong74-DSsAjdxCX0M",
+   "target": "influencer:elefixie",
+   "kind": "authored"
+  },
+  {
+   "source": "post:20251225-insta-ttong74-DSsAjdxCX0M",
+   "target": "product:vassilakis-eg200",
+   "kind": "features"
+  },
+  {
+   "source": "post:20251225-insta-ttong74-DSsAjdxCX0M",
+   "target": "product:vassilakis-mg200",
+   "kind": "features"
+  },
+  {
+   "source": "post:20251108-blog-momo__young-224066048727",
+   "target": "influencer:momo__young",
+   "kind": "authored"
+  },
+  {
+   "source": "post:20251108-blog-momo__young-224066048727",
+   "target": "product:vassilakis-eg200",
+   "kind": "features"
+  },
+  {
+   "source": "post:20251108-blog-momo__young-224066048727",
+   "target": "product:vassilakis-mg200",
+   "kind": "features"
+  },
+  {
+   "source": "post:20251103-blog-whiteyam-1262-224062986573",
+   "target": "influencer:whiteyam-1262",
+   "kind": "authored"
+  },
+  {
+   "source": "post:20251103-blog-whiteyam-1262-224062986573",
+   "target": "product:vassilakis-eg200",
+   "kind": "features"
+  },
+  {
+   "source": "post:20251103-blog-whiteyam-1262-224062986573",
+   "target": "product:vassilakis-mg200",
+   "kind": "features"
+  },
+  {
+   "source": "post:20251102-blog-dldudfks0818-224061910088",
+   "target": "influencer:dldudfks0818",
+   "kind": "authored"
+  },
+  {
+   "source": "post:20251102-blog-dldudfks0818-224061910088",
+   "target": "product:vassilakis-eg200",
+   "kind": "features"
+  },
+  {
+   "source": "post:20251102-blog-dldudfks0818-224061910088",
+   "target": "product:vassilakis-mg200",
+   "kind": "features"
+  },
+  {
+   "source": "post:20251029-blog-momo__young-224055745036",
+   "target": "influencer:momo__young",
+   "kind": "authored"
+  },
+  {
+   "source": "post:20251029-blog-momo__young-224055745036",
+   "target": "product:trofico-4drops",
+   "kind": "features"
+  },
+  {
+   "source": "post:20251027-blog-spspxm123-224054896987",
+   "target": "influencer:spspxm123",
+   "kind": "authored"
+  },
+  {
+   "source": "post:20251027-blog-spspxm123-224054896987",
+   "target": "product:trofico-4drops",
+   "kind": "features"
+  },
+  {
+   "source": "post:20251026-blog-flysteady_0127-224054431966",
+   "target": "influencer:flysteady_0127",
+   "kind": "authored"
+  },
+  {
+   "source": "post:20251026-blog-flysteady_0127-224054431966",
+   "target": "product:trofico-4drops",
+   "kind": "features"
+  },
+  {
+   "source": "post:20251025-blog-ccma243-224053701909",
+   "target": "influencer:ccma243",
+   "kind": "authored"
+  },
+  {
+   "source": "post:20251025-blog-ccma243-224053701909",
+   "target": "product:vassilakis-eg200",
+   "kind": "features"
+  },
+  {
+   "source": "post:20251025-blog-ccma243-224053701909",
+   "target": "product:vassilakis-mg200",
+   "kind": "features"
+  },
+  {
+   "source": "post:20260628-blog-damibyeol-224329612817",
+   "target": "post:20260628-insta-damibyeol-DaHkB0Jk_vS",
+   "kind": "pair",
+   "campaign_no": 31
+  },
+  {
+   "source": "post:20260628-blog-hyetnee-224329552136",
+   "target": "post:20260628-insta-dive.into.u-DaIZ8qYGXVa",
+   "kind": "pair",
+   "campaign_no": 35
+  },
+  {
+   "source": "post:20260628-blog-kim-hyunhak-224329703225",
+   "target": "post:20260628-insta-iamfoodstylist-DaHz2NSgQJM",
+   "kind": "pair",
+   "campaign_no": 33
+  },
+  {
+   "source": "post:20260628-blog-wlsdud5744-224329931521",
+   "target": "post:20260628-insta-1004.9k-DaIZqCRAVbV",
+   "kind": "pair",
+   "campaign_no": 29
+  },
+  {
+   "source": "post:20260627-insta-dalcom_cat-DaFkW9DBtp8",
+   "target": "post:20260628-blog-dalcomcat_-224329684176",
+   "kind": "pair",
+   "campaign_no": 30
+  },
+  {
+   "source": "post:20260626-blog-ssohe5003-224328318405",
+   "target": "post:20260626-insta-ee_oss-DaDGxrOk8Yq",
+   "kind": "pair",
+   "campaign_no": 32
+  },
+  {
+   "source": "post:20260620-blog-mjh4408-224321983170",
+   "target": "post:20260620-insta-fishingcampingtv-DZzoYN_kqf-",
+   "kind": "pair",
+   "campaign_no": 34
+  },
+  {
+   "source": "post:20260313-blog-candor_-224215265166",
+   "target": "post:20260316-insta-jazzu.look-DV7KRemkzrx",
+   "kind": "pair",
+   "campaign_no": 28
+  },
+  {
+   "source": "post:20260307-blog-jun880512-224208227199",
+   "target": "post:20260328-insta-daesikga_88-DWbmvkYkhXd",
+   "kind": "pair",
+   "campaign_no": 27
+  },
+  {
+   "source": "post:20260306-blog-hellodany_-224207243295",
+   "target": "post:20260306-insta-damat.zip-DVi6kBaExWY",
+   "kind": "pair",
+   "campaign_no": 23
+  },
+  {
+   "source": "post:20260306-blog-jh99716-224206775746",
+   "target": "post:20260306-insta-lalajipbop-DVi-5NAEtK2",
+   "kind": "pair",
+   "campaign_no": 22
+  },
+  {
+   "source": "post:20260306-blog-seryuni-224206662946",
+   "target": "post:20260306-insta-seryun4fun-DVjAB4bkXI8",
+   "kind": "pair",
+   "campaign_no": 18
+  },
+  {
+   "source": "post:20260306-blog-spoonb-224207031506",
+   "target": "post:20260306-insta-spoonb.home-DVieXKlD3d_",
+   "kind": "pair",
+   "campaign_no": 24
+  },
+  {
+   "source": "post:20260303-blog-minnni7-224202786289",
+   "target": "post:20260306-insta-cook_hee_table_-DVi8iHLkwj8",
+   "kind": "pair",
+   "campaign_no": 19
+  },
+  {
+   "source": "post:20260228-blog-i_love_living-224199395357",
+   "target": "post:20260228-insta-i_love_living1114-DVTLWl2k6Dl",
+   "kind": "pair",
+   "campaign_no": 25
+  },
+  {
+   "source": "post:20260228-blog-lovelytime5-224199152316",
+   "target": "post:20260228-insta-lovelytime5-DVSLfFckesg",
+   "kind": "pair",
+   "campaign_no": 21
+  },
+  {
+   "source": "post:20260228-blog-wh35blue-224199587899",
+   "target": "post:20260228-insta-wh35blue-DVTaLMsCbqP",
+   "kind": "pair",
+   "campaign_no": 20
+  },
+  {
+   "source": "post:20260227-blog-renai_jin-224198594054",
+   "target": "post:20260227-insta-kimjinhee1872-DVQ3HVIEiDe",
+   "kind": "pair",
+   "campaign_no": 26
+  },
+  {
+   "source": "post:20260112-blog-isu2399-224144108699",
+   "target": "post:20260112-insta-tourrye-DTaS6aSkzcW",
+   "kind": "pair",
+   "campaign_no": 17
+  },
+  {
+   "source": "post:20260112-blog-jh99716-224143957488",
+   "target": "post:20260112-insta-lalajipbop-DTaI-5kkrAh",
+   "kind": "pair",
+   "campaign_no": 15
+  },
+  {
+   "source": "post:20260109-blog-jjii-hhee0505-224140626915",
+   "target": "post:20260109-insta-easy_meal_-DTR3GVDk1C7",
+   "kind": "pair",
+   "campaign_no": 16
+  },
+  {
+   "source": "post:20251225-blog-elefixie-224122574495",
+   "target": "post:20251225-insta-ttong74-DSsAjdxCX0M",
+   "kind": "pair",
+   "campaign_no": 10
+  },
+  {
+   "source": "overview:hooks-and-copy",
+   "target": "post:20251025-blog-ccma243-224053701909",
+   "kind": "source"
+  },
+  {
+   "source": "overview:hooks-and-copy",
+   "target": "post:20251026-blog-flysteady_0127-224054431966",
+   "kind": "source"
+  },
+  {
+   "source": "overview:hooks-and-copy",
+   "target": "post:20251027-blog-spspxm123-224054896987",
+   "kind": "source"
+  },
+  {
+   "source": "overview:hooks-and-copy",
+   "target": "post:20251029-blog-momo__young-224055745036",
+   "kind": "source"
+  },
+  {
+   "source": "overview:hooks-and-copy",
+   "target": "post:20251102-blog-dldudfks0818-224061910088",
+   "kind": "source"
+  },
+  {
+   "source": "overview:hooks-and-copy",
+   "target": "post:20251103-blog-whiteyam-1262-224062986573",
+   "kind": "source"
+  },
+  {
+   "source": "overview:hooks-and-copy",
+   "target": "post:20251108-blog-momo__young-224066048727",
+   "kind": "source"
+  },
+  {
+   "source": "overview:hooks-and-copy",
+   "target": "post:20251225-blog-elefixie-224122574495",
+   "kind": "source"
+  },
+  {
+   "source": "overview:hooks-and-copy",
+   "target": "post:20251225-insta-ttong74-DSsAjdxCX0M",
+   "kind": "source"
+  },
+  {
+   "source": "overview:hooks-and-copy",
+   "target": "post:20251226-blog-byobyoblog-224122689518",
+   "kind": "source"
+  },
+  {
+   "source": "overview:hooks-and-copy",
+   "target": "post:20251226-blog-wjdfla7929-224123389179",
+   "kind": "source"
+  },
+  {
+   "source": "overview:hooks-and-copy",
+   "target": "post:20251227-blog-king940-224124172103",
+   "kind": "source"
+  },
+  {
+   "source": "overview:hooks-and-copy",
+   "target": "post:20251228-blog-quilly2432-224125734753",
+   "kind": "source"
+  },
+  {
+   "source": "overview:hooks-and-copy",
+   "target": "post:20260107-blog-tnals1033-224137737298",
+   "kind": "source"
+  },
+  {
+   "source": "overview:hooks-and-copy",
+   "target": "post:20260109-blog-jjii-hhee0505-224140626915",
+   "kind": "source"
+  },
+  {
+   "source": "overview:hooks-and-copy",
+   "target": "post:20260109-insta-easy_meal_-DTR3GVDk1C7",
+   "kind": "source"
+  },
+  {
+   "source": "overview:hooks-and-copy",
+   "target": "post:20260112-blog-isu2399-224144108699",
+   "kind": "source"
+  },
+  {
+   "source": "overview:hooks-and-copy",
+   "target": "post:20260112-blog-jh99716-224143957488",
+   "kind": "source"
+  },
+  {
+   "source": "overview:hooks-and-copy",
+   "target": "post:20260112-blog-spoonb-224143993577",
+   "kind": "source"
+  },
+  {
+   "source": "overview:hooks-and-copy",
+   "target": "post:20260112-insta-lalajipbop-DTaI-5kkrAh",
+   "kind": "source"
+  },
+  {
+   "source": "overview:hooks-and-copy",
+   "target": "post:20260112-insta-tourrye-DTaS6aSkzcW",
+   "kind": "source"
+  },
+  {
+   "source": "overview:hooks-and-copy",
+   "target": "post:20260227-blog-renai_jin-224198594054",
+   "kind": "source"
+  },
+  {
+   "source": "overview:hooks-and-copy",
+   "target": "post:20260227-insta-kimjinhee1872-DVQ3HVIEiDe",
+   "kind": "source"
+  },
+  {
+   "source": "overview:hooks-and-copy",
+   "target": "post:20260228-blog-i_love_living-224199395357",
+   "kind": "source"
+  },
+  {
+   "source": "overview:hooks-and-copy",
+   "target": "post:20260228-blog-lovelytime5-224199152316",
+   "kind": "source"
+  },
+  {
+   "source": "overview:hooks-and-copy",
+   "target": "post:20260228-blog-wh35blue-224199587899",
+   "kind": "source"
+  },
+  {
+   "source": "overview:hooks-and-copy",
+   "target": "post:20260228-insta-i_love_living1114-DVTLWl2k6Dl",
+   "kind": "source"
+  },
+  {
+   "source": "overview:hooks-and-copy",
+   "target": "post:20260228-insta-lovelytime5-DVSLfFckesg",
+   "kind": "source"
+  },
+  {
+   "source": "overview:hooks-and-copy",
+   "target": "post:20260228-insta-wh35blue-DVTaLMsCbqP",
+   "kind": "source"
+  },
+  {
+   "source": "overview:hooks-and-copy",
+   "target": "post:20260303-blog-minnni7-224202786289",
+   "kind": "source"
+  },
+  {
+   "source": "overview:hooks-and-copy",
+   "target": "post:20260306-blog-hellodany_-224207243295",
+   "kind": "source"
+  },
+  {
+   "source": "overview:hooks-and-copy",
+   "target": "post:20260306-blog-jh99716-224206775746",
+   "kind": "source"
+  },
+  {
+   "source": "overview:hooks-and-copy",
+   "target": "post:20260306-blog-seryuni-224206662946",
+   "kind": "source"
+  },
+  {
+   "source": "overview:hooks-and-copy",
+   "target": "post:20260306-blog-spoonb-224207031506",
+   "kind": "source"
+  },
+  {
+   "source": "overview:hooks-and-copy",
+   "target": "post:20260306-insta-cook_hee_table_-DVi8iHLkwj8",
+   "kind": "source"
+  },
+  {
+   "source": "overview:hooks-and-copy",
+   "target": "post:20260306-insta-damat.zip-DVi6kBaExWY",
+   "kind": "source"
+  },
+  {
+   "source": "overview:hooks-and-copy",
+   "target": "post:20260306-insta-lalajipbop-DVi-5NAEtK2",
+   "kind": "source"
+  },
+  {
+   "source": "overview:hooks-and-copy",
+   "target": "post:20260306-insta-seryun4fun-DVjAB4bkXI8",
+   "kind": "source"
+  },
+  {
+   "source": "overview:hooks-and-copy",
+   "target": "post:20260306-insta-spoonb.home-DVieXKlD3d_",
+   "kind": "source"
+  },
+  {
+   "source": "overview:hooks-and-copy",
+   "target": "post:20260307-blog-jun880512-224208227199",
+   "kind": "source"
+  },
+  {
+   "source": "overview:hooks-and-copy",
+   "target": "post:20260313-blog-candor_-224215265166",
+   "kind": "source"
+  },
+  {
+   "source": "overview:hooks-and-copy",
+   "target": "post:20260316-insta-jazzu.look-DV7KRemkzrx",
+   "kind": "source"
+  },
+  {
+   "source": "overview:hooks-and-copy",
+   "target": "post:20260328-insta-daesikga_88-DWbmvkYkhXd",
+   "kind": "source"
+  },
+  {
+   "source": "overview:hooks-and-copy",
+   "target": "post:20260620-blog-mjh4408-224321983170",
+   "kind": "source"
+  },
+  {
+   "source": "overview:hooks-and-copy",
+   "target": "post:20260620-insta-fishingcampingtv-DZzoYN_kqf-",
+   "kind": "source"
+  },
+  {
+   "source": "overview:hooks-and-copy",
+   "target": "post:20260626-blog-ssohe5003-224328318405",
+   "kind": "source"
+  },
+  {
+   "source": "overview:hooks-and-copy",
+   "target": "post:20260626-insta-ee_oss-DaDGxrOk8Yq",
+   "kind": "source"
+  },
+  {
+   "source": "overview:hooks-and-copy",
+   "target": "post:20260627-insta-dalcom_cat-DaFkW9DBtp8",
+   "kind": "source"
+  },
+  {
+   "source": "overview:hooks-and-copy",
+   "target": "post:20260628-blog-dalcomcat_-224329684176",
+   "kind": "source"
+  },
+  {
+   "source": "overview:hooks-and-copy",
+   "target": "post:20260628-blog-damibyeol-224329612817",
+   "kind": "source"
+  },
+  {
+   "source": "overview:hooks-and-copy",
+   "target": "post:20260628-blog-hyetnee-224329552136",
+   "kind": "source"
+  },
+  {
+   "source": "overview:hooks-and-copy",
+   "target": "post:20260628-blog-kim-hyunhak-224329703225",
+   "kind": "source"
+  },
+  {
+   "source": "overview:hooks-and-copy",
+   "target": "post:20260628-blog-wlsdud5744-224329931521",
+   "kind": "source"
+  },
+  {
+   "source": "overview:hooks-and-copy",
+   "target": "post:20260628-insta-1004.9k-DaIZqCRAVbV",
+   "kind": "source"
+  },
+  {
+   "source": "overview:hooks-and-copy",
+   "target": "post:20260628-insta-damibyeol-DaHkB0Jk_vS",
+   "kind": "source"
+  },
+  {
+   "source": "overview:hooks-and-copy",
+   "target": "post:20260628-insta-dive.into.u-DaIZ8qYGXVa",
+   "kind": "source"
+  },
+  {
+   "source": "overview:hooks-and-copy",
+   "target": "post:20260628-insta-iamfoodstylist-DaHz2NSgQJM",
+   "kind": "source"
+  },
+  {
+   "source": "overview:performance",
+   "target": "post:20251025-blog-ccma243-224053701909",
+   "kind": "source"
+  },
+  {
+   "source": "overview:performance",
+   "target": "post:20251026-blog-flysteady_0127-224054431966",
+   "kind": "source"
+  },
+  {
+   "source": "overview:performance",
+   "target": "post:20251027-blog-spspxm123-224054896987",
+   "kind": "source"
+  },
+  {
+   "source": "overview:performance",
+   "target": "post:20251029-blog-momo__young-224055745036",
+   "kind": "source"
+  },
+  {
+   "source": "overview:performance",
+   "target": "post:20251102-blog-dldudfks0818-224061910088",
+   "kind": "source"
+  },
+  {
+   "source": "overview:performance",
+   "target": "post:20251103-blog-whiteyam-1262-224062986573",
+   "kind": "source"
+  },
+  {
+   "source": "overview:performance",
+   "target": "post:20251108-blog-momo__young-224066048727",
+   "kind": "source"
+  },
+  {
+   "source": "overview:performance",
+   "target": "post:20251225-blog-elefixie-224122574495",
+   "kind": "source"
+  },
+  {
+   "source": "overview:performance",
+   "target": "post:20251225-insta-ttong74-DSsAjdxCX0M",
+   "kind": "source"
+  },
+  {
+   "source": "overview:performance",
+   "target": "post:20251226-blog-byobyoblog-224122689518",
+   "kind": "source"
+  },
+  {
+   "source": "overview:performance",
+   "target": "post:20251226-blog-wjdfla7929-224123389179",
+   "kind": "source"
+  },
+  {
+   "source": "overview:performance",
+   "target": "post:20251227-blog-king940-224124172103",
+   "kind": "source"
+  },
+  {
+   "source": "overview:performance",
+   "target": "post:20251228-blog-quilly2432-224125734753",
+   "kind": "source"
+  },
+  {
+   "source": "overview:performance",
+   "target": "post:20260107-blog-tnals1033-224137737298",
+   "kind": "source"
+  },
+  {
+   "source": "overview:performance",
+   "target": "post:20260109-blog-jjii-hhee0505-224140626915",
+   "kind": "source"
+  },
+  {
+   "source": "overview:performance",
+   "target": "post:20260109-insta-easy_meal_-DTR3GVDk1C7",
+   "kind": "source"
+  },
+  {
+   "source": "overview:performance",
+   "target": "post:20260112-blog-isu2399-224144108699",
+   "kind": "source"
+  },
+  {
+   "source": "overview:performance",
+   "target": "post:20260112-blog-jh99716-224143957488",
+   "kind": "source"
+  },
+  {
+   "source": "overview:performance",
+   "target": "post:20260112-blog-spoonb-224143993577",
+   "kind": "source"
+  },
+  {
+   "source": "overview:performance",
+   "target": "post:20260112-insta-lalajipbop-DTaI-5kkrAh",
+   "kind": "source"
+  },
+  {
+   "source": "overview:performance",
+   "target": "post:20260112-insta-tourrye-DTaS6aSkzcW",
+   "kind": "source"
+  },
+  {
+   "source": "overview:performance",
+   "target": "post:20260227-blog-renai_jin-224198594054",
+   "kind": "source"
+  },
+  {
+   "source": "overview:performance",
+   "target": "post:20260227-insta-kimjinhee1872-DVQ3HVIEiDe",
+   "kind": "source"
+  },
+  {
+   "source": "overview:performance",
+   "target": "post:20260228-blog-i_love_living-224199395357",
+   "kind": "source"
+  },
+  {
+   "source": "overview:performance",
+   "target": "post:20260228-blog-lovelytime5-224199152316",
+   "kind": "source"
+  },
+  {
+   "source": "overview:performance",
+   "target": "post:20260228-blog-wh35blue-224199587899",
+   "kind": "source"
+  },
+  {
+   "source": "overview:performance",
+   "target": "post:20260228-insta-i_love_living1114-DVTLWl2k6Dl",
+   "kind": "source"
+  },
+  {
+   "source": "overview:performance",
+   "target": "post:20260228-insta-lovelytime5-DVSLfFckesg",
+   "kind": "source"
+  },
+  {
+   "source": "overview:performance",
+   "target": "post:20260228-insta-wh35blue-DVTaLMsCbqP",
+   "kind": "source"
+  },
+  {
+   "source": "overview:performance",
+   "target": "post:20260303-blog-minnni7-224202786289",
+   "kind": "source"
+  },
+  {
+   "source": "overview:performance",
+   "target": "post:20260306-blog-hellodany_-224207243295",
+   "kind": "source"
+  },
+  {
+   "source": "overview:performance",
+   "target": "post:20260306-blog-jh99716-224206775746",
+   "kind": "source"
+  },
+  {
+   "source": "overview:performance",
+   "target": "post:20260306-blog-seryuni-224206662946",
+   "kind": "source"
+  },
+  {
+   "source": "overview:performance",
+   "target": "post:20260306-blog-spoonb-224207031506",
+   "kind": "source"
+  },
+  {
+   "source": "overview:performance",
+   "target": "post:20260306-insta-cook_hee_table_-DVi8iHLkwj8",
+   "kind": "source"
+  },
+  {
+   "source": "overview:performance",
+   "target": "post:20260306-insta-damat.zip-DVi6kBaExWY",
+   "kind": "source"
+  },
+  {
+   "source": "overview:performance",
+   "target": "post:20260306-insta-lalajipbop-DVi-5NAEtK2",
+   "kind": "source"
+  },
+  {
+   "source": "overview:performance",
+   "target": "post:20260306-insta-seryun4fun-DVjAB4bkXI8",
+   "kind": "source"
+  },
+  {
+   "source": "overview:performance",
+   "target": "post:20260306-insta-spoonb.home-DVieXKlD3d_",
+   "kind": "source"
+  },
+  {
+   "source": "overview:performance",
+   "target": "post:20260307-blog-jun880512-224208227199",
+   "kind": "source"
+  },
+  {
+   "source": "overview:performance",
+   "target": "post:20260313-blog-candor_-224215265166",
+   "kind": "source"
+  },
+  {
+   "source": "overview:performance",
+   "target": "post:20260316-insta-jazzu.look-DV7KRemkzrx",
+   "kind": "source"
+  },
+  {
+   "source": "overview:performance",
+   "target": "post:20260328-insta-daesikga_88-DWbmvkYkhXd",
+   "kind": "source"
+  },
+  {
+   "source": "overview:performance",
+   "target": "post:20260620-blog-mjh4408-224321983170",
+   "kind": "source"
+  },
+  {
+   "source": "overview:performance",
+   "target": "post:20260620-insta-fishingcampingtv-DZzoYN_kqf-",
+   "kind": "source"
+  },
+  {
+   "source": "overview:performance",
+   "target": "post:20260626-blog-ssohe5003-224328318405",
+   "kind": "source"
+  },
+  {
+   "source": "overview:performance",
+   "target": "post:20260626-insta-ee_oss-DaDGxrOk8Yq",
+   "kind": "source"
+  },
+  {
+   "source": "overview:performance",
+   "target": "post:20260627-insta-dalcom_cat-DaFkW9DBtp8",
+   "kind": "source"
+  },
+  {
+   "source": "overview:performance",
+   "target": "post:20260628-blog-dalcomcat_-224329684176",
+   "kind": "source"
+  },
+  {
+   "source": "overview:performance",
+   "target": "post:20260628-blog-damibyeol-224329612817",
+   "kind": "source"
+  },
+  {
+   "source": "overview:performance",
+   "target": "post:20260628-blog-hyetnee-224329552136",
+   "kind": "source"
+  },
+  {
+   "source": "overview:performance",
+   "target": "post:20260628-blog-kim-hyunhak-224329703225",
+   "kind": "source"
+  },
+  {
+   "source": "overview:performance",
+   "target": "post:20260628-blog-wlsdud5744-224329931521",
+   "kind": "source"
+  },
+  {
+   "source": "overview:performance",
+   "target": "post:20260628-insta-1004.9k-DaIZqCRAVbV",
+   "kind": "source"
+  },
+  {
+   "source": "overview:performance",
+   "target": "post:20260628-insta-damibyeol-DaHkB0Jk_vS",
+   "kind": "source"
+  },
+  {
+   "source": "overview:performance",
+   "target": "post:20260628-insta-dive.into.u-DaIZ8qYGXVa",
+   "kind": "source"
+  },
+  {
+   "source": "overview:performance",
+   "target": "post:20260628-insta-iamfoodstylist-DaHz2NSgQJM",
+   "kind": "source"
+  },
+  {
+   "source": "overview:recipes",
+   "target": "post:20251025-blog-ccma243-224053701909",
+   "kind": "source"
+  },
+  {
+   "source": "overview:recipes",
+   "target": "post:20251026-blog-flysteady_0127-224054431966",
+   "kind": "source"
+  },
+  {
+   "source": "overview:recipes",
+   "target": "post:20251027-blog-spspxm123-224054896987",
+   "kind": "source"
+  },
+  {
+   "source": "overview:recipes",
+   "target": "post:20251029-blog-momo__young-224055745036",
+   "kind": "source"
+  },
+  {
+   "source": "overview:recipes",
+   "target": "post:20251102-blog-dldudfks0818-224061910088",
+   "kind": "source"
+  },
+  {
+   "source": "overview:recipes",
+   "target": "post:20251103-blog-whiteyam-1262-224062986573",
+   "kind": "source"
+  },
+  {
+   "source": "overview:recipes",
+   "target": "post:20251108-blog-momo__young-224066048727",
+   "kind": "source"
+  },
+  {
+   "source": "overview:recipes",
+   "target": "post:20251225-blog-elefixie-224122574495",
+   "kind": "source"
+  },
+  {
+   "source": "overview:recipes",
+   "target": "post:20251226-blog-byobyoblog-224122689518",
+   "kind": "source"
+  },
+  {
+   "source": "overview:recipes",
+   "target": "post:20251226-blog-wjdfla7929-224123389179",
+   "kind": "source"
+  },
+  {
+   "source": "overview:recipes",
+   "target": "post:20251227-blog-king940-224124172103",
+   "kind": "source"
+  },
+  {
+   "source": "overview:recipes",
+   "target": "post:20251228-blog-quilly2432-224125734753",
+   "kind": "source"
+  },
+  {
+   "source": "overview:recipes",
+   "target": "post:20260107-blog-tnals1033-224137737298",
+   "kind": "source"
+  },
+  {
+   "source": "overview:recipes",
+   "target": "post:20260109-blog-jjii-hhee0505-224140626915",
+   "kind": "source"
+  },
+  {
+   "source": "overview:recipes",
+   "target": "post:20260112-blog-isu2399-224144108699",
+   "kind": "source"
+  },
+  {
+   "source": "overview:recipes",
+   "target": "post:20260112-blog-jh99716-224143957488",
+   "kind": "source"
+  },
+  {
+   "source": "overview:recipes",
+   "target": "post:20260112-blog-spoonb-224143993577",
+   "kind": "source"
+  },
+  {
+   "source": "overview:recipes",
+   "target": "post:20260112-insta-lalajipbop-DTaI-5kkrAh",
+   "kind": "source"
+  },
+  {
+   "source": "overview:recipes",
+   "target": "post:20260112-insta-tourrye-DTaS6aSkzcW",
+   "kind": "source"
+  },
+  {
+   "source": "overview:recipes",
+   "target": "post:20260227-insta-kimjinhee1872-DVQ3HVIEiDe",
+   "kind": "source"
+  },
+  {
+   "source": "overview:recipes",
+   "target": "post:20260228-blog-i_love_living-224199395357",
+   "kind": "source"
+  },
+  {
+   "source": "overview:recipes",
+   "target": "post:20260228-blog-lovelytime5-224199152316",
+   "kind": "source"
+  },
+  {
+   "source": "overview:recipes",
+   "target": "post:20260228-blog-wh35blue-224199587899",
+   "kind": "source"
+  },
+  {
+   "source": "overview:recipes",
+   "target": "post:20260228-insta-i_love_living1114-DVTLWl2k6Dl",
+   "kind": "source"
+  },
+  {
+   "source": "overview:recipes",
+   "target": "post:20260303-blog-minnni7-224202786289",
+   "kind": "source"
+  },
+  {
+   "source": "overview:recipes",
+   "target": "post:20260306-blog-hellodany_-224207243295",
+   "kind": "source"
+  },
+  {
+   "source": "overview:recipes",
+   "target": "post:20260306-blog-jh99716-224206775746",
+   "kind": "source"
+  },
+  {
+   "source": "overview:recipes",
+   "target": "post:20260306-blog-seryuni-224206662946",
+   "kind": "source"
+  },
+  {
+   "source": "overview:recipes",
+   "target": "post:20260306-insta-damat.zip-DVi6kBaExWY",
+   "kind": "source"
+  },
+  {
+   "source": "overview:recipes",
+   "target": "post:20260306-insta-lalajipbop-DVi-5NAEtK2",
+   "kind": "source"
+  },
+  {
+   "source": "overview:recipes",
+   "target": "post:20260306-insta-seryun4fun-DVjAB4bkXI8",
+   "kind": "source"
+  },
+  {
+   "source": "overview:recipes",
+   "target": "post:20260313-blog-candor_-224215265166",
+   "kind": "source"
+  },
+  {
+   "source": "overview:recipes",
+   "target": "post:20260626-blog-ssohe5003-224328318405",
+   "kind": "source"
+  },
+  {
+   "source": "overview:recipes",
+   "target": "post:20260627-insta-dalcom_cat-DaFkW9DBtp8",
+   "kind": "source"
+  },
+  {
+   "source": "overview:recipes",
+   "target": "post:20260628-blog-dalcomcat_-224329684176",
+   "kind": "source"
+  },
+  {
+   "source": "overview:recipes",
+   "target": "post:20260628-blog-damibyeol-224329612817",
+   "kind": "source"
+  },
+  {
+   "source": "overview:recipes",
+   "target": "post:20260628-blog-hyetnee-224329552136",
+   "kind": "source"
+  },
+  {
+   "source": "overview:recipes",
+   "target": "post:20260628-blog-kim-hyunhak-224329703225",
+   "kind": "source"
+  },
+  {
+   "source": "overview:recipes",
+   "target": "post:20260628-blog-wlsdud5744-224329931521",
+   "kind": "source"
+  },
+  {
+   "source": "overview:recipes",
+   "target": "post:20260628-insta-1004.9k-DaIZqCRAVbV",
+   "kind": "source"
+  },
+  {
+   "source": "overview:recipes",
+   "target": "post:20260628-insta-damibyeol-DaHkB0Jk_vS",
+   "kind": "source"
+  },
+  {
+   "source": "overview:recipes",
+   "target": "post:20260628-insta-dive.into.u-DaIZ8qYGXVa",
+   "kind": "source"
+  },
+  {
+   "source": "overview:recipes",
+   "target": "post:20260628-insta-iamfoodstylist-DaHz2NSgQJM",
+   "kind": "source"
+  },
+  {
+   "source": "post:20260628-blog-dalcomcat_-224329684176",
+   "target": "tag:제품비교",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260628-blog-dalcomcat_-224329684176",
+   "target": "tag:세트상품",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260628-blog-dalcomcat_-224329684176",
+   "target": "tag:삶은계란",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260628-blog-dalcomcat_-224329684176",
+   "target": "tag:당근라페",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260628-blog-dalcomcat_-224329684176",
+   "target": "tag:샌드위치",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260628-blog-dalcomcat_-224329684176",
+   "target": "tag:아침루틴",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260628-blog-damibyeol-224329612817",
+   "target": "tag:제품비교",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260628-blog-damibyeol-224329612817",
+   "target": "tag:공복",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260628-blog-damibyeol-224329612817",
+   "target": "tag:아침루틴",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260628-blog-damibyeol-224329612817",
+   "target": "tag:카프레제",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260628-blog-damibyeol-224329612817",
+   "target": "tag:세트상품",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260628-blog-hyetnee-224329552136",
+   "target": "tag:루꼴라샐러드",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260628-blog-hyetnee-224329552136",
+   "target": "tag:샐러드드레싱",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260628-blog-hyetnee-224329552136",
+   "target": "tag:천연위고비",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260628-blog-hyetnee-224329552136",
+   "target": "tag:삶은계란",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260628-blog-hyetnee-224329552136",
+   "target": "tag:제품비교",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260628-blog-hyetnee-224329552136",
+   "target": "tag:피니싱오일",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260628-blog-kim-hyunhak-224329703225",
+   "target": "tag:요거트볼",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260628-blog-kim-hyunhak-224329703225",
+   "target": "tag:냉동과일",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260628-blog-kim-hyunhak-224329703225",
+   "target": "tag:브런치",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260628-blog-kim-hyunhak-224329703225",
+   "target": "tag:공복",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260628-blog-kim-hyunhak-224329703225",
+   "target": "tag:피니싱오일",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260628-blog-kim-hyunhak-224329703225",
+   "target": "tag:올리브오일보관",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260628-blog-wlsdud5744-224329931521",
+   "target": "tag:공복",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260628-blog-wlsdud5744-224329931521",
+   "target": "tag:아침루틴",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260628-blog-wlsdud5744-224329931521",
+   "target": "tag:카프레제",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260628-blog-wlsdud5744-224329931521",
+   "target": "tag:빵디핑",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260628-blog-wlsdud5744-224329931521",
+   "target": "tag:세트상품",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260628-insta-1004.9k-DaIZqCRAVbV",
+   "target": "tag:공복",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260628-insta-1004.9k-DaIZqCRAVbV",
+   "target": "tag:아침루틴",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260628-insta-1004.9k-DaIZqCRAVbV",
+   "target": "tag:올레샷",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260628-insta-1004.9k-DaIZqCRAVbV",
+   "target": "tag:언박싱",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260628-insta-1004.9k-DaIZqCRAVbV",
+   "target": "tag:세트상품",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260628-insta-damibyeol-DaHkB0Jk_vS",
+   "target": "tag:공복",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260628-insta-damibyeol-DaHkB0Jk_vS",
+   "target": "tag:샐러드",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260628-insta-damibyeol-DaHkB0Jk_vS",
+   "target": "tag:세트상품",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260628-insta-damibyeol-DaHkB0Jk_vS",
+   "target": "tag:선물",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260628-insta-dive.into.u-DaIZ8qYGXVa",
+   "target": "tag:천연위고비",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260628-insta-dive.into.u-DaIZ8qYGXVa",
+   "target": "tag:루꼴라샐러드",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260628-insta-dive.into.u-DaIZ8qYGXVa",
+   "target": "tag:샐러드드레싱",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260628-insta-dive.into.u-DaIZ8qYGXVa",
+   "target": "tag:공복",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260628-insta-dive.into.u-DaIZ8qYGXVa",
+   "target": "tag:아침루틴",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260628-insta-iamfoodstylist-DaHz2NSgQJM",
+   "target": "tag:요거트볼",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260628-insta-iamfoodstylist-DaHz2NSgQJM",
+   "target": "tag:냉동과일",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260628-insta-iamfoodstylist-DaHz2NSgQJM",
+   "target": "tag:피니싱오일",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260628-insta-iamfoodstylist-DaHz2NSgQJM",
+   "target": "tag:선물",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260627-insta-dalcom_cat-DaFkW9DBtp8",
+   "target": "tag:샌드위치",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260627-insta-dalcom_cat-DaFkW9DBtp8",
+   "target": "tag:당근라페",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260627-insta-dalcom_cat-DaFkW9DBtp8",
+   "target": "tag:삶은계란",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260627-insta-dalcom_cat-DaFkW9DBtp8",
+   "target": "tag:올레샷",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260627-insta-dalcom_cat-DaFkW9DBtp8",
+   "target": "tag:세트상품",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260626-blog-ssohe5003-224328318405",
+   "target": "tag:바질페스토파스타",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260626-blog-ssohe5003-224328318405",
+   "target": "tag:오일파스타",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260626-blog-ssohe5003-224328318405",
+   "target": "tag:삶은계란",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260626-blog-ssohe5003-224328318405",
+   "target": "tag:공복",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260626-blog-ssohe5003-224328318405",
+   "target": "tag:소용량",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260626-insta-ee_oss-DaDGxrOk8Yq",
+   "target": "tag:바질페스토파스타",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260626-insta-ee_oss-DaDGxrOk8Yq",
+   "target": "tag:파스타",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260626-insta-ee_oss-DaDGxrOk8Yq",
+   "target": "tag:언박싱",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260620-blog-mjh4408-224321983170",
+   "target": "tag:샐러드드레싱",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260620-blog-mjh4408-224321983170",
+   "target": "tag:고기요리",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260620-blog-mjh4408-224321983170",
+   "target": "tag:스테이크",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260620-blog-mjh4408-224321983170",
+   "target": "tag:피니싱오일",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260620-blog-mjh4408-224321983170",
+   "target": "tag:선물세트",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260620-insta-fishingcampingtv-DZzoYN_kqf-",
+   "target": "tag:고기요리",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260620-insta-fishingcampingtv-DZzoYN_kqf-",
+   "target": "tag:야채샐러드",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260620-insta-fishingcampingtv-DZzoYN_kqf-",
+   "target": "tag:샐러드드레싱",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260620-insta-fishingcampingtv-DZzoYN_kqf-",
+   "target": "tag:선물",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260328-insta-daesikga_88-DWbmvkYkhXd",
+   "target": "tag:빵디핑",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260328-insta-daesikga_88-DWbmvkYkhXd",
+   "target": "tag:샐러드",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260328-insta-daesikga_88-DWbmvkYkhXd",
+   "target": "tag:파스타",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260316-insta-jazzu.look-DV7KRemkzrx",
+   "target": "tag:올리브오일고르는법",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260316-insta-jazzu.look-DV7KRemkzrx",
+   "target": "tag:올리브오일보관",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260316-insta-jazzu.look-DV7KRemkzrx",
+   "target": "tag:소용량",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260316-insta-jazzu.look-DV7KRemkzrx",
+   "target": "tag:봄동전",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260316-insta-jazzu.look-DV7KRemkzrx",
+   "target": "tag:공복",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260313-blog-candor_-224215265166",
+   "target": "tag:봄동전",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260313-blog-candor_-224215265166",
+   "target": "tag:올레샷",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260313-blog-candor_-224215265166",
+   "target": "tag:공복",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260313-blog-candor_-224215265166",
+   "target": "tag:오일파스타",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260313-blog-candor_-224215265166",
+   "target": "tag:세트상품",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260307-blog-jun880512-224208227199",
+   "target": "tag:올리브오일고르는법",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260307-blog-jun880512-224208227199",
+   "target": "tag:샐러드",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260307-blog-jun880512-224208227199",
+   "target": "tag:파스타",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260306-blog-hellodany_-224207243295",
+   "target": "tag:올레샷",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260306-blog-hellodany_-224207243295",
+   "target": "tag:공복",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260306-blog-hellodany_-224207243295",
+   "target": "tag:레몬즙",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260306-blog-hellodany_-224207243295",
+   "target": "tag:샐러드드레싱",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260306-blog-hellodany_-224207243295",
+   "target": "tag:올리브오일입문",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260306-blog-jh99716-224206775746",
+   "target": "tag:당근라페",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260306-blog-jh99716-224206775746",
+   "target": "tag:토마토마리네이드",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260306-blog-jh99716-224206775746",
+   "target": "tag:올레샷",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260306-blog-jh99716-224206775746",
+   "target": "tag:공복",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260306-blog-jh99716-224206775746",
+   "target": "tag:라구파스타",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260306-blog-seryuni-224206662946",
+   "target": "tag:제품비교",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260306-blog-seryuni-224206662946",
+   "target": "tag:피니싱오일",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260306-blog-seryuni-224206662946",
+   "target": "tag:참외샐러드",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260306-blog-seryuni-224206662946",
+   "target": "tag:삶은계란",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260306-blog-spoonb-224207031506",
+   "target": "tag:제품비교",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260306-blog-spoonb-224207031506",
+   "target": "tag:부라타치즈",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260306-blog-spoonb-224207031506",
+   "target": "tag:딸기",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260306-blog-spoonb-224207031506",
+   "target": "tag:채소구이",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260306-blog-spoonb-224207031506",
+   "target": "tag:샐러드",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260306-blog-spoonb-224207031506",
+   "target": "tag:세트상품",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260306-insta-cook_hee_table_-DVi8iHLkwj8",
+   "target": "tag:세트상품",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260306-insta-cook_hee_table_-DVi8iHLkwj8",
+   "target": "tag:샐러드드레싱",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260306-insta-cook_hee_table_-DVi8iHLkwj8",
+   "target": "tag:빵디핑",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260306-insta-cook_hee_table_-DVi8iHLkwj8",
+   "target": "tag:파스타",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260306-insta-cook_hee_table_-DVi8iHLkwj8",
+   "target": "tag:브루스케타",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260306-insta-damat.zip-DVi6kBaExWY",
+   "target": "tag:올레샷",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260306-insta-damat.zip-DVi6kBaExWY",
+   "target": "tag:아침루틴",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260306-insta-damat.zip-DVi6kBaExWY",
+   "target": "tag:샐러드드레싱",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260306-insta-damat.zip-DVi6kBaExWY",
+   "target": "tag:레몬즙",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260306-insta-lalajipbop-DVi-5NAEtK2",
+   "target": "tag:당근라페",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260306-insta-lalajipbop-DVi-5NAEtK2",
+   "target": "tag:토마토마리네이드",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260306-insta-lalajipbop-DVi-5NAEtK2",
+   "target": "tag:라구파스타",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260306-insta-lalajipbop-DVi-5NAEtK2",
+   "target": "tag:올레샷",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260306-insta-lalajipbop-DVi-5NAEtK2",
+   "target": "tag:공복",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260306-insta-lalajipbop-DVi-5NAEtK2",
+   "target": "tag:피니싱오일",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260306-insta-seryun4fun-DVjAB4bkXI8",
+   "target": "tag:참외샐러드",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260306-insta-seryun4fun-DVjAB4bkXI8",
+   "target": "tag:샐러드",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260306-insta-seryun4fun-DVjAB4bkXI8",
+   "target": "tag:삶은계란",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260306-insta-seryun4fun-DVjAB4bkXI8",
+   "target": "tag:공복",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260306-insta-seryun4fun-DVjAB4bkXI8",
+   "target": "tag:피니싱오일",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260306-insta-spoonb.home-DVieXKlD3d_",
+   "target": "tag:제품비교",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260306-insta-spoonb.home-DVieXKlD3d_",
+   "target": "tag:부라타치즈",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260306-insta-spoonb.home-DVieXKlD3d_",
+   "target": "tag:딸기",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260306-insta-spoonb.home-DVieXKlD3d_",
+   "target": "tag:채소구이",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260306-insta-spoonb.home-DVieXKlD3d_",
+   "target": "tag:세트상품",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260303-blog-minnni7-224202786289",
+   "target": "tag:샐러드드레싱",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260303-blog-minnni7-224202786289",
+   "target": "tag:브루스케타",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260303-blog-minnni7-224202786289",
+   "target": "tag:채소구이",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260303-blog-minnni7-224202786289",
+   "target": "tag:파스타",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260228-blog-i_love_living-224199395357",
+   "target": "tag:와인안주",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260228-blog-i_love_living-224199395357",
+   "target": "tag:아보카도토스트",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260228-blog-i_love_living-224199395357",
+   "target": "tag:토마토달걀볶음",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260228-blog-i_love_living-224199395357",
+   "target": "tag:토스트",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260228-blog-i_love_living-224199395357",
+   "target": "tag:피니싱오일",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260228-blog-lovelytime5-224199152316",
+   "target": "tag:샐러드",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260228-blog-lovelytime5-224199152316",
+   "target": "tag:토마토",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260228-blog-lovelytime5-224199152316",
+   "target": "tag:병아리콩",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260228-blog-lovelytime5-224199152316",
+   "target": "tag:공복",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260228-blog-lovelytime5-224199152316",
+   "target": "tag:제품비교",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260228-blog-lovelytime5-224199152316",
+   "target": "tag:올리브오일입문",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260228-blog-wh35blue-224199587899",
+   "target": "tag:오픈토스트",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260228-blog-wh35blue-224199587899",
+   "target": "tag:샌드위치",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260228-blog-wh35blue-224199587899",
+   "target": "tag:공복",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260228-blog-wh35blue-224199587899",
+   "target": "tag:피니싱오일",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260228-blog-wh35blue-224199587899",
+   "target": "tag:제품비교",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260228-insta-i_love_living1114-DVTLWl2k6Dl",
+   "target": "tag:와인안주",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260228-insta-i_love_living1114-DVTLWl2k6Dl",
+   "target": "tag:아보카도토스트",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260228-insta-i_love_living1114-DVTLWl2k6Dl",
+   "target": "tag:토마토달걀볶음",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260228-insta-i_love_living1114-DVTLWl2k6Dl",
+   "target": "tag:피니싱오일",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260228-insta-lovelytime5-DVSLfFckesg",
+   "target": "tag:샐러드",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260228-insta-lovelytime5-DVSLfFckesg",
+   "target": "tag:병아리콩",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260228-insta-lovelytime5-DVSLfFckesg",
+   "target": "tag:제품비교",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260228-insta-lovelytime5-DVSLfFckesg",
+   "target": "tag:세트상품",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260228-insta-lovelytime5-DVSLfFckesg",
+   "target": "tag:피니싱오일",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260228-insta-wh35blue-DVTaLMsCbqP",
+   "target": "tag:오픈토스트",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260228-insta-wh35blue-DVTaLMsCbqP",
+   "target": "tag:피니싱오일",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260228-insta-wh35blue-DVTaLMsCbqP",
+   "target": "tag:제품비교",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260228-insta-wh35blue-DVTaLMsCbqP",
+   "target": "tag:선물",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260228-insta-wh35blue-DVTaLMsCbqP",
+   "target": "tag:공복",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260227-blog-renai_jin-224198594054",
+   "target": "tag:샐러드드레싱",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260227-blog-renai_jin-224198594054",
+   "target": "tag:야채샐러드",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260227-blog-renai_jin-224198594054",
+   "target": "tag:삶은계란",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260227-blog-renai_jin-224198594054",
+   "target": "tag:토마토",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260227-blog-renai_jin-224198594054",
+   "target": "tag:빵디핑",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260227-blog-renai_jin-224198594054",
+   "target": "tag:소용량",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260227-insta-kimjinhee1872-DVQ3HVIEiDe",
+   "target": "tag:삶은계란",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260227-insta-kimjinhee1872-DVQ3HVIEiDe",
+   "target": "tag:아침루틴",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260227-insta-kimjinhee1872-DVQ3HVIEiDe",
+   "target": "tag:언박싱",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260227-insta-kimjinhee1872-DVQ3HVIEiDe",
+   "target": "tag:소용량",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260227-insta-kimjinhee1872-DVQ3HVIEiDe",
+   "target": "tag:브런치",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260112-blog-isu2399-224144108699",
+   "target": "tag:공복",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260112-blog-isu2399-224144108699",
+   "target": "tag:레몬즙",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260112-blog-isu2399-224144108699",
+   "target": "tag:아이스크림",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260112-blog-isu2399-224144108699",
+   "target": "tag:샐러드드레싱",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260112-blog-isu2399-224144108699",
+   "target": "tag:빵디핑",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260112-blog-isu2399-224144108699",
+   "target": "tag:오일파스타",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260112-blog-jh99716-224143957488",
+   "target": "tag:올레샷",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260112-blog-jh99716-224143957488",
+   "target": "tag:공복",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260112-blog-jh99716-224143957488",
+   "target": "tag:샐러드드레싱",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260112-blog-jh99716-224143957488",
+   "target": "tag:빵디핑",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260112-blog-jh99716-224143957488",
+   "target": "tag:토마토주스",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260112-blog-jh99716-224143957488",
+   "target": "tag:아이스크림",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260112-blog-spoonb-224143993577",
+   "target": "tag:토마토마리네이드",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260112-blog-spoonb-224143993577",
+   "target": "tag:토마토",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260112-blog-spoonb-224143993577",
+   "target": "tag:샐러드",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260112-blog-spoonb-224143993577",
+   "target": "tag:토스트",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260112-blog-spoonb-224143993577",
+   "target": "tag:아침루틴",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260112-insta-lalajipbop-DTaI-5kkrAh",
+   "target": "tag:공복",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260112-insta-lalajipbop-DTaI-5kkrAh",
+   "target": "tag:올레샷",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260112-insta-lalajipbop-DTaI-5kkrAh",
+   "target": "tag:샐러드드레싱",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260112-insta-lalajipbop-DTaI-5kkrAh",
+   "target": "tag:빵디핑",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260112-insta-lalajipbop-DTaI-5kkrAh",
+   "target": "tag:토마토주스",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260112-insta-lalajipbop-DTaI-5kkrAh",
+   "target": "tag:아이스크림",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260112-insta-tourrye-DTaS6aSkzcW",
+   "target": "tag:공복",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260112-insta-tourrye-DTaS6aSkzcW",
+   "target": "tag:아침루틴",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260112-insta-tourrye-DTaS6aSkzcW",
+   "target": "tag:샐러드",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260112-insta-tourrye-DTaS6aSkzcW",
+   "target": "tag:오일파스타",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260112-insta-tourrye-DTaS6aSkzcW",
+   "target": "tag:부라타치즈",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260109-blog-jjii-hhee0505-224140626915",
+   "target": "tag:공복",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260109-blog-jjii-hhee0505-224140626915",
+   "target": "tag:피니싱오일",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260109-blog-jjii-hhee0505-224140626915",
+   "target": "tag:고기요리",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260109-blog-jjii-hhee0505-224140626915",
+   "target": "tag:샐러드",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260109-insta-easy_meal_-DTR3GVDk1C7",
+   "target": "tag:고기요리",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260109-insta-easy_meal_-DTR3GVDk1C7",
+   "target": "tag:피니싱오일",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260107-blog-tnals1033-224137737298",
+   "target": "tag:빵디핑",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260107-blog-tnals1033-224137737298",
+   "target": "tag:공복",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260107-blog-tnals1033-224137737298",
+   "target": "tag:아침루틴",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260107-blog-tnals1033-224137737298",
+   "target": "tag:언박싱",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20260107-blog-tnals1033-224137737298",
+   "target": "tag:선물",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20251228-blog-quilly2432-224125734753",
+   "target": "tag:공복",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20251228-blog-quilly2432-224125734753",
+   "target": "tag:샐러드",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20251228-blog-quilly2432-224125734753",
+   "target": "tag:피니싱오일",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20251228-blog-quilly2432-224125734753",
+   "target": "tag:제품비교",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20251227-blog-king940-224124172103",
+   "target": "tag:토마토마리네이드",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20251227-blog-king940-224124172103",
+   "target": "tag:토마토",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20251227-blog-king940-224124172103",
+   "target": "tag:피니싱오일",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20251227-blog-king940-224124172103",
+   "target": "tag:제품비교",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20251227-blog-king940-224124172103",
+   "target": "tag:언박싱",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20251226-blog-byobyoblog-224122689518",
+   "target": "tag:오일파스타",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20251226-blog-byobyoblog-224122689518",
+   "target": "tag:브루스케타",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20251226-blog-byobyoblog-224122689518",
+   "target": "tag:피니싱오일",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20251226-blog-byobyoblog-224122689518",
+   "target": "tag:제품비교",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20251226-blog-wjdfla7929-224123389179",
+   "target": "tag:야채샐러드",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20251226-blog-wjdfla7929-224123389179",
+   "target": "tag:샐러드드레싱",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20251226-blog-wjdfla7929-224123389179",
+   "target": "tag:레몬즙",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20251226-blog-wjdfla7929-224123389179",
+   "target": "tag:브런치",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20251226-blog-wjdfla7929-224123389179",
+   "target": "tag:제품비교",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20251225-blog-elefixie-224122574495",
+   "target": "tag:제품비교",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20251225-blog-elefixie-224122574495",
+   "target": "tag:피니싱오일",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20251225-blog-elefixie-224122574495",
+   "target": "tag:샐러드",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20251225-blog-elefixie-224122574495",
+   "target": "tag:공복",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20251225-blog-elefixie-224122574495",
+   "target": "tag:연말식탁",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20251225-insta-ttong74-DSsAjdxCX0M",
+   "target": "tag:샐러드",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20251225-insta-ttong74-DSsAjdxCX0M",
+   "target": "tag:파스타",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20251225-insta-ttong74-DSsAjdxCX0M",
+   "target": "tag:연말식탁",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20251225-insta-ttong74-DSsAjdxCX0M",
+   "target": "tag:피니싱오일",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20251108-blog-momo__young-224066048727",
+   "target": "tag:오일파스타",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20251108-blog-momo__young-224066048727",
+   "target": "tag:피니싱오일",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20251108-blog-momo__young-224066048727",
+   "target": "tag:제품비교",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20251108-blog-momo__young-224066048727",
+   "target": "tag:세트상품",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20251103-blog-whiteyam-1262-224062986573",
+   "target": "tag:오일파스타",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20251103-blog-whiteyam-1262-224062986573",
+   "target": "tag:스테이크",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20251103-blog-whiteyam-1262-224062986573",
+   "target": "tag:샐러드",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20251103-blog-whiteyam-1262-224062986573",
+   "target": "tag:피니싱오일",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20251103-blog-whiteyam-1262-224062986573",
+   "target": "tag:제품비교",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20251102-blog-dldudfks0818-224061910088",
+   "target": "tag:공복",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20251102-blog-dldudfks0818-224061910088",
+   "target": "tag:아침루틴",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20251102-blog-dldudfks0818-224061910088",
+   "target": "tag:샐러드",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20251102-blog-dldudfks0818-224061910088",
+   "target": "tag:피니싱오일",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20251102-blog-dldudfks0818-224061910088",
+   "target": "tag:제품비교",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20251029-blog-momo__young-224055745036",
+   "target": "tag:올레샷",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20251029-blog-momo__young-224055745036",
+   "target": "tag:공복",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20251029-blog-momo__young-224055745036",
+   "target": "tag:아침루틴",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20251029-blog-momo__young-224055745036",
+   "target": "tag:레몬",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20251029-blog-momo__young-224055745036",
+   "target": "tag:카프레제",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20251029-blog-momo__young-224055745036",
+   "target": "tag:올리브오일입문",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20251027-blog-spspxm123-224054896987",
+   "target": "tag:올레샷",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20251027-blog-spspxm123-224054896987",
+   "target": "tag:공복",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20251027-blog-spspxm123-224054896987",
+   "target": "tag:아침루틴",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20251027-blog-spspxm123-224054896987",
+   "target": "tag:레몬",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20251027-blog-spspxm123-224054896987",
+   "target": "tag:샐러드",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20251027-blog-spspxm123-224054896987",
+   "target": "tag:빵디핑",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20251026-blog-flysteady_0127-224054431966",
+   "target": "tag:토마토",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20251026-blog-flysteady_0127-224054431966",
+   "target": "tag:아침루틴",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20251026-blog-flysteady_0127-224054431966",
+   "target": "tag:공복",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20251026-blog-flysteady_0127-224054431966",
+   "target": "tag:선물세트",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20251026-blog-flysteady_0127-224054431966",
+   "target": "tag:올리브오일입문",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20251025-blog-ccma243-224053701909",
+   "target": "tag:제품비교",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20251025-blog-ccma243-224053701909",
+   "target": "tag:선물",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20251025-blog-ccma243-224053701909",
+   "target": "tag:피니싱오일",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20251025-blog-ccma243-224053701909",
+   "target": "tag:공복",
+   "kind": "tagged",
+   "layer": "tag"
+  },
+  {
+   "source": "post:20251025-blog-ccma243-224053701909",
+   "target": "tag:빵디핑",
+   "kind": "tagged",
+   "layer": "tag"
+  }
+ ]
+}

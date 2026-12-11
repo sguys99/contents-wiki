@@ -47,3 +47,13 @@ raw/**/clips/
 
 # create-content 렌더 이미지 (초안 텍스트는 추적)
 outputs/*/render/
+
+# 웹 위키 시안 썸네일 캐시 (docs/web/mockups/build-data.mjs --thumbs, 원본에서 다시 만들 수 있음)
+docs/web/mockups/.cache/
+
+# 웹 위키 사이트(Phase 7): 의존성·빌드 산출물·Astro 캐시
+site/node_modules/
+site/dist/
+site/.astro/
+site/.env
+site/.env.*

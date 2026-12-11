@@ -4,7 +4,7 @@
 
 바나플레이스(올리브오일·발사믹 수입사) 협찬 인플루언서 게시물(네이버 블로그, 인스타 릴스/캐러셀) 원본을 `raw/`에 보존하고, `wiki/`에 게시물 단위로 정리한다. 위키는 자사 컨텐츠(블로그, 캐러셀/캡션, 릴스 대본, 상세페이지/광고 소재) 재생성 재료다.
 
-현재(2026-12-12): 수집·위키 파이프라인 완성(Phase 0~6), 게시물 57건 위키 완료. 웹 위키(Phase 7) 진행 중: 7-0 결정 확정(`docs/web/decisions.md` W1~W16). 현황·검토 대기·다음 작업은 `docs/plan.md`.
+현재(2026-12-12): 수집·위키 파이프라인 완성(Phase 0~6), 게시물 57건 위키 완료. 웹 위키(Phase 7) 진행 중: 7-0 결정 확정(`docs/web/decisions.md` W1~W16), 7-1 디자인 기반(`PRODUCT.md`, `DESIGN.md`, `site/`). 현황·검토 대기·다음 작업은 `docs/plan.md`.
 
 ## 문서 지도와 읽기 규칙
 
@@ -16,6 +16,7 @@
 | `docs/decisions.md` | "왜 이렇게 정했나", 리스크, 범위 밖 | 짧음 |
 | `docs/architecture.md` | 어느 스크립트가 어느 raw 파일을 만드는지. 세부는 스크립트 docstring | 짧음 |
 | `docs/web/decisions.md`, `docs/web/design.md` | 웹 위키 결정(W1~W16)·설계. design.md는 해당 7.x 절만 | 중간 |
+| `PRODUCT.md`, `DESIGN.md` | 웹 위키 사용자·용도, 디자인 토큰·규칙(`site/src/styles/tokens.css`와 같은 값). DESIGN.md는 절 제목으로 찾아 읽기 | 400줄 |
 | `docs/create-content-design.md` | create-content 설계·열린 질문 | 중간 |
 | `docs/archive/phase-*.md`, `pilot-notes.md` | 완료 기록: 작업별 경위·수치. 작업 번호로 grep해서 그 줄만 | 줄이 매우 김 |
 | `.claude/skills/write-wiki/references/schema.md`, `templates.md` | 위키 작성·lint 기준. 해당 절만 | 300~530줄 |
@@ -70,6 +71,8 @@ contents-wiki/              # 레포 루트 = Obsidian Vault
 │   ├── overviews/          # 다수 게시물 종합 (recipes, hooks-and-copy, performance)
 │   └── company/vanaplace.md  # 회사 개요·브랜드 메시지·톤앤매너 (재생성 기준점)
 ├── outputs/{YYYYMMDD}-{산출물}-{slug}/  # create-content 초안 (draft.md, sources.md, caption.txt). 렌더 이미지 `render/`는 git 미추적
+├── PRODUCT.md, DESIGN.md   # 웹 위키 사용자·용도, 디자인 시스템 (Phase 7)
+├── site/                   # 웹 위키 Astro 프로젝트(7-6부터). 지금은 styles/tokens.css와 에셋(글꼴·아이콘·사진·워드마크, 출처 SOURCES.md)
 ├── scripts/                # ingest, fetch_*, process_media, new_post, build_index, lint_wiki, check_draft, wiki_common, tests/
 ├── .claude/skills/         # ingest-post, write-wiki, create-content (+ references/)
 └── docs/
@@ -77,7 +80,7 @@ contents-wiki/              # 레포 루트 = Obsidian Vault
     ├── decisions.md        # 확정 결정, 리스크, 범위 밖
     ├── architecture.md     # 수집·위키 구조 지도
     ├── create-content-design.md
-    ├── web/                # 웹 위키 decisions.md(W1~W16), design.md (이후 mockups/, spec/)
+    ├── web/                # 웹 위키 decisions.md(W1~W16), design.md, mockups/(build-data.mjs → data/ 시안용 실제 데이터, 시안 HTML), 이후 spec/
     └── archive/            # Phase별 완료 기록(작업 번호별 메모), pilot-notes.md
 ```
 

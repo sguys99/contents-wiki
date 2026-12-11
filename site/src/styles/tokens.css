@@ -1,0 +1,250 @@
+/* Hallmark · shape: app screen · genre: editorial · theme: custom (pinned by user decisions W12 W13 and DESIGN.md)
+ * paper: #f7f4ef / dark #191a14 · accent: olive #566226 / dark #b3bb76 · display: EB Garamond + Noto Serif KR · body: SUITE Variable
+ * nav: decided in 7-2 · signature: decided in 7-2 · states: decided in 7-5
+ * axes: light/roman-serif/chromatic-olive · posture: restrained · modes: light+dark · contrast: pass (DESIGN.md 대비 표) · v2.0.0 */
+/* Hallmark · pre-emit critique: tokens only, no page yet · weakest: S, the page shape is chosen in 7-2 mockups */
+
+/* 바나플레이스 웹 위키 디자인 토큰 (7-1 초안)
+ * 값의 기준은 레포 루트 DESIGN.md. 이 파일과 DESIGN.md가 어긋나면 DESIGN.md를 먼저 고치고 여기에 옮긴다.
+ * 테마: 라이트(크림)가 기본. [data-theme="dark"]가 우선하고, data-theme이 없을 때만 시스템 설정을 따른다(W12).
+ * 토큰은 의미 이름 하나에 테마별 값. 페이지 CSS에는 색·글꼴 리터럴을 쓰지 않는다(Hallmark Floor 1).
+ */
+
+/* 글꼴: 모두 자체 호스팅, OFL. 출처·라이선스는 site/src/assets/SOURCES.md */
+@font-face {
+  font-family: "EB Garamond";
+  src: url("../assets/fonts/EBGaramond-wght-latin.woff2") format("woff2");
+  font-weight: 400 800;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20A9, U+20AC, U+2122, U+2190-2193, U+2212, U+2215;
+}
+@font-face {
+  font-family: "Noto Serif KR";
+  src: url("../assets/fonts/NotoSerifKR-wght-ksx1001.woff2") format("woff2");
+  font-weight: 200 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+1100-11FF, U+3000-303F, U+3130-318F, U+AC00-D7A3, U+FF01-FF5E;
+}
+@font-face {
+  font-family: "SUITE Variable";
+  src: url("../assets/fonts/SUITE-Variable.woff2") format("woff2-variations");
+  font-weight: 300 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Pretendard Variable";
+  src: url("../assets/fonts/PretendardVariable.woff2") format("woff2-variations");
+  font-weight: 45 930;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light dark;
+
+  /* 색: 라이트(크림). 대비 수치는 DESIGN.md "색" 절 표 */
+  --surface: #f7f4ef;
+  --surface-2: #efe9e0;
+  --surface-3: #e5ddd1;
+  --ink: #33291f;
+  --ink-2: #5a4b42;
+  --ink-muted: #695b4f;
+  --ink-inverse: #f7f4ef;
+  --rule: #ddd4c7;
+  --rule-strong: #85776a;
+  --link: #4f5a22;
+  --accent: #566226;
+  --accent-ink: #f7f4ef;
+  --accent-wash: #e4e3cc;
+  --gold: #9a7a32;
+  --focus: #4f5a22;
+  --danger: #9a3a26;
+  --ok: #4b6a2e;
+  --note-wash: #f1e7cf;
+  --photo-well: #efe9e0;
+  --scrim: rgb(51 41 31 / 0.45);
+
+  /* 그래프·차트 표식 후보(7-3에서 확정). 글자에 쓰지 않는다 */
+  --data-trofico: #8f7d12;
+  --data-eg200: #3e4a1c;
+  --data-mg200: #9a5f2a;
+  --data-influencer: #5a4b42;
+  --data-overview: #33291f;
+
+  /* 글꼴 */
+  --font-display: "EB Garamond", "Noto Serif KR", "AppleMyungjo", serif;
+  --font-body: "SUITE Variable", "Pretendard Variable", -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --font-body-alt: "Pretendard Variable", "SUITE Variable", -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --font-outlier: var(--font-display);
+  --weight-body: 400;
+  --weight-strong: 600;
+  --weight-display: 500;
+
+  /* 크기: rem 기준 16px. 라벨은 본문보다 한 단계 작게(W13) */
+  --text-xs: 0.8125rem;
+  --text-sm: 0.875rem;
+  --text-md: 1rem;
+  --text-read: 1.0625rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.5rem;
+  --text-2xl: 2rem;
+  --text-3xl: clamp(2.25rem, 1.8rem + 1.6vw, 3rem);
+  --text-display: clamp(2.5rem, 1.6rem + 3vw, 4rem);
+  --leading-display: 1.15;
+  --leading-heading: 1.3;
+  --leading-ui: 1.5;
+  --leading-read: 1.75;
+  --tracking-display: -0.01em;
+
+  /* 간격: 4px 단위 */
+  --space-3xs: 2px;
+  --space-2xs: 4px;
+  --space-xs: 8px;
+  --space-sm: 12px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 40px;
+  --space-2xl: 64px;
+  --space-3xl: 96px;
+  --space-4xl: 144px;
+
+  /* 배치 */
+  --container: 1360px;
+  --measure: 42rem;
+  --gutter: 64px;
+  --gap-columns: 32px;
+  --header-height: 64px;
+  --control-height: 40px;
+  --section-gap: 96px;
+
+  /* 사진 비율 */
+  --ratio-wide: 21 / 9;
+  --ratio-landscape: 3 / 2;
+  --ratio-portrait: 4 / 5;
+  --ratio-square: 1 / 1;
+  --ratio-reel: 9 / 16;
+
+  /* 모서리·선·그림자 */
+  --radius-0: 0;
+  --radius-1: 2px;
+  --radius-control: var(--radius-1);
+  --radius-media: var(--radius-0);
+  --rule-hair: 1px;
+  --shadow-none: none;
+  --shadow-float: 0 1px 2px rgb(51 41 31 / 0.08), 0 8px 24px rgb(51 41 31 / 0.12);
+
+  /* 모션 */
+  --dur-instant: 0ms;
+  --dur-micro: 120ms;
+  --dur-short: 200ms;
+  --dur-long: 360ms;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+
+  /* 쌓임 순서 */
+  --z-base: 1;
+  --z-raised: 10;
+  --z-dropdown: 100;
+  --z-sticky: 200;
+  --z-sticky-nav: 300;
+  --z-modal: 400;
+  --z-toast: 500;
+  --z-tooltip: 600;
+
+  /* Hallmark 스캐폴드 이름 별칭(7-2 시안에서 base.css를 그대로 쓸 수 있게) */
+  --color-paper: var(--surface);
+  --color-paper-2: var(--surface-2);
+  --color-paper-3: var(--surface-3);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-muted: var(--ink-muted);
+  --color-rule: var(--rule);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-focus: var(--focus);
+  --color-error: var(--danger);
+  --color-success: var(--ok);
+  --radius-card: var(--radius-0);
+  --shadow-card: var(--shadow-none);
+}
+
+/* 다크: 올리브 블랙에서 출발. 그림자 대신 밝기 단계와 선으로 띄운다 */
+[data-theme="dark"] {
+  color-scheme: dark;
+  --surface: #191a14;
+  --surface-2: #212219;
+  --surface-3: #2b2b21;
+  --ink: #ece6da;
+  --ink-2: #cfc5b4;
+  --ink-muted: #a89d8b;
+  --ink-inverse: #191a14;
+  --rule: #36362b;
+  --rule-strong: #857e6c;
+  --link: #bfc58a;
+  --accent: #b3bb76;
+  --accent-ink: #191a14;
+  --accent-wash: #2f3220;
+  --gold: #c8a65a;
+  --focus: #d2bd73;
+  --danger: #e09a84;
+  --ok: #a9c48c;
+  --note-wash: #302a1b;
+  --photo-well: #212219;
+  --scrim: rgb(10 10 8 / 0.6);
+  --data-trofico: #d8c45a;
+  --data-eg200: #a3b46e;
+  --data-mg200: #dc9a62;
+  --data-influencer: #cfc5b4;
+  --data-overview: #ece6da;
+  --weight-body: 380;
+  --shadow-float: 0 0 0 1px var(--rule-strong);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    color-scheme: dark;
+    --surface: #191a14;
+    --surface-2: #212219;
+    --surface-3: #2b2b21;
+    --ink: #ece6da;
+    --ink-2: #cfc5b4;
+    --ink-muted: #a89d8b;
+    --ink-inverse: #191a14;
+    --rule: #36362b;
+    --rule-strong: #857e6c;
+    --link: #bfc58a;
+    --accent: #b3bb76;
+    --accent-ink: #191a14;
+    --accent-wash: #2f3220;
+    --gold: #c8a65a;
+    --focus: #d2bd73;
+    --danger: #e09a84;
+    --ok: #a9c48c;
+    --note-wash: #302a1b;
+    --photo-well: #212219;
+    --scrim: rgb(10 10 8 / 0.6);
+    --data-trofico: #d8c45a;
+    --data-eg200: #a3b46e;
+    --data-mg200: #dc9a62;
+    --data-influencer: #cfc5b4;
+    --data-overview: #ece6da;
+    --weight-body: 380;
+    --shadow-float: 0 0 0 1px var(--rule-strong);
+  }
+}
+
+@media (max-width: 60rem) {
+  :root { --gutter: 24px; --section-gap: 64px; --gap-columns: 24px; }
+}
+@media (max-width: 40rem) {
+  :root { --gutter: 16px; --section-gap: 48px; --gap-columns: 16px; --header-height: 56px; }
+}
+
+/* 움직임 줄이기: 모든 시간 토큰을 0으로. 그래프 배치는 빌드에서 고정하므로 정지 상태가 기본 */
+@media (prefers-reduced-motion: reduce) {
+  :root { --dur-micro: 0ms; --dur-short: 0ms; --dur-long: 0ms; }
+}

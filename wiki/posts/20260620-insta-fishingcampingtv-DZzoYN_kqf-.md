@@ -1,6 +1,7 @@
 ---
 type: post
 title: "#광고 낚핑TV 부부낚시 엑스트라버진 올리브오일 소개합니다."
+short_title: "소고기 채소볶음 캐러셀"
 stem: 20260620-insta-fishingcampingtv-DZzoYN_kqf-
 platform: insta
 format: carousel

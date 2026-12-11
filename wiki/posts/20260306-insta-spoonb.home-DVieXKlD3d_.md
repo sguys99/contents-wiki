@@ -1,6 +1,7 @@
 ---
 type: post
 title: "🫒요리 맛 바꾸는 올리브유💚#광고"
+short_title: "크루아상 브런치와 부라타 접시"
 stem: 20260306-insta-spoonb.home-DVieXKlD3d_
 platform: insta
 format: carousel

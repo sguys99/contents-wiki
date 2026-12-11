@@ -7,7 +7,7 @@ description: 수집된 raw/{blog|insta}/{stem}/ 아카이브를 읽고 wiki/post
 
 raw 아카이브 1건을 게시물 페이지 1개로 정리한다. 규칙의 기준은 아래 두 문서이고, 이 문서는 그 규칙을 지키는 작업 순서다. 둘과 어긋나면 기준 문서와 `CLAUDE.md`를 따른다.
 
-- [references/schema.md](references/schema.md): frontmatter 키·허용값, 조건부 규칙 C1~C8, lint 항목 L1~L29 (약 290줄)
+- [references/schema.md](references/schema.md): frontmatter 키·허용값, 조건부 규칙 C1~C8, lint 항목 L1~L30 (약 300줄)
 - [references/templates.md](references/templates.md): 본문 골격, 섹션별 작성 기준, 출처 위치 표기, 허브·종합 페이지 골격 (약 460줄)
 - [references/example-blog-post.md](references/example-blog-post.md): 가상 블로그 게시물 완성 예시. 형식이 헷갈릴 때만
 
@@ -82,7 +82,7 @@ raw 아카이브 1건을 게시물 페이지 1개로 정리한다. 규칙의 기
 uv run python scripts/new_post.py <stem>
 ```
 
-- meta.json에서 정해지는 값(type, title, stem, platform, format, url, 날짜 3개, Notion 4개 값, metrics, raw)과 인플루언서 링크를 채운 `wiki/posts/{stem}.md`를 만든다. `products`는 Notion 태그에서 옮긴 초기 후보다. `content_type: null`, `tags: []`, `dish: null`, `disclosure: null`은 4절 기준으로 채운다.
+- meta.json에서 정해지는 값(type, title, stem, platform, format, url, 날짜 3개, Notion 4개 값, metrics, raw)과 인플루언서 링크를 채운 `wiki/posts/{stem}.md`를 만든다. `products`는 Notion 태그에서 옮긴 초기 후보다. `short_title: null`, `content_type: null`, `tags: []`, `dish: null`, `disclosure: null`은 4절 기준으로 채운다.
 - 본문은 templates.md 1.1 골격이고, 흐름 표 헤더는 포맷에 맞춰져 있고, `## 해시태그`는 원문 순서·중복 그대로 채워져 있다.
 - 인플루언서 허브: `handles[platform]`이 이 계정인 허브가 있으면 그것을 쓰고, 없으면 `wiki/influencers/{handle}.md`를 새로 만든다. Notion `이름/채널`이 같은 허브가 이미 있으면 만들지 않고 멈춘다 → 6절 "같은 사람 판정" 후 `--influencer <slug>`로 다시 실행한다.
 - `--force`는 이미 있는 게시물 페이지를 골격으로 덮어쓴다. 다시 쓰라는 지시가 있을 때만 쓴다.
@@ -111,6 +111,10 @@ uv run python scripts/new_post.py <stem>
 - promo vs review: "먹어 보니", "써 보니" 같은 본인 경험 문장이 중심이면 `review`, 회사 자료 같은 설명 문장이 중심이면 `promo`.
 - info vs promo: 제품을 빼도 성립하는 일반 정보면 `info`, 이 제품의 장점 설명이면 `promo`.
 - 그래도 갈리면 분량이 많은 쪽. 6값으로 설명이 안 되는 게시물은 새 값을 쓰지 말고 사용자에게 보고한다(CLAUDE.md 분류 체계).
+
+### short_title (L30)
+
+본문을 다 쓴 뒤 목록·그래프에 쓸 짧은 이름을 24자 이하(권장 8~18자)로 쓴다(`"루꼴라 샐러드"`, `"EG200·MG200 비교 후기"`). 요리·쓰는 장면·관점을 담고, 인플루언서·날짜·이모지·따옴표·느낌표와 건강 효능 표현(원문 제목의 "천연 위고비" 등)은 넣지 않는다. 같은 인플루언서의 짝 게시물과 겹치지 않게 한다(schema.md 2.1).
 
 ### dish (C1)
 
@@ -181,14 +185,14 @@ uv run python scripts/lint_wiki.py
 ```
 
 - lint는 오류가 있으면 0이 아닌 코드로 끝나고 `ERROR Lnn path: msg`, `WARN Lnn path: msg`를 출력한다. `--strict`를 붙이면 경고도 실패로 친다.
-- 오류는 게시물 frontmatter·본문이나 허브 서술을 고쳐 없애고, 두 명령을 다시 돌린다. 오류 0이 될 때까지 완료가 아니다. 자주 나오는 것: L3 `content_type` 미기입(골격의 null), L22 비어 있는 필수 섹션, L23 골격 자리표시 잔여(경고), L11 C1(`dish`)·C8, L4·L5 링크 경로 오타, L19 build_index 재실행 누락, L26 meta.json에서 옮긴 값(url·날짜·metrics 등)을 손으로 고침(되돌린다), L27 인용이 원문·위치와 다름(원문을 다시 열어 고친다), L29 허브·종합 페이지 인용이 그 게시물 원문과 다름(같은 방식으로 고친다).
+- 오류는 게시물 frontmatter·본문이나 허브 서술을 고쳐 없애고, 두 명령을 다시 돌린다. 오류 0이 될 때까지 완료가 아니다. 자주 나오는 것: L3 `content_type` 미기입(골격의 null), L22 비어 있는 필수 섹션, L23 골격 자리표시 잔여(경고), L11 C1(`dish`)·C8, L4·L5 링크 경로 오타, L19 build_index 재실행 누락, L26 meta.json에서 옮긴 값(url·날짜·metrics 등)을 손으로 고침(되돌린다), L27 인용이 원문·위치와 다름(원문을 다시 열어 고친다), L29 허브·종합 페이지 인용이 그 게시물 원문과 다름(같은 방식으로 고친다), L30 `short_title` 길이·문자.
 - 경고(L12 products와 Notion 태그 차이 등)는 의도한 차이면 본문에 이유가 적혀 있는지 확인한다. Phase 4 파일럿과 배치 마무리에서는 `--strict`로 경고 0을 맞춘다.
 
 자체 점검 (lint가 못 보는 것):
 
 - [ ] 이미지·슬라이드·장면 위치의 인용과 게시물 페이지 문장 속 인용(L27·L29가 안 보는 것)이 원문과 같다. OCR에서 온 인용은 이미지를 직접 보고 확인했다.
 - [ ] raw에 없는 사실, 회사 자료 문구, 웹 정보가 섞이지 않았다("확인 필요" 메모 제외). 회사 자료와 어긋나는 주장에는 메모를 달았고 카피로 추천하지 않았다.
-- [ ] `content_type`·`dish`·`products`·`disclosure` 판단 근거를 raw에서 댈 수 있다. Notion 태그와 다르면 본문에 적었다.
+- [ ] `short_title`·`content_type`·`dish`·`products`·`disclosure` 판단 근거를 raw에서 댈 수 있다. Notion 태그와 다르면 본문에 적었다.
 - [ ] 재활용 포인트 3행 이상, 유형 2가지 이상, 활용처 지목. 대표 이미지에 다른 회사 라벨·로트번호가 보이는 컷이 없다.
 - [ ] 해당 없는 섹션과 골격 자리표시·YAML 주석이 남아 있지 않다.
 - [ ] 새 허브의 소개·스타일 메모를 채웠고 auto 구역과 `index.md`는 손으로 고치지 않았다.

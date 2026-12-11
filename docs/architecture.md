@@ -30,6 +30,6 @@
 |---|---|---|
 | 게시물 골격, 인플루언서 허브 생성·연결 | `scripts/new_post.py` | schema.md, templates.md 1절 |
 | `index.md`(요약, 종합 페이지, 게시물 표, 협찬 표기 없는 게시물, 위키 미작성, 수집 실패), 허브 auto 구역 | `scripts/build_index.py` | templates.md 4절 |
-| 완료 게이트 L1~L29 | `scripts/lint_wiki.py` | schema.md 5절 |
+| 완료 게이트 L1~L30 | `scripts/lint_wiki.py` | schema.md 5절 |
 | create-content 초안 점검 | `scripts/check_draft.py` | `docs/create-content-design.md` |
 | 공용 frontmatter·페이지·auto 마커 | `scripts/wiki_common.py` | |

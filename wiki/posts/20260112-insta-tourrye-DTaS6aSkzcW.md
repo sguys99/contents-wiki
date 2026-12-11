@@ -1,6 +1,7 @@
 ---
 type: post
 title: "#협찬"
+short_title: "부라타 샐러드와 조개 파스타"
 stem: 20260112-insta-tourrye-DTaS6aSkzcW
 platform: insta
 format: carousel

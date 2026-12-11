@@ -1,6 +1,7 @@
 ---
 type: post
 title: "#협찬 하루에 한스푼으로 건강 챙기세요!TROFICO 그리스 엑스트라버진 올리브오일은 신선한 풀향과 과일향이 조화를 이루어 지중해의 향기를 경험을 안겨 주었어요. 부드럽고 고소한 목넘김으로 누구나 편안하게 즐길수 있어요 #올리브오일#그리스올리브오일#엑스트라버진올리브오일"
+short_title: "구운 고기에 4DROPS 두르기"
 stem: 20260109-insta-easy_meal_-DTR3GVDk1C7
 platform: insta
 format: carousel

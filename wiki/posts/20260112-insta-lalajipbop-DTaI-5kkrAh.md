@@ -1,6 +1,7 @@
 ---
 type: post
 title: "#협찬"
+short_title: "여섯 가지 먹는 법 캐러셀"
 stem: 20260112-insta-lalajipbop-DTaI-5kkrAh
 platform: insta
 format: carousel

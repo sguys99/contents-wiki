@@ -4,7 +4,7 @@
     uv run python scripts/new_post.py STEM [--influencer SLUG] [--force] [--root .]
 
 - frontmatter: templates.md 1.1 키 순서. meta.json에서 기계적으로 정해지는 값은 채우고,
-  판단 키(content_type, tags, dish, disclosure)는 null/[]로 둔다. products는 Notion 태그 slug를 초기 후보로 넣는다.
+  판단 키(short_title, content_type, tags, dish, disclosure)는 null/[]로 둔다. products는 Notion 태그 slug를 초기 후보로 넣는다.
   YAML 표기는 schema.md 1.8(자유 텍스트·wikilink는 큰따옴표, stem·slug·URL·경로는 따옴표 없이, 리스트·map은 flow).
 - 본문: templates.md 1.1 섹션 골격. 흐름 표 헤더는 포맷에 맞춰 넣고, 해시태그는 원문(content.md·caption.txt) 순서·중복 그대로 채운다.
 - 인플루언서 허브: handles[platform]이 이 handle인 허브를 쓴다. 없으면 wiki/influencers/{handle}.md를 새로 만든다.
@@ -35,9 +35,9 @@ from wiki_common import read_frontmatter as _read_frontmatter
 
 # templates.md 1.1 골격의 키 순서 (schema.md 2.1)
 POST_KEYS = [
-    "type", "title", "stem", "platform", "format", "url", "published_at", "date_source", "collected_at",
-    "influencer", "products", "content_type", "tags", "dish", "campaign_no", "route", "sponsored_qty",
-    "notion_url", "disclosure", "metrics", "raw",
+    "type", "title", "short_title", "stem", "platform", "format", "url", "published_at", "date_source",
+    "collected_at", "influencer", "products", "content_type", "tags", "dish", "campaign_no", "route",
+    "sponsored_qty", "notion_url", "disclosure", "metrics", "raw",
 ]
 
 # templates.md 1.2 구성 분석 > 흐름 표 (포맷별 열)
@@ -51,7 +51,7 @@ FLOW_HEADERS = {
 AUTO_EMPTY = f"{AUTO_START}\n_(build_index.py가 생성)_\n{AUTO_END}"
 
 SKILL = ".claude/skills/write-wiki/SKILL.md"
-JUDGMENT_KEYS = ["products(확인)", "content_type", "tags", "dish", "disclosure"]
+JUDGMENT_KEYS = ["short_title", "products(확인)", "content_type", "tags", "dish", "disclosure"]
 
 
 class NewPostError(Exception):
@@ -176,6 +176,8 @@ def render_post(meta: dict, stem: str, platform: str, influencer_slug: str, hash
     fm = [
         "type: post",
         f"title: {yq(meta.get('title'))}",
+        "# short_title: 목록·그래프에 쓸 짧은 이름(24자 이하). Claude가 raw를 읽고 채운다 (write-wiki 스킬 4절)",
+        "short_title: null",
         f"stem: {yplain(stem)}",
         f"platform: {platform}",
         f"format: {yplain(meta.get('format'))}",

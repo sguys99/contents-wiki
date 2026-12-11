@@ -205,40 +205,40 @@ notion_tag: EG200
 
 | 게시일 | 플랫폼/포맷 | 인플루언서 | 유형 | 요리/주제 | 위키 |
 |---|---|---|---|---|---|
-| 2026-06-28 | blog/blog-post | [[wiki/influencers/dalcomcat_\|dalcomcat_]] | review | 160년 그리스산 엑스트라버진 올리브오일추천 바실라키스 세트 | [[wiki/posts/20260628-blog-dalcomcat_-224329684176\|260628 dalcomcat_]] |
-| 2026-06-28 | blog/blog-post | [[wiki/influencers/damibyeol\|damibyeol]] | review | 올리브오일 추천! | [[wiki/posts/20260628-blog-damibyeol-224329612817\|260628 damibyeol]] |
-| 2026-06-28 | blog/blog-post | [[wiki/influencers/hyetnee\|hyetnee]] | recipe | 루꼴라 샐러드 | [[wiki/posts/20260628-blog-hyetnee-224329552136\|260628 hyetnee]] |
-| 2026-06-28 | blog/blog-post | [[wiki/influencers/kim-hyunhak\|kim-hyunhak]] | review | <넾다세일> 엑스트라버진올리브오일 1주년 할인전! | [[wiki/posts/20260628-blog-kim-hyunhak-224329703225\|260628 kim-hyunhak]] |
-| 2026-06-28 | blog/blog-post | [[wiki/influencers/wlsdud5744\|wlsdud5744]] | review | 그리스의 햇살을 담은 프리미엄 한 방울, 바나플레이스 바실라키스 올리브오… | [[wiki/posts/20260628-blog-wlsdud5744-224329931521\|260628 wlsdud5744]] |
-| 2026-06-28 | insta/carousel | [[wiki/influencers/wlsdud5744\|wlsdud5744]] | review | \#협찬 | [[wiki/posts/20260628-insta-1004.9k-DaIZqCRAVbV\|260628 1004.9k]] |
-| 2026-06-28 | insta/carousel | [[wiki/influencers/damibyeol\|damibyeol]] | promo | \#제품제공 | [[wiki/posts/20260628-insta-damibyeol-DaHkB0Jk_vS\|260628 damibyeol]] |
-| 2026-06-28 | insta/carousel | [[wiki/influencers/hyetnee\|hyetnee]] | recipe | 천연 위고비 | [[wiki/posts/20260628-insta-dive.into.u-DaIZ8qYGXVa\|260628 dive.into.u]] |
-| 2026-06-28 | insta/carousel | [[wiki/influencers/kim-hyunhak\|kim-hyunhak]] | review | 나이들수록 꼭 라벨을 먼저 보게 되네요! | [[wiki/posts/20260628-insta-iamfoodstylist-DaHz2NSgQJM\|260628 iamfoodstylist]] |
-| 2026-06-27 | insta/reel | [[wiki/influencers/dalcomcat_\|dalcomcat_]] | promo | 🫒 | [[wiki/posts/20260627-insta-dalcom_cat-DaFkW9DBtp8\|260627 dalcom_cat]] |
-| 2026-06-20 | blog/blog-post | [[wiki/influencers/mjh4408\|mjh4408]] | review | 그리스 프리미엄 엑스트라버진 올리브오일 추천! | [[wiki/posts/20260620-blog-mjh4408-224321983170\|260620 mjh4408]] |
-| 2026-06-20 | insta/carousel | [[wiki/influencers/mjh4408\|mjh4408]] | review | 낚핑TV 부부낚시 엑스트라버진 올리브오일 소개합니다. | [[wiki/posts/20260620-insta-fishingcampingtv-DZzoYN_kqf-\|260620 fishingcampingtv]] |
-| 2026-03-06 | blog/blog-post | [[wiki/influencers/jh99716\|jh99716]] | recipe | 당근라페 | [[wiki/posts/20260306-blog-jh99716-224206775746\|260306 jh99716]] |
-| 2026-03-06 | blog/blog-post | [[wiki/influencers/seryun4fun\|seryun4fun]] | review | 건강한 그리스 올리브오일 추천 후기와 활용법 🫒✨ | [[wiki/posts/20260306-blog-seryuni-224206662946\|260306 seryuni]] |
-| 2026-03-06 | blog/blog-post | [[wiki/influencers/spoonb\|spoonb]] | review | 요리 풍미 바꾸는 엑스트라버진올리브오일 찾으시나요? | [[wiki/posts/20260306-blog-spoonb-224207031506\|260306 spoonb]] |
-| 2026-03-06 | insta/carousel | [[wiki/influencers/minnni7\|minnni7]] | review | 요즘 데일리 홈쿡 루틴에 빠질 수 없는 | [[wiki/posts/20260306-insta-cook_hee_table_-DVi8iHLkwj8\|260306 cook_hee_table_]] |
-| 2026-03-06 | insta/reel | [[wiki/influencers/jh99716\|jh99716]] | promo | \#협찬 | [[wiki/posts/20260306-insta-lalajipbop-DVi-5NAEtK2\|260306 lalajipbop]] |
-| 2026-03-06 | insta/reel | [[wiki/influencers/seryun4fun\|seryun4fun]] | promo | 그리스 올리브오일 🫒 맛있어서 소개드림 | [[wiki/posts/20260306-insta-seryun4fun-DVjAB4bkXI8\|260306 seryun4fun]] |
-| 2026-03-06 | insta/carousel | [[wiki/influencers/spoonb\|spoonb]] | review | 🫒요리 맛 바꾸는 올리브유💚 | [[wiki/posts/20260306-insta-spoonb.home-DVieXKlD3d_\|260306 spoonb.home]] |
-| 2026-03-03 | blog/blog-post | [[wiki/influencers/minnni7\|minnni7]] | review | 엑스트라버진올리브오일 추천 TROFICO 바실라키스 올리브오일 | [[wiki/posts/20260303-blog-minnni7-224202786289\|260303 minnni7]] |
-| 2026-02-28 | blog/blog-post | [[wiki/influencers/lovelytime5\|lovelytime5]] | review | 그리스 올리브유 바실라키스 풍미좋은 올리브오일 추천 | [[wiki/posts/20260228-blog-lovelytime5-224199152316\|260228 lovelytime5]] |
-| 2026-02-28 | blog/blog-post | [[wiki/influencers/wh35blue\|wh35blue]] | review | 그리스산 엑스트라버진 올리브오일 추천 | [[wiki/posts/20260228-blog-wh35blue-224199587899\|260228 wh35blue]] |
-| 2026-02-28 | insta/carousel | [[wiki/influencers/lovelytime5\|lovelytime5]] | review | \#협찬 | [[wiki/posts/20260228-insta-lovelytime5-DVSLfFckesg\|260228 lovelytime5]] |
-| 2026-02-28 | insta/reel | [[wiki/influencers/wh35blue\|wh35blue]] | promo | \#협찬 | [[wiki/posts/20260228-insta-wh35blue-DVTaLMsCbqP\|260228 wh35blue]] |
-| 2025-12-28 | blog/blog-post | [[wiki/influencers/quilly2432\|quilly2432]] | review | 공복에 먹기 좋은 엑스트라버진 올리브오일 추천 바실라키스 | [[wiki/posts/20251228-blog-quilly2432-224125734753\|251228 quilly2432]] |
-| 2025-12-27 | blog/blog-post | [[wiki/influencers/king940\|king940]] | promo | 그리스 올리브오일 크레타 바실라키스 엑스트라버진 올리브유 EG200, M… | [[wiki/posts/20251227-blog-king940-224124172103\|251227 king940]] |
-| 2025-12-26 | blog/blog-post | [[wiki/influencers/byobyoblog\|byobyoblog]] | recipe | 해물 오일파스타 | [[wiki/posts/20251226-blog-byobyoblog-224122689518\|251226 byobyoblog]] |
-| 2025-12-26 | blog/blog-post | [[wiki/influencers/wjdfla7929\|wjdfla7929]] | review | 샐러드용 올리브오일 추천 바실라키스 엑스트라버진 프리미엄 올리브오일 | [[wiki/posts/20251226-blog-wjdfla7929-224123389179\|251226 wjdfla7929]] |
-| 2025-12-25 | blog/blog-post | [[wiki/influencers/elefixie\|elefixie]] | review | 그리스 크레타섬의 햇살을 담은 바실라키스 올리브오일 2종 추천 | [[wiki/posts/20251225-blog-elefixie-224122574495\|251225 elefixie]] |
-| 2025-12-25 | insta/reel | [[wiki/influencers/elefixie\|elefixie]] | promo | \#협찬 | [[wiki/posts/20251225-insta-ttong74-DSsAjdxCX0M\|251225 ttong74]] |
-| 2025-11-08 | blog/blog-post | [[wiki/influencers/momo__young\|momo__young]] | review | 그리스 올리브유 바실라키스 올리브오일 오일파스타 후기 | [[wiki/posts/20251108-blog-momo__young-224066048727\|251108 momo__young]] |
-| 2025-11-03 | blog/blog-post | [[wiki/influencers/whiteyam-1262\|whiteyam-1262]] | recipe | 쉬림프 오일파스타 | [[wiki/posts/20251103-blog-whiteyam-1262-224062986573\|251103 whiteyam-1262]] |
-| 2025-11-02 | blog/blog-post | [[wiki/influencers/dldudfks0818\|dldudfks0818]] | promo | 그리스 올리브오일 바실라키스 공복 섭취 효과 추천 이유 | [[wiki/posts/20251102-blog-dldudfks0818-224061910088\|251102 dldudfks0818]] |
-| 2025-10-25 | blog/blog-post | [[wiki/influencers/ccma243\|ccma243]] | review | 그리스의 햇살을 담은 한 병, 바실라키스 올리브유 | [[wiki/posts/20251025-blog-ccma243-224053701909\|251025 ccma243]] |
+| 2026-06-28 | blog/blog-post | [[wiki/influencers/dalcomcat_\|dalcomcat_]] | review | 초간편 샌드위치 | [[wiki/posts/20260628-blog-dalcomcat_-224329684176\|260628 dalcomcat_]] |
+| 2026-06-28 | blog/blog-post | [[wiki/influencers/damibyeol\|damibyeol]] | review | 아침 공복과 카프레제·감바스 | [[wiki/posts/20260628-blog-damibyeol-224329612817\|260628 damibyeol]] |
+| 2026-06-28 | blog/blog-post | [[wiki/influencers/hyetnee\|hyetnee]] | recipe | 루꼴라 산딸기 샐러드 | [[wiki/posts/20260628-blog-hyetnee-224329552136\|260628 hyetnee]] |
+| 2026-06-28 | blog/blog-post | [[wiki/influencers/kim-hyunhak\|kim-hyunhak]] | review | 요거트 볼 테이스팅 노트 | [[wiki/posts/20260628-blog-kim-hyunhak-224329703225\|260628 kim-hyunhak]] |
+| 2026-06-28 | blog/blog-post | [[wiki/influencers/wlsdud5744\|wlsdud5744]] | review | 호밀빵 디핑과 공복 루틴 | [[wiki/posts/20260628-blog-wlsdud5744-224329931521\|260628 wlsdud5744]] |
+| 2026-06-28 | insta/carousel | [[wiki/influencers/wlsdud5744\|wlsdud5744]] | review | 샷잔에 담은 공복 한 스푼 | [[wiki/posts/20260628-insta-1004.9k-DaIZqCRAVbV\|260628 1004.9k]] |
+| 2026-06-28 | insta/carousel | [[wiki/influencers/damibyeol\|damibyeol]] | promo | 샐러드에 두른 EG200 | [[wiki/posts/20260628-insta-damibyeol-DaHkB0Jk_vS\|260628 damibyeol]] |
+| 2026-06-28 | insta/carousel | [[wiki/influencers/hyetnee\|hyetnee]] | recipe | 계란 과일 접시와 루꼴라 샐러드 | [[wiki/posts/20260628-insta-dive.into.u-DaIZ8qYGXVa\|260628 dive.into.u]] |
+| 2026-06-28 | insta/carousel | [[wiki/influencers/kim-hyunhak\|kim-hyunhak]] | review | 요거트 볼에 두른 오일 | [[wiki/posts/20260628-insta-iamfoodstylist-DaHz2NSgQJM\|260628 iamfoodstylist]] |
+| 2026-06-27 | insta/reel | [[wiki/influencers/dalcomcat_\|dalcomcat_]] | promo | 치아바타 샌드위치 릴스 | [[wiki/posts/20260627-insta-dalcom_cat-DaFkW9DBtp8\|260627 dalcom_cat]] |
+| 2026-06-20 | blog/blog-post | [[wiki/influencers/mjh4408\|mjh4408]] | review | 야외 그리들 소고기 구이 | [[wiki/posts/20260620-blog-mjh4408-224321983170\|260620 mjh4408]] |
+| 2026-06-20 | insta/carousel | [[wiki/influencers/mjh4408\|mjh4408]] | review | 소고기 채소볶음 캐러셀 | [[wiki/posts/20260620-insta-fishingcampingtv-DZzoYN_kqf-\|260620 fishingcampingtv]] |
+| 2026-03-06 | blog/blog-post | [[wiki/influencers/jh99716\|jh99716]] | recipe | 당근라페와 토마토 마리네이드 | [[wiki/posts/20260306-blog-jh99716-224206775746\|260306 jh99716]] |
+| 2026-03-06 | blog/blog-post | [[wiki/influencers/seryun4fun\|seryun4fun]] | review | 브리 치즈부터 크림 커피까지 | [[wiki/posts/20260306-blog-seryuni-224206662946\|260306 seryuni]] |
+| 2026-03-06 | blog/blog-post | [[wiki/influencers/spoonb\|spoonb]] | review | 부라타 딸기와 애호박 구이 | [[wiki/posts/20260306-blog-spoonb-224207031506\|260306 spoonb]] |
+| 2026-03-06 | insta/carousel | [[wiki/influencers/minnni7\|minnni7]] | review | 두 칸 종지에 담은 두 오일 | [[wiki/posts/20260306-insta-cook_hee_table_-DVi8iHLkwj8\|260306 cook_hee_table_]] |
+| 2026-03-06 | insta/reel | [[wiki/influencers/jh99716\|jh99716]] | promo | 당근라페·라구파스타 릴스 | [[wiki/posts/20260306-insta-lalajipbop-DVi-5NAEtK2\|260306 lalajipbop]] |
+| 2026-03-06 | insta/reel | [[wiki/influencers/seryun4fun\|seryun4fun]] | promo | 참외샐러드와 삶은 계란 | [[wiki/posts/20260306-insta-seryun4fun-DVjAB4bkXI8\|260306 seryun4fun]] |
+| 2026-03-06 | insta/carousel | [[wiki/influencers/spoonb\|spoonb]] | review | 크루아상 브런치와 부라타 접시 | [[wiki/posts/20260306-insta-spoonb.home-DVieXKlD3d_\|260306 spoonb.home]] |
+| 2026-03-03 | blog/blog-post | [[wiki/influencers/minnni7\|minnni7]] | review | 드레싱과 데친 채소 활용 | [[wiki/posts/20260303-blog-minnni7-224202786289\|260303 minnni7]] |
+| 2026-02-28 | blog/blog-post | [[wiki/influencers/lovelytime5\|lovelytime5]] | review | 병아리콩 샐러드와 두 오일 | [[wiki/posts/20260228-blog-lovelytime5-224199152316\|260228 lovelytime5]] |
+| 2026-02-28 | blog/blog-post | [[wiki/influencers/wh35blue\|wh35blue]] | review | 점심 오픈토스트와 공복 한 스푼 | [[wiki/posts/20260228-blog-wh35blue-224199587899\|260228 wh35blue]] |
+| 2026-02-28 | insta/carousel | [[wiki/influencers/lovelytime5\|lovelytime5]] | review | 병아리콩 샐러드 캐러셀 | [[wiki/posts/20260228-insta-lovelytime5-DVSLfFckesg\|260228 lovelytime5]] |
+| 2026-02-28 | insta/reel | [[wiki/influencers/wh35blue\|wh35blue]] | promo | 햄 오픈토스트에 EG200 | [[wiki/posts/20260228-insta-wh35blue-DVTaLMsCbqP\|260228 wh35blue]] |
+| 2025-12-28 | blog/blog-post | [[wiki/influencers/quilly2432\|quilly2432]] | review | EG200·MG200 비교 후기 | [[wiki/posts/20251228-blog-quilly2432-224125734753\|251228 quilly2432]] |
+| 2025-12-27 | blog/blog-post | [[wiki/influencers/king940\|king940]] | promo | 토마토 오이 마리네이드 | [[wiki/posts/20251227-blog-king940-224124172103\|251227 king940]] |
+| 2025-12-26 | blog/blog-post | [[wiki/influencers/byobyoblog\|byobyoblog]] | recipe | 브루스케타와 해물 오일파스타 | [[wiki/posts/20251226-blog-byobyoblog-224122689518\|251226 byobyoblog]] |
+| 2025-12-26 | blog/blog-post | [[wiki/influencers/wjdfla7929\|wjdfla7929]] | review | 레몬 드레싱 야채샐러드 | [[wiki/posts/20251226-blog-wjdfla7929-224123389179\|251226 wjdfla7929]] |
+| 2025-12-25 | blog/blog-post | [[wiki/influencers/elefixie\|elefixie]] | review | 연말 식탁 두 오일 후기 | [[wiki/posts/20251225-blog-elefixie-224122574495\|251225 elefixie]] |
+| 2025-12-25 | insta/reel | [[wiki/influencers/elefixie\|elefixie]] | promo | 크리스마스 식탁 차리기 | [[wiki/posts/20251225-insta-ttong74-DSsAjdxCX0M\|251225 ttong74]] |
+| 2025-11-08 | blog/blog-post | [[wiki/influencers/momo__young\|momo__young]] | review | 깻잎장아찌 오일파스타 | [[wiki/posts/20251108-blog-momo__young-224066048727\|251108 momo__young]] |
+| 2025-11-03 | blog/blog-post | [[wiki/influencers/whiteyam-1262\|whiteyam-1262]] | recipe | 스테이크와 쉬림프 오일파스타 | [[wiki/posts/20251103-blog-whiteyam-1262-224062986573\|251103 whiteyam-1262]] |
+| 2025-11-02 | blog/blog-post | [[wiki/influencers/dldudfks0818\|dldudfks0818]] | promo | EG200·MG200 소개와 감바스 파스타 | [[wiki/posts/20251102-blog-dldudfks0818-224061910088\|251102 dldudfks0818]] |
+| 2025-10-25 | blog/blog-post | [[wiki/influencers/ccma243\|ccma243]] | review | 파스타 샐러드와 두 오일 비교 | [[wiki/posts/20251025-blog-ccma243-224053701909\|251025 ccma243]] |
 
 ### 레시피
 

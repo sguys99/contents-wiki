@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>통합 시안 고르기 (7-4)</title>
+<link rel="icon" href="../../../site/public/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../site/src/styles/tokens.css">
+<style>
+  * { box-sizing: border-box; }
+  html { background: var(--surface); color: var(--ink); }
+  body { margin: 0; font-family: var(--font-body); font-size: 15px; line-height: 1.65; padding-bottom: 96px; }
+  a { color: var(--link); text-underline-offset: 3px; }
+  .wrap { max-width: 1280px; margin: 0 auto; padding: 0 32px; }
+  header.top { border-bottom: 1px solid var(--rule); }
+  header.top .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .brand { display: flex; align-items: center; gap: 14px; color: var(--ink); }
+  .wm { width: 105px; height: 14px; background: var(--ink); -webkit-mask: url(../../../site/src/assets/brand/vanaplace-wordmark.svg) no-repeat left center / contain; mask: url(../../../site/src/assets/brand/vanaplace-wordmark.svg) no-repeat left center / contain; }
+  .brand span { color: var(--ink-muted); font-size: 13px; }
+  .theme { display: flex; border: 1px solid var(--rule-strong); border-radius: 2px; }
+  .theme button { font: inherit; font-size: 13px; background: none; color: var(--ink-2); border: 0; padding: 4px 12px; cursor: pointer; }
+  .theme button[aria-pressed="true"] { background: var(--surface-3); color: var(--ink); }
+
+  .intro { display: grid; grid-template-columns: 7fr 5fr; gap: 48px; padding: 56px 0 40px; border-bottom: 1px solid var(--rule); }
+  h1 { font-family: var(--font-display); font-weight: 500; font-size: 40px; line-height: 1.2; margin: 0 0 16px; letter-spacing: -0.01em; }
+  .intro p { margin: 0 0 10px; color: var(--ink-2); max-width: 60ch; }
+  .intro dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; font-size: 14px; align-self: end; }
+  .intro dt { color: var(--ink-muted); }
+  .intro dd { margin: 0; }
+
+  .layout { display: grid; grid-template-columns: 220px 1fr; gap: 48px; }
+  nav.toc { position: sticky; top: 0; align-self: start; max-height: 100vh; overflow: auto; padding: 32px 0 120px; font-size: 13px; }
+  nav.toc h2 { font-size: 13px; font-weight: 600; color: var(--ink-muted); margin: 20px 0 6px; }
+  nav.toc h2:first-child { margin-top: 0; }
+  nav.toc a { display: flex; gap: 8px; padding: 3px 0; color: var(--ink-2); text-decoration: none; }
+  nav.toc a:hover { color: var(--ink); text-decoration: underline; }
+  nav.toc a .mark { width: 10px; flex: none; color: var(--accent); }
+
+  section.group > h2 { font-family: var(--font-display); font-weight: 500; font-size: 28px; margin: 56px 0 4px; }
+  section.group > p.lead { margin: 0 0 8px; color: var(--ink-muted); font-size: 14px; }
+  .live { font-size: 13px; color: var(--ink-muted); margin: 0 0 8px; }
+  .live a { margin-right: 10px; }
+
+  .q { padding: 36px 0; border-top: 1px solid var(--rule); scroll-margin-top: 16px; }
+  .q-head { display: grid; grid-template-columns: 48px 1fr; gap: 0 8px; margin-bottom: 18px; }
+  .q-num { font-family: var(--font-display); font-size: 22px; color: var(--ink-muted); line-height: 1.3; }
+  .q h3 { font-size: 19px; font-weight: 600; margin: 0 0 4px; line-height: 1.4; }
+  .q .ctx { grid-column: 2; margin: 0; color: var(--ink-2); max-width: 72ch; font-size: 14px; }
+
+  .opts { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+  .opts.wide { grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); }
+  .opt { position: relative; display: flex; flex-direction: column; border: 1px solid var(--rule); border-radius: 3px; background: var(--surface); cursor: pointer; transition: border-color var(--dur-short, 160ms), background var(--dur-short, 160ms); }
+  .opt:hover { border-color: var(--rule-strong); }
+  .opt:has(input:checked) { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); background: var(--accent-wash); }
+  .opt:has(input:focus-visible) { outline: 2px solid var(--focus); outline-offset: 2px; }
+  .opt input { position: absolute; opacity: 0; pointer-events: none; }
+  .shots { display: flex; gap: 6px; padding: 6px 6px 0; }
+  .shot { flex: 1 1 0; min-width: 0; padding: 0; border: 0; background: var(--surface-2); cursor: zoom-in; display: block; border-radius: 2px; overflow: hidden; }
+  .shot img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top center; }
+  .shot.m { flex: 0 0 28%; }
+  .shot.m img { aspect-ratio: 9 / 16; }
+  .shot.photo img { object-position: center; }
+  .shot figcaption { font-size: 12px; color: var(--ink-muted); padding: 4px 6px; text-align: left; }
+  .opt-body { padding: 12px 14px 14px; display: grid; grid-template-columns: 18px 1fr; gap: 2px 10px; }
+  .radio { width: 16px; height: 16px; margin-top: 4px; border: 1.5px solid var(--rule-strong); border-radius: 50%; display: grid; place-items: center; }
+  .opt:has(input:checked) .radio { border-color: var(--accent); }
+  .opt:has(input:checked) .radio::after { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+  .opt-name { font-weight: 600; line-height: 1.45; }
+  .rec { display: inline-block; margin-left: 6px; font-size: 12px; font-weight: 500; color: var(--accent); border-bottom: 1px solid currentColor; line-height: 1.3; }
+  .opt-desc { grid-column: 2; margin: 2px 0 0; font-size: 13.5px; color: var(--ink-2); line-height: 1.6; }
+  .opt pre { grid-column: 1 / -1; margin: 10px 0 0; padding: 10px 12px; background: var(--surface-3); font-family: var(--font-mono); font-size: 12px; line-height: 1.6; white-space: pre-wrap; word-break: break-all; border-radius: 2px; color: var(--ink); }
+  .swatch { display: flex; gap: 0; margin: 6px 6px 0; height: 64px; border-radius: 2px; overflow: hidden; border: 1px solid var(--rule); }
+  .swatch span { flex: 1; display: flex; align-items: end; padding: 6px 8px; font-family: var(--font-mono); font-size: 11px; }
+  .sample { margin: 6px 6px 0; padding: 14px 16px; background: var(--surface-2); border-radius: 2px; }
+  .sample p { margin: 0 0 8px; font-size: 16px; line-height: 1.75; }
+  .sample table { border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+  .sample td { padding: 2px 14px 2px 0; border-bottom: 1px solid var(--rule); }
+  .fav { display: flex; align-items: center; gap: 18px; margin: 6px 6px 0; padding: 16px; background: var(--surface-2); border-radius: 2px; }
+  .fav img { width: 48px; height: 48px; }
+  .fav img.s { width: 16px; height: 16px; }
+
+  .note { margin-top: 14px; }
+  .note summary { font-size: 13px; color: var(--ink-muted); cursor: pointer; width: max-content; }
+  .note textarea, .field input, .field select { width: 100%; font: inherit; font-size: 14px; color: var(--ink); background: var(--surface); border: 1px solid var(--rule-strong); border-radius: 2px; padding: 8px 10px; margin-top: 6px; }
+  .note textarea { min-height: 64px; resize: vertical; }
+  .fields { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .field label { font-size: 13px; color: var(--ink-muted); }
+
+  .bar { position: fixed; left: 0; right: 0; bottom: 0; background: var(--surface-2); border-top: 1px solid var(--rule-strong); z-index: 10; }
+  .bar .wrap { display: flex; align-items: center; gap: 16px; height: 64px; }
+  .bar .count { font-variant-numeric: tabular-nums; }
+  .bar .count b { font-weight: 600; }
+  .bar .spacer { flex: 1; }
+  .btn { font: inherit; font-size: 14px; padding: 8px 16px; border-radius: 2px; cursor: pointer; border: 1px solid var(--rule-strong); background: var(--surface); color: var(--ink); }
+  .btn.primary { background: var(--ink); color: var(--ink-inverse); border-color: var(--ink); }
+  .btn:focus-visible, .theme button:focus-visible, .shot:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+  .status { font-size: 13px; color: var(--ok); min-width: 7em; }
+
+  dialog.lb { width: min(1500px, 96vw); height: 94vh; max-height: none; padding: 0; border: 0; background: var(--surface); color: var(--ink); border-radius: 3px; }
+  dialog.lb::backdrop { background: var(--scrim); }
+  .lb-head { position: sticky; top: 0; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 10px 16px; background: var(--surface-2); border-bottom: 1px solid var(--rule); font-size: 14px; z-index: 1; }
+  .lb-body { padding: 16px; }
+  .lb-body img { display: block; margin: 0 auto; max-width: 100%; }
+
+  @media (max-width: 900px) {
+    .wrap { padding: 0 18px; }
+    .intro { grid-template-columns: 1fr; gap: 24px; padding-top: 36px; }
+    h1 { font-size: 30px; }
+    .layout { grid-template-columns: 1fr; }
+    nav.toc { display: none; }
+    .q-head { grid-template-columns: 36px 1fr; }
+    .opts.wide { grid-template-columns: 1fr; }
+    .fields { grid-template-columns: 1fr; }
+    .bar .wrap { gap: 10px; }
+    .bar .hide-sm { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) { .opt { transition: none; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="brand"><span class="wm" role="img" aria-label="VANAPLACE"></span><span>웹 위키 7-4</span></div>
+    <div class="theme" role="group" aria-label="이 페이지 테마">
+      <button type="button" data-t="light" aria-pressed="true">라이트</button>
+      <button type="button" data-t="dark" aria-pressed="false">다크</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="intro">
+    <div>
+      <h1>통합 시안을 만들기 전에 고를 것</h1>
+      <p>사이트 시안 A·B·C, 그래프 시안 G1~G5를 비교한 결과 정할 것이 남았습니다. 질문마다 스크린샷을 보고 하나를 고르세요. 스크린샷을 누르면 페이지 전체가 크게 열립니다.</p>
+      <p>"검토자 추천"은 시안을 만들지 않은 검토자가 과업 6개(T1~T6)를 직접 해 보고 고른 안입니다. 다른 생각이 있으면 질문 아래 메모에 적어 주세요.</p>
+      <p>다 고르면 아래 띠의 "고른 결과 복사"를 눌러 Claude Code 대화창에 붙여 넣으면 됩니다. 고른 것은 이 브라우저에 저장되어 새로 고쳐도 남습니다.</p>
+    </div>
+    <dl>
+      <dt>근거 문서</dt><dd><code>site-compare.md</code>, <code>graph-compare.md</code></dd>
+      <dt>시안 화면</dt><dd>1440 폭 위주, 일부 375 폭</dd>
+      <dt>검토 방식</dt><dd>헤드리스 Chrome으로 과업 수행, 단계 수 측정</dd>
+      <dt>질문</dt><dd id="qcount"></dd>
+    </dl>
+  </div>
+
+  <div class="layout">
+    <nav class="toc" id="toc" aria-label="질문 목록"></nav>
+    <div id="qs"></div>
+  </div>
+</main>
+
+<div class="bar">
+  <div class="wrap">
+    <span class="count">고른 것 <b id="done">0</b> / <span id="total">0</span></span>
+    <span class="status" id="status" role="status" aria-live="polite"></span>
+    <span class="spacer"></span>
+    <button class="btn hide-sm" type="button" id="fillrec">빈 질문을 추천안으로 채우기</button>
+    <button class="btn hide-sm" type="button" id="reset">모두 지우기</button>
+    <button class="btn primary" type="button" id="copy">고른 결과 복사</button>
+  </div>
+</div>
+
+<dialog class="lb" id="lb" aria-label="스크린샷 크게 보기">
+  <div class="lb-head"><span id="lb-cap"></span><button class="btn" type="button" id="lb-close">닫기</button></div>
+  <div class="lb-body"><img id="lb-img" alt=""></div>
+</dialog>
+
+<script>
+const S = 'shots/';
+const P = '../../../site/src/assets/photos/';
+const img = (src, cap, kind) => ({ src, cap, kind });
+
+const GROUPS = [
+  { id: 'site', title: '사이트', lead: '통합 시안의 바탕, 화면 구조, 문구 형식을 정합니다.',
+    live: [['A 홈', 'site-a/home.html'], ['B 홈', 'site-b/home.html'], ['C 홈', 'site-c/home.html'], ['A 목록', 'site-a/posts.html'], ['C 목록', 'site-c/posts.html'], ['C 보드', 'site-c/board.html']],
+    qs: [
+    { id: 'S1', title: '전체 방향', ctx: '세 시안 가운데 무엇을 뼈대로 삼을지. 방향이 정해지면 아래 세부 질문이 그 안에서 정리됩니다.',
+      wide: true, opts: [
+      { v: '1안: A의 집, C의 작업대, B의 밤', rec: true, d: '바탕·글꼴·로그인·홈 첫 사진은 A. 목록·보드·홈 표는 C 구조를 A의 바탕과 가는 선으로 다시 칠함. 상세는 B의 머리 순서에 C의 장면 자막·루페. 다크는 B. 브랜드 일치와 작업 속도가 함께 가장 높음.',
+        imgs: [img(S+'site-a/login-1440-light.webp','A 로그인'), img(S+'site-c/posts-1440-light.webp','C 목록'), img(S+'site-b/home-1440-dark.webp','B 다크')] },
+      { v: '대안: C를 바탕으로 A의 사진만', d: 'C 전체를 기본으로, 로그인·홈 첫 사진·상세 사진 띠만 A. 합치기 쉽지만 읽기 화면이 촘촘하고 다크 인상이 B만 못함.',
+        imgs: [img(S+'site-c/home-1440-light.webp','C 홈'), img(S+'site-a/home-1440-light.webp','A 홈')] },
+      { v: 'A 단독', d: 'Aman 톤이 가장 강함. 사진 판 중심이라 비교·소재 고르기가 느리고, 상세에서 본문 자리를 잃는 문제를 고쳐야 함.',
+        imgs: [img(S+'site-a/home-1440-light.webp','A 홈'), img(S+'site-a/posts-1440-light.webp','A 목록')] },
+      { v: 'C 단독', d: '기능이 가장 많고 과업이 가장 빠름. 표와 이중 괘선이 많아 사진과 여백의 인상이 약함.',
+        imgs: [img(S+'site-c/home-1440-light.webp','C 홈'), img(S+'site-c/board-1440-light.webp','C 보드')] },
+    ]},
+    { id: 'S2', title: '라이트 테마 바탕색', ctx: '크림은 자사몰 바탕과 같고 DESIGN.md 현재값이라 대비 계산이 끝나 있습니다. 아이보리로 가면 선과 글자 대비를 다시 잽니다.',
+      opts: [
+      { v: '크림 #f7f4ef (A)', rec: true, d: '자사몰 vanaplace.com 바탕과 같음.', swatch: ['#f7f4ef', '#efe9e0', '#33291f'], imgs: [img(S+'site-a/home-1440-light.webp','A 홈 라이트')] },
+      { v: '아이보리 #fbf8ee (C)', d: '더 밝고 노란 종이 톤.', swatch: ['#fbf8ee', '#f3eedd', '#33291f'], imgs: [img(S+'site-c/home-1440-light.webp','C 홈 라이트')] },
+    ]},
+    { id: 'S3', title: '다크 테마 바탕과 강조', ctx: '라이트의 강조색은 어느 쪽이든 올리브로 둡니다. 다크에서만 무엇을 쓸지입니다.',
+      opts: [
+      { v: '브라운 블랙 #16140f + 골드 표식 (B)', rec: true, d: '골드 밑줄·선택 표식, 표 머리선 골드. 세 시안 가운데 다크 완성도가 가장 높고 브랜드 슬라이드와 가까움.', swatch: ['#16140f', '#c8a65a', '#ece6da'], imgs: [img(S+'site-b/home-1440-dark.webp','B 홈 다크'), img(S+'compare/b-post-blog-dark-1440-dark.webp','B 블로그 상세 다크')] },
+      { v: '올리브 블랙 #191a14 + 올리브 강조 (A·C, 현재값)', d: '무난함. 선택 행의 올리브 면이 조금 밝게 튐(C).', swatch: ['#191a14', '#b3bb76', '#ece6da'], imgs: [img(S+'site-a/home-1440-dark.webp','A 홈 다크'), img(S+'compare/c-post-blog-dark-1440-dark.webp','C 블로그 상세 다크')] },
+    ]},
+    { id: 'S4', title: '사진 틀 색', ctx: '갤러리·보드에서 사진 뒤에 깔리는 바탕. 밝은 사진이 많아 라이트에서 검은 틀은 무겁게 보입니다(B 라이트).',
+      opts: [
+      { v: '라이트는 밝은 틀, 다크에서만 어두운 감실', rec: true, d: 'DESIGN.md 사진 규칙과 맞고 다크에서는 사진이 떠 보임.', imgs: [img(S+'compare/t3-c-1440-gallery.webp','밝은 틀 (C 라이트)'), img(S+'compare/b-post-blog-dark-1440-dark.webp','감실 (B 다크)')] },
+      { v: '항상 밝은 틀', d: '테마와 상관없이 surface-2.', imgs: [img(S+'compare/t3-c-1440-gallery.webp','C 라이트'), img(S+'compare/c-post-blog-dark-1440-dark.webp','C 다크')] },
+      { v: '항상 어두운 감실 (B)', d: '라이트에서도 검은 틀. 전시 느낌이 강함.', imgs: [img(S+'compare/t3-b-1440-gallery.webp','B 라이트 갤러리')] },
+    ]},
+    { id: 'S5', title: '게시물 목록 기본 보기', ctx: '어느 쪽이든 다른 보기로 바꾸는 버튼은 둡니다. 처음 열었을 때의 모양입니다.',
+      opts: [
+      { v: '표 (C)', rec: true, d: '게시일·좋아요·댓글·협찬 표기가 한 줄에. 열 머리로 정렬. T1 과업에서 가장 빨리 읽힘.', imgs: [img(S+'compare/t1-c-1440-light.webp','C 표 (트로피코 릴스, 좋아요 순)'), img(S+'site-c/posts-375-light.webp','375', 'm')] },
+      { v: '사진 판 (A·B)', d: '사진이 먼저 보임. 1440에서 8장 남짓, 비교에는 느림.', imgs: [img(S+'compare/t1-a-1440-light.webp','A 사진 판'), img(S+'site-a/posts-375-light.webp','375', 'm')] },
+    ]},
+    { id: 'S6', title: '머리글과 테마 전환', ctx: '메뉴는 최종 7개가 들어갑니다(C만 7개로 폭을 확인함).',
+      opts: [
+      { v: '바탕색 머리글 + 테마 3칸 버튼 (C)', rec: true, d: '라이트·다크·시스템을 한 번에 누름. 7개 메뉴 폭 확인됨.', imgs: [img(S+'site-c/home-1440-light.webp','C 머리글')] },
+      { v: '바탕색 머리글 + 테마는 메뉴 하나 (A)', d: '머리글이 가장 조용함. 테마 바꾸기가 2단계.', imgs: [img(S+'site-a/home-1440-light.webp','A 머리글')] },
+      { v: '라이트에서도 어두운 띠 (B)', d: '브랜드 슬라이드 느낌. 크림 바탕 위에서 무거움.', imgs: [img(S+'site-b/home-1440-light.webp','B 머리글')] },
+    ]},
+    { id: 'S7', title: '본문 글꼴', ctx: '아래 예문은 실제 글꼴 파일로 그렸습니다. 표의 숫자 폭과 한글 굵기를 비교해 보세요.',
+      opts: [
+      { v: 'SUITE (A, DESIGN.md 기본)', rec: true, d: '획이 조금 둥글고 부드러움. 용량 523KB(서브셋 전).', font: 'var(--font-body)' },
+      { v: 'Pretendard (B·C)', d: '더 중립적이고 단단함. 용량 2,009KB(서브셋 전).', font: 'var(--font-body-alt)' },
+    ]},
+    { id: 'S8', title: '복사 형식 (인용, 소재 목록)', ctx: '상세의 "인용 복사"와 보드의 "목록 복사"가 클립보드에 넣는 형식. create-content에 붙여 넣는 용도입니다.',
+      wide: true, opts: [
+      { v: '마크다운 표 + 위키링크 (C)', rec: true, d: 'create-content sources.md 형식과 같음.', code: '"과한 포장이 아닌데 선물패키지로도 좋고, 특히 병 패키지도 깔끔하더라고요" (본문 9문단, [[wiki/posts/20260626-blog-ssohe5003-224328318405]])\n\n| 파일 | 위치 | 게시물 | 인플루언서 | 게시일 | 협찬 표기 |\n|---|---|---|---|---|---|\n| raw/blog/…/images/011.jpg | 이미지 011 | [[wiki/posts/…]] | ee_oss | 2026-06-26 | 있음 |' },
+      { v: 'Obsidian 임베드 목록 (B)', d: 'Obsidian에 붙이면 사진이 바로 보임.', code: '> "과한 포장이 아닌데 선물패키지로도 좋고, 특히 병 패키지도 깔끔하더라고요" (본문 9문단)\n출처: [[wiki/posts/20260626-blog-ssohe5003-224328318405]]\n\n- ![[raw/blog/…/images/011.jpg]] 이미지 011, 출처 [[wiki/posts/…]] (ssohe5003, 2026-06-26)' },
+      { v: '일반 텍스트 (A)', d: '메신저·문서에 붙이기 쉬움. 위키링크 없음.', code: '"과한 포장이 아닌데 선물패키지로도 좋고, 특히 병 패키지도 깔끔하더라고요"\n출처: 본문 9문단, 20260626-blog-ssohe5003-224328318405\n\nraw/blog/…/images/011.jpg\n출처: 이미지 011, wiki/posts/…, ee_oss, 2026-06-26, 4DROPS' },
+    ]},
+    { id: 'S9', title: '인플루언서 이름 표기', ctx: '같은 사람이 화면마다 다른 이름으로 보이지 않게 하나로 정합니다. 예: 블로그 아이디 ssohe5003, 인스타·Notion 이름 ee_oss.',
+      opts: [
+      { v: 'Notion 이름(display_name) + 플랫폼 핸들 보조 표시', rec: true, d: '제안. 목록에는 "ee_oss", 상세·허브에는 그 아래 작게 "블로그 ssohe5003". 팀이 Notion에서 부르는 이름과 원문 주소가 함께 맞음.', code: 'ee_oss\n블로그 ssohe5003  인스타 ee_oss' },
+      { v: 'Notion 이름만 (A·C)', d: '목록·상세 모두 "ee_oss".', code: 'ee_oss' },
+      { v: '위키 slug·블로그 아이디 (B)', d: '파일 이름과 같음. 인스타로 아는 사람은 낯섦.', code: 'ssohe5003' },
+    ]},
+    { id: 'S10', title: '상세 머리의 내부 정보 위치', ctx: '협찬 경로·수량, Notion 링크, 확인 필요 메모(W10). 로그인한 팀원에게만 보입니다.',
+      opts: [
+      { v: '머리 아래 띠 (B·C)', rec: true, d: '제목 → 요약 → 원문 열기·stem 복사 → 메타 다음에 한 줄 띠. 첫 화면을 내부 정보가 차지하지 않음.', imgs: [img(S+'compare/b-post-blog-top-1440-light.webp','B 상세 머리')] },
+      { v: '오른쪽 위 상자 (A)', d: '눈에 바로 띔. 상세 첫머리를 상자가 차지함.', imgs: [img(S+'compare/a-post-blog-top-1440-light.webp','A 상세 머리')] },
+    ]},
+    { id: 'S11', title: '릴스 장면 자막', ctx: '릴스 상세 옆 칸의 장면 목록. 영상 자막은 OCR이라 오탈자가 섞여 있고, 위키에는 사람이 확인한 정리본이 있습니다.',
+      opts: [
+      { v: '위키 정리본 먼저, OCR 원문은 접기 (C)', rec: true, d: '장면마다 정리본 자막과 화면 설명. OCR은 펼쳐서 봄. T2에서 가장 나았음.', imgs: [img(S+'compare/t2-c-1440.webp','C 릴스 장면 목록')] },
+      { v: 'OCR 원문을 바로 (A·B)', d: '원문 그대로 보이되 "찾기용" 경고를 붙임.', imgs: [img(S+'compare/t2-b-1440.webp','B 릴스'), img(S+'compare/t2-a-1440.webp','A 릴스')] },
+    ]},
+    { id: 'S12', title: '홈 첫 사진 (라이트)', ctx: '홈 머리에 21:9로 얕게 둡니다. 로그인 화면은 로그인 전에도 보이므로 회사 연출컷만 씁니다.',
+      opts: [
+      { v: '바실라키스 두 병과 올리브 가지 (가로)', rec: true, d: '회사 연출컷. 왼쪽 절반이 비어 있어 21:9에 맞음. A 시안 사용.', imgs: [img(P+'vassilakis-pair-landscape.webp','vassilakis-pair-landscape','photo')] },
+      { v: '4DROPS 500ml 상자와 병 (세로)', d: '회사 연출컷. 밝은 크림 바탕에 창빛 그림자.', imgs: [img(P+'trofico-500ml-box-portrait.webp','trofico-500ml-box','photo')] },
+      { v: '인플루언서 게시물 4DROPS 접시 (가로)', d: 'ssohe5003 블로그 이미지 011. 빛이 푸른 쪽이라 크림 바탕과 온도가 다름. 로그인 뒤에서만 사용 가능.', imgs: [img(P+'post-ssohe5003-trofico-dish-landscape.webp','post-ssohe5003-dish','photo')] },
+    ]},
+    { id: 'S13', title: '홈 첫 사진 (다크)', ctx: '다크 테마에서 같은 사진을 쓸지, 어두운 사진으로 바꿀지.',
+      opts: [
+      { v: '4DROPS 100ml 어두운 컷 (B)', rec: true, d: '검은 바탕, 화산석과 고목. 다크에서 사진이 바탕에 묻히지 않음. 세로라 홈 머리는 병 중심으로 자름.', imgs: [img(P+'trofico-100ml-dark-portrait.webp','trofico-100ml-dark','photo')] },
+      { v: '라이트와 같은 사진', d: '테마가 바뀌어도 사진은 그대로.', imgs: [img(P+'vassilakis-pair-landscape.webp','vassilakis-pair-landscape','photo')] },
+    ]},
+  ]},
+
+  { id: 'graph', title: '그래프', lead: '/graph/ 페이지와 미니 그래프의 구성, 데이터 표시 기준을 정합니다.',
+    live: [['G1 올리브 숲', 'graph/g1.html'], ['G2 동심원', 'graph/g2.html'], ['G3 흐름', 'graph-flow/g3.html'], ['G4 계절', 'graph-flow/g4.html'], ['G5 식탁', 'graph/g5.html']],
+    qs: [
+    { id: 'G1', title: '그래프 구성', ctx: '시안 다섯 개는 잘하는 질문이 서로 다릅니다. 하나만 고르거나 탭으로 묶을 수 있습니다.',
+      wide: true, opts: [
+      { v: '조합안: 탭 세 개(관계·흐름·시간) + 태그 지도 보기', rec: true, d: '"관계"는 G1 조감, 제품을 누르면 G2 초점. "흐름"은 G3, "시간"은 G4. G5는 "관계" 탭의 태그 지도 보기. 미니 그래프는 제품 페이지에 G4 레인, 게시물·인플루언서 페이지에 G1 이웃.',
+        imgs: [img(S+'graph/g1-1440-light.webp','G1 관계'), img(S+'graph-flow/g3-1440-light.webp','G3 흐름'), img(S+'graph-flow/g4-1440-light.webp','G4 시간')] },
+      { v: 'G3 흐름 하나', d: '자기 평가 합계 1위(23). 이 사람이 어떤 포맷으로 무엇을 했나, 블로그·인스타 짝.', imgs: [img(S+'graph-flow/g3-1440-light.webp','G3'), img(S+'graph-flow/g3-sel-1440-light.webp','G3 선택')] },
+      { v: 'G1 + G2 (관계와 제품 초점만)', d: '구현이 가장 가벼움. 시간·주제 질문은 목록 화면에 맡김.', imgs: [img(S+'graph/g1-select-1440-light.webp','G1 선택'), img(S+'graph/g2-focus-1440-light.webp','G2 초점')] },
+      { v: 'G5 식탁 (주제 지도) 중심', d: '레몬·샐러드 같은 주제로 소재 고르기에 가장 좋음. 375에서 빽빽함.', imgs: [img(S+'graph/g5-1440-light.webp','G5'), img(S+'graph/g5-select-1440-light.webp','G5 선택')] },
+    ]},
+    { id: 'G2', title: '협찬 구간 기준', ctx: '설계 문서는 세 회차로 적었지만 게시일로 나눠 보면 다릅니다. 공식 회차 자료가 없어 화면에서는 "구간"이라 부릅니다.',
+      wide: true, opts: [
+      { v: '게시일 간격 14일 기준, 4구간', rec: true, d: '실제 게시 흐름과 맞음.', code: '2025-10-25 ~ 11-08   7건\n2025-12-25 ~ 2026-01-12   14건\n2026-02-27 ~ 03-28   22건\n2026-06-20 ~ 06-28   14건' },
+      { v: '게시일 간격 7일 기준, 6구간', d: '더 잘게 나뉨. 한 회차가 둘로 쪼개질 수 있음.' },
+      { v: '공식 회차 자료를 주겠다', d: 'Notion이나 Drive의 회차 기록을 받아 그대로 씀. 메모에 위치를 적어 주세요.' },
+    ]},
+    { id: 'G3', title: 'EG200·MG200 묶기', ctx: '게시물 34건 모두에 두 제품이 함께 나옵니다(세트 협찬).',
+      opts: [
+      { v: '따로 두고 반반 원으로 표시', rec: true, d: '위키 제품 slug와 같은 구조. 나중에 한쪽만 다룬 게시물이 생겨도 그대로 씀.', imgs: [img(S+'graph/g1-1440-light.webp','G1 (따로)')] },
+      { v: '"바실라키스 세트" 노드 하나로', d: '그림이 단순해짐. 제품 페이지와 그래프의 단위가 달라짐.' },
+    ]},
+    { id: 'G4', title: '게시물 유형 색에 청록·남색 허용', ctx: '유형 6가지(레시피·후기·홍보·일상·선물·정보)를 색으로 나누려면 파랑 계열이 하나둘 필요합니다. DESIGN.md는 파랑 계열 강조색을 금지합니다.',
+      opts: [
+      { v: '데이터 표식에 한해 허용 (채도 낮춤)', rec: true, d: '그래프 점·범례에만. 글자·버튼·링크에는 쓰지 않음. 색각 검증 통과 팔레트로.', imgs: [img(S+'graph/g1-type-1440-light.webp','G1 유형 색')] },
+      { v: '허용 안 함, 무늬(채움·테두리·점)로 보완', d: '브랜드 팔레트를 지킴. 6가지를 구분하기 어려워짐.', imgs: [img(S+'graph-flow/g3-type-1440-light.webp','G3 유형 색')] },
+    ]},
+    { id: 'G5', title: '건강 효능 태그 노출', ctx: '"천연위고비", "공복" 같은 태그는 위키에 있는 그대로지만, 회사 문서의 피할 표현(건강 효능)과 닿습니다. 팀이 이 표현을 재생성에 쓰면 안 됩니다.',
+      opts: [
+      { v: '보이되 "회사 피할 표현" 표시를 붙임', rec: true, d: '제안. 인플루언서가 어떤 말을 썼는지는 알 수 있고, 그대로 옮겨 쓰지 않게 경고.' },
+      { v: '태그 지도에서 숨김', d: '목록·상세의 태그에는 남고 그래프에서만 뺌.' },
+      { v: '그대로 보임', d: '위키와 같음.' },
+    ]},
+    { id: 'G6', title: '요리명이 없는 게시물 38건의 짧은 제목', ctx: '그래프 이름표·목록·보드 타일에 쓰는 짧은 이름. 요리명(dish)이 있는 19건은 그것을 씁니다. 지금 시안은 "핸들 + 포맷"(예: lalajipbop 릴스)입니다.',
+      opts: [
+      { v: '위키 게시물에 짧은 제목 필드를 더함', rec: true, d: '제안. raw를 근거로 15자 안팎 요약 제목(예: "4DROPS 공복 한 스푼 후기"). schema·lint를 고치고 38건을 채움. 사이트 전 화면이 같은 이름을 씀.' },
+      { v: '"핸들 + 포맷" 그대로', d: '추가 작업 없음. 같은 사람의 게시물끼리 구분이 어려움.' },
+      { v: '원문 제목(블로그 제목, 캡션 첫 줄)을 잘라 씀', d: '추가 작업 없음. "토달복"처럼 뜻이 안 보이는 제목이 섞임(B 시안).' },
+    ]},
+  ]},
+
+  { id: 'base', title: '디자인 기반', lead: '7-1에서 남은 확인 사항입니다.', qs: [
+    { id: 'D1', title: '로고 원본 벡터 파일', ctx: '지금 워드마크 SVG는 로고 PNG에서 윤곽을 따서 만든 것이라 큰 크기에서 가장자리가 미세하게 거칠 수 있습니다.',
+      opts: [
+      { v: '있다, 전달하겠다 (AI·EPS·SVG)', d: '받으면 교체.' },
+      { v: '없다, 지금 추출본을 쓴다', rec: true, d: '헤더 높이 14~20px에서는 차이가 보이지 않음.' },
+      { v: '모르겠다, 디자인 팀에 물어보겠다', d: '7-8 전까지 받으면 교체.' },
+    ]},
+    { id: 'D2', title: '파비콘', ctx: '브라우저 탭과 홈 화면 아이콘.',
+      opts: [
+      { v: '워드마크의 V 한 글자 (현재 제안)', rec: true, d: '16px에서도 읽힘.', fav: true },
+      { v: '다른 것을 원함', d: '메모에 적어 주세요(예: 올리브 잎 기호, VP 두 글자).' },
+    ]},
+    { id: 'D3', title: '한글 제목 글꼴', ctx: '마루 부리는 네이버 글꼴로, 웹 임베드 조건을 확인하지 못했습니다.',
+      opts: [
+      { v: 'Noto Serif KR 유지', rec: true, d: 'OFL이라 임베드 조건 문제 없음. 시안 세 개 모두 이것으로 만듦.' },
+      { v: '마루 부리 라이선스를 확인해 후보로 비교', d: '확인되면 7-4 통합 시안에서 두 글꼴을 나란히 보여 드림.' },
+    ]},
+    { id: 'D4', title: '날짜 표기', ctx: '표, 게시물 머리, 그래프 축에 공통으로 씁니다.',
+      opts: [
+      { v: '표는 2026-06-26, 게시물 머리는 2026년 6월 26일', rec: true, d: '표는 정렬·비교가 쉽고, 읽는 화면은 자연스러움.' },
+      { v: '모두 2026-06-26', d: '한 가지로 통일.' },
+      { v: '모두 2026. 6. 26.', d: '한국 공문서식.' },
+    ]},
+    { id: 'D5', title: '팀과 사용 환경 (PRODUCT.md 미정 항목)', ctx: '화면 밀도와 모바일 우선순위를 정하는 데 씁니다. 모르면 비워 두세요.', fields: [
+      { k: '팀 인원', type: 'text', ph: '예: 4명' },
+      { k: '주 사용 기기', type: 'select', o: ['', '노트북·데스크톱 위주', '휴대폰 위주', '반반'] },
+      { k: '접속 빈도', type: 'select', o: ['', '거의 매일', '주 몇 번', '컨텐츠 만들 때만'] },
+    ]},
+  ]},
+];
+
+const KEY = 'vp-7-4-choices';
+const state = JSON.parse(localStorage.getItem(KEY) || '{}');
+const save = () => localStorage.setItem(KEY, JSON.stringify(state));
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+const allQs = GROUPS.flatMap(g => g.qs);
+document.getElementById('total').textContent = allQs.length;
+document.getElementById('qcount').textContent = `사이트 ${GROUPS[0].qs.length}, 그래프 ${GROUPS[1].qs.length}, 디자인 기반 ${GROUPS[2].qs.length}`;
+
+// 예문은 원문 그대로(ssohe5003 블로그 본문 9문단), 표는 data/site.json의 실제 값
+const SAMPLE = '<p>"과한 포장이 아닌데 선물패키지로도 좋고, 특히 병 패키지도 깔끔하더라고요"</p><table><tr><td>2026-06-28</td><td>dalcom_cat</td><td>초간편 샌드위치</td><td>좋아요 9</td><td>댓글 4</td></tr><tr><td>2026-06-28</td><td>혲니 hyetnee</td><td>루꼴라 샐러드</td><td>좋아요 4</td><td>댓글 0</td></tr></table>';
+
+function renderOpt(q, o, i) {
+  const name = `q-${q.id}`;
+  let media = '';
+  if (o.imgs) media = `<div class="shots">${o.imgs.map(m => `<button type="button" class="shot ${m.kind || ''}" data-src="${m.src}" data-cap="${esc(m.cap)}" aria-label="${esc(m.cap)} 크게 보기"><img src="${m.src}" alt="" loading="lazy"><figcaption>${esc(m.cap)}</figcaption></button>`).join('')}</div>`;
+  if (o.swatch) media = `<div class="swatch">${o.swatch.map((c, j) => `<span style="background:${c};color:${j === 2 ? '#f7f4ef' : (o.swatch[0] < '#5' ? '#ece6da' : '#33291f')}">${c}</span>`).join('')}</div>` + media;
+  if (o.font) media = `<div class="sample" style="font-family:${o.font}">${SAMPLE}</div>`;
+  if (o.fav) media = `<div class="fav"><img src="../../../site/public/favicon.svg" alt="파비콘 48px"><img class="s" src="../../../site/public/favicon.svg" alt="파비콘 16px"><img class="s" src="../../../site/public/favicon-32.png" alt="파비콘 32px PNG"></div>`;
+  return `<label class="opt">
+    <input type="radio" name="${name}" value="${i}" ${state[q.id]?.pick === i ? 'checked' : ''}>
+    ${media}
+    <div class="opt-body"><span class="radio" aria-hidden="true"></span>
+      <span class="opt-name">${esc(o.v)}${o.rec ? '<span class="rec">검토자 추천</span>' : ''}</span>
+      <p class="opt-desc">${esc(o.d)}</p>
+      ${o.code ? `<pre>${esc(o.code)}</pre>` : ''}
+    </div></label>`;
+}
+
+function renderQ(q, n) {
+  const note = state[q.id]?.note || '';
+  let body;
+  if (q.fields) {
+    body = `<div class="fields">${q.fields.map((f, j) => {
+      const val = state[q.id]?.f?.[j] || '';
+      const id = `f-${q.id}-${j}`;
+      const ctl = f.type === 'select'
+        ? `<select id="${id}" data-q="${q.id}" data-f="${j}">${f.o.map(x => `<option ${x === val ? 'selected' : ''} value="${esc(x)}">${x ? esc(x) : '고르기'}</option>`).join('')}</select>`
+        : `<input id="${id}" data-q="${q.id}" data-f="${j}" value="${esc(val)}" placeholder="${esc(f.ph)}">`;
+      return `<div class="field"><label for="${id}">${esc(f.k)}</label>${ctl}</div>`;
+    }).join('')}</div>`;
+  } else {
+    body = `<div class="opts ${q.wide ? 'wide' : ''}" role="radiogroup" aria-labelledby="h-${q.id}">${q.opts.map((o, i) => renderOpt(q, o, i)).join('')}</div>
+      <details class="note" ${note ? 'open' : ''}><summary>메모 남기기</summary><textarea data-note="${q.id}" aria-label="${q.id} 메모">${esc(note)}</textarea></details>`;
+  }
+  return `<article class="q" id="${q.id}">
+    <div class="q-head"><span class="q-num">${q.id}</span><h3 id="h-${q.id}">${esc(q.title)}</h3><p class="ctx">${esc(q.ctx)}</p></div>
+    ${body}</article>`;
+}
+
+document.getElementById('qs').innerHTML = GROUPS.map(g => `<section class="group" id="g-${g.id}">
+  <h2>${esc(g.title)}</h2><p class="lead">${esc(g.lead)}</p>
+  ${g.live ? `<p class="live">시안 직접 열기: ${g.live.map(([t, h]) => `<a href="${h}" target="_blank" rel="noopener">${esc(t)}</a>`).join('')}</p>` : ''}
+  ${g.qs.map(renderQ).join('')}</section>`).join('');
+
+function isDone(q) {
+  if (q.fields) return (state[q.id]?.f || []).some(Boolean);
+  return Number.isInteger(state[q.id]?.pick);
+}
+function renderToc() {
+  document.getElementById('toc').innerHTML = GROUPS.map(g => `<h2>${esc(g.title)}</h2>${g.qs.map(q => `<a href="#${q.id}"><span class="mark" aria-hidden="true">${isDone(q) ? '✓' : ''}</span><span>${q.id} ${esc(q.title)}</span></a>`).join('')}`).join('');
+  document.getElementById('done').textContent = allQs.filter(isDone).length;
+}
+renderToc();
+
+document.addEventListener('change', e => {
+  const t = e.target;
+  if (t.type === 'radio') { const id = t.name.slice(2); state[id] = { ...state[id], pick: Number(t.value) }; }
+  else if (t.dataset.f !== undefined) { const id = t.dataset.q; const s = state[id] = state[id] || {}; s.f = s.f || []; s.f[t.dataset.f] = t.value; }
+  else return;
+  save(); renderToc();
+});
+document.addEventListener('input', e => {
+  const t = e.target;
+  if (t.dataset.note) { state[t.dataset.note] = { ...state[t.dataset.note], note: t.value }; save(); }
+  else if (t.dataset.f !== undefined && t.tagName === 'INPUT') { const id = t.dataset.q; const s = state[id] = state[id] || {}; s.f = s.f || []; s.f[t.dataset.f] = t.value; save(); renderToc(); }
+});
+
+// 스크린샷 크게 보기
+const lb = document.getElementById('lb');
+document.addEventListener('click', e => {
+  const b = e.target.closest('.shot');
+  if (!b) return;
+  e.preventDefault();
+  document.getElementById('lb-img').src = b.dataset.src;
+  document.getElementById('lb-cap').textContent = `${b.dataset.cap}  (${b.dataset.src.replace(/^.*\//, '')})`;
+  lb.showModal(); lb.scrollTop = 0;
+});
+document.getElementById('lb-close').onclick = () => lb.close();
+lb.addEventListener('click', e => { if (e.target === lb) lb.close(); });
+
+const status = document.getElementById('status');
+const flash = msg => { status.textContent = msg; clearTimeout(flash.t); flash.t = setTimeout(() => status.textContent = '', 2500); };
+
+document.getElementById('fillrec').onclick = () => {
+  let n = 0;
+  allQs.forEach(q => {
+    if (q.fields || isDone(q)) return;
+    const i = q.opts.findIndex(o => o.rec);
+    if (i < 0) return;
+    state[q.id] = { ...state[q.id], pick: i }; n++;
+    const r = document.querySelector(`input[name="q-${q.id}"][value="${i}"]`); if (r) r.checked = true;
+  });
+  save(); renderToc(); flash(`${n}개 채움`);
+};
+document.getElementById('reset').onclick = () => {
+  Object.keys(state).forEach(k => delete state[k]); save();
+  document.querySelectorAll('input[type=radio]').forEach(r => r.checked = false);
+  document.querySelectorAll('textarea, .field input').forEach(t => t.value = '');
+  document.querySelectorAll('.field select').forEach(s => s.selectedIndex = 0);
+  renderToc(); flash('지웠습니다');
+};
+document.getElementById('copy').onclick = async () => {
+  const lines = ['7-4 선택 결과'];
+  GROUPS.forEach(g => {
+    lines.push('', `[${g.title}]`);
+    g.qs.forEach(q => {
+      const s = state[q.id] || {};
+      let ans;
+      if (q.fields) ans = q.fields.map((f, j) => `${f.k} ${s.f?.[j] || '(비움)'}`).join(', ');
+      else ans = Number.isInteger(s.pick) ? q.opts[s.pick].v + (q.opts[s.pick].rec ? ' (추천안)' : '') : '(안 고름)';
+      lines.push(`- ${q.id} ${q.title}: ${ans}`);
+      if (s.note?.trim()) lines.push(`  메모: ${s.note.trim().replace(/\n/g, ' / ')}`);
+    });
+  });
+  const text = lines.join('\n');
+  try { await navigator.clipboard.writeText(text); flash('복사됨'); }
+  catch { const ta = document.createElement('textarea'); ta.value = text; document.body.append(ta); ta.select(); document.execCommand('copy'); ta.remove(); flash('복사됨'); }
+};
+
+// 이 페이지 테마
+const setTheme = t => {
+  document.documentElement.dataset.theme = t;
+  document.querySelectorAll('.theme button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.t === t)));
+  localStorage.setItem(KEY + '-theme', t);
+};
+document.querySelectorAll('.theme button').forEach(b => b.onclick = () => setTheme(b.dataset.t));
+setTheme(localStorage.getItem(KEY + '-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+</script>
+</body>
+</html>

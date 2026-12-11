@@ -1,6 +1,7 @@
 ---
 type: post
 title: "#광고 나이들수록 꼭 라벨을 먼저 보게 되네요!"
+short_title: "요거트 볼에 두른 오일"
 stem: 20260628-insta-iamfoodstylist-DaHz2NSgQJM
 platform: insta
 format: carousel

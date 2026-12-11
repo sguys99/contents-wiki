@@ -1,6 +1,7 @@
 ---
 type: post
 title: "#협찬"
+short_title: "병아리콩 샐러드 캐러셀"
 stem: 20260228-insta-lovelytime5-DVSLfFckesg
 platform: insta
 format: carousel

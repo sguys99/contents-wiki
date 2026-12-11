@@ -1,4 +1,4 @@
-"""위키 완료 게이트. schema.md 5절 검사 L1~L29(조건부 규칙 C1~C8은 L11)를 돌린다.
+"""위키 완료 게이트. schema.md 5절 검사 L1~L30(조건부 규칙 C1~C8은 L11)를 돌린다.
 
 사용법:
     uv run python scripts/lint_wiki.py [--strict] [--root DIR]
@@ -69,7 +69,7 @@ VIDEO_EXT = (".mp4", ".m4a", ".mov", ".webm", ".mp3")
 @dataclass(frozen=True)
 class Finding:
     level: str    # ERROR | WARN
-    rule: str     # L1 ~ L29, L16a
+    rule: str     # L1 ~ L30, L16a
     path: str     # Vault 루트 기준 경로
     message: str
 
@@ -238,7 +238,7 @@ def v_prices(v):
 # 키 → (필수: Y | N | C, 검사 함수). schema.md 2절 표
 SPEC = {
     "post": {
-        "type": ("Y", None), "title": ("N", v_str), "stem": ("Y", v_str), "platform": ("Y", v_enum(PLATFORMS)),
+        "type": ("Y", None), "title": ("N", v_str), "short_title": ("Y", v_str), "stem": ("Y", v_str), "platform": ("Y", v_enum(PLATFORMS)),
         "format": ("Y", v_enum(ALL_FORMATS)), "url": ("Y", v_url), "published_at": ("Y", v_date),
         "collected_at": ("Y", v_date), "date_source": ("Y", v_enum(DATE_SOURCES)), "influencer": ("Y", None),
         "products": ("Y", v_list()), "content_type": ("Y", v_str), "tags": ("Y", v_list(item=v_tag)),
@@ -264,6 +264,7 @@ SPEC = {
 }
 
 NULL_HINT = {
+    "short_title": "목록·그래프에 쓸 짧은 이름을 raw를 읽고 쓴다 (schema.md 2.1, 24자 이하)",
     "content_type": "raw를 읽고 CLAUDE.md 분류표 값 " + "·".join(CONTENT_TYPES) + " 중 하나를 쓴다",
     "influencer": '"[[wiki/influencers/{slug}]]" 형식으로 쓴다',
     "products": "제품이 없으면 []",
@@ -1118,11 +1119,44 @@ def check_post(lt: Linter, page: Page, ok: set, hubs: dict, products: set):
                                 f"[{', '.join(map(str, tagged))}]와 다르다. 의도한 차이면 본문에 이유를 적는다")
 
 
+    # L30
+    if "short_title" in ok:
+        check_short_title(lt, rel, fm["short_title"], parts)
+
     # L26 frontmatter ↔ meta.json (new_post.py가 meta에서 옮기는 값)
     if meta is not None:
         check_meta_drift(lt, page, ok, meta)
         check_quotes(lt, page, lt.root / fm["raw"])
         check_hashtags(lt, page, lt.root / fm["raw"], meta)
+
+
+SHORT_TITLE_MAX = 24  # schema.md 2.1 short_title (권장 8~18자)
+_SHORT_TITLE_BANNED = "\"“”'‘’!！?？"
+
+
+def _is_emoji(ch: str) -> bool:
+    o = ord(ch)
+    return unicodedata.category(ch) == "So" or 0xFE00 <= o <= 0xFE0F or o == 0x200D or o >= 0x1F000
+
+
+def check_short_title(lt: Linter, rel: str, value: str, parts):
+    """L30. 목록 카드·그래프 노드·보드 칸에 쓰는 짧은 이름. 인플루언서·날짜는 따로 보이므로 넣지 않는다."""
+    s = unicodedata.normalize("NFC", value)
+    n = len(s.strip())
+    if n > SHORT_TITLE_MAX:
+        lt.err("L30", rel, f"`short_title`이 {n}자다. {SHORT_TITLE_MAX}자 이하(권장 8~18자)로 줄인다")
+    if s != s.strip() or "\n" in s:
+        lt.err("L30", rel, "`short_title` 앞뒤 공백·줄바꿈을 지운다")
+    bad = sorted({ch for ch in s if ch in _SHORT_TITLE_BANNED})
+    if bad:
+        lt.err("L30", rel, f"`short_title`에 쓰지 않는 문자: {' '.join(bad)} (따옴표·느낌표·물음표 없이)")
+    emoji = [ch for ch in s if _is_emoji(ch)]
+    if emoji:
+        lt.err("L30", rel, f"`short_title`에 이모지·기호 {''.join(dict.fromkeys(emoji))}를 쓰지 않는다")
+    if parts and parts.handle.lower() in s.lower():
+        lt.warn("L30", rel, f"`short_title`에 계정명 {parts.handle}이 있다. 인플루언서는 따로 보이므로 뺀다")
+    if re.search(r"\d{4}[-.]\d{1,2}[-.]\d{1,2}|\d{6,8}", s):
+        lt.warn("L30", rel, "`short_title`에 날짜로 보이는 숫자가 있다. 게시일은 따로 보이므로 뺀다")
 
 
 L26_ERROR_KEYS = ("stem", "platform", "format", "url", "published_at", "date_source")
@@ -1340,7 +1374,7 @@ def lint(root) -> list[Finding]:
 
 
 def main(argv=None) -> int:
-    ap = argparse.ArgumentParser(description="위키 완료 게이트 (schema.md 5절 L1~L29)")
+    ap = argparse.ArgumentParser(description="위키 완료 게이트 (schema.md 5절 L1~L30)")
     ap.add_argument("--strict", action="store_true", help="경고도 실패로 친다 (종료 코드 1)")
     ap.add_argument("--root", default=str(Path(__file__).resolve().parent.parent), help="Vault 루트 (기본: 레포 루트)")
     args = ap.parse_args(argv)

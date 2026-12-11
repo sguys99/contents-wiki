@@ -18,7 +18,7 @@
 
 | 게시일 | 플랫폼/포맷 | 인플루언서 | 제품 | 유형 | 요리/주제 | 위키 | 원본 |
 |---|---|---|---|---|---|---|---|
-| 2026-01-05 | insta/reel | [[wiki/influencers/dailyoil.kim\|dailyoil.kim]] | [[wiki/products/vassilakis-eg200\|EG200]] | review | EG200 하나로 끝나는 아침 루틴 | [[wiki/posts/20260105-insta-dailyoil.kim-C0aBcDeFgHi\|260105 dailyoil.kim]] | [원본](https://www.instagram.com/reel/C0aBcDeFgHi/) |
+| 2026-01-05 | insta/reel | [[wiki/influencers/dailyoil.kim\|dailyoil.kim]] | [[wiki/products/vassilakis-eg200\|EG200]] | review | EG200 아침 한 스푼 | [[wiki/posts/20260105-insta-dailyoil.kim-C0aBcDeFgHi\|260105 dailyoil.kim]] | [원본](https://www.instagram.com/reel/C0aBcDeFgHi/) |
 | 2025-10-20 | blog/blog-post | [[wiki/influencers/samplecook\|samplecook]] | [[wiki/products/trofico-4drops\|4DROPS]] | recipe | 토마토 카프레제 | [[wiki/posts/20251020-blog-samplecook-224000000001\|251020 samplecook]] | [원본](https://m.blog.naver.com/PostView.naver?blogId=samplecook&logNo=224000000001) |
 
 ## 협찬 표기 없는 게시물

@@ -1,6 +1,7 @@
 ---
 type: post
 title: "요즘 데일리 홈쿡 루틴에 빠질 수 없는"
+short_title: "두 칸 종지에 담은 두 오일"
 stem: 20260306-insta-cook_hee_table_-DVi8iHLkwj8
 platform: insta
 format: carousel

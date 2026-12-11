@@ -21,7 +21,7 @@ _(게시물 누적 후 작성)_
 
 | 게시일 | 플랫폼/포맷 | 인플루언서 | 유형 | 요리/주제 | 위키 |
 |---|---|---|---|---|---|
-| 2026-01-05 | insta/reel | [[wiki/influencers/dailyoil.kim\|dailyoil.kim]] | review | EG200 하나로 끝나는 아침 루틴 | [[wiki/posts/20260105-insta-dailyoil.kim-C0aBcDeFgHi\|260105 dailyoil.kim]] |
+| 2026-01-05 | insta/reel | [[wiki/influencers/dailyoil.kim\|dailyoil.kim]] | review | EG200 아침 한 스푼 | [[wiki/posts/20260105-insta-dailyoil.kim-C0aBcDeFgHi\|260105 dailyoil.kim]] |
 <!-- auto:end -->
 
 [^1]: fixture용 요약. 실제 허브는 references 출처 링크를 단다.

@@ -1,6 +1,7 @@
 ---
 type: post
 title: "#제품제공"
+short_title: "4DROPS 레몬 올레샷 만들기"
 stem: 20260306-insta-damat.zip-DVi6kBaExWY
 platform: insta
 format: carousel

@@ -114,6 +114,7 @@ class Post:
         self.content_type = _text(fm.get("content_type"))
         self.dish = _text(fm.get("dish"))
         self.title = _text(fm.get("title"))
+        self.short = _text(fm.get("short_title"))
         self.campaign_no = _text(fm.get("campaign_no"))
         self.route = _text(fm.get("route"))
         self.url = _text(fm.get("url"))
@@ -127,7 +128,10 @@ class Post:
 
     @property
     def topic(self) -> str | None:
-        """recipe는 요리명, 그 외는 짧은 제목. recipe가 아닌 글의 dish(곁들인 요리)는 허브 레시피 목록에만 나온다."""
+        """short_title이 있으면 그것. 없으면 recipe는 요리명, 그 외는 원문 제목을 줄인 것.
+        recipe가 아닌 글의 dish(곁들인 요리)는 허브 레시피 목록에만 나온다."""
+        if self.short:
+            return truncate(self.short)
         if self.dish and (self.content_type == "recipe" or not self.title):
             return truncate(self.dish)
         return short_title(self.title) if self.title else None

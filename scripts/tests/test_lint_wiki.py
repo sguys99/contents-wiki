@@ -73,6 +73,7 @@ def post_fm(stem=STEM, **kw):
     fm = {
         "type": "post",
         "title": '"공복 올레샷"',
+        "short_title": '"4DROPS 공복 한 스푼"',
         "stem": stem,
         "platform": platform,
         "format": "blog-post" if platform == "blog" else "reel",
@@ -474,6 +475,40 @@ def test_l10_influencer_link(root):
     assert_found(lint(root), "L10", path=POST, text="nobody.md가 없다")
     put_post(root, influencer='"[[wiki/influencers/spspxm123|별칭]]"')
     assert_found(lint(root), "L10", path=POST, text="형식이 아니다")
+
+
+# ---------------------------------------------------------------- L30 short_title
+
+def test_l30_short_title_required(root):
+    put_post(root, short_title=...)
+    assert_found(lint_after(root), "L2", path=POST, text="키 없음: short_title")
+    put_post(root, short_title="null")
+    assert_found(lint_after(root), "L3", path=POST, text="`short_title` 값이 null")
+    put_post(root, short_title='""')
+    assert_found(lint_after(root), "L3", path=POST, text="`short_title`: 빈 문자열")
+
+
+@pytest.mark.parametrize("value,level,text", [
+    ('"' + "가" * 25 + '"', ERROR, "25자"),
+    ('"공복 올레샷!"', ERROR, "쓰지 않는 문자: !"),
+    ("'공복 \"올레샷\"'", ERROR, "쓰지 않는 문자"),
+    ('"공복 올레샷 🫒"', ERROR, "이모지"),
+    ('"올레샷 ✨"', ERROR, "이모지"),
+    ('" 공복 올레샷"', ERROR, "앞뒤 공백"),
+    ('"spspxm123 올레샷"', WARN, "계정명"),
+    ('"2025-10-27 올레샷"', WARN, "날짜"),
+])
+def test_l30_short_title_form(root, value, level, text):
+    put_post(root, short_title=value)
+    fs = lint_after(root)
+    assert_found(fs, "L30", level=level, path=POST, text=text)
+
+
+def test_l30_counts_characters_not_bytes(root):
+    put_post(root, short_title='"' + "가" * 24 + '"')  # UTF-8로 72바이트, 24자
+    assert lint_after(root) == []
+    put_post(root, short_title='"EG200·MG200 비교 후기"')  # 가운뎃점·영문·숫자는 허용
+    assert lint_after(root) == []
 
 
 # ---------------------------------------------------------------- L11 (C1 ~ C8)

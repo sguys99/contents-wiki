@@ -14,7 +14,7 @@
 | 4 | 파일럿 3건 | 완료 2026-12-10 | `archive/phase-4-5.md`, `archive/pilot-notes.md` |
 | 5 | Notion 연동, 57건 수집·위키 작성 | 완료 2026-12-11 | `archive/phase-4-5.md` |
 | 6 | 허브 서술, overviews 3개, create-content 초안 | 작업 완료 2026-12-11, 사용자 검토 대기 | `archive/phase-6.md` |
-| 7 | 웹 위키 설계·시안·구현 | 진행 중 (7-0~7-3 완료, 7-4 사용자 선택 대기) | `archive/phase-7.md` |
+| 7 | 웹 위키 설계·시안·구현 | 진행 중 (7-0~7-3 완료, 7-4 통합 시안 작업 중) | `archive/phase-7.md` |
 | 8 | 웹 위키 마무리 검수 | 미착수 | |
 
 ## 사용자 검토·확인 대기
@@ -23,9 +23,9 @@
 - [ ] Phase 6 검토: `wiki/overviews/` 3개(recipes, hooks-and-copy, performance)
 - [ ] create-content 초안 검토와 열린 질문: `docs/create-content-design.md` 11절, 후속 작업 13절
 - [ ] `outputs/*/render/`만 gitignore하는 기본값 확인 (6-6)
-- [ ] 7-2 사이트 시안 선택과 질문 11개: `docs/web/mockups/site-compare.md` 5절(추천 조합)·10절(바탕색, 사진 틀, 목록 기본 보기, 본문 글꼴, 복사 형식 등)
-- [ ] 7-3 그래프 시안 질문 6개: `docs/web/mockups/graph-compare.md` 끝 절(조합안, 협찬 구간 기준, EG200·MG200 합치기, 유형 색 파랑 계열, 건강 효능 태그 노출, dish 없는 38건 제목)
-- [ ] 7-1 디자인 기반: 로고 원본 벡터(AI·EPS·SVG) 유무, 파비콘에 워드마크 V 한 글자 사용, 마루 부리 라이선스 확인 후 후보 포함 여부, 날짜 표기(표 `2026-06-26`, 게시물 머리 `2026년 6월 26일`), PRODUCT.md 미정 항목(팀 인원, 주 사용 기기, 접속 빈도)
+- [x] 7-2 사이트 시안 선택과 질문 11개 (2026-12-12 답, `docs/web/decisions.md` 시안 선택 표): `docs/web/mockups/site-compare.md` 5절(추천 조합)·10절(바탕색, 사진 틀, 목록 기본 보기, 본문 글꼴, 복사 형식 등)
+- [x] 7-3 그래프 시안 질문 6개 (2026-12-12 답): `docs/web/mockups/graph-compare.md` 끝 절(조합안, 협찬 구간 기준, EG200·MG200 합치기, 유형 색 파랑 계열, 건강 효능 태그 노출, dish 없는 38건 제목)
+- [x] 7-1 디자인 기반 (2026-12-12 답): 로고 원본 벡터(AI·EPS·SVG) 유무, 파비콘에 워드마크 V 한 글자 사용, 마루 부리 라이선스 확인 후 후보 포함 여부, 날짜 표기(표 `2026-06-26`, 게시물 머리 `2026년 6월 26일`), PRODUCT.md 미정 항목(팀 인원, 주 사용 기기, 접속 빈도)
 - [ ] vanaplace.com을 references에 스냅샷으로 저장할지 (CLAUDE.md 외부 참고 자료)
 - [ ] Google Drive `VANAPLACE`에서 references/로 내려받을 파일 (CLAUDE.md 외부 참고 자료)
 
@@ -134,7 +134,7 @@
 
 ## Phase 7. 웹 위키: 설계, 시안, 구현
 
-다음 작업은 7-4다(사이트 시안 `docs/web/mockups/site-compare.md`, 그래프 시안 `graph-compare.md`를 보고 사용자가 고름). 결정 W1~W16은 `docs/web/decisions.md` 7.1, 설계 상세(7.0, 7.3~7.7)는 `docs/web/design.md`.
+7-4 선택은 2026-12-12에 받았다(`docs/web/decisions.md` "시안 선택 (7-4)", 비교 페이지 `docs/web/mockups/choose.html`). 결정 W1~W16은 `docs/web/decisions.md` 7.1, 설계 상세(7.0, 7.3~7.7)는 `docs/web/design.md`.
 
 목표: 로그인한 팀원이 브라우저에서 위키를 읽고, 재생성 소재를 고르고, 인플루언서·성과를 비교하고, 제품–게시물–인플루언서 관계를 따라갈 수 있는 사이트를 만든다. 편집은 지금처럼 Obsidian과 스킬로 하고, 웹은 읽기 전용이다. 사이트 빌드는 `wiki/`·`raw/`를 읽기만 한다(운영 규칙 1).
 

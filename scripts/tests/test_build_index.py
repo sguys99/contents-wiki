@@ -216,6 +216,15 @@ def test_dish_of_non_recipe_post_only_in_recipe_list(repo):
     assert f"- 참외샐러드 — [[wiki/posts/{REEL}]]" in inner
 
 
+def test_topic_prefers_short_title(repo):
+    put_post(repo, REEL, content_type="recipe", dish='"참외샐러드"', short_title='"참외샐러드 #릴스"')
+    files, _ = build_index.render_all(repo)
+    inner = inner_of(files["wiki/products/trofico-4drops.md"])
+    assert "| 참외샐러드 \\#릴스 |" in inner and "| 참외샐러드 |" not in inner
+    assert f"- 참외샐러드 — [[wiki/posts/{REEL}]]" in inner  # 레시피 목록은 dish 그대로
+    assert "| 참외샐러드 \\#릴스 |" in files["index.md"]
+
+
 def test_table_link_aliases():
     assert wiki_common.table_link("wiki/posts/x", "a|b") == "[[wiki/posts/x\\|a b]]"
     assert wiki_common.post_alias(CAROUSEL) == "260109 easy_meal_"

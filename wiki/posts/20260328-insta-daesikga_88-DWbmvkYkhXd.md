@@ -1,6 +1,7 @@
 ---
 type: post
 title: "#협찬"
+short_title: "식빵 찍어 먹는 데일리 오일"
 stem: 20260328-insta-daesikga_88-DWbmvkYkhXd
 platform: insta
 format: carousel

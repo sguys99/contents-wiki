@@ -1,6 +1,7 @@
 ---
 type: post
 title: "협찬"
+short_title: "4DROPS 언박싱과 반숙 계란"
 stem: 20260227-insta-kimjinhee1872-DVQ3HVIEiDe
 platform: insta
 format: reel

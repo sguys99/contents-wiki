@@ -1,6 +1,7 @@
 ---
 type: post
 title: "그리스 올리브오일 🫒 맛있어서 소개드림"
+short_title: "참외샐러드와 삶은 계란"
 stem: 20260306-insta-seryun4fun-DVjAB4bkXI8
 platform: insta
 format: reel

@@ -1,6 +1,7 @@
 ---
 type: post
 title: "#제품제공"
+short_title: "샐러드에 두른 EG200"
 stem: 20260628-insta-damibyeol-DaHkB0Jk_vS
 platform: insta
 format: carousel

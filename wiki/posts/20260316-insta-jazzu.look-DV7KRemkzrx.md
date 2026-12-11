@@ -1,6 +1,7 @@
 ---
 type: post
 title: "지중해 식단의 첫 발걸음🇬🇷🫒 올리브오일 잘 고르기"
+short_title: "소용량 올리브오일 고르는 법"
 stem: 20260316-insta-jazzu.look-DV7KRemkzrx
 platform: insta
 format: reel

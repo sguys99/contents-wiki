@@ -1,6 +1,7 @@
 ---
 type: post
 title: "요즘 자주 먹는 천연 위고비 레시피 공유🍽 #협찬"
+short_title: "계란 과일 접시와 루꼴라 샐러드"
 stem: 20260628-insta-dive.into.u-DaIZ8qYGXVa
 platform: insta
 format: carousel

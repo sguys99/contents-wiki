@@ -1,6 +1,7 @@
 ---
 type: post
 title: "#올리브오일 풍미 가득한 초간단 #와인안주 만들기"
+short_title: "초간단 와인 안주 릴스"
 stem: 20260228-insta-i_love_living1114-DVTLWl2k6Dl
 platform: insta
 format: reel

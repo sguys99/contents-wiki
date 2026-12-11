@@ -1,6 +1,7 @@
 ---
 type: post
 title: "EG200 하나로 끝나는 아침 루틴"
+short_title: "EG200 아침 한 스푼"
 stem: 20260105-insta-dailyoil.kim-C0aBcDeFgHi
 platform: insta
 format: reel

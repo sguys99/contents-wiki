@@ -1,6 +1,7 @@
 ---
 type: post
 title: "#협찬"
+short_title: "크리스마스 식탁 차리기"
 stem: 20251225-insta-ttong74-DSsAjdxCX0M
 platform: insta
 format: reel

@@ -283,6 +283,7 @@ def test_new_post_scaffold_then_complete(vault):
     text = read(vault / rel)
     fm = text.split("\n---\n", 1)[0] + "\n---\n"
     fm = "\n".join(line for line in fm.splitlines() if not line.startswith("# ")) + "\n"
+    fm = fm.replace("short_title: null", 'short_title: "공복 올레샷"')
     fm = fm.replace("content_type: null", "content_type: review").replace("tags: []", "tags: [공복, 올레샷]")
     write(vault / rel, fm + "\n" + TODO_BODY)
     rebuild(vault)
@@ -317,6 +318,7 @@ def complete_post(vault, stem):
     path = vault / f"wiki/posts/{stem}.md"
     fm = read(path).split("\n---\n", 1)[0] + "\n---\n"
     fm = "\n".join(line for line in fm.splitlines() if not line.startswith("# ")) + "\n"
+    fm = fm.replace("short_title: null", 'short_title: "공복 올레샷"')
     fm = fm.replace("content_type: null", "content_type: review").replace("tags: []", "tags: [공복, 올레샷]")
     write(path, fm + "\n" + TODO_BODY.replace(TODO, stem))
 

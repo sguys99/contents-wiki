@@ -1,6 +1,7 @@
 ---
 type: post
 title: "#협찬"
+short_title: "햄 오픈토스트에 EG200"
 stem: 20260228-insta-wh35blue-DVTaLMsCbqP
 platform: insta
 format: reel

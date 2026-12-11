@@ -1,6 +1,7 @@
 ---
 type: post
 title: "#협찬 🫒"
+short_title: "치아바타 샌드위치 릴스"
 stem: 20260627-insta-dalcom_cat-DaFkW9DBtp8
 platform: insta
 format: reel

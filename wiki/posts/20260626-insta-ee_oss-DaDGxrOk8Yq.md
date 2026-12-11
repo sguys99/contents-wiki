@@ -1,6 +1,7 @@
 ---
 type: post
 title: "#협찬"
+short_title: "바질페스토 파스타와 언박싱"
 stem: 20260626-insta-ee_oss-DaDGxrOk8Yq
 platform: insta
 format: carousel

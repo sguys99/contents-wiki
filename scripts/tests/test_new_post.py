@@ -133,6 +133,7 @@ def test_blog_with_notion(tmp_path):
     assert fm == {
         "type": "post",
         "title": "엑스트라버진 올리브오일 공복 올리브유 올레샷 트로피코 오일 먹는법",
+        "short_title": None,
         "stem": BLOG_STEM,
         "platform": "blog",
         "format": "blog-post",

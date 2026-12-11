@@ -1,0 +1,74 @@
+{
+  "stem": "20260627-insta-dalcom_cat-DaFkW9DBtp8",
+  "platform": "insta",
+  "format": "reel",
+  "url": "https://www.instagram.com/reel/DaFkW9DBtp8/",
+  "source_url": "https://www.instagram.com/reels/DaFkW9DBtp8/",
+  "handle": "dalcom_cat",
+  "postid": "DaFkW9DBtp8",
+  "title": "#협찬 🫒",
+  "published_at": "2026-06-27",
+  "collected_at": "2026-12-11T18:45:41+09:00",
+  "date_source": "published",
+  "metrics": {
+    "likes": 20,
+    "comments": 4,
+    "views": null
+  },
+  "notion": {
+    "name": "dalcom_cat",
+    "campaign_no": 30,
+    "post_type": "인스타",
+    "route": "쇼핑커넥트",
+    "sponsored_qty": null,
+    "product_tags": [
+      "EG200",
+      "MG200"
+    ],
+    "notion_url": "https://app.notion.com/p/4316150bf13c81c6beeef3a1fb5557ec",
+    "product_slugs": [
+      "vassilakis-eg200",
+      "vassilakis-mg200"
+    ]
+  },
+  "disclosure_hint": [
+    {
+      "keyword": "협찬",
+      "source": "caption"
+    },
+    {
+      "keyword": "#협찬",
+      "source": "caption"
+    }
+  ],
+  "extraction": {
+    "tool": "yt-dlp",
+    "tier": 1,
+    "notes": []
+  },
+  "caption": "#협찬 🫒\n\n올리브오일은 산도가 낮을수록 좋은거 아시죠?\n\n160년 전통의 그리스 올리브유 #바실라키스 는\n산도 0.3 이하의 최상급 품질이라\n신선하고 깊은 풍미가 일품👍\n\n국제 올리브오일 품평회 수상 경력도 다수,\n세계가 인정한 최상급 품질이라\n확실히 맛과 신선도가 달라요.\n\n은은한 과일향과 부드러운 질감으로\n모닝 올레샷 루틴으로도 그만이고\n요리에 다양하게 활용하기도 좋습니다. \n\n🔖네이버 녶다세일 기간\n📍2026.06.22~2026.07.05일까지\n📌바실라키스 MG200+ EG200 세트 구성\n📌최대 40% 할인가 구매 가능\n\n좋은 가격에 한 번 챙겨보세요~ 😊\n\n#엑스트라버진올리브오일 \n#올리브오일추천 #올리브오일요리",
+  "hashtags": [
+    "협찬",
+    "바실라키스",
+    "엑스트라버진올리브오일",
+    "올리브오일추천",
+    "올리브오일요리"
+  ],
+  "duration": 32.47,
+  "media": [
+    {
+      "dir": ".",
+      "duration": 32.47,
+      "width": 720,
+      "height": 1280,
+      "has_audio": true,
+      "speech": true,
+      "scene_count": 20
+    }
+  ],
+  "speech": true,
+  "ocr": {
+    "count": 25,
+    "with_text": 24
+  }
+}

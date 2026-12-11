@@ -1,0 +1,71 @@
+{
+  "stem": "20260316-insta-jazzu.look-DV7KRemkzrx",
+  "platform": "insta",
+  "format": "reel",
+  "url": "https://www.instagram.com/reel/DV7KRemkzrx/",
+  "source_url": "https://www.instagram.com/reel/DV7KRemkzrx/",
+  "handle": "jazzu.look",
+  "postid": "DV7KRemkzrx",
+  "title": "지중해 식단의 첫 발걸음🇬🇷🫒 올리브오일 잘 고르기",
+  "published_at": "2026-03-16",
+  "collected_at": "2026-12-11T18:44:49+09:00",
+  "date_source": "published",
+  "metrics": {
+    "likes": 5,
+    "comments": 3,
+    "views": null
+  },
+  "notion": {
+    "name": "주리링의 건강한 의미부여",
+    "campaign_no": 28,
+    "post_type": "인스타",
+    "route": "쇼핑커넥트",
+    "sponsored_qty": 2,
+    "product_tags": [
+      "트로피코"
+    ],
+    "notion_url": "https://app.notion.com/p/4316150bf13c81f4ae1eefc0f974ee00",
+    "product_slugs": [
+      "trofico-4drops"
+    ]
+  },
+  "disclosure_hint": [
+    {
+      "keyword": "협찬",
+      "source": "caption"
+    },
+    {
+      "keyword": "#협찬",
+      "source": "caption"
+    }
+  ],
+  "extraction": {
+    "tool": "yt-dlp",
+    "tier": 1,
+    "notes": []
+  },
+  "caption": "지중해 식단의 첫 발걸음🇬🇷🫒 올리브오일 잘 고르기\n\n엑스트라버진 올리브오일은 화학처리나\n고온 가열 없이 기계적 압착 방식으로 추출해\n​\n개봉 후 2~3개월 안에\n모두 사용할 수 있도록 \n소용량으로 고르는 것이 중요한데요.\n​\n트라피코 올리브오일은\n100ml 용량이라 장기간 보관할 새 없이\n맛있게 올리브유를 드실 수 있어요.\n\n올리브오일 서식으로 유명한\n그리스의 4개의 지역에서 난 올리브 품종들을\n​\n70년 기술과 최적의 조합으로 만들어낸\n4DROPS 엑스트라버진 올리브오일이라\n\n공복에 단독으로 먹어도 맛이 좋고\n봄동전 해먹어도 맛있더라고요!\n\n#협찬 #엑스트라버진올리브오일 \n#올리브오일추천 #올리브오일보관",
+  "hashtags": [
+    "협찬",
+    "엑스트라버진올리브오일",
+    "올리브오일추천",
+    "올리브오일보관"
+  ],
+  "duration": 11.93,
+  "media": [
+    {
+      "dir": ".",
+      "duration": 11.93,
+      "width": 1080,
+      "height": 1920,
+      "has_audio": true,
+      "speech": false,
+      "scene_count": 6
+    }
+  ],
+  "speech": false,
+  "ocr": {
+    "count": 21,
+    "with_text": 21
+  }
+}

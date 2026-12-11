@@ -1,0 +1,33 @@
+[
+  {
+    "id": 1,
+    "start": 0.0,
+    "end": 6.35,
+    "keyframe": "keyframes/scene-01.jpg",
+    "keyframe_time": 3.175,
+    "clip": "clips/scene-01.mp4",
+    "text_frames": []
+  },
+  {
+    "id": 2,
+    "start": 6.35,
+    "end": 12.7,
+    "keyframe": "keyframes/scene-02.jpg",
+    "keyframe_time": 9.525,
+    "clip": "clips/scene-02.mp4",
+    "text_frames": [
+      {
+        "time": 6.594,
+        "path": "keyframes/scene-02-t06.59.jpg"
+      },
+      {
+        "time": 10.013,
+        "path": "keyframes/scene-02-t10.01.jpg"
+      },
+      {
+        "time": 10.502,
+        "path": "keyframes/scene-02-t10.50.jpg"
+      }
+    ]
+  }
+]

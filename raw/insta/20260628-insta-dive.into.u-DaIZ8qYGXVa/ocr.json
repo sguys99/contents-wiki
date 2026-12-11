@@ -1,0 +1,740 @@
+{
+  "engine": "ocrmac vision ko-KR,en-US",
+  "items": {
+    "images/01.jpg": {
+      "text": "천연 위고비\n이렇게 해보세요!\n/\nolive oil\nextra Wirgin\nCOLD EXTRACTION\nkoroneiki valiety\nHOIKala Koportexn\nelanola8d\neapenrd maplera\nEAAHNIKO HIPOION\nEL 40125/ PRODUCT OF GREECH\nEZATOTH EN W YXPO\nAMAODE TIPIN ATIOE RA ZYNEWZL\nBEST BEFORE: SEE ON PACK\nEstates\nVassilakis\n200mle\nNET QUANTITY/KAO TOLOTHIAN\nEST CRETE 1865",
+      "lines": [
+        {
+          "text": "천연 위고비",
+          "confidence": 0.5,
+          "bbox": [
+            0.4629,
+            0.1618,
+            0.2583,
+            0.0413
+          ]
+        },
+        {
+          "text": "이렇게 해보세요!",
+          "confidence": 1.0,
+          "bbox": [
+            0.4087,
+            0.2112,
+            0.3861,
+            0.053
+          ]
+        },
+        {
+          "text": "/",
+          "confidence": 0.5,
+          "bbox": [
+            0.1376,
+            0.4593,
+            0.0349,
+            0.0378
+          ]
+        },
+        {
+          "text": "olive oil",
+          "confidence": 1.0,
+          "bbox": [
+            0.1115,
+            0.521,
+            0.1566,
+            0.0661
+          ]
+        },
+        {
+          "text": "extra Wirgin",
+          "confidence": 0.5,
+          "bbox": [
+            0.1203,
+            0.5031,
+            0.2106,
+            0.0798
+          ]
+        },
+        {
+          "text": "COLD EXTRACTION",
+          "confidence": 1.0,
+          "bbox": [
+            0.0984,
+            0.5625,
+            0.1498,
+            0.0528
+          ]
+        },
+        {
+          "text": "koroneiki valiety",
+          "confidence": 0.5,
+          "bbox": [
+            0.1065,
+            0.5459,
+            0.1596,
+            0.0592
+          ]
+        },
+        {
+          "text": "HOIKala Koportexn",
+          "confidence": 0.5,
+          "bbox": [
+            0.0705,
+            0.6159,
+            0.1635,
+            0.0512
+          ]
+        },
+        {
+          "text": "elanola8d",
+          "confidence": 0.5,
+          "bbox": [
+            0.0768,
+            0.596,
+            0.1333,
+            0.0519
+          ]
+        },
+        {
+          "text": "eapenrd maplera",
+          "confidence": 0.5,
+          "bbox": [
+            0.0842,
+            0.5785,
+            0.2307,
+            0.0756
+          ]
+        },
+        {
+          "text": "EAAHNIKO HIPOION",
+          "confidence": 0.5,
+          "bbox": [
+            0.0504,
+            0.65,
+            0.1453,
+            0.0503
+          ]
+        },
+        {
+          "text": "EL 40125/ PRODUCT OF GREECH",
+          "confidence": 1.0,
+          "bbox": [
+            0.0561,
+            0.6412,
+            0.2233,
+            0.0646
+          ]
+        },
+        {
+          "text": "EZATOTH EN W YXPO",
+          "confidence": 0.5,
+          "bbox": [
+            0.0647,
+            0.6261,
+            0.1548,
+            0.0502
+          ]
+        },
+        {
+          "text": "AMAODE TIPIN ATIOE RA ZYNEWZL",
+          "confidence": 0.5,
+          "bbox": [
+            0.0377,
+            0.6734,
+            0.2256,
+            0.0621
+          ]
+        },
+        {
+          "text": "BEST BEFORE: SEE ON PACK",
+          "confidence": 1.0,
+          "bbox": [
+            0.0439,
+            0.6625,
+            0.175,
+            0.0561
+          ]
+        },
+        {
+          "text": "Estates",
+          "confidence": 0.5,
+          "bbox": [
+            0.1022,
+            0.7313,
+            0.0828,
+            0.0346
+          ]
+        },
+        {
+          "text": "Vassilakis",
+          "confidence": 1.0,
+          "bbox": [
+            0.1153,
+            0.7153,
+            0.114,
+            0.0386
+          ]
+        },
+        {
+          "text": "200mle",
+          "confidence": 1.0,
+          "bbox": [
+            -0.0039,
+            0.7446,
+            0.0962,
+            0.0451
+          ]
+        },
+        {
+          "text": "NET QUANTITY/KAO TOLOTHIAN",
+          "confidence": 0.5,
+          "bbox": [
+            0.0015,
+            0.7387,
+            0.2335,
+            0.0616
+          ]
+        },
+        {
+          "text": "EST CRETE 1865",
+          "confidence": 1.0,
+          "bbox": [
+            0.0942,
+            0.7492,
+            0.0984,
+            0.031
+          ]
+        }
+      ]
+    },
+    "images/02.jpg": {
+      "text": "준비물: 계란 2개, 후추 조금, 소금 조금\n원하는 과일 + 올리브오일 1T",
+      "lines": [
+        {
+          "text": "준비물: 계란 2개, 후추 조금, 소금 조금",
+          "confidence": 1.0,
+          "bbox": [
+            0.1047,
+            0.449,
+            0.8004,
+            0.0526
+          ]
+        },
+        {
+          "text": "원하는 과일 + 올리브오일 1T",
+          "confidence": 1.0,
+          "bbox": [
+            0.1938,
+            0.4984,
+            0.6182,
+            0.051
+          ]
+        }
+      ]
+    },
+    "images/03.jpg": {
+      "text": "아침에 천연 위고비를 먹으면\n혈당스파이크 방지\n2. 포만감 지속\n3. 군것질 줄어듦",
+      "lines": [
+        {
+          "text": "아침에 천연 위고비를 먹으면",
+          "confidence": 0.5,
+          "bbox": [
+            0.0911,
+            0.6786,
+            0.6124,
+            0.0453
+          ]
+        },
+        {
+          "text": "혈당스파이크 방지",
+          "confidence": 0.5,
+          "bbox": [
+            0.1395,
+            0.7311,
+            0.3992,
+            0.0465
+          ]
+        },
+        {
+          "text": "2. 포만감 지속",
+          "confidence": 1.0,
+          "bbox": [
+            0.0888,
+            0.7917,
+            0.3147,
+            0.0466
+          ]
+        },
+        {
+          "text": "3. 군것질 줄어듦",
+          "confidence": 1.0,
+          "bbox": [
+            0.0906,
+            0.8452,
+            0.3653,
+            0.0523
+          ]
+        }
+      ]
+    },
+    "images/04.jpg": {
+      "text": "extra virgin olive oil\nKoroneiki variety\ncnko taplero chmidabo\nnoikila xopavekn\nVassilakis Estate\nEARLY HARVEST\nST OEANIV ROB.Pmn 200mle\n루꼴라샐러드\n드레싱 레시피",
+      "lines": [
+        {
+          "text": "extra virgin olive oil",
+          "confidence": 1.0,
+          "bbox": [
+            0.1578,
+            0.2164,
+            0.167,
+            0.0613
+          ]
+        },
+        {
+          "text": "Koroneiki variety",
+          "confidence": 0.5,
+          "bbox": [
+            0.1975,
+            0.2427,
+            0.1021,
+            0.0356
+          ]
+        },
+        {
+          "text": "cnko taplero chmidabo",
+          "confidence": 0.5,
+          "bbox": [
+            0.2055,
+            0.2438,
+            0.1227,
+            0.047
+          ]
+        },
+        {
+          "text": "noikila xopavekn",
+          "confidence": 0.5,
+          "bbox": [
+            0.2143,
+            0.2607,
+            0.0931,
+            0.0362
+          ]
+        },
+        {
+          "text": "Vassilakis Estate",
+          "confidence": 1.0,
+          "bbox": [
+            0.2313,
+            0.3581,
+            0.1605,
+            0.0594
+          ]
+        },
+        {
+          "text": "EARLY HARVEST",
+          "confidence": 1.0,
+          "bbox": [
+            0.2748,
+            0.3828,
+            0.0908,
+            0.0328
+          ]
+        },
+        {
+          "text": "ST OEANIV ROB.Pmn 200mle",
+          "confidence": 0.5,
+          "bbox": [
+            0.2631,
+            0.4007,
+            0.1363,
+            0.0485
+          ]
+        },
+        {
+          "text": "루꼴라샐러드",
+          "confidence": 0.5,
+          "bbox": [
+            0.5327,
+            0.4193,
+            0.3299,
+            0.0538
+          ]
+        },
+        {
+          "text": "드레싱 레시피",
+          "confidence": 1.0,
+          "bbox": [
+            0.5213,
+            0.4869,
+            0.3547,
+            0.0465
+          ]
+        }
+      ]
+    },
+    "images/05.jpg": {
+      "text": "155\nrear\nLigin olive oil\npriety\nAon DaiGa nbo\nSamn\n루꼴라 가득, 산딸기, 발사믹식초 IT,\n그리고 올리브오일 IT",
+      "lines": [
+        {
+          "text": "155",
+          "confidence": 1.0,
+          "bbox": [
+            0.905,
+            0.4651,
+            0.0271,
+            0.0334
+          ]
+        },
+        {
+          "text": "rear",
+          "confidence": 0.5,
+          "bbox": [
+            0.924,
+            0.4707,
+            0.0228,
+            0.0337
+          ]
+        },
+        {
+          "text": "Ligin olive oil",
+          "confidence": 0.5,
+          "bbox": [
+            0.7809,
+            0.5088,
+            0.1423,
+            0.1468
+          ]
+        },
+        {
+          "text": "priety",
+          "confidence": 0.5,
+          "bbox": [
+            0.8538,
+            0.5696,
+            0.0555,
+            0.0533
+          ]
+        },
+        {
+          "text": "Aon DaiGa nbo",
+          "confidence": 0.5,
+          "bbox": [
+            0.8667,
+            0.5469,
+            0.0811,
+            0.0861
+          ]
+        },
+        {
+          "text": "Samn",
+          "confidence": 0.5,
+          "bbox": [
+            0.8988,
+            0.5821,
+            0.0456,
+            0.0384
+          ]
+        },
+        {
+          "text": "루꼴라 가득, 산딸기, 발사믹식초 IT,",
+          "confidence": 0.5,
+          "bbox": [
+            0.0581,
+            0.6613,
+            0.8857,
+            0.0654
+          ]
+        },
+        {
+          "text": "그리고 올리브오일 IT",
+          "confidence": 1.0,
+          "bbox": [
+            0.2267,
+            0.7266,
+            0.5349,
+            0.0511
+          ]
+        }
+      ]
+    },
+    "images/06.jpg": {
+      "text": "아침 공복에 먹는 올리브유 1스푼\n- 포만감UP, 장운동UP\n- 건강한 지방섭취,혈당관리에 G00D\noffa\nIte Carein\nSd apt)",
+      "lines": [
+        {
+          "text": "아침 공복에 먹는 올리브유 1스푼",
+          "confidence": 1.0,
+          "bbox": [
+            0.0278,
+            0.6708,
+            0.7389,
+            0.0583
+          ]
+        },
+        {
+          "text": "- 포만감UP, 장운동UP",
+          "confidence": 0.5,
+          "bbox": [
+            0.0213,
+            0.7369,
+            0.5407,
+            0.0596
+          ]
+        },
+        {
+          "text": "- 건강한 지방섭취,혈당관리에 G00D",
+          "confidence": 0.5,
+          "bbox": [
+            0.0204,
+            0.772,
+            0.9203,
+            0.099
+          ]
+        },
+        {
+          "text": "offa",
+          "confidence": 0.5,
+          "bbox": [
+            0.3721,
+            0.9244,
+            0.0581,
+            0.0204
+          ]
+        },
+        {
+          "text": "Ite Carein",
+          "confidence": 0.5,
+          "bbox": [
+            0.3876,
+            0.9359,
+            0.1085,
+            0.025
+          ]
+        },
+        {
+          "text": "Sd apt)",
+          "confidence": 0.5,
+          "bbox": [
+            0.4104,
+            0.9769,
+            0.0678,
+            0.0214
+          ]
+        }
+      ]
+    },
+    "images/07.jpg": {
+      "text": "모든 레시피는 바나플레이스\n그리스산 엑스트라 버진 올리브오일\n바실라키스 MG200+ EG 200을 사용했어요\nVassilakis\nEstate\nEST CRETE 1865\nCxtra virgin olive oil\nmy\nkoroneiki variety\nKaipaunG naplevo Jachaco\noil\nloikiAla Kopaven\nXtra Vurg\nive o\nkoroncis aree\neapeuxo mapleny\nVaseilakis Estate\nBARLY HARVEST\nVassilakis\nFanie\nVIT OLKYIIVICANCAA BIOTA 200mle",
+      "lines": [
+        {
+          "text": "모든 레시피는 바나플레이스",
+          "confidence": 1.0,
+          "bbox": [
+            0.4147,
+            0.3385,
+            0.5504,
+            0.0408
+          ]
+        },
+        {
+          "text": "그리스산 엑스트라 버진 올리브오일",
+          "confidence": 0.5,
+          "bbox": [
+            0.2597,
+            0.3895,
+            0.7016,
+            0.0407
+          ]
+        },
+        {
+          "text": "바실라키스 MG200+ EG 200을 사용했어요",
+          "confidence": 1.0,
+          "bbox": [
+            0.0736,
+            0.4404,
+            0.8915,
+            0.0466
+          ]
+        },
+        {
+          "text": "Vassilakis",
+          "confidence": 1.0,
+          "bbox": [
+            0.4825,
+            0.5943,
+            0.0815,
+            0.0149
+          ]
+        },
+        {
+          "text": "Estate",
+          "confidence": 1.0,
+          "bbox": [
+            0.4824,
+            0.6073,
+            0.0526,
+            0.015
+          ]
+        },
+        {
+          "text": "EST CRETE 1865",
+          "confidence": 1.0,
+          "bbox": [
+            0.4845,
+            0.6206,
+            0.0678,
+            0.0087
+          ]
+        },
+        {
+          "text": "Cxtra virgin olive oil",
+          "confidence": 1.0,
+          "bbox": [
+            0.562,
+            0.7034,
+            0.1454,
+            0.0191
+          ]
+        },
+        {
+          "text": "my",
+          "confidence": 0.5,
+          "bbox": [
+            0.8217,
+            0.6977,
+            0.064,
+            0.0291
+          ]
+        },
+        {
+          "text": "koroneiki variety",
+          "confidence": 1.0,
+          "bbox": [
+            0.5891,
+            0.7193,
+            0.0872,
+            0.0104
+          ]
+        },
+        {
+          "text": "KaipaunG naplevo Jachaco",
+          "confidence": 0.5,
+          "bbox": [
+            0.5736,
+            0.7266,
+            0.1277,
+            0.012
+          ]
+        },
+        {
+          "text": "oil",
+          "confidence": 0.5,
+          "bbox": [
+            0.8391,
+            0.7297,
+            0.0678,
+            0.0308
+          ]
+        },
+        {
+          "text": "loikiAla Kopaven",
+          "confidence": 0.5,
+          "bbox": [
+            0.593,
+            0.7384,
+            0.082,
+            0.0087
+          ]
+        },
+        {
+          "text": "Xtra Vurg",
+          "confidence": 0.5,
+          "bbox": [
+            0.8837,
+            0.763,
+            0.0736,
+            0.0089
+          ]
+        },
+        {
+          "text": "ive o",
+          "confidence": 0.5,
+          "bbox": [
+            0.8857,
+            0.7733,
+            0.0465,
+            0.0075
+          ]
+        },
+        {
+          "text": "koroncis aree",
+          "confidence": 0.5,
+          "bbox": [
+            0.8779,
+            0.7805,
+            0.0678,
+            0.0087
+          ]
+        },
+        {
+          "text": "eapeuxo mapleny",
+          "confidence": 0.5,
+          "bbox": [
+            0.8755,
+            0.7915,
+            0.1176,
+            0.0172
+          ]
+        },
+        {
+          "text": "Vaseilakis Estate",
+          "confidence": 0.5,
+          "bbox": [
+            0.5657,
+            0.8276,
+            0.1464,
+            0.0236
+          ]
+        },
+        {
+          "text": "BARLY HARVEST",
+          "confidence": 1.0,
+          "bbox": [
+            0.595,
+            0.8474,
+            0.0833,
+            0.0104
+          ]
+        },
+        {
+          "text": "Vassilakis",
+          "confidence": 0.5,
+          "bbox": [
+            0.9186,
+            0.8474,
+            0.0522,
+            0.0104
+          ]
+        },
+        {
+          "text": "Fanie",
+          "confidence": 0.5,
+          "bbox": [
+            0.9167,
+            0.8589,
+            0.0349,
+            0.006
+          ]
+        },
+        {
+          "text": "VIT OLKYIIVICANCAA BIOTA 200mle",
+          "confidence": 0.5,
+          "bbox": [
+            0.5712,
+            0.8675,
+            0.1317,
+            0.0158
+          ]
+        }
+      ]
+    }
+  }
+}

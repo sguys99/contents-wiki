@@ -1,0 +1,69 @@
+{
+  "stem": "20260306-insta-damat.zip-DVi6kBaExWY",
+  "platform": "insta",
+  "format": "carousel",
+  "url": "https://www.instagram.com/p/DVi6kBaExWY/",
+  "source_url": "https://www.instagram.com/p/DVi6kBaExWY/?igsh=MWV0ODI0bDF1ejVqZQ%3D%3D",
+  "handle": "damat.zip",
+  "postid": "DVi6kBaExWY",
+  "title": "#제품제공",
+  "published_at": "2026-03-06",
+  "collected_at": "2026-12-11T18:12:32+09:00",
+  "date_source": "published",
+  "metrics": {
+    "likes": 3,
+    "comments": null,
+    "views": null
+  },
+  "notion": {
+    "name": "뷰티패션 인플루언서 헬로다니",
+    "campaign_no": 23,
+    "post_type": "인스타",
+    "route": "쇼핑커넥트",
+    "sponsored_qty": 2,
+    "product_tags": [
+      "트로피코"
+    ],
+    "notion_url": "https://app.notion.com/p/4316150bf13c81d9801ae91637e86fea",
+    "product_slugs": [
+      "trofico-4drops"
+    ]
+  },
+  "disclosure_hint": [],
+  "extraction": {
+    "tool": "gallery-dl",
+    "tier": 1,
+    "notes": [
+      "gallery-dl은 댓글 수·조회수를 주지 않음"
+    ]
+  },
+  "caption": "#제품제공\n\n요즘 제가 빠진\n식단 루틴 하나 🌿\n\n바로 올리브오일 한 스푼\n올레샷 입니다.\n\n혈당다이어트 식단을\n찾아보다가 알게 됐는데\n\n아침에 가볍게 한 스푼 먹거나\n샐러드에 살짝 더해 먹으면\n식단 관리할 때 훨씬 편하더라고요.\n\n제가 사용한 건\n그리스산 바실라키스\n트로피코 엑스트라버진올리브오일\n\n산도 0.28%의\n프리미엄 엑스트라버진올리브오일이라\n\n첫맛은 부드럽고\n끝에는 은은한 후추향이 남는 느낌이에요.\n\n그래서 요즘 저는\n\n🥄 올레샷 한 스푼\n🥗 샐러드 드레싱\n🍋 레몬이랑 간단 드레싱\n\n이렇게 활용하고 있어요.\n\n식단할 때\n맛없는 음식이 제일 힘든데\n\n좋은 오일 하나만 있어도\n요리 풍미가 확 살아나더라고요.\n\n요즘 올리브오일추천 많이 물어보셔서\n제가 사용 중인 제품도 같이 공유해봅니다 :)\n\n⸻\n\n#혈당다이어트 #올리브오일추천 #올레샷 #엑스트라버진올리브오일",
+  "hashtags": [
+    "제품제공",
+    "혈당다이어트",
+    "올리브오일추천",
+    "올레샷",
+    "엑스트라버진올리브오일"
+  ],
+  "slide_count": 5,
+  "video_slides": [
+    5
+  ],
+  "media": [
+    {
+      "dir": "slide-05",
+      "duration": 12.7,
+      "width": 592,
+      "height": 720,
+      "has_audio": true,
+      "speech": false,
+      "scene_count": 2
+    }
+  ],
+  "duration": 12.7,
+  "speech": false,
+  "ocr": {
+    "count": 10,
+    "with_text": 8
+  }
+}

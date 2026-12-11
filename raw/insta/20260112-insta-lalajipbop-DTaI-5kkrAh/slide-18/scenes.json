@@ -1,0 +1,191 @@
+[
+  {
+    "id": 1,
+    "start": 0.0,
+    "end": 3.848,
+    "keyframe": "keyframes/scene-01.jpg",
+    "keyframe_time": 1.924,
+    "clip": "clips/scene-01.mp4",
+    "text_frames": []
+  },
+  {
+    "id": 2,
+    "start": 3.848,
+    "end": 6.013,
+    "keyframe": "keyframes/scene-02.jpg",
+    "keyframe_time": 4.931,
+    "clip": "clips/scene-02.mp4",
+    "text_frames": []
+  },
+  {
+    "id": 3,
+    "start": 6.013,
+    "end": 9.5,
+    "keyframe": "keyframes/scene-03.jpg",
+    "keyframe_time": 7.756,
+    "clip": "clips/scene-03.mp4",
+    "text_frames": []
+  },
+  {
+    "id": 4,
+    "start": 9.5,
+    "end": 14.701,
+    "keyframe": "keyframes/scene-04.jpg",
+    "keyframe_time": 12.101,
+    "clip": "clips/scene-04.mp4",
+    "text_frames": []
+  },
+  {
+    "id": 5,
+    "start": 14.701,
+    "end": 17.678,
+    "keyframe": "keyframes/scene-05.jpg",
+    "keyframe_time": 14.999,
+    "clip": "clips/scene-05.mp4",
+    "text_frames": []
+  },
+  {
+    "id": 6,
+    "start": 17.678,
+    "end": 20.293,
+    "keyframe": "keyframes/scene-06.jpg",
+    "keyframe_time": 18.986,
+    "clip": "clips/scene-06.mp4",
+    "text_frames": []
+  },
+  {
+    "id": 7,
+    "start": 20.293,
+    "end": 24.953,
+    "keyframe": "keyframes/scene-07.jpg",
+    "keyframe_time": 22.623,
+    "clip": "clips/scene-07.mp4",
+    "text_frames": []
+  },
+  {
+    "id": 8,
+    "start": 24.953,
+    "end": 28.861,
+    "keyframe": "keyframes/scene-08.jpg",
+    "keyframe_time": 26.907,
+    "clip": "clips/scene-08.mp4",
+    "text_frames": []
+  },
+  {
+    "id": 9,
+    "start": 28.861,
+    "end": 32.409,
+    "keyframe": "keyframes/scene-09.jpg",
+    "keyframe_time": 30.635,
+    "clip": "clips/scene-09.mp4",
+    "text_frames": []
+  },
+  {
+    "id": 10,
+    "start": 32.409,
+    "end": 36.287,
+    "keyframe": "keyframes/scene-10.jpg",
+    "keyframe_time": 34.348,
+    "clip": "clips/scene-10.mp4",
+    "text_frames": []
+  },
+  {
+    "id": 11,
+    "start": 36.287,
+    "end": 39.804,
+    "keyframe": "keyframes/scene-11.jpg",
+    "keyframe_time": 38.046,
+    "clip": "clips/scene-11.mp4",
+    "text_frames": []
+  },
+  {
+    "id": 12,
+    "start": 39.804,
+    "end": 43.653,
+    "keyframe": "keyframes/scene-12.jpg",
+    "keyframe_time": 41.728,
+    "clip": "clips/scene-12.mp4",
+    "text_frames": []
+  },
+  {
+    "id": 13,
+    "start": 43.653,
+    "end": 46.659,
+    "keyframe": "keyframes/scene-13.jpg",
+    "keyframe_time": 45.156,
+    "clip": "clips/scene-13.mp4",
+    "text_frames": []
+  },
+  {
+    "id": 14,
+    "start": 46.659,
+    "end": 52.251,
+    "keyframe": "keyframes/scene-14.jpg",
+    "keyframe_time": 49.455,
+    "clip": "clips/scene-14.mp4",
+    "text_frames": [
+      {
+        "time": 50.698,
+        "path": "keyframes/scene-14-t50.70.jpg"
+      }
+    ]
+  },
+  {
+    "id": 15,
+    "start": 52.251,
+    "end": 56.34,
+    "keyframe": "keyframes/scene-15.jpg",
+    "keyframe_time": 54.296,
+    "clip": "clips/scene-15.mp4",
+    "text_frames": []
+  },
+  {
+    "id": 16,
+    "start": 56.34,
+    "end": 60.067,
+    "keyframe": "keyframes/scene-16.jpg",
+    "keyframe_time": 58.204,
+    "clip": "clips/scene-16.mp4",
+    "text_frames": []
+  },
+  {
+    "id": 17,
+    "start": 60.067,
+    "end": 62.683,
+    "keyframe": "keyframes/scene-17.jpg",
+    "keyframe_time": 61.375,
+    "clip": "clips/scene-17.mp4",
+    "text_frames": [
+      {
+        "time": 60.394,
+        "path": "keyframes/scene-17-t60.39.jpg"
+      },
+      {
+        "time": 61.048,
+        "path": "keyframes/scene-17-t61.05.jpg"
+      },
+      {
+        "time": 61.702,
+        "path": "keyframes/scene-17-t61.70.jpg"
+      }
+    ]
+  },
+  {
+    "id": 18,
+    "start": 62.683,
+    "end": 66.802,
+    "keyframe": "keyframes/scene-18.jpg",
+    "keyframe_time": 64.743,
+    "clip": "clips/scene-18.mp4",
+    "text_frames": []
+  },
+  {
+    "id": 19,
+    "start": 66.802,
+    "end": 70.86,
+    "keyframe": "keyframes/scene-19.jpg",
+    "keyframe_time": 68.831,
+    "clip": "clips/scene-19.mp4",
+    "text_frames": []
+  }
+]

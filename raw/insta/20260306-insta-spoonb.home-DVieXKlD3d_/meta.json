@@ -1,0 +1,81 @@
+{
+  "stem": "20260306-insta-spoonb.home-DVieXKlD3d_",
+  "platform": "insta",
+  "format": "carousel",
+  "url": "https://www.instagram.com/p/DVieXKlD3d_/",
+  "source_url": "https://www.instagram.com/p/DVieXKlD3d_/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA%3D%3D",
+  "handle": "spoonb.home",
+  "postid": "DVieXKlD3d_",
+  "title": "🫒요리 맛 바꾸는 올리브유💚#광고",
+  "published_at": "2026-03-06",
+  "collected_at": "2026-12-11T18:12:55+09:00",
+  "date_source": "published",
+  "metrics": {
+    "likes": 20,
+    "comments": null,
+    "views": null
+  },
+  "notion": {
+    "name": "스푼비:리빙& 먹로그",
+    "campaign_no": 24,
+    "post_type": "인스타",
+    "route": "쇼핑커넥트",
+    "sponsored_qty": null,
+    "product_tags": [
+      "EG200",
+      "MG200"
+    ],
+    "notion_url": "https://app.notion.com/p/4316150bf13c81e3ab02ce602c046c64",
+    "product_slugs": [
+      "vassilakis-eg200",
+      "vassilakis-mg200"
+    ]
+  },
+  "disclosure_hint": [
+    {
+      "keyword": "광고",
+      "source": "caption"
+    },
+    {
+      "keyword": "#광고",
+      "source": "caption"
+    }
+  ],
+  "extraction": {
+    "tool": "gallery-dl",
+    "tier": 1,
+    "notes": [
+      "gallery-dl은 댓글 수·조회수를 주지 않음"
+    ]
+  },
+  "caption": "🫒요리 맛 바꾸는 올리브유💚#광고\n\n요리할 때 은근히 큰 차이를\n만드는 재료가 바로\n올리브유라는 것 공감 하시나요?🫒\n\n같은 샐러드나 파스타도\n어떤 오일을 쓰느냐에 따라\n풍미가 완전히 달라져서\n올리브오일 만큼은 \n요리용 & 샐러드용 따로 쓰는데요.😊\n\n요즘 잘 먹고 있는 2가지 프리미엄 \n그리스 올리브오일을 만나 \n소개해보는데요.🇬🇷💚\n\n1865년부터 5대째 이어온\n그리스 크레타섬 올리브유 명가에서\n만든 프리미엄 오일로\n단일 산지 올리브만 사용하고\n수확 당일 냉압착 방식으로\n신선한 향과 풍미를\n그대로 담았다고 해요.🙌🏻\n\n그리스 바실라키스 EG200은 \n조기수확 올리브로\n과일향과 허브향이 선명하고\n마무리 알싸함이 살아 있어\n샐러드, 브루스케타, 카르파초에\n정말 잘 어울리는 타입이에요.👀\n\nMG200은 중기수확 올리브로\n부드럽고 깔끔한 풍미라\n파스타, 구이, 수프 등\n요리용으로 활용도가 좋아요.👍🏻\n\n샐러드에는 EG200,\n요리에는 MG200 이렇게\n상황에 맞게 사용하면\n요리 풍미가 확 살아나 추천하구요.🍾\n\n맛있고 신선한 올리브유나\n선물용 프리미엄 제품 찾으신다면\n바실라키스 2가지 올리브오일 세트\n추천하니 바로 참고해보세요.🫒✨\n\n📌\nhttps://smartstore.naver.com/vanaplace/products/12570437098 \n\n#올리브유추천 #엑스트라버진올리브오일 #그리스올리브유 #샐러드오일 #올리브유",
+  "hashtags": [
+    "광고",
+    "올리브유추천",
+    "엑스트라버진올리브오일",
+    "그리스올리브유",
+    "샐러드오일",
+    "올리브유"
+  ],
+  "slide_count": 8,
+  "video_slides": [
+    2
+  ],
+  "media": [
+    {
+      "dir": "slide-02",
+      "duration": 3.97,
+      "width": 900,
+      "height": 900,
+      "has_audio": true,
+      "speech": true,
+      "scene_count": 5
+    }
+  ],
+  "duration": 3.97,
+  "speech": true,
+  "ocr": {
+    "count": 14,
+    "with_text": 11
+  }
+}

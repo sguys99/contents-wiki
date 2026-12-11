@@ -1,0 +1,90 @@
+{
+  "stem": "20260620-insta-fishingcampingtv-DZzoYN_kqf-",
+  "platform": "insta",
+  "format": "carousel",
+  "url": "https://www.instagram.com/p/DZzoYN_kqf-/",
+  "source_url": "https://www.instagram.com/p/DZzoYN_kqf-/?igsh=MnJqbmNmajJjNDVp",
+  "handle": "fishingcampingtv",
+  "postid": "DZzoYN_kqf-",
+  "title": "#광고 낚핑TV 부부낚시 엑스트라버진 올리브오일 소개합니다.",
+  "published_at": "2026-06-20",
+  "collected_at": "2026-12-11T18:47:16+09:00",
+  "date_source": "published",
+  "metrics": {
+    "likes": 123,
+    "comments": null,
+    "views": null
+  },
+  "notion": {
+    "name": "낚핑tv (부부낚시)",
+    "campaign_no": 34,
+    "post_type": "인스타",
+    "route": "쇼핑커넥트",
+    "sponsored_qty": null,
+    "product_tags": [
+      "EG200",
+      "MG200"
+    ],
+    "notion_url": "https://app.notion.com/p/4316150bf13c81268baaeff9bc7a88d7",
+    "product_slugs": [
+      "vassilakis-eg200",
+      "vassilakis-mg200"
+    ]
+  },
+  "disclosure_hint": [
+    {
+      "keyword": "광고",
+      "source": "caption"
+    },
+    {
+      "keyword": "#광고",
+      "source": "caption"
+    }
+  ],
+  "extraction": {
+    "tool": "gallery-dl",
+    "tier": 1,
+    "notes": [
+      "gallery-dl은 댓글 수·조회수를 주지 않음"
+    ]
+  },
+  "caption": "#광고 낚핑TV 부부낚시 엑스트라버진 올리브오일 소개합니다.\n🥗 건강한 식탁을 위한 특별한 선택!\n그리스의 청정 자연에서 온 바실라키스 프리미엄 엑스트라버진\n\n올리브오일 MG200 + EG200 세트를 만나봤습니다.✨\n신선한 올리브를 엄선하여 담아낸 엑스트라버진 올리브오일은 은은한 향과 깔끔한 풍미가 매력적입니다.\n샐러드 드레싱으로 활용하면 재료 본연의 맛을 더욱 살려주고, 빵에 곁들이거나 파스타, 스테이크 등 다양한 요리에 활용하기 좋습니다.🍞🥗🍝🥩\n.\n@vanaplace\n.\n\n고급스러운 패키지 디자인까지 더해져 집들이 선물이나 명절 선물로도 만족도가 높을 것 같습니다🎁\n매일 사용하는 오일인 만큼 원재료와 품질을 꼼꼼히 따져보고 선택하고 싶은 분들에게 추천드립니다.\n오늘 식탁에 건강한 풍미를 더해보세요~~💛\n\n#바실라키스 #올리브오일 #엑스트라버진올리브오일 #프리미엄올리브오일 올리브오일추천 그리스올리브오일 올리브오일요리 샐러드드레싱 건강한식단 홈쿡 집밥 요리스타그램 식탁스타그램 올리브오일세트 선물추천 집들이선물 명절선물 주방필수템 건강한한끼 엑스트라버진 올리브오일보관 요리재료 식재료추천 푸드스타그램 먹스타그램 바나플레이스 프리미엄식재료 건강식 홈카페 식단관리",
+  "hashtags": [
+    "광고",
+    "바실라키스",
+    "올리브오일",
+    "엑스트라버진올리브오일",
+    "프리미엄올리브오일"
+  ],
+  "slide_count": 6,
+  "video_slides": [
+    1,
+    2
+  ],
+  "media": [
+    {
+      "dir": "slide-01",
+      "duration": 11.98,
+      "width": 720,
+      "height": 720,
+      "has_audio": false,
+      "speech": false,
+      "scene_count": 3
+    },
+    {
+      "dir": "slide-02",
+      "duration": 10.23,
+      "width": 720,
+      "height": 720,
+      "has_audio": false,
+      "speech": false,
+      "scene_count": 3
+    }
+  ],
+  "duration": 22.21,
+  "speech": false,
+  "ocr": {
+    "count": 13,
+    "with_text": 8
+  }
+}

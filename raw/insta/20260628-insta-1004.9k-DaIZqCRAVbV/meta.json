@@ -1,0 +1,100 @@
+{
+  "stem": "20260628-insta-1004.9k-DaIZqCRAVbV",
+  "platform": "insta",
+  "format": "carousel",
+  "url": "https://www.instagram.com/p/DaIZqCRAVbV/",
+  "source_url": "https://www.instagram.com/p/DaIZqCRAVbV/?igsh=MXhyMDRib3VobHpoMg%3D%3D",
+  "handle": "1004.9k",
+  "postid": "DaIZqCRAVbV",
+  "title": "#협찬",
+  "published_at": "2026-06-28",
+  "collected_at": "2026-12-11T18:45:26+09:00",
+  "date_source": "published",
+  "metrics": {
+    "likes": 55,
+    "comments": null,
+    "views": null
+  },
+  "notion": {
+    "name": "1004.9k",
+    "campaign_no": 29,
+    "post_type": "인스타",
+    "route": "쇼핑커넥트",
+    "sponsored_qty": null,
+    "product_tags": [
+      "EG200",
+      "MG200"
+    ],
+    "notion_url": "https://app.notion.com/p/4316150bf13c81709e91de094436a68e",
+    "product_slugs": [
+      "vassilakis-eg200",
+      "vassilakis-mg200"
+    ]
+  },
+  "disclosure_hint": [
+    {
+      "keyword": "협찬",
+      "source": "caption"
+    },
+    {
+      "keyword": "#협찬",
+      "source": "caption"
+    }
+  ],
+  "extraction": {
+    "tool": "gallery-dl",
+    "tier": 1,
+    "notes": [
+      "gallery-dl은 댓글 수·조회수를 주지 않음"
+    ]
+  },
+  "caption": "#협찬\n\n매일 아침 나를 위한 작은 선물, \n바나플레이스 바실라키스 올리브오일 소개해드릴게요~\n\n요즘 아침 공복에 프리미엄 올리브유 한 스푼씩 챙겨 먹는 건강한 루틴을 시작했어요!  Spoon✨ 그리스산 최고급 엑스트라 버진 올리브오일이라 그런지 뚜껑을 열자마자 싱그러운 풀잎 향이 가득 퍼지더라고요. 🍃\n\n아침에 가볍게 한 머금으면 입안 가득 깔끔함이 감돌고, 기름진 느낌 없이 부드럽게 넘어가서 데일리로 즐기기 딱 좋아요! 🥰 신선한 샐러드나 바삭한 빵에 가볍게 둘러주면 요리의 풍미가 확 살아나서 홈브런치 치트키로도 대활약 중이랍니다. 🥗🍞\n\n지금 바나플레이스 스마트 스토어 입점 1주년 기념 특별 할인전이 진행 중이라 고급스러운 패키지의 프리미엄 올리브오일을 정말 착한 가격에 만나볼 수 있어요! 🎁 정성스러운 리뷰 이벤트와 베스트 후기 리워드 혜택까지 가득하다고 하니, 이번 기회에 소중한 분들께 선물하거나 나를 위한 건강한 습관을 시작해 보세요! 👍🍀\n바나플레이스 바실라키스 올리브오일 추천드려요~\n\n#바나플레이스 #바실라키스 #그리스올리브오일 #엑스트라버진올리브유",
+  "hashtags": [
+    "협찬",
+    "바나플레이스",
+    "바실라키스",
+    "그리스올리브오일",
+    "엑스트라버진올리브유"
+  ],
+  "slide_count": 12,
+  "video_slides": [
+    10,
+    11,
+    12
+  ],
+  "media": [
+    {
+      "dir": "slide-10",
+      "duration": 3.3,
+      "width": 360,
+      "height": 480,
+      "has_audio": false,
+      "speech": false,
+      "scene_count": 1
+    },
+    {
+      "dir": "slide-11",
+      "duration": 3.43,
+      "width": 360,
+      "height": 480,
+      "has_audio": false,
+      "speech": false,
+      "scene_count": 1
+    },
+    {
+      "dir": "slide-12",
+      "duration": 3.7,
+      "width": 360,
+      "height": 480,
+      "has_audio": false,
+      "speech": false,
+      "scene_count": 1
+    }
+  ],
+  "duration": 10.43,
+  "speech": false,
+  "ocr": {
+    "count": 15,
+    "with_text": 6
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "stem": "20260306-insta-lalajipbop-DVi-5NAEtK2",
+  "platform": "insta",
+  "format": "reel",
+  "url": "https://www.instagram.com/reel/DVi-5NAEtK2/",
+  "source_url": "https://www.instagram.com/reels/DVi-5NAEtK2/",
+  "handle": "lalajipbop",
+  "postid": "DVi-5NAEtK2",
+  "title": "#협찬",
+  "published_at": "2026-03-06",
+  "collected_at": "2026-12-11T18:09:55+09:00",
+  "date_source": "published",
+  "metrics": {
+    "likes": 57,
+    "comments": 2,
+    "views": null
+  },
+  "notion": {
+    "name": "라라의 맛있는 집밥",
+    "campaign_no": 22,
+    "post_type": "인스타",
+    "route": "쇼핑커넥트",
+    "sponsored_qty": null,
+    "product_tags": [
+      "EG200",
+      "MG200"
+    ],
+    "notion_url": "https://app.notion.com/p/4316150bf13c81e68751ca0fe87aea09",
+    "product_slugs": [
+      "vassilakis-eg200",
+      "vassilakis-mg200"
+    ]
+  },
+  "disclosure_hint": [
+    {
+      "keyword": "협찬",
+      "source": "caption"
+    },
+    {
+      "keyword": "#협찬",
+      "source": "caption"
+    }
+  ],
+  "extraction": {
+    "tool": "yt-dlp",
+    "tier": 1,
+    "notes": []
+  },
+  "caption": "#협찬\n🫒그리스 엑스트러버진 올리브오일 바실라키스\nMG200(Balanced EVOO) + EG200(Premium EVOO)\n\n🫒그리스 올리브유 바실라키스\n🫒그리스 크레타섬의 자연이 담겨 있는\n바실라키스 에스테이트 엑스트라버진 올리브오일\n\n🫒그리스 올리브유 바실라키스 MG200(Balanced EVOO)\n\n🫒은은한 과일향과 부드러운 질감으로\n어떤 요리에도 자연스럽게 스며드는\n매일의 식탁을 위한 올라운더 올리브오일\n\n🫒바실라키스 에스테이트 올리브유\n건강과 맛을 동시에 만족시키는프리미엄 제품으로, \n폴리페놀이 고함량으로 함유되어 있어요.\n\n🫒EG200 올리브오일  841mg/kg\nMG200 올리브오일 856mg/kg 함유\n\n🫒자연 산도 0.8% 미만의 올리브오일은\n엑스트라 버진 등급으로 분류되며\n영양소가 풍부해 생으로 섭취하는 것이 좋아요.\n\n🫒EG200 올리브오일은 산도 0.23%\nMG200 올리브오일은 산도 0.29%\n\n🫒그리스 올리브유 바실라키스 EG200(Premium EVOO)\n\n첫 수확 올리브만 담아 만든\n신선한 과일향과 은은한 알싸함이 특징인\n엑스트라버진 올리브오일\n\n미식가와 셰프들이 사랑하는 피니싱용 프리미엄 올리브유\n\n샐러드, 카르파초, 브루스케타 등에 피니싱용으로 활용하면 좋답니다.\n\n🫒올리브오일 섭취 방법\n매일 아침 공복에 바실라키스 에스테이트\n엑스트라버진 올리브오일을 20ml씩 꾸준하게 섭취해보세요!\n\n🥕당근라페\n🍋올레샷\n매일 아침 공복에 올레샷 한 잔으로\n하루를 산뜻하게 시작해보세요!\n🍅방울토마토 마리네이드\n🍝라구파스타\n\n#바나플레이스 #VANAPLACE#엑스트라버진올리브오일",
+  "hashtags": [
+    "협찬",
+    "바나플레이스",
+    "VANAPLACE",
+    "엑스트라버진올리브오일"
+  ],
+  "duration": 49.78,
+  "media": [
+    {
+      "dir": ".",
+      "duration": 49.78,
+      "width": 1080,
+      "height": 1920,
+      "has_audio": true,
+      "speech": false,
+      "scene_count": 12
+    }
+  ],
+  "speech": false,
+  "ocr": {
+    "count": 24,
+    "with_text": 24
+  }
+}

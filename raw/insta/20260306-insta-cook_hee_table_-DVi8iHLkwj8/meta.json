@@ -1,0 +1,50 @@
+{
+  "stem": "20260306-insta-cook_hee_table_-DVi8iHLkwj8",
+  "platform": "insta",
+  "format": "carousel",
+  "url": "https://www.instagram.com/p/DVi8iHLkwj8/",
+  "source_url": "https://www.instagram.com/p/DVi8iHLkwj8/?igsh=ZzRnMWloeDVqdG80",
+  "handle": "cook_hee_table_",
+  "postid": "DVi8iHLkwj8",
+  "title": "요즘 데일리 홈쿡 루틴에 빠질 수 없는",
+  "published_at": "2026-03-06",
+  "collected_at": "2026-12-11T18:06:42+09:00",
+  "date_source": "published",
+  "metrics": {
+    "likes": 11,
+    "comments": null,
+    "views": null
+  },
+  "notion": {
+    "name": "oldies but goodies",
+    "campaign_no": 19,
+    "post_type": "인스타",
+    "route": "쇼핑커넥트",
+    "sponsored_qty": null,
+    "product_tags": [
+      "EG200",
+      "MG200"
+    ],
+    "notion_url": "https://app.notion.com/p/4316150bf13c81f9b89de8eb283552d4",
+    "product_slugs": [
+      "vassilakis-eg200",
+      "vassilakis-mg200"
+    ]
+  },
+  "disclosure_hint": [],
+  "extraction": {
+    "tool": "gallery-dl",
+    "tier": 1,
+    "notes": [
+      "gallery-dl은 댓글 수·조회수를 주지 않음"
+    ]
+  },
+  "caption": "요즘 데일리 홈쿡 루틴에 빠질 수 없는\n엑스트라버진올리브오일 두 가지 소개해요 🌿\nTROFICO & 바실라키스 제품으로 향, 맛, 패키징 모두 만족!\n\n고급스러운 골드빛 오일, 주방에 두기만 해도 예쁨 💛\n부드럽게 손등에 퍼지는 질감, 신선한 허브 향 느껴져요 🌸\n샐러드, 파스타, 브루스케타에 한두 방울만 올려도 풍미 UP 🍝\n\n두 제품 모두 신선한 향과 깔끔한 맛 덕분에\n요리 본연의 맛을 해치지 않고, 홈쿡할 때 만족감 최고예요 💙\n꾸준히 사용하면서 재구매 의사 100%!\n\n💡 사용팁: 샐러드 드레싱, 빵 찍어 먹기, 파스타 마무리용으로 최고 🌿\n집에서 간편하게 레스토랑 느낌 살리고 싶다면 강력 추천!\nhttps://naver.me/G5kCWC8a\n\nㅍ",
+  "hashtags": [],
+  "slide_count": 8,
+  "video_slides": [],
+  "ocr": {
+    "count": 8,
+    "with_text": 8
+  }
+}

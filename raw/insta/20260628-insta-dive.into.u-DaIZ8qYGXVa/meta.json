@@ -1,0 +1,65 @@
+{
+  "stem": "20260628-insta-dive.into.u-DaIZ8qYGXVa",
+  "platform": "insta",
+  "format": "carousel",
+  "url": "https://www.instagram.com/p/DaIZ8qYGXVa/",
+  "source_url": "https://www.instagram.com/p/DaIZ8qYGXVa/?igsh=bGlpMng2ejN1MXQ5",
+  "handle": "dive.into.u",
+  "postid": "DaIZ8qYGXVa",
+  "title": "요즘 자주 먹는 천연 위고비 레시피 공유🍽 #협찬",
+  "published_at": "2026-06-28",
+  "collected_at": "2026-12-11T18:47:40+09:00",
+  "date_source": "published",
+  "metrics": {
+    "likes": 3,
+    "comments": null,
+    "views": null
+  },
+  "notion": {
+    "name": "혲니 hyetnee",
+    "campaign_no": 35,
+    "post_type": "인스타",
+    "route": "쇼핑커넥트",
+    "sponsored_qty": null,
+    "product_tags": [
+      "EG200",
+      "MG200"
+    ],
+    "notion_url": "https://app.notion.com/p/4316150bf13c81bf8bf0f1d7024d08ae",
+    "product_slugs": [
+      "vassilakis-eg200",
+      "vassilakis-mg200"
+    ]
+  },
+  "disclosure_hint": [
+    {
+      "keyword": "협찬",
+      "source": "caption"
+    },
+    {
+      "keyword": "#협찬",
+      "source": "caption"
+    }
+  ],
+  "extraction": {
+    "tool": "gallery-dl",
+    "tier": 1,
+    "notes": [
+      "gallery-dl은 댓글 수·조회수를 주지 않음"
+    ]
+  },
+  "caption": "요즘 자주 먹는 천연 위고비 레시피 공유🍽 #협찬\n\n그리스산 엑스트라 버진 올리브오일 하나로\n다양한 레시피 응용 가능하니까\n\n🌿 아침 공복 올리브유 1스푼\n🌿 천연 위고비\n🌿 루꼴라 샐러드\n\n이렇게 무한 루프로 만들어 먹는중😌\n확실히 원물 맛이 많이 느껴져서\n건강 관리하는 느낌 물씬 들어요!\n\n그리스산 엑스트라 버진 올리브유 구매링크는\n댓글에 달아둘게요👍\n\n#올리브유 #올리브오일 #바실라키스 #올리브유레시피",
+  "hashtags": [
+    "협찬",
+    "올리브유",
+    "올리브오일",
+    "바실라키스",
+    "올리브유레시피"
+  ],
+  "slide_count": 7,
+  "video_slides": [],
+  "ocr": {
+    "count": 7,
+    "with_text": 7
+  }
+}

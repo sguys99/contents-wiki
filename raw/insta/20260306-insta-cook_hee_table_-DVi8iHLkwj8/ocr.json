@@ -1,0 +1,1825 @@
+{
+  "engine": "ocrmac vision ko-KR,en-US",
+  "items": {
+    "images/01.jpg": {
+      "text": "Vassilakis\nEstate\nEST CRETE 1805\nofl\n7\nCOLD EXTIACTIOS\nKoroneiki vanety\nolive oll\nextra Vigi\nextra vrgip olive o\nsapenno map ovo Dmidoh\nkoroneit\nsaArar Es yyoo\nnoikild wapayaxn\neaoa6o\netarpeuro naplevo\nnolsila,\nopovakn\nvariety.\n200ml e\nHET QUANTTY/TAO BOEOT\nEstate\nVassilakis\nKOTEPORE\nPROEICT OF CREEGE / BAARNITO TIROIOS BLE\nVassilakis Estale\nEARLY HARVEST\nIE RICK AGINGAMAADUH EATA ENUTEMIDHET TOTE\niT ouwn/tAo. 1owonix 200mle\nneouns ourouSh",
+      "lines": [
+        {
+          "text": "Vassilakis",
+          "confidence": 1.0,
+          "bbox": [
+            0.2952,
+            0.1102,
+            0.0894,
+            0.0414
+          ]
+        },
+        {
+          "text": "Estate",
+          "confidence": 1.0,
+          "bbox": [
+            0.2997,
+            0.1342,
+            0.0577,
+            0.0285
+          ]
+        },
+        {
+          "text": "EST CRETE 1805",
+          "confidence": 1.0,
+          "bbox": [
+            0.3046,
+            0.1394,
+            0.0713,
+            0.0302
+          ]
+        },
+        {
+          "text": "ofl",
+          "confidence": 0.5,
+          "bbox": [
+            0.4172,
+            0.4622,
+            0.0552,
+            0.035
+          ]
+        },
+        {
+          "text": "7",
+          "confidence": 0.5,
+          "bbox": [
+            0.4084,
+            0.5029,
+            0.0174,
+            0.0218
+          ]
+        },
+        {
+          "text": "COLD EXTIACTIOS",
+          "confidence": 1.0,
+          "bbox": [
+            0.4236,
+            0.5256,
+            0.0571,
+            0.0323
+          ]
+        },
+        {
+          "text": "Koroneiki vanety",
+          "confidence": 1.0,
+          "bbox": [
+            0.4265,
+            0.5181,
+            0.0574,
+            0.0341
+          ]
+        },
+        {
+          "text": "olive oll",
+          "confidence": 0.5,
+          "bbox": [
+            0.4289,
+            0.5077,
+            0.0563,
+            0.0341
+          ]
+        },
+        {
+          "text": "extra Vigi",
+          "confidence": 0.5,
+          "bbox": [
+            0.4331,
+            0.4946,
+            0.0753,
+            0.048
+          ]
+        },
+        {
+          "text": "extra vrgip olive o",
+          "confidence": 0.5,
+          "bbox": [
+            0.6336,
+            0.4923,
+            0.1241,
+            0.0736
+          ]
+        },
+        {
+          "text": "sapenno map ovo Dmidoh",
+          "confidence": 0.5,
+          "bbox": [
+            0.6386,
+            0.5226,
+            0.104,
+            0.0599
+          ]
+        },
+        {
+          "text": "koroneit",
+          "confidence": 1.0,
+          "bbox": [
+            0.6552,
+            0.5207,
+            0.0485,
+            0.0286
+          ]
+        },
+        {
+          "text": "saArar Es yyoo",
+          "confidence": 0.5,
+          "bbox": [
+            0.4088,
+            0.5569,
+            0.0605,
+            0.0355
+          ]
+        },
+        {
+          "text": "noikild wapayaxn",
+          "confidence": 0.5,
+          "bbox": [
+            0.4118,
+            0.5517,
+            0.0621,
+            0.0352
+          ]
+        },
+        {
+          "text": "eaoa6o",
+          "confidence": 0.5,
+          "bbox": [
+            0.414,
+            0.5428,
+            0.0513,
+            0.0308
+          ]
+        },
+        {
+          "text": "etarpeuro naplevo",
+          "confidence": 0.5,
+          "bbox": [
+            0.4172,
+            0.5341,
+            0.0844,
+            0.049
+          ]
+        },
+        {
+          "text": "nolsila,",
+          "confidence": 0.5,
+          "bbox": [
+            0.6552,
+            0.5416,
+            0.0403,
+            0.0232
+          ]
+        },
+        {
+          "text": "opovakn",
+          "confidence": 0.5,
+          "bbox": [
+            0.686,
+            0.5544,
+            0.0391,
+            0.0286
+          ]
+        },
+        {
+          "text": "variety.",
+          "confidence": 0.5,
+          "bbox": [
+            0.697,
+            0.5369,
+            0.0398,
+            0.0333
+          ]
+        },
+        {
+          "text": "200ml e",
+          "confidence": 1.0,
+          "bbox": [
+            0.3794,
+            0.6247,
+            0.0378,
+            0.0267
+          ]
+        },
+        {
+          "text": "HET QUANTTY/TAO BOEOT",
+          "confidence": 0.5,
+          "bbox": [
+            0.3843,
+            0.6199,
+            0.0762,
+            0.0413
+          ]
+        },
+        {
+          "text": "Estate",
+          "confidence": 0.5,
+          "bbox": [
+            0.4203,
+            0.6177,
+            0.034,
+            0.0253
+          ]
+        },
+        {
+          "text": "Vassilakis",
+          "confidence": 1.0,
+          "bbox": [
+            0.4234,
+            0.6088,
+            0.0477,
+            0.0326
+          ]
+        },
+        {
+          "text": "KOTEPORE",
+          "confidence": 0.5,
+          "bbox": [
+            0.5317,
+            0.6744,
+            0.0372,
+            0.0209
+          ]
+        },
+        {
+          "text": "PROEICT OF CREEGE / BAARNITO TIROIOS BLE",
+          "confidence": 0.5,
+          "bbox": [
+            0.5498,
+            0.6678,
+            0.15,
+            0.0756
+          ]
+        },
+        {
+          "text": "Vassilakis Estale",
+          "confidence": 0.5,
+          "bbox": [
+            0.5786,
+            0.6387,
+            0.1323,
+            0.0809
+          ]
+        },
+        {
+          "text": "EARLY HARVEST",
+          "confidence": 1.0,
+          "bbox": [
+            0.6063,
+            0.6714,
+            0.0779,
+            0.0469
+          ]
+        },
+        {
+          "text": "IE RICK AGINGAMAADUH EATA ENUTEMIDHET TOTE",
+          "confidence": 0.5,
+          "bbox": [
+            0.5662,
+            0.683,
+            0.1323,
+            0.0679
+          ]
+        },
+        {
+          "text": "iT ouwn/tAo. 1owonix 200mle",
+          "confidence": 0.5,
+          "bbox": [
+            0.5743,
+            0.6936,
+            0.1132,
+            0.0609
+          ]
+        },
+        {
+          "text": "neouns ourouSh",
+          "confidence": 0.5,
+          "bbox": [
+            0.6104,
+            0.684,
+            0.0686,
+            0.0387
+          ]
+        }
+      ]
+    },
+    "images/02.jpg": {
+      "text": "~\nkoropeila Variety\nolive oil\nextra virgin\nextra vingn olive ol\nefapeuno matlero dadmis\nkoroneit\nefaupeuke naplevo\nCOLD BXTRACTION\nnonGiNa Kopovann\ni varety,\nREATOTH EN T\nnonaAla Kopey akn\nehaoAaog\nEMAENIKOT\nEL 40125/ PRA\nANAAOTE IIE\nBEST BEROPE\nOCT OF GREEDE\nNBT OUL NWTY/KAO. TOTOTES\nDstate\nVassilakis\n200mle\nEST CRRTE 1865]\nBEST BEFORE SEE!\nPRODDOF OF CREDGE / EAAHNKO TIPOON EA\nVassilatis Dstate\nEARLY HARVEST\nEN QUANTIV/ RAO 1020TITA 200mle\nTAGINGIANAAORH KATA TIPOTIAHH TES AD TY\nrpoluns oursouSis",
+      "lines": [
+        {
+          "text": "~",
+          "confidence": 0.5,
+          "bbox": [
+            0.3052,
+            0.439,
+            0.0116,
+            0.0116
+          ]
+        },
+        {
+          "text": "koropeila Variety",
+          "confidence": 0.5,
+          "bbox": [
+            0.3097,
+            0.47,
+            0.0869,
+            0.0516
+          ]
+        },
+        {
+          "text": "olive oil",
+          "confidence": 1.0,
+          "bbox": [
+            0.3154,
+            0.4502,
+            0.0871,
+            0.0559
+          ]
+        },
+        {
+          "text": "extra virgin",
+          "confidence": 1.0,
+          "bbox": [
+            0.3186,
+            0.4328,
+            0.1137,
+            0.073
+          ]
+        },
+        {
+          "text": "extra vingn olive ol",
+          "confidence": 0.5,
+          "bbox": [
+            0.5993,
+            0.4271,
+            0.1672,
+            0.1049
+          ]
+        },
+        {
+          "text": "efapeuno matlero dadmis",
+          "confidence": 0.5,
+          "bbox": [
+            0.6071,
+            0.4767,
+            0.1402,
+            0.082
+          ]
+        },
+        {
+          "text": "koroneit",
+          "confidence": 0.5,
+          "bbox": [
+            0.6344,
+            0.4762,
+            0.064,
+            0.0357
+          ]
+        },
+        {
+          "text": "efaupeuke naplevo",
+          "confidence": 0.5,
+          "bbox": [
+            0.2981,
+            0.4931,
+            0.1213,
+            0.0699
+          ]
+        },
+        {
+          "text": "COLD BXTRACTION",
+          "confidence": 1.0,
+          "bbox": [
+            0.3062,
+            0.4809,
+            0.0823,
+            0.0471
+          ]
+        },
+        {
+          "text": "nonGiNa Kopovann",
+          "confidence": 0.5,
+          "bbox": [
+            0.6306,
+            0.5006,
+            0.0955,
+            0.059
+          ]
+        },
+        {
+          "text": "i varety,",
+          "confidence": 0.5,
+          "bbox": [
+            0.6811,
+            0.4959,
+            0.0535,
+            0.042
+          ]
+        },
+        {
+          "text": "REATOTH EN T",
+          "confidence": 0.5,
+          "bbox": [
+            0.2867,
+            0.5263,
+            0.0655,
+            0.04
+          ]
+        },
+        {
+          "text": "nonaAla Kopey akn",
+          "confidence": 0.5,
+          "bbox": [
+            0.2922,
+            0.5188,
+            0.087,
+            0.0482
+          ]
+        },
+        {
+          "text": "ehaoAaog",
+          "confidence": 0.5,
+          "bbox": [
+            0.2943,
+            0.5079,
+            0.0728,
+            0.042
+          ]
+        },
+        {
+          "text": "EMAENIKOT",
+          "confidence": 0.5,
+          "bbox": [
+            0.2771,
+            0.547,
+            0.0593,
+            0.0352
+          ]
+        },
+        {
+          "text": "EL 40125/ PRA",
+          "confidence": 1.0,
+          "bbox": [
+            0.2817,
+            0.5393,
+            0.0602,
+            0.0349
+          ]
+        },
+        {
+          "text": "ANAAOTE IIE",
+          "confidence": 0.5,
+          "bbox": [
+            0.272,
+            0.5641,
+            0.0518,
+            0.0304
+          ]
+        },
+        {
+          "text": "BEST BEROPE",
+          "confidence": 1.0,
+          "bbox": [
+            0.2746,
+            0.5575,
+            0.0507,
+            0.03
+          ]
+        },
+        {
+          "text": "OCT OF GREEDE",
+          "confidence": 0.5,
+          "bbox": [
+            0.3394,
+            0.5603,
+            0.0589,
+            0.0429
+          ]
+        },
+        {
+          "text": "NBT OUL NWTY/KAO. TOTOTES",
+          "confidence": 0.5,
+          "bbox": [
+            0.2459,
+            0.6143,
+            0.1275,
+            0.0627
+          ]
+        },
+        {
+          "text": "Dstate",
+          "confidence": 1.0,
+          "bbox": [
+            0.3035,
+            0.6141,
+            0.0466,
+            0.0318
+          ]
+        },
+        {
+          "text": "Vassilakis",
+          "confidence": 1.0,
+          "bbox": [
+            0.3107,
+            0.5987,
+            0.0657,
+            0.0421
+          ]
+        },
+        {
+          "text": "200mle",
+          "confidence": 1.0,
+          "bbox": [
+            0.2414,
+            0.6209,
+            0.0586,
+            0.0391
+          ]
+        },
+        {
+          "text": "EST CRRTE 1865]",
+          "confidence": 1.0,
+          "bbox": [
+            0.3006,
+            0.6268,
+            0.0538,
+            0.0311
+          ]
+        },
+        {
+          "text": "BEST BEFORE SEE!",
+          "confidence": 1.0,
+          "bbox": [
+            0.4594,
+            0.6916,
+            0.0664,
+            0.032
+          ]
+        },
+        {
+          "text": "PRODDOF OF CREDGE / EAAHNKO TIPOON EA",
+          "confidence": 0.5,
+          "bbox": [
+            0.4861,
+            0.6843,
+            0.198,
+            0.0939
+          ]
+        },
+        {
+          "text": "Vassilatis Dstate",
+          "confidence": 0.5,
+          "bbox": [
+            0.5252,
+            0.6406,
+            0.1798,
+            0.1094
+          ]
+        },
+        {
+          "text": "EARLY HARVEST",
+          "confidence": 1.0,
+          "bbox": [
+            0.5664,
+            0.6889,
+            0.1012,
+            0.0569
+          ]
+        },
+        {
+          "text": "EN QUANTIV/ RAO 1020TITA 200mle",
+          "confidence": 0.5,
+          "bbox": [
+            0.5232,
+            0.7234,
+            0.1483,
+            0.0731
+          ]
+        },
+        {
+          "text": "TAGINGIANAAORH KATA TIPOTIAHH TES AD TY",
+          "confidence": 0.5,
+          "bbox": [
+            0.5275,
+            0.7121,
+            0.1591,
+            0.078
+          ]
+        },
+        {
+          "text": "rpoluns oursouSis",
+          "confidence": 0.5,
+          "bbox": [
+            0.5689,
+            0.7056,
+            0.0925,
+            0.05
+          ]
+        }
+      ]
+    },
+    "images/03.jpg": {
+      "text": "Estate\nVassilakis\nEST CRETE 1865",
+      "lines": [
+        {
+          "text": "Estate",
+          "confidence": 1.0,
+          "bbox": [
+            0.5823,
+            0.5174,
+            0.0807,
+            0.0478
+          ]
+        },
+        {
+          "text": "Vassilakis",
+          "confidence": 1.0,
+          "bbox": [
+            0.59,
+            0.4962,
+            0.1186,
+            0.053
+          ]
+        },
+        {
+          "text": "EST CRETE 1865",
+          "confidence": 1.0,
+          "bbox": [
+            0.5785,
+            0.5451,
+            0.0997,
+            0.0399
+          ]
+        }
+      ]
+    },
+    "images/04.jpg": {
+      "text": "Dy.\nolive on\nextra vir\nextra vingin olve oi\nCOLD\nkorol\nPidi varichy\n(7)\nPeuko m\nEXTRACTION\nkoroneili variety,\nmblepla kopavin\n9107000\neapeurd naplevo paidiabo\nAOTH IPA AID BI\n0125IPE PDUCT\nnoliAla Kopoveikn\nC\nSEE ONI\nNET QUANTITY TROI\nEstal\nVassil\n2\n200mle\nCT CART\n^\nIET ITORE SEE PACK AGINGA\nPRODUCT OF GRA\nVassilakis Eitate\nARLY HARVE\nMAOD TATA TPOTNICHANY AS AL DEDI\nZCE/ EAAHNIKO TIPOION / BLAOIS\nteauns ourrourohs\n2/ Ka notonT 200mle",
+      "lines": [
+        {
+          "text": "Dy.",
+          "confidence": 0.5,
+          "bbox": [
+            0.3347,
+            0.3429,
+            0.1068,
+            0.0826
+          ]
+        },
+        {
+          "text": "olive on",
+          "confidence": 1.0,
+          "bbox": [
+            0.3693,
+            0.4659,
+            0.0737,
+            0.0529
+          ]
+        },
+        {
+          "text": "extra vir",
+          "confidence": 1.0,
+          "bbox": [
+            0.375,
+            0.4536,
+            0.0778,
+            0.0507
+          ]
+        },
+        {
+          "text": "extra vingin olve oi",
+          "confidence": 0.5,
+          "bbox": [
+            0.5854,
+            0.4748,
+            0.1769,
+            0.108
+          ]
+        },
+        {
+          "text": "COLD",
+          "confidence": 0.5,
+          "bbox": [
+            0.3634,
+            0.4937,
+            0.028,
+            0.0204
+          ]
+        },
+        {
+          "text": "korol",
+          "confidence": 0.5,
+          "bbox": [
+            0.3651,
+            0.4834,
+            0.0302,
+            0.0238
+          ]
+        },
+        {
+          "text": "Pidi varichy",
+          "confidence": 0.5,
+          "bbox": [
+            0.3858,
+            0.4939,
+            0.0548,
+            0.0365
+          ]
+        },
+        {
+          "text": "(7)",
+          "confidence": 0.5,
+          "bbox": [
+            0.3067,
+            0.5174,
+            0.0262,
+            0.0407
+          ]
+        },
+        {
+          "text": "Peuko m",
+          "confidence": 0.5,
+          "bbox": [
+            0.374,
+            0.5165,
+            0.0511,
+            0.0342
+          ]
+        },
+        {
+          "text": "EXTRACTION",
+          "confidence": 1.0,
+          "bbox": [
+            0.3847,
+            0.5041,
+            0.0454,
+            0.0321
+          ]
+        },
+        {
+          "text": "koroneili variety,",
+          "confidence": 0.5,
+          "bbox": [
+            0.6127,
+            0.5157,
+            0.1025,
+            0.0658
+          ]
+        },
+        {
+          "text": "mblepla kopavin",
+          "confidence": 0.5,
+          "bbox": [
+            0.3479,
+            0.5259,
+            0.0685,
+            0.043
+          ]
+        },
+        {
+          "text": "9107000",
+          "confidence": 1.0,
+          "bbox": [
+            0.3612,
+            0.5207,
+            0.051,
+            0.0374
+          ]
+        },
+        {
+          "text": "eapeurd naplevo paidiabo",
+          "confidence": 0.5,
+          "bbox": [
+            0.5877,
+            0.5225,
+            0.1428,
+            0.0796
+          ]
+        },
+        {
+          "text": "AOTH IPA AID BI",
+          "confidence": 0.5,
+          "bbox": [
+            0.3422,
+            0.5721,
+            0.0566,
+            0.0344
+          ]
+        },
+        {
+          "text": "0125IPE PDUCT",
+          "confidence": 1.0,
+          "bbox": [
+            0.3552,
+            0.5512,
+            0.0511,
+            0.0347
+          ]
+        },
+        {
+          "text": "noliAla Kopoveikn",
+          "confidence": 0.5,
+          "bbox": [
+            0.6073,
+            0.5451,
+            0.095,
+            0.0565
+          ]
+        },
+        {
+          "text": "C",
+          "confidence": 0.5,
+          "bbox": [
+            0.3183,
+            0.5828,
+            0.0145,
+            0.0145
+          ]
+        },
+        {
+          "text": "SEE ONI",
+          "confidence": 0.5,
+          "bbox": [
+            0.3733,
+            0.5803,
+            0.0244,
+            0.0193
+          ]
+        },
+        {
+          "text": "NET QUANTITY TROI",
+          "confidence": 0.5,
+          "bbox": [
+            0.3064,
+            0.6121,
+            0.0723,
+            0.0408
+          ]
+        },
+        {
+          "text": "Estal",
+          "confidence": 1.0,
+          "bbox": [
+            0.3535,
+            0.6113,
+            0.0328,
+            0.0273
+          ]
+        },
+        {
+          "text": "Vassil",
+          "confidence": 0.5,
+          "bbox": [
+            0.3593,
+            0.5987,
+            0.0343,
+            0.0293
+          ]
+        },
+        {
+          "text": "2",
+          "confidence": 0.5,
+          "bbox": [
+            0.7413,
+            0.6119,
+            0.0131,
+            0.0131
+          ]
+        },
+        {
+          "text": "200mle",
+          "confidence": 1.0,
+          "bbox": [
+            0.3032,
+            0.616,
+            0.0485,
+            0.0352
+          ]
+        },
+        {
+          "text": "CT CART",
+          "confidence": 0.5,
+          "bbox": [
+            0.352,
+            0.6235,
+            0.0285,
+            0.0203
+          ]
+        },
+        {
+          "text": "^",
+          "confidence": 0.3,
+          "bbox": [
+            0.7355,
+            0.6206,
+            0.0145,
+            0.0131
+          ]
+        },
+        {
+          "text": "IET ITORE SEE PACK AGINGA",
+          "confidence": 0.5,
+          "bbox": [
+            0.448,
+            0.7109,
+            0.084,
+            0.0439
+          ]
+        },
+        {
+          "text": "PRODUCT OF GRA",
+          "confidence": 1.0,
+          "bbox": [
+            0.4647,
+            0.7068,
+            0.0724,
+            0.0423
+          ]
+        },
+        {
+          "text": "Vassilakis Eitate",
+          "confidence": 0.5,
+          "bbox": [
+            0.5015,
+            0.6714,
+            0.1689,
+            0.1027
+          ]
+        },
+        {
+          "text": "ARLY HARVE",
+          "confidence": 1.0,
+          "bbox": [
+            0.5329,
+            0.7118,
+            0.0876,
+            0.0528
+          ]
+        },
+        {
+          "text": "MAOD TATA TPOTNICHANY AS AL DEDI",
+          "confidence": 0.5,
+          "bbox": [
+            0.5245,
+            0.7436,
+            0.1452,
+            0.0853
+          ]
+        },
+        {
+          "text": "ZCE/ EAAHNIKO TIPOION / BLAOIS",
+          "confidence": 0.5,
+          "bbox": [
+            0.5314,
+            0.7352,
+            0.1326,
+            0.0765
+          ]
+        },
+        {
+          "text": "teauns ourrourohs",
+          "confidence": 0.5,
+          "bbox": [
+            0.5346,
+            0.7269,
+            0.086,
+            0.0496
+          ]
+        },
+        {
+          "text": "2/ Ka notonT 200mle",
+          "confidence": 0.5,
+          "bbox": [
+            0.5202,
+            0.7527,
+            0.1176,
+            0.0679
+          ]
+        }
+      ]
+    },
+    "images/05.jpg": {
+      "text": "OT\nOlte ol\nexta vin\nCOLD\nKOTDI\nsiki varier\nextra virgin Olive oil\neXd102000\neta penko\nEXIRACHOT\nEAAENTKO EIPOION\nEL 40125/ PRODUC\nBEATOTH EAN WYA\nnOuGAlG KOpOY\near euxi maptevo elai6aio\npoulla Kopavekn\nKoroneili rariety\n45S\n155\nANAKONE TIPIN AIO BA\nBEST BEFORE SER ON\nNET QUANTITY/KAO\nEstat\nVassl\n200mle\nEST CRET\nBEST BEFORE SUE PACKAGINGANANORHATATPOTT\nPRODUCHOT CRECE TA LNKOTDOR\nVasailakis Estate\nEARLY HARVEST\nNET QUANTITY/TUG TION\nndyns ourroudis",
+      "lines": [
+        {
+          "text": "OT",
+          "confidence": 0.5,
+          "bbox": [
+            0.3402,
+            0.4044,
+            0.1182,
+            0.0819
+          ]
+        },
+        {
+          "text": "Olte ol",
+          "confidence": 0.5,
+          "bbox": [
+            0.3641,
+            0.4869,
+            0.1107,
+            0.0838
+          ]
+        },
+        {
+          "text": "exta vin",
+          "confidence": 0.5,
+          "bbox": [
+            0.3756,
+            0.4692,
+            0.1076,
+            0.0738
+          ]
+        },
+        {
+          "text": "COLD",
+          "confidence": 1.0,
+          "bbox": [
+            0.3552,
+            0.5276,
+            0.0381,
+            0.0291
+          ]
+        },
+        {
+          "text": "KOTDI",
+          "confidence": 0.5,
+          "bbox": [
+            0.3611,
+            0.514,
+            0.0441,
+            0.0351
+          ]
+        },
+        {
+          "text": "siki varier",
+          "confidence": 0.5,
+          "bbox": [
+            0.3955,
+            0.5304,
+            0.0627,
+            0.0458
+          ]
+        },
+        {
+          "text": "extra virgin Olive oil",
+          "confidence": 1.0,
+          "bbox": [
+            0.6971,
+            0.5225,
+            0.2565,
+            0.1533
+          ]
+        },
+        {
+          "text": "eXd102000",
+          "confidence": 1.0,
+          "bbox": [
+            0.3376,
+            0.5618,
+            0.086,
+            0.0574
+          ]
+        },
+        {
+          "text": "eta penko",
+          "confidence": 0.5,
+          "bbox": [
+            0.346,
+            0.5459,
+            0.085,
+            0.0599
+          ]
+        },
+        {
+          "text": "EXIRACHOT",
+          "confidence": 0.5,
+          "bbox": [
+            0.3827,
+            0.542,
+            0.0656,
+            0.0461
+          ]
+        },
+        {
+          "text": "EAAENTKO EIPOION",
+          "confidence": 0.5,
+          "bbox": [
+            0.3109,
+            0.6175,
+            0.094,
+            0.0558
+          ]
+        },
+        {
+          "text": "EL 40125/ PRODUC",
+          "confidence": 1.0,
+          "bbox": [
+            0.3172,
+            0.6061,
+            0.0919,
+            0.0564
+          ]
+        },
+        {
+          "text": "BEATOTH EAN WYA",
+          "confidence": 0.5,
+          "bbox": [
+            0.324,
+            0.5897,
+            0.091,
+            0.0571
+          ]
+        },
+        {
+          "text": "nOuGAlG KOpOY",
+          "confidence": 0.5,
+          "bbox": [
+            0.3303,
+            0.5776,
+            0.088,
+            0.0583
+          ]
+        },
+        {
+          "text": "ear euxi maptevo elai6aio",
+          "confidence": 0.5,
+          "bbox": [
+            0.6994,
+            0.5833,
+            0.2179,
+            0.1271
+          ]
+        },
+        {
+          "text": "poulla Kopavekn",
+          "confidence": 0.5,
+          "bbox": [
+            0.7299,
+            0.6215,
+            0.1445,
+            0.0875
+          ]
+        },
+        {
+          "text": "Koroneili rariety",
+          "confidence": 0.5,
+          "bbox": [
+            0.7357,
+            0.577,
+            0.1604,
+            0.1012
+          ]
+        },
+        {
+          "text": "45S",
+          "confidence": 0.5,
+          "bbox": [
+            0.2311,
+            0.6556,
+            0.0385,
+            0.0271
+          ]
+        },
+        {
+          "text": "155",
+          "confidence": 1.0,
+          "bbox": [
+            0.2356,
+            0.6367,
+            0.046,
+            0.0345
+          ]
+        },
+        {
+          "text": "ANAKONE TIPIN AIO BA",
+          "confidence": 0.5,
+          "bbox": [
+            0.3034,
+            0.641,
+            0.0978,
+            0.0557
+          ]
+        },
+        {
+          "text": "BEST BEFORE SER ON",
+          "confidence": 1.0,
+          "bbox": [
+            0.3076,
+            0.6305,
+            0.0901,
+            0.0538
+          ]
+        },
+        {
+          "text": "NET QUANTITY/KAO",
+          "confidence": 0.5,
+          "bbox": [
+            0.2644,
+            0.709,
+            0.1056,
+            0.0604
+          ]
+        },
+        {
+          "text": "Estat",
+          "confidence": 0.5,
+          "bbox": [
+            0.3366,
+            0.7061,
+            0.0491,
+            0.0398
+          ]
+        },
+        {
+          "text": "Vassl",
+          "confidence": 0.5,
+          "bbox": [
+            0.3455,
+            0.6878,
+            0.0479,
+            0.0432
+          ]
+        },
+        {
+          "text": "200mle",
+          "confidence": 1.0,
+          "bbox": [
+            0.2586,
+            0.718,
+            0.0698,
+            0.0498
+          ]
+        },
+        {
+          "text": "EST CRET",
+          "confidence": 1.0,
+          "bbox": [
+            0.3308,
+            0.7261,
+            0.0436,
+            0.0298
+          ]
+        },
+        {
+          "text": "BEST BEFORE SUE PACKAGINGANANORHATATPOTT",
+          "confidence": 0.5,
+          "bbox": [
+            0.4705,
+            0.8664,
+            0.2481,
+            0.1457
+          ]
+        },
+        {
+          "text": "PRODUCHOT CRECE TA LNKOTDOR",
+          "confidence": 0.5,
+          "bbox": [
+            0.503,
+            0.8679,
+            0.2586,
+            0.1473
+          ]
+        },
+        {
+          "text": "Vasailakis Estate",
+          "confidence": 1.0,
+          "bbox": [
+            0.5554,
+            0.8135,
+            0.2656,
+            0.1744
+          ]
+        },
+        {
+          "text": "EARLY HARVEST",
+          "confidence": 1.0,
+          "bbox": [
+            0.6035,
+            0.8809,
+            0.1606,
+            0.0958
+          ]
+        },
+        {
+          "text": "NET QUANTITY/TUG TION",
+          "confidence": 0.5,
+          "bbox": [
+            0.5361,
+            0.9241,
+            0.1445,
+            0.0886
+          ]
+        },
+        {
+          "text": "ndyns ourroudis",
+          "confidence": 0.5,
+          "bbox": [
+            0.6105,
+            0.9061,
+            0.1378,
+            0.0837
+          ]
+        }
+      ]
+    },
+    "images/06.jpg": {
+      "text": "Vassilakis\nEstale\n0\nolive oil\nextra Wrgn\nefapeno npt\nCOLD EXTRACTOS\nkoronchare\nESATOIY EN VIOD\nnolai la xoparesn\neharoado\nBST BEPORE SES ONPT\nEMARNIKO IPOICY\nBL 40125/ PRODICT OF O\n200ml으\nNET OUANTEEN\nBgrate",
+      "lines": [
+        {
+          "text": "Vassilakis",
+          "confidence": 1.0,
+          "bbox": [
+            0.5354,
+            0.0439,
+            0.0877,
+            0.0233
+          ]
+        },
+        {
+          "text": "Estale",
+          "confidence": 1.0,
+          "bbox": [
+            0.5363,
+            0.0653,
+            0.0538,
+            0.0147
+          ]
+        },
+        {
+          "text": "0",
+          "confidence": 0.5,
+          "bbox": [
+            0.5465,
+            0.4956,
+            0.032,
+            0.0334
+          ]
+        },
+        {
+          "text": "olive oil",
+          "confidence": 1.0,
+          "bbox": [
+            0.5556,
+            0.5522,
+            0.0689,
+            0.0516
+          ]
+        },
+        {
+          "text": "extra Wrgn",
+          "confidence": 0.5,
+          "bbox": [
+            0.5645,
+            0.5376,
+            0.0809,
+            0.0613
+          ]
+        },
+        {
+          "text": "efapeno npt",
+          "confidence": 0.5,
+          "bbox": [
+            0.5355,
+            0.5907,
+            0.0807,
+            0.0598
+          ]
+        },
+        {
+          "text": "COLD EXTRACTOS",
+          "confidence": 1.0,
+          "bbox": [
+            0.547,
+            0.5804,
+            0.0616,
+            0.0409
+          ]
+        },
+        {
+          "text": "koronchare",
+          "confidence": 0.5,
+          "bbox": [
+            0.5528,
+            0.5714,
+            0.0594,
+            0.0401
+          ]
+        },
+        {
+          "text": "ESATOIY EN VIOD",
+          "confidence": 0.5,
+          "bbox": [
+            0.5227,
+            0.6235,
+            0.0648,
+            0.0398
+          ]
+        },
+        {
+          "text": "nolai la xoparesn",
+          "confidence": 0.5,
+          "bbox": [
+            0.5274,
+            0.6151,
+            0.0654,
+            0.0424
+          ]
+        },
+        {
+          "text": "eharoado",
+          "confidence": 0.5,
+          "bbox": [
+            0.5304,
+            0.6042,
+            0.059,
+            0.0405
+          ]
+        },
+        {
+          "text": "BST BEPORE SES ONPT",
+          "confidence": 0.5,
+          "bbox": [
+            0.5068,
+            0.6501,
+            0.0706,
+            0.042
+          ]
+        },
+        {
+          "text": "EMARNIKO IPOICY",
+          "confidence": 0.5,
+          "bbox": [
+            0.511,
+            0.6407,
+            0.064,
+            0.0407
+          ]
+        },
+        {
+          "text": "BL 40125/ PRODICT OF O",
+          "confidence": 1.0,
+          "bbox": [
+            0.5174,
+            0.634,
+            0.0735,
+            0.0442
+          ]
+        },
+        {
+          "text": "200ml으",
+          "confidence": 1.0,
+          "bbox": [
+            0.4754,
+            0.7101,
+            0.0404,
+            0.0278
+          ]
+        },
+        {
+          "text": "NET OUANTEEN",
+          "confidence": 0.5,
+          "bbox": [
+            0.4785,
+            0.702,
+            0.0529,
+            0.0326
+          ]
+        },
+        {
+          "text": "Bgrate",
+          "confidence": 0.5,
+          "bbox": [
+            0.5223,
+            0.7016,
+            0.036,
+            0.0251
+          ]
+        }
+      ]
+    },
+    "images/07.jpg": {
+      "text": "Vassilakis\nEAtale\nolive\nextra\nsape\nCOLD EXTE\nkorone』\nTEgin\nC\nAH IPIATO BA DYXEYATI\nBEST BRFONAPEON PACK\nEANENTED UPOLON\nEL AO12 PRODE\nnapOevo\n200mle\nNET QUANWTY/KAO.TIOOTHTA\nEST CRETE 1865\nEstate\nVassilakis\nSECE\n(주의사방\n영양정보\n7준 한 교요!\n재 82",
+      "lines": [
+        {
+          "text": "Vassilakis",
+          "confidence": 0.5,
+          "bbox": [
+            0.5468,
+            0.0424,
+            0.088,
+            0.0252
+          ]
+        },
+        {
+          "text": "EAtale",
+          "confidence": 0.5,
+          "bbox": [
+            0.5475,
+            0.0647,
+            0.0548,
+            0.0158
+          ]
+        },
+        {
+          "text": "olive",
+          "confidence": 0.5,
+          "bbox": [
+            0.4499,
+            0.4428,
+            0.0483,
+            0.0435
+          ]
+        },
+        {
+          "text": "extra",
+          "confidence": 1.0,
+          "bbox": [
+            0.4601,
+            0.4301,
+            0.0519,
+            0.0466
+          ]
+        },
+        {
+          "text": "sape",
+          "confidence": 0.5,
+          "bbox": [
+            0.4217,
+            0.474,
+            0.0447,
+            0.0414
+          ]
+        },
+        {
+          "text": "COLD EXTE",
+          "confidence": 0.5,
+          "bbox": [
+            0.4347,
+            0.4677,
+            0.0399,
+            0.0328
+          ]
+        },
+        {
+          "text": "korone』",
+          "confidence": 0.5,
+          "bbox": [
+            0.4426,
+            0.4602,
+            0.0372,
+            0.0324
+          ]
+        },
+        {
+          "text": "TEgin",
+          "confidence": 0.5,
+          "bbox": [
+            0.4963,
+            0.4591,
+            0.0625,
+            0.0565
+          ]
+        },
+        {
+          "text": "C",
+          "confidence": 0.5,
+          "bbox": [
+            0.3735,
+            0.4942,
+            0.0247,
+            0.0262
+          ]
+        },
+        {
+          "text": "AH IPIATO BA DYXEYATI",
+          "confidence": 0.5,
+          "bbox": [
+            0.3786,
+            0.5306,
+            0.1023,
+            0.0893
+          ]
+        },
+        {
+          "text": "BEST BRFONAPEON PACK",
+          "confidence": 0.5,
+          "bbox": [
+            0.3828,
+            0.5254,
+            0.0772,
+            0.0668
+          ]
+        },
+        {
+          "text": "EANENTED UPOLON",
+          "confidence": 0.5,
+          "bbox": [
+            0.387,
+            0.518,
+            0.0672,
+            0.0573
+          ]
+        },
+        {
+          "text": "EL AO12 PRODE",
+          "confidence": 0.5,
+          "bbox": [
+            0.3946,
+            0.5098,
+            0.0559,
+            0.0508
+          ]
+        },
+        {
+          "text": "napOevo",
+          "confidence": 0.5,
+          "bbox": [
+            0.4684,
+            0.5104,
+            0.0633,
+            0.0573
+          ]
+        },
+        {
+          "text": "200mle",
+          "confidence": 1.0,
+          "bbox": [
+            0.3308,
+            0.5748,
+            0.0469,
+            0.0443
+          ]
+        },
+        {
+          "text": "NET QUANWTY/KAO.TIOOTHTA",
+          "confidence": 0.5,
+          "bbox": [
+            0.3384,
+            0.5698,
+            0.1078,
+            0.0958
+          ]
+        },
+        {
+          "text": "EST CRETE 1865",
+          "confidence": 1.0,
+          "bbox": [
+            0.3766,
+            0.5906,
+            0.0528,
+            0.0491
+          ]
+        },
+        {
+          "text": "Estate",
+          "confidence": 1.0,
+          "bbox": [
+            0.383,
+            0.5785,
+            0.0472,
+            0.0472
+          ]
+        },
+        {
+          "text": "Vassilakis",
+          "confidence": 1.0,
+          "bbox": [
+            0.3915,
+            0.567,
+            0.0684,
+            0.0613
+          ]
+        },
+        {
+          "text": "SECE",
+          "confidence": 0.5,
+          "bbox": [
+            0.4673,
+            0.5719,
+            0.0283,
+            0.0283
+          ]
+        },
+        {
+          "text": "(주의사방",
+          "confidence": 0.5,
+          "bbox": [
+            0.4862,
+            0.6076,
+            0.0334,
+            0.0334
+          ]
+        },
+        {
+          "text": "영양정보",
+          "confidence": 0.5,
+          "bbox": [
+            0.4644,
+            0.6272,
+            0.0436,
+            0.0436
+          ]
+        },
+        {
+          "text": "7준 한 교요!",
+          "confidence": 0.5,
+          "bbox": [
+            0.5007,
+            0.6366,
+            0.0371,
+            0.0371
+          ]
+        },
+        {
+          "text": "재 82",
+          "confidence": 0.5,
+          "bbox": [
+            0.4455,
+            0.6526,
+            0.0312,
+            0.0312
+          ]
+        }
+      ]
+    },
+    "images/08.jpg": {
+      "text": "akis\n{ETE 1805\nextra virgin olive oi\nSoronciki variety\n10\nO\ntocate",
+      "lines": [
+        {
+          "text": "akis",
+          "confidence": 0.5,
+          "bbox": [
+            -0.0108,
+            0.0098,
+            0.0443,
+            0.0455
+          ]
+        },
+        {
+          "text": "{ETE 1805",
+          "confidence": 1.0,
+          "bbox": [
+            -0.0073,
+            0.0531,
+            0.0451,
+            0.0451
+          ]
+        },
+        {
+          "text": "extra virgin olive oi",
+          "confidence": 1.0,
+          "bbox": [
+            0.568,
+            0.2086,
+            0.1554,
+            0.036
+          ]
+        },
+        {
+          "text": "Soronciki variety",
+          "confidence": 0.5,
+          "bbox": [
+            0.5959,
+            0.2368,
+            0.0872,
+            0.0118
+          ]
+        },
+        {
+          "text": "10",
+          "confidence": 1.0,
+          "bbox": [
+            0.3579,
+            0.3153,
+            0.0479,
+            0.0681
+          ]
+        },
+        {
+          "text": "O",
+          "confidence": 0.5,
+          "bbox": [
+            0.3605,
+            0.3081,
+            0.0247,
+            0.0203
+          ]
+        },
+        {
+          "text": "tocate",
+          "confidence": 0.5,
+          "bbox": [
+            0.6454,
+            0.3082,
+            0.0541,
+            0.0305
+          ]
+        }
+      ]
+    }
+  }
+}

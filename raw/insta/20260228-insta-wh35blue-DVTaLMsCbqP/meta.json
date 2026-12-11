@@ -1,0 +1,74 @@
+{
+  "stem": "20260228-insta-wh35blue-DVTaLMsCbqP",
+  "platform": "insta",
+  "format": "reel",
+  "url": "https://www.instagram.com/reel/DVTaLMsCbqP/",
+  "source_url": "https://www.instagram.com/reels/DVTaLMsCbqP/",
+  "handle": "wh35blue",
+  "postid": "DVTaLMsCbqP",
+  "title": "#협찬",
+  "published_at": "2026-02-28",
+  "collected_at": "2026-12-11T18:07:03+09:00",
+  "date_source": "published",
+  "metrics": {
+    "likes": 3,
+    "comments": 1,
+    "views": null
+  },
+  "notion": {
+    "name": "wh35blue",
+    "campaign_no": 20,
+    "post_type": "인스타",
+    "route": "쇼핑커넥트",
+    "sponsored_qty": null,
+    "product_tags": [
+      "EG200",
+      "MG200"
+    ],
+    "notion_url": "https://app.notion.com/p/4316150bf13c810a9972f2b183b5e21c",
+    "product_slugs": [
+      "vassilakis-eg200",
+      "vassilakis-mg200"
+    ]
+  },
+  "disclosure_hint": [
+    {
+      "keyword": "협찬",
+      "source": "caption"
+    },
+    {
+      "keyword": "#협찬",
+      "source": "caption"
+    }
+  ],
+  "extraction": {
+    "tool": "yt-dlp",
+    "tier": 1,
+    "notes": []
+  },
+  "caption": "#협찬\n그리스산 엑스트라버진 올리브오일, 바실라키스\n\n📌바나플레이스 스토어팜에서 만나볼 수 있는, 바실라키스 올리브오일 set에요.\n\n✅MG200과 EG200 두종류의 각기 다른 특징을 가진 올리브오일을 만나볼 수 있어서, \n집에서 쓰기에도 선물용으로도 좋아요.\n\n✔️EG200은 진한 갈색병에 들어있고, 올리브를 초기수확해 선명한 과일향과 은은한 알싸함이 매력적이고,\n샐러드,카르파초 등 피니시오일로 쓰기에 좋아요.\n\n✔️MG200은 연한색 병에 들어있고, 올리브를 중기수확해 부드럽고 균형잡힌 마무리감이 포인트, \n구이,스프,마리네이드 등 매일 쓰기에 부담없는 오일이에요.\n\n✅160년, 5대째 이어내려오는 바실라키스는 \n수확시기를 서두르지 않으면서도 열을 가하지 않아서,\n산도 0.3% 이하의 엑스트라버진만 고집하는 곳이에요.\n\n✅그래서 올리브의 영양과 풍미를 그대로 지켜서 공복에 먹기에도, 다양한 요리에 활용하기에도 좋았어요.\n.\n.\n#바실라키스 #엑스트라버진올리브오일 #올리브오일 #바나플레이스",
+  "hashtags": [
+    "협찬",
+    "바실라키스",
+    "엑스트라버진올리브오일",
+    "올리브오일",
+    "바나플레이스"
+  ],
+  "duration": 20.6,
+  "media": [
+    {
+      "dir": ".",
+      "duration": 20.6,
+      "width": 720,
+      "height": 1280,
+      "has_audio": true,
+      "speech": true,
+      "scene_count": 16
+    }
+  ],
+  "speech": true,
+  "ocr": {
+    "count": 19,
+    "with_text": 19
+  }
+}

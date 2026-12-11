@@ -1,0 +1,68 @@
+{
+  "stem": "20260227-insta-kimjinhee1872-DVQ3HVIEiDe",
+  "platform": "insta",
+  "format": "reel",
+  "url": "https://www.instagram.com/reel/DVQ3HVIEiDe/",
+  "source_url": "https://www.instagram.com/reel/DVQ3HVIEiDe/",
+  "handle": "kimjinhee1872",
+  "postid": "DVQ3HVIEiDe",
+  "title": "협찬",
+  "published_at": "2026-02-27",
+  "collected_at": "2026-12-11T18:43:00+09:00",
+  "date_source": "published",
+  "metrics": {
+    "likes": 14,
+    "comments": 0,
+    "views": null
+  },
+  "notion": {
+    "name": "책읽는 엄마곰의 마곰이네도서관",
+    "campaign_no": 26,
+    "post_type": "인스타",
+    "route": "쇼핑커넥트",
+    "sponsored_qty": 2,
+    "product_tags": [
+      "트로피코"
+    ],
+    "notion_url": "https://app.notion.com/p/4316150bf13c81b79e72c838948b86ee",
+    "product_slugs": [
+      "trofico-4drops"
+    ]
+  },
+  "disclosure_hint": [
+    {
+      "keyword": "협찬",
+      "source": "caption"
+    }
+  ],
+  "extraction": {
+    "tool": "yt-dlp",
+    "tier": 1,
+    "notes": []
+  },
+  "caption": "협찬\n\n요즘 저의 아침메뉴!\nTROFICO 엑스트라버진 올리브유 + 삶은계란!\n\n삶은계란에 올리브오일만 뿌리고 \n빨강후추 톡톡 뿌리면 \n계란이 브런치카페같아진다구요! ㅎㅎ\n\nTROFICO 엑스트라버진 올리브오일은\n아담한 사이즈라 부담 없이 쓰기 좋고,\n산패걱정도 없어용 ㅎㅎ\n \n패키징은 깔끔하면서도 고급스러워 \n식탁 위에 올려두기만 해도 분위기가 달라져요. \n색깔이 정말 예쁘죠? \n\n첫 맛은 은은한 고소함과 쌉싸름한 풍미가, \n향은 은은하게, \n샐러드나 파스타, 채소 어디에나 찰떡!\n빵에 살짝 찍어 먹어도 좋아요\n\n \n\n#TROFICO #엑스트라버진올리브유 #엑스트라버진올리브오일\n#엑스트라버진올리브오일효능\n#올리브오일추천",
+  "hashtags": [
+    "TROFICO",
+    "엑스트라버진올리브유",
+    "엑스트라버진올리브오일",
+    "엑스트라버진올리브오일효능",
+    "올리브오일추천"
+  ],
+  "duration": 37.05,
+  "media": [
+    {
+      "dir": ".",
+      "duration": 37.05,
+      "width": 1080,
+      "height": 1920,
+      "has_audio": true,
+      "speech": false,
+      "scene_count": 10
+    }
+  ],
+  "speech": false,
+  "ocr": {
+    "count": 15,
+    "with_text": 15
+  }
+}

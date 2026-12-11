@@ -1,0 +1,413 @@
+{
+  "engine": "ocrmac vision ko-KR,en-US",
+  "items": {
+    "images/01.jpg": {
+      "text": "DROPS\nLimone\nFlordi\n06 89.2072\nextra virgin\nultra premium\ngreek\nOlive oil\nMON\nlemon juice\n2ml(50kc)\nThesit\n100mL\nEL-40-839\n3.381l oz e",
+      "lines": [
+        {
+          "text": "DROPS",
+          "confidence": 1.0,
+          "bbox": [
+            0.301,
+            0.4114,
+            0.1061,
+            0.041
+          ]
+        },
+        {
+          "text": "Limone",
+          "confidence": 1.0,
+          "bbox": [
+            0.503,
+            0.4485,
+            0.1224,
+            0.0478
+          ]
+        },
+        {
+          "text": "Flordi",
+          "confidence": 0.5,
+          "bbox": [
+            0.5296,
+            0.438,
+            0.0969,
+            0.0335
+          ]
+        },
+        {
+          "text": "06 89.2072",
+          "confidence": 1.0,
+          "bbox": [
+            0.7265,
+            0.516,
+            0.0142,
+            0.0785
+          ]
+        },
+        {
+          "text": "extra virgin",
+          "confidence": 1.0,
+          "bbox": [
+            0.3518,
+            0.5771,
+            0.0952,
+            0.0344
+          ]
+        },
+        {
+          "text": "ultra premium",
+          "confidence": 1.0,
+          "bbox": [
+            0.3521,
+            0.5568,
+            0.1206,
+            0.0421
+          ]
+        },
+        {
+          "text": "greek",
+          "confidence": 1.0,
+          "bbox": [
+            0.3528,
+            0.5592,
+            0.0545,
+            0.0265
+          ]
+        },
+        {
+          "text": "Olive oil",
+          "confidence": 0.5,
+          "bbox": [
+            0.3518,
+            0.5947,
+            0.0706,
+            0.0308
+          ]
+        },
+        {
+          "text": "MON",
+          "confidence": 1.0,
+          "bbox": [
+            0.5256,
+            0.582,
+            0.1126,
+            0.0577
+          ]
+        },
+        {
+          "text": "lemon juice",
+          "confidence": 0.5,
+          "bbox": [
+            0.5676,
+            0.619,
+            0.0592,
+            0.0272
+          ]
+        },
+        {
+          "text": "2ml(50kc)",
+          "confidence": 0.5,
+          "bbox": [
+            0.556,
+            0.6555,
+            0.032,
+            0.0104
+          ]
+        },
+        {
+          "text": "Thesit",
+          "confidence": 0.5,
+          "bbox": [
+            0.459,
+            0.67,
+            0.083,
+            0.0436
+          ]
+        },
+        {
+          "text": "100mL",
+          "confidence": 1.0,
+          "bbox": [
+            0.2026,
+            0.725,
+            0.0515,
+            0.0248
+          ]
+        },
+        {
+          "text": "EL-40-839",
+          "confidence": 0.5,
+          "bbox": [
+            0.2029,
+            0.7143,
+            0.0506,
+            0.0219
+          ]
+        },
+        {
+          "text": "3.381l oz e",
+          "confidence": 1.0,
+          "bbox": [
+            0.2032,
+            0.7299,
+            0.0834,
+            0.0346
+          ]
+        }
+      ]
+    },
+    "images/02.jpg": {
+      "text": "29",
+      "lines": [
+        {
+          "text": "29",
+          "confidence": 1.0,
+          "bbox": [
+            0.3461,
+            0.381,
+            0.0446,
+            0.0297
+          ]
+        }
+      ]
+    },
+    "images/03.jpg": {
+      "text": "TPADE9 00260625\\\nDTp: 02/27\nDROPS\ngreek\nultra premium\nextra Virgin\nolive oil\nEL 40839\n100mL\n3.38fl oz e",
+      "lines": [
+        {
+          "text": "TPADE9 00260625\\",
+          "confidence": 1.0,
+          "bbox": [
+            0.4618,
+            0.343,
+            0.0918,
+            0.0132
+          ]
+        },
+        {
+          "text": "DTp: 02/27",
+          "confidence": 0.5,
+          "bbox": [
+            0.476,
+            0.3632,
+            0.0534,
+            0.0119
+          ]
+        },
+        {
+          "text": "DROPS",
+          "confidence": 0.5,
+          "bbox": [
+            0.4759,
+            0.5694,
+            0.082,
+            0.0197
+          ]
+        },
+        {
+          "text": "greek",
+          "confidence": 1.0,
+          "bbox": [
+            0.5187,
+            0.7078,
+            0.0409,
+            0.0103
+          ]
+        },
+        {
+          "text": "ultra premium",
+          "confidence": 1.0,
+          "bbox": [
+            0.5169,
+            0.7193,
+            0.1083,
+            0.0119
+          ]
+        },
+        {
+          "text": "extra Virgin",
+          "confidence": 1.0,
+          "bbox": [
+            0.5151,
+            0.7324,
+            0.0835,
+            0.0148
+          ]
+        },
+        {
+          "text": "olive oil",
+          "confidence": 1.0,
+          "bbox": [
+            0.5169,
+            0.7455,
+            0.0586,
+            0.0119
+          ]
+        },
+        {
+          "text": "EL 40839",
+          "confidence": 1.0,
+          "bbox": [
+            0.3819,
+            0.8198,
+            0.0373,
+            0.0103
+          ]
+        },
+        {
+          "text": "100mL",
+          "confidence": 1.0,
+          "bbox": [
+            0.3783,
+            0.8312,
+            0.0426,
+            0.0148
+          ]
+        },
+        {
+          "text": "3.38fl oz e",
+          "confidence": 1.0,
+          "bbox": [
+            0.3801,
+            0.8459,
+            0.0675,
+            0.0145
+          ]
+        }
+      ]
+    },
+    "images/04.jpg": {
+      "text": "",
+      "lines": []
+    },
+    "images/05.jpg": {
+      "text": "Lifierg\nADE U\nATOR",
+      "lines": [
+        {
+          "text": "Lifierg",
+          "confidence": 0.5,
+          "bbox": [
+            0.4481,
+            0.0293,
+            0.2327,
+            0.0878
+          ]
+        },
+        {
+          "text": "ADE U",
+          "confidence": 0.5,
+          "bbox": [
+            0.6284,
+            0.1194,
+            0.0473,
+            0.0167
+          ]
+        },
+        {
+          "text": "ATOR",
+          "confidence": 0.5,
+          "bbox": [
+            0.5372,
+            0.2417,
+            0.1284,
+            0.0667
+          ]
+        }
+      ]
+    },
+    "slide-05/keyframes/scene-01.jpg": {
+      "text": "inlord\nJuON\nLEEMON",
+      "lines": [
+        {
+          "text": "inlord",
+          "confidence": 0.5,
+          "bbox": [
+            0.5256,
+            0.137,
+            0.1957,
+            0.0582
+          ]
+        },
+        {
+          "text": "JuON",
+          "confidence": 0.5,
+          "bbox": [
+            0.5835,
+            0.183,
+            0.1329,
+            0.0255
+          ]
+        },
+        {
+          "text": "LEEMON",
+          "confidence": 0.5,
+          "bbox": [
+            0.4514,
+            0.3376,
+            0.2875,
+            0.0758
+          ]
+        }
+      ]
+    },
+    "slide-05/keyframes/scene-02.jpg": {
+      "text": "",
+      "lines": []
+    },
+    "slide-05/keyframes/scene-02-t06.59.jpg": {
+      "text": "오비바. 0km",
+      "lines": [
+        {
+          "text": "오비바. 0km",
+          "confidence": 0.5,
+          "bbox": [
+            -0.0,
+            0.0722,
+            0.0372,
+            0.1056
+          ]
+        }
+      ]
+    },
+    "slide-05/keyframes/scene-02-t10.01.jpg": {
+      "text": "아오이\n2462년3",
+      "lines": [
+        {
+          "text": "아오이",
+          "confidence": 0.5,
+          "bbox": [
+            0.3632,
+            0.2622,
+            0.2319,
+            0.1679
+          ]
+        },
+        {
+          "text": "2462년3",
+          "confidence": 1.0,
+          "bbox": [
+            0.3981,
+            0.3601,
+            0.1357,
+            0.0969
+          ]
+        }
+      ]
+    },
+    "slide-05/keyframes/scene-02-t10.50.jpg": {
+      "text": "아오일",
+      "lines": [
+        {
+          "text": "아오일",
+          "confidence": 0.3,
+          "bbox": [
+            0.4455,
+            0.3156,
+            0.2319,
+            0.1575
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,11 @@
+[
+  {
+    "id": 1,
+    "start": 0.0,
+    "end": 7.413,
+    "keyframe": "keyframes/scene-01.jpg",
+    "keyframe_time": 3.707,
+    "clip": "clips/scene-01.mp4",
+    "text_frames": []
+  }
+]

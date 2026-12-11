@@ -1,0 +1,78 @@
+{
+  "stem": "20260112-insta-lalajipbop-DTaI-5kkrAh",
+  "platform": "insta",
+  "format": "carousel",
+  "url": "https://www.instagram.com/p/DTaI-5kkrAh/",
+  "source_url": "https://www.instagram.com/p/DTaI-5kkrAh/?igsh=MmtpeHg1ZjN4bm93",
+  "handle": "lalajipbop",
+  "postid": "DTaI-5kkrAh",
+  "title": "#협찬",
+  "published_at": "2026-01-12",
+  "collected_at": "2026-12-11T18:04:29+09:00",
+  "date_source": "published",
+  "metrics": {
+    "likes": 80,
+    "comments": null,
+    "views": null
+  },
+  "notion": {
+    "name": "라라의 맛있는 집밥",
+    "campaign_no": 15,
+    "post_type": "인스타",
+    "route": "쇼핑커넥트",
+    "sponsored_qty": 2,
+    "product_tags": [
+      "트로피코"
+    ],
+    "notion_url": "https://app.notion.com/p/4316150bf13c81808497fd3390edbc6c",
+    "product_slugs": [
+      "trofico-4drops"
+    ]
+  },
+  "disclosure_hint": [
+    {
+      "keyword": "협찬",
+      "source": "caption"
+    },
+    {
+      "keyword": "#협찬",
+      "source": "caption"
+    }
+  ],
+  "extraction": {
+    "tool": "gallery-dl",
+    "tier": 1,
+    "notes": [
+      "gallery-dl은 댓글 수·조회수를 주지 않음"
+    ]
+  },
+  "caption": "#협찬\n🫒TROFICO 엑스트라버진 올리브유 / 샐러드드레싱 올리브오일 \n\n🫒엑스트라 버진 올리브 오일의 정수!\n엄선된 올리브를 완벽하게 블렌드하여 만든\nTROFICO 엑스트라버진 올리브유예요.\n\n🫒갓 따온 올리브의 신선한 풀향과\n은은한 과일향이 조화를 이루어요.\n지중해의 향기를 가득 느낄 수 있어요.\n\n🫒TROFICO 엑스트라버진 올리브유는\n입 안에 머금으면 고소함이 가득 퍼져요.\n\n🫒목 넘김이 부드럽고 끝맛도 깔끔해서\n누구나 편하게 즐길 수 있어요.\n\n🫒4DROPS 올리브오일은 세계 정상급 셰프가\n심사하는 2024 슈퍼리얼 테이스트 어워드와\n까다로운 미각 기준으로 명성이 높은\n런던 100C 2024에서\n 플래티넘 등급을 수상했어요.\n두바이 100C 2024에서는 골드 등급을 \n수상!\n\n🫒그리스 각기 다른 네 지역에서 자란\n최상급 올리브를 엄선하여 블렌딩해요.\n \n🫒올리브오일 다양하게 즐기는 법\n⭕️공복에 올리브오일 섭취\n매일 아침 공복에 4DROPS 올리브오일을\n한 스푼(10~20ml)씩 섭취해 보세요!\n하루를 건강하게 시작할 수 있답니다.\n\n⭕️올레샷\n레몬즙 + 올리브오일\n매일 아침 공복에 올레샷 한 잔으로\n하루를 산뜻하게 시작해 보세요\n\n⭕️올리브오일 + 발사믹식초\nTROFICO 엑스트라버진 올리브유와\n발사믹식초를 섞어 바게트를 찍어 드세요.\n\n⭕️올리브오일 샐러드드레싱\n신선한 채소에 엑스트라버진 올리브유를\n샐러드드레싱으로 뿌려\n지중해식 샐러드로 즐겨 보세요!\n\n⭕️올리브오일 + 토마토주스\n토마토에 함유되어 있는 항산화 성분인\n라이코펜은 올리브유와 궁합이 좋아요.\n토마토주스에 올리브오일을 넣어\n더욱 산뜻하고 풍미있게 즐겨보세요\n\n⭕️올리브오일 아이스크림\n달콤한 바닐라 아이스크림에\n통후추와 올리브오일을 얹어 먹으면\n풍미와 향이 한껏 올라가요.\n\n#올리브유추천 #올리브오일추천#엑스트라버진올리브유 \n#엑스트라버진올리브오일추천",
+  "hashtags": [
+    "협찬",
+    "올리브유추천",
+    "올리브오일추천",
+    "엑스트라버진올리브유",
+    "엑스트라버진올리브오일추천"
+  ],
+  "slide_count": 18,
+  "video_slides": [
+    18
+  ],
+  "media": [
+    {
+      "dir": "slide-18",
+      "duration": 70.86,
+      "width": 720,
+      "height": 960,
+      "has_audio": false,
+      "speech": false,
+      "scene_count": 19
+    }
+  ],
+  "duration": 70.86,
+  "speech": false,
+  "ocr": {
+    "count": 41,
+    "with_text": 37
+  }
+}

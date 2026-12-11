@@ -1,0 +1,401 @@
+{
+  "engine": "ocrmac vision ko-KR,en-US",
+  "items": {
+    "images/01.jpg": {
+      "text": "나이들수록\n꼭 라벨을\n먼저봐요!!",
+      "lines": [
+        {
+          "text": "나이들수록",
+          "confidence": 0.5,
+          "bbox": [
+            0.0601,
+            0.7631,
+            0.3295,
+            0.0567
+          ]
+        },
+        {
+          "text": "꼭 라벨을",
+          "confidence": 0.5,
+          "bbox": [
+            0.0562,
+            0.8284,
+            0.2868,
+            0.0568
+          ]
+        },
+        {
+          "text": "먼저봐요!!",
+          "confidence": 0.5,
+          "bbox": [
+            0.0581,
+            0.8866,
+            0.3256,
+            0.0727
+          ]
+        }
+      ]
+    },
+    "images/02.jpg": {
+      "text": "",
+      "lines": []
+    },
+    "images/03.jpg": {
+      "text": "extra Vign\nolive oll\nkoroneili\nCOLD EXTRACTION\n90o (enkn\nGRENGD\n\"\nNassilatis\nEstale\nEstate\nVassilakge\nEARL\nVesallakse Batai\n다섯 세대의 손끝\n160년의 세월,\n한 가문의 올리브나무에 스며들었습니다.\n크레타의 바람과 햇살이\n올리브가 아니라 시간입니다.\n바실라키스가 지켜온 것은",
+      "lines": [
+        {
+          "text": "extra Vign",
+          "confidence": 0.5,
+          "bbox": [
+            0.6424,
+            0.298,
+            0.1468,
+            0.0462
+          ]
+        },
+        {
+          "text": "olive oll",
+          "confidence": 1.0,
+          "bbox": [
+            0.6602,
+            0.3167,
+            0.1106,
+            0.0422
+          ]
+        },
+        {
+          "text": "koroneili",
+          "confidence": 0.5,
+          "bbox": [
+            0.6704,
+            0.3392,
+            0.0768,
+            0.0354
+          ]
+        },
+        {
+          "text": "COLD EXTRACTION",
+          "confidence": 0.5,
+          "bbox": [
+            0.6795,
+            0.3411,
+            0.1178,
+            0.0426
+          ]
+        },
+        {
+          "text": "90o (enkn",
+          "confidence": 0.5,
+          "bbox": [
+            0.7783,
+            0.3806,
+            0.0595,
+            0.0245
+          ]
+        },
+        {
+          "text": "GRENGD",
+          "confidence": 0.5,
+          "bbox": [
+            0.8547,
+            0.4025,
+            0.0415,
+            0.0089
+          ]
+        },
+        {
+          "text": "\"",
+          "confidence": 0.3,
+          "bbox": [
+            0.7965,
+            0.423,
+            0.0078,
+            0.0058
+          ]
+        },
+        {
+          "text": "Nassilatis",
+          "confidence": 0.5,
+          "bbox": [
+            0.8368,
+            0.436,
+            0.0865,
+            0.0275
+          ]
+        },
+        {
+          "text": "Estale",
+          "confidence": 0.5,
+          "bbox": [
+            0.8515,
+            0.4565,
+            0.0568,
+            0.0196
+          ]
+        },
+        {
+          "text": "Estate",
+          "confidence": 1.0,
+          "bbox": [
+            0.2647,
+            0.5904,
+            0.0985,
+            0.0588
+          ]
+        },
+        {
+          "text": "Vassilakge",
+          "confidence": 0.5,
+          "bbox": [
+            0.0963,
+            0.6418,
+            0.167,
+            0.0287
+          ]
+        },
+        {
+          "text": "EARL",
+          "confidence": 0.5,
+          "bbox": [
+            0.1609,
+            0.6642,
+            0.0484,
+            0.0074
+          ]
+        },
+        {
+          "text": "Vesallakse Batai",
+          "confidence": 0.5,
+          "bbox": [
+            0.3877,
+            0.6654,
+            0.1015,
+            0.0456
+          ]
+        },
+        {
+          "text": "다섯 세대의 손끝",
+          "confidence": 0.5,
+          "bbox": [
+            0.3371,
+            0.7306,
+            0.1836,
+            0.0753
+          ]
+        },
+        {
+          "text": "160년의 세월,",
+          "confidence": 1.0,
+          "bbox": [
+            0.349,
+            0.6815,
+            0.2749,
+            0.1284
+          ]
+        },
+        {
+          "text": "한 가문의 올리브나무에 스며들었습니다.",
+          "confidence": 1.0,
+          "bbox": [
+            0.3098,
+            0.7814,
+            0.2473,
+            0.0879
+          ]
+        },
+        {
+          "text": "크레타의 바람과 햇살이",
+          "confidence": 1.0,
+          "bbox": [
+            0.3207,
+            0.7655,
+            0.1512,
+            0.059
+          ]
+        },
+        {
+          "text": "올리브가 아니라 시간입니다.",
+          "confidence": 1.0,
+          "bbox": [
+            0.2882,
+            0.8142,
+            0.1846,
+            0.0682
+          ]
+        },
+        {
+          "text": "바실라키스가 지켜온 것은",
+          "confidence": 1.0,
+          "bbox": [
+            0.2993,
+            0.7977,
+            0.161,
+            0.0618
+          ]
+        }
+      ]
+    },
+    "images/04.jpg": {
+      "text": "",
+      "lines": []
+    },
+    "images/05.jpg": {
+      "text": "extra virgin olive oil\n위\nCrtr\nolig\nhonGAla Kopore\nVasailakig",
+      "lines": [
+        {
+          "text": "extra virgin olive oil",
+          "confidence": 1.0,
+          "bbox": [
+            0.7041,
+            0.1618,
+            0.2408,
+            0.0539
+          ]
+        },
+        {
+          "text": "위",
+          "confidence": 0.5,
+          "bbox": [
+            0.4283,
+            0.1933,
+            0.0504,
+            0.0305
+          ]
+        },
+        {
+          "text": "Crtr",
+          "confidence": 0.5,
+          "bbox": [
+            0.4387,
+            0.2156,
+            0.0597,
+            0.0284
+          ]
+        },
+        {
+          "text": "olig",
+          "confidence": 0.5,
+          "bbox": [
+            0.4397,
+            0.2278,
+            0.0583,
+            0.0266
+          ]
+        },
+        {
+          "text": "honGAla Kopore",
+          "confidence": 0.5,
+          "bbox": [
+            0.7611,
+            0.2205,
+            0.112,
+            0.017
+          ]
+        },
+        {
+          "text": "Vasailakig",
+          "confidence": 0.5,
+          "bbox": [
+            0.6998,
+            0.3211,
+            0.1448,
+            0.0374
+          ]
+        }
+      ]
+    },
+    "images/06.jpg": {
+      "text": "",
+      "lines": []
+    },
+    "images/07.jpg": {
+      "text": "extra virgin olive oil\nKoroneiki varlety\n113\nBapeux6 maplEvo Blaionato\noKAla Kopoven\nTo\nVassilakis Batate\nEAD",
+      "lines": [
+        {
+          "text": "extra virgin olive oil",
+          "confidence": 1.0,
+          "bbox": [
+            0.1522,
+            0.5242,
+            0.3269,
+            0.0521
+          ]
+        },
+        {
+          "text": "Koroneiki varlety",
+          "confidence": 1.0,
+          "bbox": [
+            0.2168,
+            0.5711,
+            0.1923,
+            0.02
+          ]
+        },
+        {
+          "text": "113",
+          "confidence": 1.0,
+          "bbox": [
+            0.5078,
+            0.5509,
+            0.0368,
+            0.048
+          ]
+        },
+        {
+          "text": "Bapeux6 maplEvo Blaionato",
+          "confidence": 0.5,
+          "bbox": [
+            0.178,
+            0.581,
+            0.2763,
+            0.0318
+          ]
+        },
+        {
+          "text": "oKAla Kopoven",
+          "confidence": 0.5,
+          "bbox": [
+            0.2338,
+            0.6068,
+            0.1718,
+            0.0203
+          ]
+        },
+        {
+          "text": "To",
+          "confidence": 0.5,
+          "bbox": [
+            0.2112,
+            0.657,
+            0.2016,
+            0.1105
+          ]
+        },
+        {
+          "text": "Vassilakis Batate",
+          "confidence": 1.0,
+          "bbox": [
+            0.1602,
+            0.7904,
+            0.3113,
+            0.0462
+          ]
+        },
+        {
+          "text": "EAD",
+          "confidence": 0.5,
+          "bbox": [
+            0.2257,
+            0.8304,
+            0.0506,
+            0.0166
+          ]
+        }
+      ]
+    },
+    "slide-02/keyframes/scene-01.jpg": {
+      "text": "",
+      "lines": []
+    }
+  }
+}

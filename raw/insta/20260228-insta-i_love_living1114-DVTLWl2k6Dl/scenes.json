@@ -1,0 +1,193 @@
+[
+  {
+    "id": 1,
+    "start": 0.0,
+    "end": 2.729,
+    "keyframe": "keyframes/scene-01.jpg",
+    "keyframe_time": 1.365,
+    "clip": "clips/scene-01.mp4",
+    "text_frames": []
+  },
+  {
+    "id": 2,
+    "start": 2.729,
+    "end": 5.292,
+    "keyframe": "keyframes/scene-02.jpg",
+    "keyframe_time": 4.011,
+    "clip": "clips/scene-02.mp4",
+    "text_frames": []
+  },
+  {
+    "id": 3,
+    "start": 5.292,
+    "end": 7.887,
+    "keyframe": "keyframes/scene-03.jpg",
+    "keyframe_time": 6.589,
+    "clip": "clips/scene-03.mp4",
+    "text_frames": [
+      {
+        "time": 6.071,
+        "path": "keyframes/scene-03-t06.07.jpg"
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "start": 7.887,
+    "end": 10.483,
+    "keyframe": "keyframes/scene-04.jpg",
+    "keyframe_time": 9.185,
+    "clip": "clips/scene-04.mp4",
+    "text_frames": [
+      {
+        "time": 8.147,
+        "path": "keyframes/scene-04-t08.15.jpg"
+      },
+      {
+        "time": 8.666,
+        "path": "keyframes/scene-04-t08.67.jpg"
+      }
+    ]
+  },
+  {
+    "id": 5,
+    "start": 10.483,
+    "end": 13.046,
+    "keyframe": "keyframes/scene-05.jpg",
+    "keyframe_time": 11.764,
+    "clip": "clips/scene-05.mp4",
+    "text_frames": []
+  },
+  {
+    "id": 6,
+    "start": 13.046,
+    "end": 16.807,
+    "keyframe": "keyframes/scene-06.jpg",
+    "keyframe_time": 14.926,
+    "clip": "clips/scene-06.mp4",
+    "text_frames": []
+  },
+  {
+    "id": 7,
+    "start": 16.807,
+    "end": 20.002,
+    "keyframe": "keyframes/scene-07.jpg",
+    "keyframe_time": 18.404,
+    "clip": "clips/scene-07.mp4",
+    "text_frames": []
+  },
+  {
+    "id": 8,
+    "start": 20.002,
+    "end": 26.525,
+    "keyframe": "keyframes/scene-08.jpg",
+    "keyframe_time": 23.264,
+    "clip": "clips/scene-08.mp4",
+    "text_frames": [
+      {
+        "time": 24.079,
+        "path": "keyframes/scene-08-t24.08.jpg"
+      }
+    ]
+  },
+  {
+    "id": 9,
+    "start": 26.525,
+    "end": 29.12,
+    "keyframe": "keyframes/scene-09.jpg",
+    "keyframe_time": 27.822,
+    "clip": "clips/scene-09.mp4",
+    "text_frames": []
+  },
+  {
+    "id": 10,
+    "start": 29.12,
+    "end": 31.949,
+    "keyframe": "keyframes/scene-10.jpg",
+    "keyframe_time": 30.535,
+    "clip": "clips/scene-10.mp4",
+    "text_frames": []
+  },
+  {
+    "id": 11,
+    "start": 31.949,
+    "end": 35.111,
+    "keyframe": "keyframes/scene-11.jpg",
+    "keyframe_time": 33.53,
+    "clip": "clips/scene-11.mp4",
+    "text_frames": []
+  },
+  {
+    "id": 12,
+    "start": 35.111,
+    "end": 40.536,
+    "keyframe": "keyframes/scene-12.jpg",
+    "keyframe_time": 37.823,
+    "clip": "clips/scene-12.mp4",
+    "text_frames": [
+      {
+        "time": 35.382,
+        "path": "keyframes/scene-12-t35.38.jpg"
+      },
+      {
+        "time": 38.095,
+        "path": "keyframes/scene-12-t38.09.jpg"
+      }
+    ]
+  },
+  {
+    "id": 13,
+    "start": 40.536,
+    "end": 45.96,
+    "keyframe": "keyframes/scene-13.jpg",
+    "keyframe_time": 43.248,
+    "clip": "clips/scene-13.mp4",
+    "text_frames": [
+      {
+        "time": 45.689,
+        "path": "keyframes/scene-13-t45.69.jpg"
+      }
+    ]
+  },
+  {
+    "id": 14,
+    "start": 45.96,
+    "end": 51.385,
+    "keyframe": "keyframes/scene-14.jpg",
+    "keyframe_time": 48.672,
+    "clip": "clips/scene-14.mp4",
+    "text_frames": []
+  },
+  {
+    "id": 15,
+    "start": 51.385,
+    "end": 57.945,
+    "keyframe": "keyframes/scene-15.jpg",
+    "keyframe_time": 54.665,
+    "clip": "clips/scene-15.mp4",
+    "text_frames": [
+      {
+        "time": 52.205,
+        "path": "keyframes/scene-15-t52.20.jpg"
+      },
+      {
+        "time": 57.672,
+        "path": "keyframes/scene-15-t57.67.jpg"
+      }
+    ]
+  },
+  {
+    "id": 16,
+    "start": 57.945,
+    "end": 64.505,
+    "keyframe": "keyframes/scene-16.jpg",
+    "keyframe_time": 61.225,
+    "clip": "clips/scene-16.mp4",
+    "text_frames": [
+      {
+        "time": 58.218,
+        "path": "keyframes/scene-16-t58.22.jpg"
+      }
+    ]
+  }
+]

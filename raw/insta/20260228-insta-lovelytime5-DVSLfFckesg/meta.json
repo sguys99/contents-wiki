@@ -1,0 +1,80 @@
+{
+  "stem": "20260228-insta-lovelytime5-DVSLfFckesg",
+  "platform": "insta",
+  "format": "carousel",
+  "url": "https://www.instagram.com/p/DVSLfFckesg/",
+  "source_url": "https://www.instagram.com/p/DVSLfFckesg/?igsh=MXMyejcwajNpam51Ng%3D%3D",
+  "handle": "lovelytime5",
+  "postid": "DVSLfFckesg",
+  "title": "#협찬",
+  "published_at": "2026-02-28",
+  "collected_at": "2026-12-11T18:07:49+09:00",
+  "date_source": "published",
+  "metrics": {
+    "likes": 60,
+    "comments": null,
+    "views": null
+  },
+  "notion": {
+    "name": "냥이랑 집에 꿀바르기",
+    "campaign_no": 21,
+    "post_type": "인스타",
+    "route": "쇼핑커넥트",
+    "sponsored_qty": null,
+    "product_tags": [
+      "EG200",
+      "MG200"
+    ],
+    "notion_url": "https://app.notion.com/p/4316150bf13c81b3ad82ef090d8204fa",
+    "product_slugs": [
+      "vassilakis-eg200",
+      "vassilakis-mg200"
+    ]
+  },
+  "disclosure_hint": [
+    {
+      "keyword": "협찬",
+      "source": "caption"
+    },
+    {
+      "keyword": "#협찬",
+      "source": "caption"
+    }
+  ],
+  "extraction": {
+    "tool": "gallery-dl",
+    "tier": 1,
+    "notes": [
+      "gallery-dl은 댓글 수·조회수를 주지 않음"
+    ]
+  },
+  "caption": "#협찬\n풍미 좋고 맛있는 그리스 올리브유 추천할게요\n매일 가능한 첫 끼로 샐러드를 먹고 있는데\n저속 노화식단도 올리브오일 맛도 잘 몰랐지만\n계속 먹다보니 맛있는 오일 맛을 구분하게 되더라구요\n이번에 먹어본게 그냥 홀랑 먹어도 너무 맛있고\n샐러드에 넣어 먹으면 풍미가 참말로 좋아요\n\n그리스 올리브유 두가지가 세트로 된 제품인데\n🫒EG200은 과일향과 알싸한 향이 어우러져\n향이 정말 풍부하고 맛있어요 \n샐러드, 피니싱 오일로 추천~\n\n🫒MG200은 부드럽고 균형감이 좋은 오일로\n구이나 수프 요리에 추천~\n전 빵 구울때 쓰는데 아주 잘 어울려요\n\n▫️수확당일 냉압착 가공\n▫️무첨가, 엄격한 잔류뮬 검사\n▫️그리스 크레타섬 싱글 산지 관리\n▫️폴리페놀 고함량 인증 EG:841 MG:856\n▫️낮은 산도 EG:0.23% MG:0.29%\n\n📍그리스산 바실라키스 올리브오일 MG200, EG200 세트\n\n#올리브오일추천 #올리브오일보관 \n#올리브오일요리 #그리스올리브유",
+  "hashtags": [
+    "협찬",
+    "올리브오일추천",
+    "올리브오일보관",
+    "올리브오일요리",
+    "그리스올리브유"
+  ],
+  "slide_count": 13,
+  "video_slides": [
+    3
+  ],
+  "media": [
+    {
+      "dir": "slide-03",
+      "duration": 44.2,
+      "width": 1080,
+      "height": 1440,
+      "has_audio": false,
+      "speech": false,
+      "scene_count": 13
+    }
+  ],
+  "duration": 44.2,
+  "speech": false,
+  "ocr": {
+    "count": 28,
+    "with_text": 25
+  }
+}

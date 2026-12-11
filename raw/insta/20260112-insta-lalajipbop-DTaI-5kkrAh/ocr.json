@@ -1,0 +1,3686 @@
+{
+  "engine": "ocrmac vision ko-KR,en-US",
+  "items": {
+    "images/01.jpg": {
+      "text": "TDROPS®\nultra premium\nextra virgin\nalive oil\n100mL/3.38f.oze\nIDROPS\ngreek\nultra premium\nextra virgin\nolive oil\nF.089\n3 38licze",
+      "lines": [
+        {
+          "text": "TDROPS®",
+          "confidence": 0.5,
+          "bbox": [
+            0.6654,
+            0.2131,
+            0.0709,
+            0.0591
+          ]
+        },
+        {
+          "text": "ultra premium",
+          "confidence": 1.0,
+          "bbox": [
+            0.813,
+            0.2817,
+            0.0543,
+            0.0443
+          ]
+        },
+        {
+          "text": "extra virgin",
+          "confidence": 1.0,
+          "bbox": [
+            0.8199,
+            0.295,
+            0.0456,
+            0.0359
+          ]
+        },
+        {
+          "text": "alive oil",
+          "confidence": 0.5,
+          "bbox": [
+            0.8266,
+            0.3074,
+            0.0394,
+            0.0283
+          ]
+        },
+        {
+          "text": "100mL/3.38f.oze",
+          "confidence": 0.5,
+          "bbox": [
+            0.8951,
+            0.4032,
+            0.0726,
+            0.0571
+          ]
+        },
+        {
+          "text": "IDROPS",
+          "confidence": 0.5,
+          "bbox": [
+            0.6919,
+            0.4404,
+            0.0552,
+            0.0414
+          ]
+        },
+        {
+          "text": "greek",
+          "confidence": 1.0,
+          "bbox": [
+            0.7869,
+            0.492,
+            0.0267,
+            0.0218
+          ]
+        },
+        {
+          "text": "ultra premium",
+          "confidence": 1.0,
+          "bbox": [
+            0.7917,
+            0.4775,
+            0.0552,
+            0.0414
+          ]
+        },
+        {
+          "text": "extra virgin",
+          "confidence": 1.0,
+          "bbox": [
+            0.7994,
+            0.4913,
+            0.0446,
+            0.0334
+          ]
+        },
+        {
+          "text": "olive oil",
+          "confidence": 1.0,
+          "bbox": [
+            0.8062,
+            0.5015,
+            0.0363,
+            0.0287
+          ]
+        },
+        {
+          "text": "F.089",
+          "confidence": 0.5,
+          "bbox": [
+            0.7955,
+            0.5807,
+            0.0281,
+            0.0211
+          ]
+        },
+        {
+          "text": "3 38licze",
+          "confidence": 0.5,
+          "bbox": [
+            0.8071,
+            0.5806,
+            0.0453,
+            0.0354
+          ]
+        }
+      ]
+    },
+    "images/02.jpg": {
+      "text": "DROPS\ngreek\nuiltra premium\nextra Virgin\nolive oili\nIDROPS®\ngreek\nultra premium\nextra virgin\nE4089\n100mL\n3.381|oze\nolive oil\ngreek\nultra premium\nextra virgin\nolive oil\nIDROPS®\ngreek\nultra premium\nextra virgin\n100mL/3.38floze)\nolive oil\nEL:40 839\n100mL/3.38floze",
+      "lines": [
+        {
+          "text": "DROPS",
+          "confidence": 0.5,
+          "bbox": [
+            0.6957,
+            0.3656,
+            0.0591,
+            0.0443
+          ]
+        },
+        {
+          "text": "greek",
+          "confidence": 1.0,
+          "bbox": [
+            0.7943,
+            0.4222,
+            0.0302,
+            0.024
+          ]
+        },
+        {
+          "text": "uiltra premium",
+          "confidence": 1.0,
+          "bbox": [
+            0.8014,
+            0.407,
+            0.0581,
+            0.0436
+          ]
+        },
+        {
+          "text": "extra Virgin",
+          "confidence": 1.0,
+          "bbox": [
+            0.8101,
+            0.4208,
+            0.0465,
+            0.0349
+          ]
+        },
+        {
+          "text": "olive oili",
+          "confidence": 0.5,
+          "bbox": [
+            0.8169,
+            0.4326,
+            0.0369,
+            0.0289
+          ]
+        },
+        {
+          "text": "IDROPS®",
+          "confidence": 0.5,
+          "bbox": [
+            0.2511,
+            0.5146,
+            0.0771,
+            0.063
+          ]
+        },
+        {
+          "text": "greek",
+          "confidence": 1.0,
+          "bbox": [
+            0.6505,
+            0.5363,
+            0.0288,
+            0.0237
+          ]
+        },
+        {
+          "text": "ultra premium",
+          "confidence": 1.0,
+          "bbox": [
+            0.657,
+            0.5203,
+            0.0601,
+            0.0451
+          ]
+        },
+        {
+          "text": "extra virgin",
+          "confidence": 1.0,
+          "bbox": [
+            0.6647,
+            0.5356,
+            0.0488,
+            0.0353
+          ]
+        },
+        {
+          "text": "E4089",
+          "confidence": 0.5,
+          "bbox": [
+            0.8014,
+            0.5174,
+            0.0291,
+            0.0218
+          ]
+        },
+        {
+          "text": "100mL",
+          "confidence": 1.0,
+          "bbox": [
+            0.8052,
+            0.5218,
+            0.0339,
+            0.0254
+          ]
+        },
+        {
+          "text": "3.381|oze",
+          "confidence": 0.5,
+          "bbox": [
+            0.812,
+            0.5174,
+            0.0494,
+            0.0371
+          ]
+        },
+        {
+          "text": "olive oil",
+          "confidence": 0.5,
+          "bbox": [
+            0.6725,
+            0.548,
+            0.0378,
+            0.0283
+          ]
+        },
+        {
+          "text": "greek",
+          "confidence": 1.0,
+          "bbox": [
+            0.399,
+            0.6227,
+            0.0312,
+            0.0248
+          ]
+        },
+        {
+          "text": "ultra premium",
+          "confidence": 1.0,
+          "bbox": [
+            0.4059,
+            0.6054,
+            0.0666,
+            0.0484
+          ]
+        },
+        {
+          "text": "extra virgin",
+          "confidence": 1.0,
+          "bbox": [
+            0.409,
+            0.62,
+            0.0618,
+            0.0435
+          ]
+        },
+        {
+          "text": "olive oil",
+          "confidence": 0.5,
+          "bbox": [
+            0.4167,
+            0.6337,
+            0.0475,
+            0.0356
+          ]
+        },
+        {
+          "text": "IDROPS®",
+          "confidence": 0.5,
+          "bbox": [
+            0.0641,
+            0.6526,
+            0.0782,
+            0.065
+          ]
+        },
+        {
+          "text": "greek",
+          "confidence": 1.0,
+          "bbox": [
+            0.2122,
+            0.7638,
+            0.032,
+            0.024
+          ]
+        },
+        {
+          "text": "ultra premium",
+          "confidence": 1.0,
+          "bbox": [
+            0.217,
+            0.7433,
+            0.071,
+            0.055
+          ]
+        },
+        {
+          "text": "extra virgin",
+          "confidence": 1.0,
+          "bbox": [
+            0.2287,
+            0.7616,
+            0.0533,
+            0.04
+          ]
+        },
+        {
+          "text": "100mL/3.38floze)",
+          "confidence": 0.5,
+          "bbox": [
+            0.4826,
+            0.758,
+            0.0833,
+            0.0625
+          ]
+        },
+        {
+          "text": "olive oil",
+          "confidence": 1.0,
+          "bbox": [
+            0.2364,
+            0.7762,
+            0.0426,
+            0.032
+          ]
+        },
+        {
+          "text": "EL:40 839",
+          "confidence": 0.5,
+          "bbox": [
+            0.2917,
+            0.9295,
+            0.0339,
+            0.0254
+          ]
+        },
+        {
+          "text": "100mL/3.38floze",
+          "confidence": 0.5,
+          "bbox": [
+            0.2975,
+            0.9013,
+            0.0834,
+            0.065
+          ]
+        }
+      ]
+    },
+    "images/03.jpg": {
+      "text": "SDROPS\ngreek\nuiltra premium\nextra virgin\nolive oll\nIDROPS®\n100mL\n338filaze\ngreek\nultra premium\nextra virgin\nolive oil\nDROs®\ngreek\nultra premium\nextra virgin\nEL 40 637\n100mL/3.381i oze\nolive oil\n100mL/3.381loze",
+      "lines": [
+        {
+          "text": "SDROPS",
+          "confidence": 0.5,
+          "bbox": [
+            0.5966,
+            0.3252,
+            0.066,
+            0.06
+          ]
+        },
+        {
+          "text": "greek",
+          "confidence": 0.5,
+          "bbox": [
+            0.7157,
+            0.3833,
+            0.0351,
+            0.0312
+          ]
+        },
+        {
+          "text": "uiltra premium",
+          "confidence": 1.0,
+          "bbox": [
+            0.7243,
+            0.3627,
+            0.0678,
+            0.0574
+          ]
+        },
+        {
+          "text": "extra virgin",
+          "confidence": 1.0,
+          "bbox": [
+            0.7366,
+            0.3807,
+            0.0521,
+            0.0425
+          ]
+        },
+        {
+          "text": "olive oll",
+          "confidence": 0.5,
+          "bbox": [
+            0.7429,
+            0.3926,
+            0.0462,
+            0.0387
+          ]
+        },
+        {
+          "text": "IDROPS®",
+          "confidence": 0.5,
+          "bbox": [
+            0.3058,
+            0.4273,
+            0.0777,
+            0.0732
+          ]
+        },
+        {
+          "text": "100mL",
+          "confidence": 1.0,
+          "bbox": [
+            0.7446,
+            0.4982,
+            0.0375,
+            0.0295
+          ]
+        },
+        {
+          "text": "338filaze",
+          "confidence": 0.5,
+          "bbox": [
+            0.7539,
+            0.4919,
+            0.0535,
+            0.0433
+          ]
+        },
+        {
+          "text": "greek",
+          "confidence": 1.0,
+          "bbox": [
+            0.4834,
+            0.5388,
+            0.0341,
+            0.0294
+          ]
+        },
+        {
+          "text": "ultra premium",
+          "confidence": 1.0,
+          "bbox": [
+            0.4895,
+            0.5146,
+            0.0746,
+            0.0631
+          ]
+        },
+        {
+          "text": "extra virgin",
+          "confidence": 1.0,
+          "bbox": [
+            0.5032,
+            0.5341,
+            0.0564,
+            0.0459
+          ]
+        },
+        {
+          "text": "olive oil",
+          "confidence": 1.0,
+          "bbox": [
+            0.514,
+            0.5503,
+            0.0422,
+            0.0364
+          ]
+        },
+        {
+          "text": "DROs®",
+          "confidence": 0.5,
+          "bbox": [
+            0.1118,
+            0.5955,
+            0.1012,
+            0.0837
+          ]
+        },
+        {
+          "text": "greek",
+          "confidence": 1.0,
+          "bbox": [
+            0.3006,
+            0.71,
+            0.0332,
+            0.0284
+          ]
+        },
+        {
+          "text": "ultra premium",
+          "confidence": 1.0,
+          "bbox": [
+            0.3105,
+            0.6845,
+            0.0681,
+            0.0607
+          ]
+        },
+        {
+          "text": "extra virgin",
+          "confidence": 1.0,
+          "bbox": [
+            0.3206,
+            0.7034,
+            0.0555,
+            0.0477
+          ]
+        },
+        {
+          "text": "EL 40 637",
+          "confidence": 0.5,
+          "bbox": [
+            0.5959,
+            0.7135,
+            0.0382,
+            0.032
+          ]
+        },
+        {
+          "text": "100mL/3.381i oze",
+          "confidence": 0.5,
+          "bbox": [
+            0.6048,
+            0.6766,
+            0.0897,
+            0.0776
+          ]
+        },
+        {
+          "text": "olive oil",
+          "confidence": 1.0,
+          "bbox": [
+            0.3306,
+            0.7203,
+            0.0437,
+            0.0373
+          ]
+        },
+        {
+          "text": "100mL/3.381loze",
+          "confidence": 0.5,
+          "bbox": [
+            0.4242,
+            0.849,
+            0.09,
+            0.0784
+          ]
+        }
+      ]
+    },
+    "images/04.jpg": {
+      "text": "TDROPS®\ngreek\nultra premium\nextra virgin\nolive oill\nTROFICO\nSINCE 1952\nEL 40839\n100mL/ 3.38floze",
+      "lines": [
+        {
+          "text": "TDROPS®",
+          "confidence": 0.5,
+          "bbox": [
+            0.4783,
+            0.3757,
+            0.0874,
+            0.0713
+          ]
+        },
+        {
+          "text": "greek",
+          "confidence": 1.0,
+          "bbox": [
+            0.6357,
+            0.4862,
+            0.0385,
+            0.0303
+          ]
+        },
+        {
+          "text": "ultra premium",
+          "confidence": 1.0,
+          "bbox": [
+            0.6433,
+            0.4682,
+            0.0749,
+            0.0541
+          ]
+        },
+        {
+          "text": "extra virgin",
+          "confidence": 1.0,
+          "bbox": [
+            0.657,
+            0.4847,
+            0.0552,
+            0.0414
+          ]
+        },
+        {
+          "text": "olive oill",
+          "confidence": 0.5,
+          "bbox": [
+            0.6657,
+            0.4983,
+            0.0458,
+            0.0344
+          ]
+        },
+        {
+          "text": "TROFICO",
+          "confidence": 0.5,
+          "bbox": [
+            0.1258,
+            0.6156,
+            0.1648,
+            0.1353
+          ]
+        },
+        {
+          "text": "SINCE 1952",
+          "confidence": 1.0,
+          "bbox": [
+            0.1909,
+            0.6773,
+            0.0562,
+            0.0422
+          ]
+        },
+        {
+          "text": "EL 40839",
+          "confidence": 1.0,
+          "bbox": [
+            0.7229,
+            0.6541,
+            0.0397,
+            0.0298
+          ]
+        },
+        {
+          "text": "100mL/ 3.38floze",
+          "confidence": 0.5,
+          "bbox": [
+            0.7306,
+            0.6253,
+            0.0929,
+            0.0676
+          ]
+        }
+      ]
+    },
+    "images/05.jpg": {
+      "text": "IDROPS®\n_\ngreek\nultra premium\nIDROPS\ngreek\nuitra premium\nolive oill\n100mL/338f1022\nFL40 839\n100mL\n3.38floz C",
+      "lines": [
+        {
+          "text": "IDROPS®",
+          "confidence": 0.5,
+          "bbox": [
+            0.2074,
+            0.4693,
+            0.0717,
+            0.0177
+          ]
+        },
+        {
+          "text": "_",
+          "confidence": 0.3,
+          "bbox": [
+            0.2209,
+            0.4869,
+            0.0155,
+            0.0131
+          ]
+        },
+        {
+          "text": "greek",
+          "confidence": 1.0,
+          "bbox": [
+            0.2384,
+            0.587,
+            0.0271,
+            0.0075
+          ]
+        },
+        {
+          "text": "ultra premium",
+          "confidence": 1.0,
+          "bbox": [
+            0.2384,
+            0.5943,
+            0.0678,
+            0.0075
+          ]
+        },
+        {
+          "text": "IDROPS",
+          "confidence": 0.5,
+          "bbox": [
+            0.5233,
+            0.6076,
+            0.0523,
+            0.0117
+          ]
+        },
+        {
+          "text": "greek",
+          "confidence": 1.0,
+          "bbox": [
+            0.5465,
+            0.6831,
+            0.0291,
+            0.0087
+          ]
+        },
+        {
+          "text": "uitra premium",
+          "confidence": 1.0,
+          "bbox": [
+            0.5465,
+            0.6904,
+            0.0698,
+            0.0087
+          ]
+        },
+        {
+          "text": "olive oill",
+          "confidence": 1.0,
+          "bbox": [
+            0.5465,
+            0.7063,
+            0.0388,
+            0.0074
+          ]
+        },
+        {
+          "text": "100mL/338f1022",
+          "confidence": 0.5,
+          "bbox": [
+            0.1589,
+            0.7238,
+            0.0814,
+            0.009
+          ]
+        },
+        {
+          "text": "FL40 839",
+          "confidence": 0.5,
+          "bbox": [
+            0.4632,
+            0.75,
+            0.0252,
+            0.0058
+          ]
+        },
+        {
+          "text": "100mL",
+          "confidence": 1.0,
+          "bbox": [
+            0.4632,
+            0.7557,
+            0.0252,
+            0.0089
+          ]
+        },
+        {
+          "text": "3.38floz C",
+          "confidence": 0.5,
+          "bbox": [
+            0.4612,
+            0.7645,
+            0.0446,
+            0.0089
+          ]
+        }
+      ]
+    },
+    "images/06.jpg": {
+      "text": "TROFICO\n^\nRops*\nultra premium\nextra vitgin\nolive oil\ngreek\ngreek\nultra premium\nextra virgin\nolive oil\nFL40 8%\n100mL\n338floz e",
+      "lines": [
+        {
+          "text": "TROFICO",
+          "confidence": 1.0,
+          "bbox": [
+            0.674,
+            0.4803,
+            0.1036,
+            0.0177
+          ]
+        },
+        {
+          "text": "^",
+          "confidence": 0.3,
+          "bbox": [
+            0.4264,
+            0.6177,
+            0.0233,
+            0.0247
+          ]
+        },
+        {
+          "text": "Rops*",
+          "confidence": 0.5,
+          "bbox": [
+            0.6957,
+            0.6443,
+            0.0194,
+            0.0562
+          ]
+        },
+        {
+          "text": "ultra premium",
+          "confidence": 1.0,
+          "bbox": [
+            0.8391,
+            0.6483,
+            0.0097,
+            0.048
+          ]
+        },
+        {
+          "text": "extra vitgin",
+          "confidence": 0.5,
+          "bbox": [
+            0.8469,
+            0.6599,
+            0.0116,
+            0.0363
+          ]
+        },
+        {
+          "text": "olive oil",
+          "confidence": 0.5,
+          "bbox": [
+            0.8566,
+            0.6715,
+            0.0097,
+            0.0276
+          ]
+        },
+        {
+          "text": "greek",
+          "confidence": 1.0,
+          "bbox": [
+            0.8295,
+            0.6744,
+            0.0097,
+            0.0189
+          ]
+        },
+        {
+          "text": "greek",
+          "confidence": 1.0,
+          "bbox": [
+            0.4535,
+            0.7224,
+            0.0291,
+            0.0089
+          ]
+        },
+        {
+          "text": "ultra premium",
+          "confidence": 1.0,
+          "bbox": [
+            0.4535,
+            0.7297,
+            0.0698,
+            0.0073
+          ]
+        },
+        {
+          "text": "extra virgin",
+          "confidence": 1.0,
+          "bbox": [
+            0.4535,
+            0.7368,
+            0.0543,
+            0.0089
+          ]
+        },
+        {
+          "text": "olive oil",
+          "confidence": 1.0,
+          "bbox": [
+            0.4534,
+            0.7452,
+            0.039,
+            0.0081
+          ]
+        },
+        {
+          "text": "FL40 8%",
+          "confidence": 0.5,
+          "bbox": [
+            0.3702,
+            0.7906,
+            0.0252,
+            0.0073
+          ]
+        },
+        {
+          "text": "100mL",
+          "confidence": 1.0,
+          "bbox": [
+            0.3702,
+            0.7979,
+            0.0252,
+            0.0073
+          ]
+        },
+        {
+          "text": "338floz e",
+          "confidence": 1.0,
+          "bbox": [
+            0.3701,
+            0.8051,
+            0.0447,
+            0.0105
+          ]
+        }
+      ]
+    },
+    "images/07.jpg": {
+      "text": "IDROPS\ngreek\nuiltra premium\nextra Virgin\n100mL\n3.38floze\ngreek\nMtra oremum\nextra virgin\nE. 10 839\n100mL/3.38floze",
+      "lines": [
+        {
+          "text": "IDROPS",
+          "confidence": 0.5,
+          "bbox": [
+            0.4302,
+            0.391,
+            0.0523,
+            0.0116
+          ]
+        },
+        {
+          "text": "greek",
+          "confidence": 1.0,
+          "bbox": [
+            0.4593,
+            0.4666,
+            0.0271,
+            0.009
+          ]
+        },
+        {
+          "text": "uiltra premium",
+          "confidence": 1.0,
+          "bbox": [
+            0.4593,
+            0.4738,
+            0.064,
+            0.0074
+          ]
+        },
+        {
+          "text": "extra Virgin",
+          "confidence": 1.0,
+          "bbox": [
+            0.4593,
+            0.4826,
+            0.0504,
+            0.006
+          ]
+        },
+        {
+          "text": "100mL",
+          "confidence": 1.0,
+          "bbox": [
+            0.3779,
+            0.5391,
+            0.0252,
+            0.0074
+          ]
+        },
+        {
+          "text": "3.38floze",
+          "confidence": 0.5,
+          "bbox": [
+            0.3779,
+            0.5479,
+            0.0426,
+            0.0073
+          ]
+        },
+        {
+          "text": "greek",
+          "confidence": 1.0,
+          "bbox": [
+            0.2171,
+            0.6146,
+            0.0291,
+            0.009
+          ]
+        },
+        {
+          "text": "Mtra oremum",
+          "confidence": 0.5,
+          "bbox": [
+            0.2171,
+            0.625,
+            0.0698,
+            0.0044
+          ]
+        },
+        {
+          "text": "extra virgin",
+          "confidence": 1.0,
+          "bbox": [
+            0.219,
+            0.6307,
+            0.0543,
+            0.0074
+          ]
+        },
+        {
+          "text": "E. 10 839",
+          "confidence": 0.5,
+          "bbox": [
+            0.1376,
+            0.7529,
+            0.0271,
+            0.0059
+          ]
+        },
+        {
+          "text": "100mL/3.38floze",
+          "confidence": 1.0,
+          "bbox": [
+            0.1376,
+            0.7587,
+            0.0833,
+            0.0102
+          ]
+        }
+      ]
+    },
+    "images/08.jpg": {
+      "text": "TROFICO\nSINCE 1952\nDROPS®\ngreek\nultra premium\nextra virgin\nKOPS®\nolive oil\ngreek\nultra premium\nextra virgin\n100mL/3.38f oze\nolive oil\nR.408)\n100mL/3.381loze",
+      "lines": [
+        {
+          "text": "TROFICO",
+          "confidence": 0.5,
+          "bbox": [
+            0.1322,
+            0.3066,
+            0.1529,
+            0.1055
+          ]
+        },
+        {
+          "text": "SINCE 1952",
+          "confidence": 1.0,
+          "bbox": [
+            0.1948,
+            0.3525,
+            0.0533,
+            0.04
+          ]
+        },
+        {
+          "text": "DROPS®",
+          "confidence": 0.5,
+          "bbox": [
+            0.5702,
+            0.5189,
+            0.0896,
+            0.0703
+          ]
+        },
+        {
+          "text": "greek",
+          "confidence": 1.0,
+          "bbox": [
+            0.722,
+            0.6286,
+            0.0322,
+            0.0259
+          ]
+        },
+        {
+          "text": "ultra premium",
+          "confidence": 1.0,
+          "bbox": [
+            0.7284,
+            0.6138,
+            0.0672,
+            0.0463
+          ]
+        },
+        {
+          "text": "extra virgin",
+          "confidence": 1.0,
+          "bbox": [
+            0.7367,
+            0.6283,
+            0.0544,
+            0.0375
+          ]
+        },
+        {
+          "text": "KOPS®",
+          "confidence": 0.5,
+          "bbox": [
+            0.4023,
+            0.6578,
+            0.0641,
+            0.0542
+          ]
+        },
+        {
+          "text": "olive oil",
+          "confidence": 0.5,
+          "bbox": [
+            0.7442,
+            0.6424,
+            0.0431,
+            0.0309
+          ]
+        },
+        {
+          "text": "greek",
+          "confidence": 1.0,
+          "bbox": [
+            0.532,
+            0.7667,
+            0.0329,
+            0.0247
+          ]
+        },
+        {
+          "text": "ultra premium",
+          "confidence": 1.0,
+          "bbox": [
+            0.5368,
+            0.7485,
+            0.0698,
+            0.0523
+          ]
+        },
+        {
+          "text": "extra virgin",
+          "confidence": 1.0,
+          "bbox": [
+            0.5477,
+            0.7665,
+            0.0536,
+            0.038
+          ]
+        },
+        {
+          "text": "100mL/3.38f oze",
+          "confidence": 1.0,
+          "bbox": [
+            0.798,
+            0.7638,
+            0.0891,
+            0.0618
+          ]
+        },
+        {
+          "text": "olive oil",
+          "confidence": 1.0,
+          "bbox": [
+            0.5562,
+            0.7798,
+            0.0417,
+            0.0312
+          ]
+        },
+        {
+          "text": "R.408)",
+          "confidence": 0.5,
+          "bbox": [
+            0.6066,
+            0.9288,
+            0.0368,
+            0.0276
+          ]
+        },
+        {
+          "text": "100mL/3.381loze",
+          "confidence": 0.5,
+          "bbox": [
+            0.6124,
+            0.9015,
+            0.0885,
+            0.0643
+          ]
+        }
+      ]
+    },
+    "images/09.jpg": {
+      "text": "IDROPS®\ngreek\nultra premium\nextra virgin\nolive oil\nDROPS®\ngreek\nultra premium\nextra virgin\n100mL/3.381l oze\nOlive oil\nEL40039\nEL 40.839\n100mL/3.38fl oze",
+      "lines": [
+        {
+          "text": "IDROPS®",
+          "confidence": 0.5,
+          "bbox": [
+            0.3183,
+            0.3838,
+            0.0881,
+            0.0763
+          ]
+        },
+        {
+          "text": "greek",
+          "confidence": 1.0,
+          "bbox": [
+            0.4953,
+            0.5026,
+            0.0395,
+            0.032
+          ]
+        },
+        {
+          "text": "ultra premium",
+          "confidence": 1.0,
+          "bbox": [
+            0.5035,
+            0.481,
+            0.0778,
+            0.061
+          ]
+        },
+        {
+          "text": "extra virgin",
+          "confidence": 1.0,
+          "bbox": [
+            0.5164,
+            0.4979,
+            0.0623,
+            0.0528
+          ]
+        },
+        {
+          "text": "olive oil",
+          "confidence": 1.0,
+          "bbox": [
+            0.5251,
+            0.5159,
+            0.0496,
+            0.0386
+          ]
+        },
+        {
+          "text": "DROPS®",
+          "confidence": 0.5,
+          "bbox": [
+            0.1245,
+            0.5491,
+            0.0827,
+            0.0746
+          ]
+        },
+        {
+          "text": "greek",
+          "confidence": 1.0,
+          "bbox": [
+            0.3025,
+            0.6673,
+            0.0387,
+            0.0319
+          ]
+        },
+        {
+          "text": "ultra premium",
+          "confidence": 1.0,
+          "bbox": [
+            0.3126,
+            0.6419,
+            0.0774,
+            0.0645
+          ]
+        },
+        {
+          "text": "extra virgin",
+          "confidence": 1.0,
+          "bbox": [
+            0.3231,
+            0.6619,
+            0.0619,
+            0.0507
+          ]
+        },
+        {
+          "text": "100mL/3.381l oze",
+          "confidence": 0.5,
+          "bbox": [
+            0.6127,
+            0.6501,
+            0.0954,
+            0.0785
+          ]
+        },
+        {
+          "text": "Olive oil",
+          "confidence": 0.5,
+          "bbox": [
+            0.3335,
+            0.6789,
+            0.0497,
+            0.0414
+          ]
+        },
+        {
+          "text": "EL40039",
+          "confidence": 0.5,
+          "bbox": [
+            0.6029,
+            0.6848,
+            0.0411,
+            0.0338
+          ]
+        },
+        {
+          "text": "EL 40.839",
+          "confidence": 1.0,
+          "bbox": [
+            0.4174,
+            0.8518,
+            0.0409,
+            0.033
+          ]
+        },
+        {
+          "text": "100mL/3.38fl oze",
+          "confidence": 1.0,
+          "bbox": [
+            0.4249,
+            0.815,
+            0.0968,
+            0.0796
+          ]
+        }
+      ]
+    },
+    "images/10.jpg": {
+      "text": "DROPS",
+      "lines": [
+        {
+          "text": "DROPS",
+          "confidence": 0.5,
+          "bbox": [
+            0.8275,
+            0.452,
+            0.0349,
+            0.0102
+          ]
+        }
+      ]
+    },
+    "images/11.jpg": {
+      "text": "DROPS®\ngreek\nultra premium\nextra virgin\nolive oil\nEL40839\n100mL/3.38 oze\nLDROPS\ngreek\nultra premium\nextra virgin\nolive ail\nFL40.839\n100mL\n338floze",
+      "lines": [
+        {
+          "text": "DROPS®",
+          "confidence": 0.5,
+          "bbox": [
+            0.4178,
+            0.3988,
+            0.0673,
+            0.0609
+          ]
+        },
+        {
+          "text": "greek",
+          "confidence": 1.0,
+          "bbox": [
+            0.573,
+            0.5003,
+            0.0313,
+            0.028
+          ]
+        },
+        {
+          "text": "ultra premium",
+          "confidence": 1.0,
+          "bbox": [
+            0.578,
+            0.4791,
+            0.0676,
+            0.057
+          ]
+        },
+        {
+          "text": "extra virgin",
+          "confidence": 1.0,
+          "bbox": [
+            0.5915,
+            0.4965,
+            0.0514,
+            0.0421
+          ]
+        },
+        {
+          "text": "olive oil",
+          "confidence": 1.0,
+          "bbox": [
+            0.6002,
+            0.5117,
+            0.04,
+            0.0333
+          ]
+        },
+        {
+          "text": "EL40839",
+          "confidence": 0.5,
+          "bbox": [
+            0.6731,
+            0.659,
+            0.0382,
+            0.03
+          ]
+        },
+        {
+          "text": "100mL/3.38 oze",
+          "confidence": 0.5,
+          "bbox": [
+            0.6814,
+            0.6257,
+            0.0846,
+            0.0723
+          ]
+        },
+        {
+          "text": "LDROPS",
+          "confidence": 0.5,
+          "bbox": [
+            0.394,
+            0.6715,
+            0.0698,
+            0.0575
+          ]
+        },
+        {
+          "text": "greek",
+          "confidence": 1.0,
+          "bbox": [
+            0.5121,
+            0.7296,
+            0.0374,
+            0.0306
+          ]
+        },
+        {
+          "text": "ultra premium",
+          "confidence": 1.0,
+          "bbox": [
+            0.5247,
+            0.7101,
+            0.062,
+            0.0531
+          ]
+        },
+        {
+          "text": "extra virgin",
+          "confidence": 1.0,
+          "bbox": [
+            0.5337,
+            0.7261,
+            0.0508,
+            0.0435
+          ]
+        },
+        {
+          "text": "olive ail",
+          "confidence": 0.5,
+          "bbox": [
+            0.5403,
+            0.7407,
+            0.0427,
+            0.0367
+          ]
+        },
+        {
+          "text": "FL40.839",
+          "confidence": 1.0,
+          "bbox": [
+            0.5356,
+            0.8408,
+            0.0312,
+            0.0248
+          ]
+        },
+        {
+          "text": "100mL",
+          "confidence": 1.0,
+          "bbox": [
+            0.5416,
+            0.8451,
+            0.036,
+            0.0284
+          ]
+        },
+        {
+          "text": "338floze",
+          "confidence": 0.5,
+          "bbox": [
+            0.5511,
+            0.8387,
+            0.0497,
+            0.0429
+          ]
+        }
+      ]
+    },
+    "images/12.jpg": {
+      "text": "",
+      "lines": []
+    },
+    "images/13.jpg": {
+      "text": "IDROPS®\ngreek\nultra premium\nextra virgin\nolive oil\nLDROPS\n4140-839\n100mL/3.38flo\nTROFICO®\ngreek\nultra premium\nextra virgin\nolive oil\nSINCE 1952\nFL40 839\n3.381 oze",
+      "lines": [
+        {
+          "text": "IDROPS®",
+          "confidence": 0.5,
+          "bbox": [
+            0.6535,
+            0.225,
+            0.0667,
+            0.0648
+          ]
+        },
+        {
+          "text": "greek",
+          "confidence": 1.0,
+          "bbox": [
+            0.817,
+            0.3144,
+            0.0297,
+            0.0268
+          ]
+        },
+        {
+          "text": "ultra premium",
+          "confidence": 1.0,
+          "bbox": [
+            0.8252,
+            0.2923,
+            0.0593,
+            0.054
+          ]
+        },
+        {
+          "text": "extra virgin",
+          "confidence": 1.0,
+          "bbox": [
+            0.8351,
+            0.3073,
+            0.0482,
+            0.0435
+          ]
+        },
+        {
+          "text": "olive oil",
+          "confidence": 1.0,
+          "bbox": [
+            0.8461,
+            0.3215,
+            0.0375,
+            0.0348
+          ]
+        },
+        {
+          "text": "LDROPS",
+          "confidence": 0.5,
+          "bbox": [
+            0.64,
+            0.4652,
+            0.0634,
+            0.0562
+          ]
+        },
+        {
+          "text": "4140-839",
+          "confidence": 0.5,
+          "bbox": [
+            0.938,
+            0.4595,
+            0.0304,
+            0.0272
+          ]
+        },
+        {
+          "text": "100mL/3.38flo",
+          "confidence": 1.0,
+          "bbox": [
+            0.9451,
+            0.4391,
+            0.0608,
+            0.0557
+          ]
+        },
+        {
+          "text": "TROFICO®",
+          "confidence": 0.5,
+          "bbox": [
+            0.0603,
+            0.5047,
+            0.1442,
+            0.1322
+          ]
+        },
+        {
+          "text": "greek",
+          "confidence": 1.0,
+          "bbox": [
+            0.7613,
+            0.5178,
+            0.0282,
+            0.0263
+          ]
+        },
+        {
+          "text": "ultra premium",
+          "confidence": 1.0,
+          "bbox": [
+            0.7682,
+            0.497,
+            0.0583,
+            0.052
+          ]
+        },
+        {
+          "text": "extra virgin",
+          "confidence": 1.0,
+          "bbox": [
+            0.7788,
+            0.513,
+            0.0462,
+            0.0403
+          ]
+        },
+        {
+          "text": "olive oil",
+          "confidence": 1.0,
+          "bbox": [
+            0.7876,
+            0.5264,
+            0.0365,
+            0.0325
+          ]
+        },
+        {
+          "text": "SINCE 1952",
+          "confidence": 1.0,
+          "bbox": [
+            0.1219,
+            0.5609,
+            0.0507,
+            0.0439
+          ]
+        },
+        {
+          "text": "FL40 839",
+          "confidence": 0.5,
+          "bbox": [
+            0.7887,
+            0.6193,
+            0.0307,
+            0.0247
+          ]
+        },
+        {
+          "text": "3.381 oze",
+          "confidence": 1.0,
+          "bbox": [
+            0.8053,
+            0.6173,
+            0.0466,
+            0.0416
+          ]
+        }
+      ]
+    },
+    "images/14.jpg": {
+      "text": "DROPS®\nultra premium\nextra virgin\nolive oil\nDROPS\n100mL/3.381.ore\ngreek\nultra premium\nextra virgin\nvirgin\nolive oili\n338flaze",
+      "lines": [
+        {
+          "text": "DROPS®",
+          "confidence": 0.5,
+          "bbox": [
+            0.6859,
+            0.2815,
+            0.0633,
+            0.0585
+          ]
+        },
+        {
+          "text": "ultra premium",
+          "confidence": 1.0,
+          "bbox": [
+            0.8302,
+            0.3384,
+            0.051,
+            0.0456
+          ]
+        },
+        {
+          "text": "extra virgin",
+          "confidence": 1.0,
+          "bbox": [
+            0.8392,
+            0.3517,
+            0.0417,
+            0.0357
+          ]
+        },
+        {
+          "text": "olive oil",
+          "confidence": 0.5,
+          "bbox": [
+            0.8473,
+            0.3635,
+            0.032,
+            0.0286
+          ]
+        },
+        {
+          "text": "DROPS",
+          "confidence": 1.0,
+          "bbox": [
+            0.6677,
+            0.458,
+            0.0471,
+            0.0369
+          ]
+        },
+        {
+          "text": "100mL/3.381.ore",
+          "confidence": 1.0,
+          "bbox": [
+            0.9228,
+            0.4497,
+            0.0646,
+            0.0578
+          ]
+        },
+        {
+          "text": "greek",
+          "confidence": 1.0,
+          "bbox": [
+            0.7597,
+            0.4996,
+            0.0249,
+            0.0216
+          ]
+        },
+        {
+          "text": "ultra premium",
+          "confidence": 1.0,
+          "bbox": [
+            0.7661,
+            0.4826,
+            0.0474,
+            0.0435
+          ]
+        },
+        {
+          "text": "extra virgin",
+          "confidence": 1.0,
+          "bbox": [
+            0.7733,
+            0.4952,
+            0.0409,
+            0.0345
+          ]
+        },
+        {
+          "text": "virgin",
+          "confidence": 0.5,
+          "bbox": [
+            0.7869,
+            0.4961,
+            0.0257,
+            0.0212
+          ]
+        },
+        {
+          "text": "olive oili",
+          "confidence": 0.5,
+          "bbox": [
+            0.7823,
+            0.506,
+            0.0309,
+            0.0275
+          ]
+        },
+        {
+          "text": "338flaze",
+          "confidence": 1.0,
+          "bbox": [
+            0.7961,
+            0.5806,
+            0.036,
+            0.0312
+          ]
+        }
+      ]
+    },
+    "images/15.jpg": {
+      "text": "_DROPS\nolive oill\n100ml\n338flor ©",
+      "lines": [
+        {
+          "text": "_DROPS",
+          "confidence": 0.5,
+          "bbox": [
+            0.7558,
+            0.5246,
+            0.0485,
+            0.009
+          ]
+        },
+        {
+          "text": "olive oill",
+          "confidence": 0.5,
+          "bbox": [
+            0.7829,
+            0.6061,
+            0.0344,
+            0.0087
+          ]
+        },
+        {
+          "text": "100ml",
+          "confidence": 1.0,
+          "bbox": [
+            0.7132,
+            0.651,
+            0.0174,
+            0.0047
+          ]
+        },
+        {
+          "text": "338flor ©",
+          "confidence": 0.5,
+          "bbox": [
+            0.7132,
+            0.6568,
+            0.0349,
+            0.0075
+          ]
+        }
+      ]
+    },
+    "images/16.jpg": {
+      "text": "ADROPS\ngreek\nuitra premium\nextra virgin\nolive oil\nFL 40.839\n100mL\n3. 38tioz e",
+      "lines": [
+        {
+          "text": "ADROPS",
+          "confidence": 0.5,
+          "bbox": [
+            0.2126,
+            0.6863,
+            0.0647,
+            0.056
+          ]
+        },
+        {
+          "text": "greek",
+          "confidence": 1.0,
+          "bbox": [
+            0.3315,
+            0.737,
+            0.0293,
+            0.0262
+          ]
+        },
+        {
+          "text": "uitra premium",
+          "confidence": 1.0,
+          "bbox": [
+            0.3398,
+            0.7163,
+            0.0552,
+            0.0515
+          ]
+        },
+        {
+          "text": "extra virgin",
+          "confidence": 1.0,
+          "bbox": [
+            0.3484,
+            0.731,
+            0.0467,
+            0.0419
+          ]
+        },
+        {
+          "text": "olive oil",
+          "confidence": 0.5,
+          "bbox": [
+            0.3575,
+            0.7448,
+            0.0364,
+            0.0328
+          ]
+        },
+        {
+          "text": "FL 40.839",
+          "confidence": 0.5,
+          "bbox": [
+            0.3566,
+            0.8385,
+            0.0278,
+            0.0239
+          ]
+        },
+        {
+          "text": "100mL",
+          "confidence": 1.0,
+          "bbox": [
+            0.3622,
+            0.842,
+            0.0338,
+            0.0284
+          ]
+        },
+        {
+          "text": "3. 38tioz e",
+          "confidence": 0.5,
+          "bbox": [
+            0.3716,
+            0.8361,
+            0.0453,
+            0.0409
+          ]
+        }
+      ]
+    },
+    "images/17.jpg": {
+      "text": "LDROPS\ngreek\nultra prernium\nextra virgin\nolive ail\nFL408%\n100mL\n3.38floze",
+      "lines": [
+        {
+          "text": "LDROPS",
+          "confidence": 0.5,
+          "bbox": [
+            0.4474,
+            0.3687,
+            0.074,
+            0.0635
+          ]
+        },
+        {
+          "text": "greek",
+          "confidence": 1.0,
+          "bbox": [
+            0.5873,
+            0.4324,
+            0.0387,
+            0.0335
+          ]
+        },
+        {
+          "text": "ultra prernium",
+          "confidence": 0.5,
+          "bbox": [
+            0.5966,
+            0.4081,
+            0.0737,
+            0.0641
+          ]
+        },
+        {
+          "text": "extra virgin",
+          "confidence": 1.0,
+          "bbox": [
+            0.6078,
+            0.4258,
+            0.0611,
+            0.0521
+          ]
+        },
+        {
+          "text": "olive ail",
+          "confidence": 0.5,
+          "bbox": [
+            0.6191,
+            0.4435,
+            0.0475,
+            0.0409
+          ]
+        },
+        {
+          "text": "FL408%",
+          "confidence": 0.5,
+          "bbox": [
+            0.616,
+            0.556,
+            0.0389,
+            0.032
+          ]
+        },
+        {
+          "text": "100mL",
+          "confidence": 1.0,
+          "bbox": [
+            0.627,
+            0.5618,
+            0.041,
+            0.0322
+          ]
+        },
+        {
+          "text": "3.38floze",
+          "confidence": 0.5,
+          "bbox": [
+            0.6383,
+            0.5543,
+            0.0556,
+            0.0474
+          ]
+        }
+      ]
+    },
+    "images/18.jpg": {
+      "text": "TROFICO'\nSINCE Tos3\nIDROPs®\nVitra prernium\nextra virgin\notive oil",
+      "lines": [
+        {
+          "text": "TROFICO'",
+          "confidence": 0.5,
+          "bbox": [
+            0.0735,
+            0.0468,
+            0.2614,
+            0.2036
+          ]
+        },
+        {
+          "text": "SINCE Tos3",
+          "confidence": 0.5,
+          "bbox": [
+            0.175,
+            0.1375,
+            0.0958,
+            0.0719
+          ]
+        },
+        {
+          "text": "IDROPs®",
+          "confidence": 0.5,
+          "bbox": [
+            0.542,
+            0.6552,
+            0.119,
+            0.099
+          ]
+        },
+        {
+          "text": "Vitra prernium",
+          "confidence": 0.5,
+          "bbox": [
+            0.7958,
+            0.7965,
+            0.1114,
+            0.0862
+          ]
+        },
+        {
+          "text": "extra virgin",
+          "confidence": 0.5,
+          "bbox": [
+            0.8111,
+            0.8229,
+            0.0903,
+            0.0677
+          ]
+        },
+        {
+          "text": "otive oil",
+          "confidence": 0.5,
+          "bbox": [
+            0.825,
+            0.8444,
+            0.0755,
+            0.0566
+          ]
+        }
+      ]
+    },
+    "slide-18/keyframes/scene-01.jpg": {
+      "text": "10°\nTDROPS®\ngreek\nuitra premium\nextra virgin\notive oill\nIDROPS®\nremium",
+      "lines": [
+        {
+          "text": "10°",
+          "confidence": 1.0,
+          "bbox": [
+            -0.0295,
+            0.2774,
+            0.1233,
+            0.1016
+          ]
+        },
+        {
+          "text": "TDROPS®",
+          "confidence": 0.5,
+          "bbox": [
+            0.5594,
+            0.6031,
+            0.1306,
+            0.105
+          ]
+        },
+        {
+          "text": "greek",
+          "confidence": 1.0,
+          "bbox": [
+            0.7847,
+            0.7687,
+            0.0542,
+            0.0406
+          ]
+        },
+        {
+          "text": "uitra premium",
+          "confidence": 1.0,
+          "bbox": [
+            0.797,
+            0.7439,
+            0.1041,
+            0.0753
+          ]
+        },
+        {
+          "text": "extra virgin",
+          "confidence": 1.0,
+          "bbox": [
+            0.8111,
+            0.7667,
+            0.0833,
+            0.0625
+          ]
+        },
+        {
+          "text": "otive oill",
+          "confidence": 0.5,
+          "bbox": [
+            0.8208,
+            0.7875,
+            0.0681,
+            0.051
+          ]
+        },
+        {
+          "text": "IDROPS®",
+          "confidence": 0.5,
+          "bbox": [
+            0.274,
+            0.8234,
+            0.1212,
+            0.1012
+          ]
+        },
+        {
+          "text": "remium",
+          "confidence": 1.0,
+          "bbox": [
+            0.55,
+            0.9583,
+            0.0639,
+            0.0479
+          ]
+        }
+      ]
+    },
+    "slide-18/keyframes/scene-02.jpg": {
+      "text": "DROPs®\nADROPS®\ngreek\nultra premium\nextra virgin\nOlive oill\nca premium\nexta Vism\n100mL/3.38l oze\nolive oil\n1.40.09",
+      "lines": [
+        {
+          "text": "DROPs®",
+          "confidence": 0.5,
+          "bbox": [
+            -0.0472,
+            0.3896,
+            0.1694,
+            0.1271
+          ]
+        },
+        {
+          "text": "ADROPS®",
+          "confidence": 0.5,
+          "bbox": [
+            -0.0293,
+            0.3959,
+            0.1508,
+            0.1313
+          ]
+        },
+        {
+          "text": "greek",
+          "confidence": 1.0,
+          "bbox": [
+            0.2671,
+            0.5875,
+            0.0607,
+            0.0516
+          ]
+        },
+        {
+          "text": "ultra premium",
+          "confidence": 1.0,
+          "bbox": [
+            0.2821,
+            0.5525,
+            0.1225,
+            0.0974
+          ]
+        },
+        {
+          "text": "extra virgin",
+          "confidence": 1.0,
+          "bbox": [
+            0.2986,
+            0.5833,
+            0.1014,
+            0.076
+          ]
+        },
+        {
+          "text": "Olive oill",
+          "confidence": 1.0,
+          "bbox": [
+            0.3154,
+            0.6093,
+            0.0774,
+            0.0623
+          ]
+        },
+        {
+          "text": "ca premium",
+          "confidence": 0.5,
+          "bbox": [
+            -0.0136,
+            0.8152,
+            0.1039,
+            0.0881
+          ]
+        },
+        {
+          "text": "exta Vism",
+          "confidence": 0.5,
+          "bbox": [
+            -0.0134,
+            0.8466,
+            0.0991,
+            0.0798
+          ]
+        },
+        {
+          "text": "100mL/3.38l oze",
+          "confidence": 0.5,
+          "bbox": [
+            0.4519,
+            0.8269,
+            0.1528,
+            0.122
+          ]
+        },
+        {
+          "text": "olive oil",
+          "confidence": 0.5,
+          "bbox": [
+            0.0009,
+            0.8741,
+            0.0787,
+            0.0663
+          ]
+        },
+        {
+          "text": "1.40.09",
+          "confidence": 0.5,
+          "bbox": [
+            0.4361,
+            0.8844,
+            0.0653,
+            0.049
+          ]
+        }
+      ]
+    },
+    "slide-18/keyframes/scene-03.jpg": {
+      "text": "DROPS\nultra premium\nextra Virgin\nOlive oill\nDROPS\nultra premium\nextra virgin\nOlive oill\n100mL/3.381 0z02\nDROPS",
+      "lines": [
+        {
+          "text": "DROPS",
+          "confidence": 1.0,
+          "bbox": [
+            0.4097,
+            0.1979,
+            0.0986,
+            0.074
+          ]
+        },
+        {
+          "text": "ultra premium",
+          "confidence": 1.0,
+          "bbox": [
+            0.6459,
+            0.3121,
+            0.0924,
+            0.0742
+          ]
+        },
+        {
+          "text": "extra Virgin",
+          "confidence": 1.0,
+          "bbox": [
+            0.6615,
+            0.3333,
+            0.0758,
+            0.0595
+          ]
+        },
+        {
+          "text": "Olive oill",
+          "confidence": 0.5,
+          "bbox": [
+            0.6734,
+            0.3551,
+            0.0585,
+            0.046
+          ]
+        },
+        {
+          "text": "DROPS",
+          "confidence": 0.5,
+          "bbox": [
+            0.1388,
+            0.3907,
+            0.1037,
+            0.0814
+          ]
+        },
+        {
+          "text": "ultra premium",
+          "confidence": 1.0,
+          "bbox": [
+            0.375,
+            0.5048,
+            0.1017,
+            0.0792
+          ]
+        },
+        {
+          "text": "extra virgin",
+          "confidence": 1.0,
+          "bbox": [
+            0.3889,
+            0.5281,
+            0.0847,
+            0.0635
+          ]
+        },
+        {
+          "text": "Olive oill",
+          "confidence": 0.5,
+          "bbox": [
+            0.4014,
+            0.5443,
+            0.0736,
+            0.0578
+          ]
+        },
+        {
+          "text": "100mL/3.381 0z02",
+          "confidence": 0.5,
+          "bbox": [
+            0.7833,
+            0.5218,
+            0.126,
+            0.0986
+          ]
+        },
+        {
+          "text": "DROPS",
+          "confidence": 1.0,
+          "bbox": [
+            0.4328,
+            0.9352,
+            0.0961,
+            0.0785
+          ]
+        }
+      ]
+    },
+    "slide-18/keyframes/scene-04.jpg": {
+      "text": "DROPS\n100-\n1380k C\n100-(330f ce c",
+      "lines": [
+        {
+          "text": "DROPS",
+          "confidence": 0.5,
+          "bbox": [
+            0.4278,
+            0.3021,
+            0.0556,
+            0.0167
+          ]
+        },
+        {
+          "text": "100-",
+          "confidence": 1.0,
+          "bbox": [
+            0.3639,
+            0.4687,
+            0.0278,
+            0.0083
+          ]
+        },
+        {
+          "text": "1380k C",
+          "confidence": 0.5,
+          "bbox": [
+            0.3639,
+            0.4771,
+            0.05,
+            0.0104
+          ]
+        },
+        {
+          "text": "100-(330f ce c",
+          "confidence": 0.5,
+          "bbox": [
+            0.1028,
+            0.7104,
+            0.0917,
+            0.0125
+          ]
+        }
+      ]
+    },
+    "slide-18/keyframes/scene-05.jpg": {
+      "text": "",
+      "lines": []
+    },
+    "slide-18/keyframes/scene-06.jpg": {
+      "text": "ADROPS\nuitra premium\naatra virgin\nOlive oll",
+      "lines": [
+        {
+          "text": "ADROPS",
+          "confidence": 0.5,
+          "bbox": [
+            0.5768,
+            0.2991,
+            0.0813,
+            0.0715
+          ]
+        },
+        {
+          "text": "uitra premium",
+          "confidence": 1.0,
+          "bbox": [
+            0.7349,
+            0.3416,
+            0.0729,
+            0.0633
+          ]
+        },
+        {
+          "text": "aatra virgin",
+          "confidence": 0.5,
+          "bbox": [
+            0.7478,
+            0.3599,
+            0.0597,
+            0.0508
+          ]
+        },
+        {
+          "text": "Olive oll",
+          "confidence": 0.5,
+          "bbox": [
+            0.76,
+            0.3768,
+            0.0462,
+            0.04
+          ]
+        }
+      ]
+    },
+    "slide-18/keyframes/scene-07.jpg": {
+      "text": "",
+      "lines": []
+    },
+    "slide-18/keyframes/scene-08.jpg": {
+      "text": "IDROPS",
+      "lines": [
+        {
+          "text": "IDROPS",
+          "confidence": 0.5,
+          "bbox": [
+            0.8819,
+            0.3573,
+            0.1139,
+            0.0854
+          ]
+        }
+      ]
+    },
+    "slide-18/keyframes/scene-09.jpg": {
+      "text": "DRops",
+      "lines": [
+        {
+          "text": "DRops",
+          "confidence": 0.5,
+          "bbox": [
+            0.9254,
+            0.5103,
+            0.0897,
+            0.0817
+          ]
+        }
+      ]
+    },
+    "slide-18/keyframes/scene-10.jpg": {
+      "text": "",
+      "lines": []
+    },
+    "slide-18/keyframes/scene-11.jpg": {
+      "text": "ADROPS®\ngreek\nultra premium\nextra virgin\nOlive oil\nIDROPS\n100mL/3\ngreek\nuiltra premium\nextra virgin\nolive oil",
+      "lines": [
+        {
+          "text": "ADROPS®",
+          "confidence": 0.5,
+          "bbox": [
+            0.4934,
+            0.2344,
+            0.1449,
+            0.1223
+          ]
+        },
+        {
+          "text": "greek",
+          "confidence": 0.5,
+          "bbox": [
+            0.765,
+            0.4092,
+            0.0573,
+            0.0449
+          ]
+        },
+        {
+          "text": "ultra premium",
+          "confidence": 1.0,
+          "bbox": [
+            0.7778,
+            0.3779,
+            0.1114,
+            0.0862
+          ]
+        },
+        {
+          "text": "extra virgin",
+          "confidence": 1.0,
+          "bbox": [
+            0.7917,
+            0.4052,
+            0.0917,
+            0.0688
+          ]
+        },
+        {
+          "text": "Olive oil",
+          "confidence": 0.5,
+          "bbox": [
+            0.8075,
+            0.4272,
+            0.0709,
+            0.0582
+          ]
+        },
+        {
+          "text": "IDROPS",
+          "confidence": 0.5,
+          "bbox": [
+            0.5225,
+            0.6968,
+            0.1032,
+            0.0802
+          ]
+        },
+        {
+          "text": "100mL/3",
+          "confidence": 1.0,
+          "bbox": [
+            0.9319,
+            0.6692,
+            0.0826,
+            0.0647
+          ]
+        },
+        {
+          "text": "greek",
+          "confidence": 1.0,
+          "bbox": [
+            0.7031,
+            0.7987,
+            0.0548,
+            0.0458
+          ]
+        },
+        {
+          "text": "uiltra premium",
+          "confidence": 1.0,
+          "bbox": [
+            0.7143,
+            0.7676,
+            0.1086,
+            0.0863
+          ]
+        },
+        {
+          "text": "extra virgin",
+          "confidence": 1.0,
+          "bbox": [
+            0.7295,
+            0.7936,
+            0.0882,
+            0.0692
+          ]
+        },
+        {
+          "text": "olive oil",
+          "confidence": 0.5,
+          "bbox": [
+            0.7434,
+            0.8168,
+            0.0689,
+            0.0562
+          ]
+        }
+      ]
+    },
+    "slide-18/keyframes/scene-12.jpg": {
+      "text": "DROPS®\nDROPS\nuatra premitam\nultra premiur\nextra vigmn\n338gzC\n100-L/3381 mz C)",
+      "lines": [
+        {
+          "text": "DROPS®",
+          "confidence": 0.5,
+          "bbox": [
+            0.8528,
+            0.325,
+            0.1,
+            0.0271
+          ]
+        },
+        {
+          "text": "DROPS",
+          "confidence": 1.0,
+          "bbox": [
+            0.5806,
+            0.4646,
+            0.0694,
+            0.025
+          ]
+        },
+        {
+          "text": "uatra premitam",
+          "confidence": 0.5,
+          "bbox": [
+            0.8694,
+            0.5063,
+            0.0972,
+            0.0104
+          ]
+        },
+        {
+          "text": "ultra premiur",
+          "confidence": 0.5,
+          "bbox": [
+            0.6111,
+            0.5833,
+            0.0778,
+            0.0104
+          ]
+        },
+        {
+          "text": "extra vigmn",
+          "confidence": 0.5,
+          "bbox": [
+            0.6111,
+            0.5937,
+            0.0677,
+            0.0104
+          ]
+        },
+        {
+          "text": "338gzC",
+          "confidence": 0.5,
+          "bbox": [
+            0.4972,
+            0.6771,
+            0.0583,
+            0.0125
+          ]
+        },
+        {
+          "text": "100-L/3381 mz C)",
+          "confidence": 0.5,
+          "bbox": [
+            0.7432,
+            0.6771,
+            0.1131,
+            0.0206
+          ]
+        }
+      ]
+    },
+    "slide-18/keyframes/scene-13.jpg": {
+      "text": "DROPS\ngreek\nultra premium\nextra vigin\nOllve oil\nTDROPS*\n8.40.0\n100mL\n338floz e\nSitra prentum\nultra premium\nextra virgin\nOlive oil\n11L,408\n100mL/3.38 oze",
+      "lines": [
+        {
+          "text": "DROPS",
+          "confidence": 1.0,
+          "bbox": [
+            0.6852,
+            0.0269,
+            0.1037,
+            0.0746
+          ]
+        },
+        {
+          "text": "greek",
+          "confidence": 1.0,
+          "bbox": [
+            0.8718,
+            0.1457,
+            0.0602,
+            0.0471
+          ]
+        },
+        {
+          "text": "ultra premium",
+          "confidence": 1.0,
+          "bbox": [
+            0.8832,
+            0.1187,
+            0.1234,
+            0.0864
+          ]
+        },
+        {
+          "text": "extra vigin",
+          "confidence": 1.0,
+          "bbox": [
+            0.8993,
+            0.148,
+            0.0974,
+            0.0678
+          ]
+        },
+        {
+          "text": "Ollve oil",
+          "confidence": 0.5,
+          "bbox": [
+            0.9151,
+            0.1719,
+            0.0772,
+            0.0556
+          ]
+        },
+        {
+          "text": "TDROPS*",
+          "confidence": 0.5,
+          "bbox": [
+            0.2847,
+            0.2655,
+            0.1654,
+            0.1295
+          ]
+        },
+        {
+          "text": "8.40.0",
+          "confidence": 0.5,
+          "bbox": [
+            0.8764,
+            0.3427,
+            0.0597,
+            0.0448
+          ]
+        },
+        {
+          "text": "100mL",
+          "confidence": 1.0,
+          "bbox": [
+            0.8902,
+            0.3541,
+            0.0633,
+            0.0456
+          ]
+        },
+        {
+          "text": "338floz e",
+          "confidence": 0.5,
+          "bbox": [
+            0.9069,
+            0.3479,
+            0.0903,
+            0.0677
+          ]
+        },
+        {
+          "text": "Sitra prentum",
+          "confidence": 0.5,
+          "bbox": [
+            0.5778,
+            0.4333,
+            0.1528,
+            0.1146
+          ]
+        },
+        {
+          "text": "ultra premium",
+          "confidence": 1.0,
+          "bbox": [
+            0.5939,
+            0.4507,
+            0.1367,
+            0.0961
+          ]
+        },
+        {
+          "text": "extra virgin",
+          "confidence": 1.0,
+          "bbox": [
+            0.6111,
+            0.4815,
+            0.1102,
+            0.0782
+          ]
+        },
+        {
+          "text": "Olive oil",
+          "confidence": 0.5,
+          "bbox": [
+            0.6245,
+            0.5103,
+            0.0877,
+            0.0611
+          ]
+        },
+        {
+          "text": "11L,408",
+          "confidence": 0.5,
+          "bbox": [
+            0.723,
+            0.8059,
+            0.0686,
+            0.0493
+          ]
+        },
+        {
+          "text": "100mL/3.38 oze",
+          "confidence": 1.0,
+          "bbox": [
+            0.7371,
+            0.7542,
+            0.1678,
+            0.1193
+          ]
+        }
+      ]
+    },
+    "slide-18/keyframes/scene-14.jpg": {
+      "text": "002Brm\nD12",
+      "lines": [
+        {
+          "text": "002Brm",
+          "confidence": 1.0,
+          "bbox": [
+            0.3995,
+            0.4498,
+            0.0248,
+            0.086
+          ]
+        },
+        {
+          "text": "D12",
+          "confidence": 0.5,
+          "bbox": [
+            0.3731,
+            0.5402,
+            0.0369,
+            0.0382
+          ]
+        }
+      ]
+    },
+    "slide-18/keyframes/scene-14-t50.70.jpg": {
+      "text": "NFC\n유기농\n《3\nUOC",
+      "lines": [
+        {
+          "text": "NFC",
+          "confidence": 0.5,
+          "bbox": [
+            0.041,
+            -0.007,
+            0.1489,
+            0.2171
+          ]
+        },
+        {
+          "text": "유기농",
+          "confidence": 1.0,
+          "bbox": [
+            0.1784,
+            -0.0021,
+            0.0601,
+            0.0912
+          ]
+        },
+        {
+          "text": "《3",
+          "confidence": 0.5,
+          "bbox": [
+            0.3528,
+            0.4354,
+            0.0444,
+            0.05
+          ]
+        },
+        {
+          "text": "UOC",
+          "confidence": 0.5,
+          "bbox": [
+            0.4199,
+            0.4112,
+            0.0266,
+            0.0504
+          ]
+        }
+      ]
+    },
+    "slide-18/keyframes/scene-15.jpg": {
+      "text": "DOnA",
+      "lines": [
+        {
+          "text": "DOnA",
+          "confidence": 0.5,
+          "bbox": [
+            0.1203,
+            0.7391,
+            0.0611,
+            0.0596
+          ]
+        }
+      ]
+    },
+    "slide-18/keyframes/scene-16.jpg": {
+      "text": "D20K",
+      "lines": [
+        {
+          "text": "D20K",
+          "confidence": 0.5,
+          "bbox": [
+            0.7944,
+            0.4812,
+            0.0611,
+            0.0271
+          ]
+        }
+      ]
+    },
+    "slide-18/keyframes/scene-17.jpg": {
+      "text": "HTALAY LATHID TOMNE\n유기농\nNFC\n100%\n레몬즙\n레몬 1개가 1포에 쏙!\nIDROPS\n이탈리아 유기농 레몬\nNFC 착즙 100%\ngreek\nuiltra premium\nextra virgin\nolive oil\n100mL\n338floz e",
+      "lines": [
+        {
+          "text": "HTALAY LATHID TOMNE",
+          "confidence": 0.5,
+          "bbox": [
+            0.4163,
+            0.1777,
+            0.1116,
+            0.0775
+          ]
+        },
+        {
+          "text": "유기농",
+          "confidence": 0.5,
+          "bbox": [
+            0.4806,
+            0.2604,
+            0.0681,
+            0.051
+          ]
+        },
+        {
+          "text": "NFC",
+          "confidence": 0.5,
+          "bbox": [
+            0.4984,
+            0.2403,
+            0.1461,
+            0.1057
+          ]
+        },
+        {
+          "text": "100%",
+          "confidence": 1.0,
+          "bbox": [
+            0.5236,
+            0.2604,
+            0.1806,
+            0.1354
+          ]
+        },
+        {
+          "text": "레몬즙",
+          "confidence": 0.5,
+          "bbox": [
+            0.572,
+            0.303,
+            0.1579,
+            0.1164
+          ]
+        },
+        {
+          "text": "레몬 1개가 1포에 쏙!",
+          "confidence": 0.5,
+          "bbox": [
+            0.7348,
+            0.4386,
+            0.1179,
+            0.082
+          ]
+        },
+        {
+          "text": "IDROPS",
+          "confidence": 0.5,
+          "bbox": [
+            0.3198,
+            0.4829,
+            0.119,
+            0.0848
+          ]
+        },
+        {
+          "text": "이탈리아 유기농 레몬",
+          "confidence": 1.0,
+          "bbox": [
+            0.8484,
+            0.5258,
+            0.1177,
+            0.0845
+          ]
+        },
+        {
+          "text": "NFC 착즙 100%",
+          "confidence": 0.5,
+          "bbox": [
+            0.8676,
+            0.5412,
+            0.1019,
+            0.0744
+          ]
+        },
+        {
+          "text": "greek",
+          "confidence": 1.0,
+          "bbox": [
+            0.5096,
+            0.6021,
+            0.0613,
+            0.0479
+          ]
+        },
+        {
+          "text": "uiltra premium",
+          "confidence": 1.0,
+          "bbox": [
+            0.5219,
+            0.5722,
+            0.1226,
+            0.0887
+          ]
+        },
+        {
+          "text": "extra virgin",
+          "confidence": 1.0,
+          "bbox": [
+            0.5368,
+            0.601,
+            0.1,
+            0.0698
+          ]
+        },
+        {
+          "text": "olive oil",
+          "confidence": 0.5,
+          "bbox": [
+            0.5514,
+            0.625,
+            0.0764,
+            0.0573
+          ]
+        },
+        {
+          "text": "100mL",
+          "confidence": 1.0,
+          "bbox": [
+            0.5292,
+            0.8021,
+            0.0597,
+            0.0448
+          ]
+        },
+        {
+          "text": "338floz e",
+          "confidence": 0.5,
+          "bbox": [
+            0.5431,
+            0.7917,
+            0.0931,
+            0.0698
+          ]
+        }
+      ]
+    },
+    "slide-18/keyframes/scene-17-t60.39.jpg": {
+      "text": "NFC\n100%\n레몬즙\nIDROPS\n레몬 1개가 1포대 세\ngreek\nuitra premium\nextra Virgin\nolive oil",
+      "lines": [
+        {
+          "text": "NFC",
+          "confidence": 0.5,
+          "bbox": [
+            0.5902,
+            0.0216,
+            0.1501,
+            0.1088
+          ]
+        },
+        {
+          "text": "100%",
+          "confidence": 1.0,
+          "bbox": [
+            0.6268,
+            0.0541,
+            0.1649,
+            0.1123
+          ]
+        },
+        {
+          "text": "레몬즙",
+          "confidence": 0.5,
+          "bbox": [
+            0.6681,
+            0.0875,
+            0.1635,
+            0.1169
+          ]
+        },
+        {
+          "text": "IDROPS",
+          "confidence": 0.5,
+          "bbox": [
+            0.4161,
+            0.2666,
+            0.1145,
+            0.083
+          ]
+        },
+        {
+          "text": "레몬 1개가 1포대 세",
+          "confidence": 0.5,
+          "bbox": [
+            0.8397,
+            0.2291,
+            0.116,
+            0.0801
+          ]
+        },
+        {
+          "text": "greek",
+          "confidence": 1.0,
+          "bbox": [
+            0.6066,
+            0.3821,
+            0.0671,
+            0.0522
+          ]
+        },
+        {
+          "text": "uitra premium",
+          "confidence": 1.0,
+          "bbox": [
+            0.6192,
+            0.3569,
+            0.1266,
+            0.0871
+          ]
+        },
+        {
+          "text": "extra Virgin",
+          "confidence": 1.0,
+          "bbox": [
+            0.6373,
+            0.3826,
+            0.1007,
+            0.0726
+          ]
+        },
+        {
+          "text": "olive oil",
+          "confidence": 0.5,
+          "bbox": [
+            0.6513,
+            0.4094,
+            0.0772,
+            0.0556
+          ]
+        }
+      ]
+    },
+    "slide-18/keyframes/scene-17-t61.05.jpg": {
+      "text": "Y\nTAIRS14\n유기농\nNFC\n100%\n레몬즙\n레몬 1개가 15이 세\nDROPS\n이탈리아 유기농 레몬\nNFC 착즙 100%\ngreek\nuitra premium\nextra virgin\nolive oill\n100mL\n338fi oz e",
+      "lines": [
+        {
+          "text": "Y",
+          "confidence": 0.3,
+          "bbox": [
+            0.3528,
+            0.1354,
+            0.0167,
+            0.0167
+          ]
+        },
+        {
+          "text": "TAIRS14",
+          "confidence": 0.5,
+          "bbox": [
+            0.3661,
+            0.1356,
+            0.0593,
+            0.0468
+          ]
+        },
+        {
+          "text": "유기농",
+          "confidence": 0.5,
+          "bbox": [
+            0.4255,
+            0.1878,
+            0.0731,
+            0.0508
+          ]
+        },
+        {
+          "text": "NFC",
+          "confidence": 0.5,
+          "bbox": [
+            0.4468,
+            0.1687,
+            0.1476,
+            0.1054
+          ]
+        },
+        {
+          "text": "100%",
+          "confidence": 1.0,
+          "bbox": [
+            0.4851,
+            0.2006,
+            0.1539,
+            0.1107
+          ]
+        },
+        {
+          "text": "레몬즙",
+          "confidence": 0.5,
+          "bbox": [
+            0.5277,
+            0.2322,
+            0.1544,
+            0.1119
+          ]
+        },
+        {
+          "text": "레몬 1개가 15이 세",
+          "confidence": 0.5,
+          "bbox": [
+            0.6916,
+            0.3688,
+            0.1145,
+            0.0815
+          ]
+        },
+        {
+          "text": "DROPS",
+          "confidence": 1.0,
+          "bbox": [
+            0.286,
+            0.4177,
+            0.0958,
+            0.0699
+          ]
+        },
+        {
+          "text": "이탈리아 유기농 레몬",
+          "confidence": 1.0,
+          "bbox": [
+            0.8033,
+            0.4563,
+            0.1195,
+            0.0863
+          ]
+        },
+        {
+          "text": "NFC 착즙 100%",
+          "confidence": 0.5,
+          "bbox": [
+            0.8231,
+            0.4734,
+            0.106,
+            0.0736
+          ]
+        },
+        {
+          "text": "greek",
+          "confidence": 1.0,
+          "bbox": [
+            0.4569,
+            0.5305,
+            0.0613,
+            0.0498
+          ]
+        },
+        {
+          "text": "uitra premium",
+          "confidence": 1.0,
+          "bbox": [
+            0.4676,
+            0.5035,
+            0.1242,
+            0.0874
+          ]
+        },
+        {
+          "text": "extra virgin",
+          "confidence": 1.0,
+          "bbox": [
+            0.4841,
+            0.5301,
+            0.1011,
+            0.071
+          ]
+        },
+        {
+          "text": "olive oill",
+          "confidence": 0.5,
+          "bbox": [
+            0.4967,
+            0.5561,
+            0.0813,
+            0.0563
+          ]
+        },
+        {
+          "text": "100mL",
+          "confidence": 1.0,
+          "bbox": [
+            0.4747,
+            0.7353,
+            0.0615,
+            0.0437
+          ]
+        },
+        {
+          "text": "338fi oz e",
+          "confidence": 0.5,
+          "bbox": [
+            0.4889,
+            0.725,
+            0.0944,
+            0.0708
+          ]
+        }
+      ]
+    },
+    "slide-18/keyframes/scene-17-t61.70.jpg": {
+      "text": "FIRIASLR\n유기농\nNFC\n100%\n레몬즙\n레몬 1개가 1이 쏙!\n유기가공식\nDROPS\nSite pemun\nultra premium\n이탈리아 s\ngreek\nextra virgin\nolive oil\n8.40s\n100mL\n338floz e",
+      "lines": [
+        {
+          "text": "FIRIASLR",
+          "confidence": 0.5,
+          "bbox": [
+            0.5147,
+            0.2156,
+            0.0589,
+            0.0479
+          ]
+        },
+        {
+          "text": "유기농",
+          "confidence": 0.5,
+          "bbox": [
+            0.5765,
+            0.2701,
+            0.0672,
+            0.048
+          ]
+        },
+        {
+          "text": "NFC",
+          "confidence": 0.5,
+          "bbox": [
+            0.5929,
+            0.2478,
+            0.146,
+            0.1076
+          ]
+        },
+        {
+          "text": "100%",
+          "confidence": 1.0,
+          "bbox": [
+            0.6298,
+            0.2788,
+            0.1579,
+            0.1136
+          ]
+        },
+        {
+          "text": "레몬즙",
+          "confidence": 0.5,
+          "bbox": [
+            0.671,
+            0.3131,
+            0.1533,
+            0.1096
+          ]
+        },
+        {
+          "text": "레몬 1개가 1이 쏙!",
+          "confidence": 0.5,
+          "bbox": [
+            0.8286,
+            0.4491,
+            0.1165,
+            0.0783
+          ]
+        },
+        {
+          "text": "유기가공식",
+          "confidence": 0.5,
+          "bbox": [
+            0.9361,
+            0.4781,
+            0.0528,
+            0.0396
+          ]
+        },
+        {
+          "text": "DROPS",
+          "confidence": 1.0,
+          "bbox": [
+            0.4337,
+            0.4927,
+            0.1081,
+            0.0835
+          ]
+        },
+        {
+          "text": "Site pemun",
+          "confidence": 0.5,
+          "bbox": [
+            0.6086,
+            0.567,
+            0.144,
+            0.0994
+          ]
+        },
+        {
+          "text": "ultra premium",
+          "confidence": 1.0,
+          "bbox": [
+            0.6275,
+            0.5825,
+            0.1142,
+            0.0805
+          ]
+        },
+        {
+          "text": "이탈리아 s",
+          "confidence": 1.0,
+          "bbox": [
+            0.9429,
+            0.5637,
+            0.0667,
+            0.0531
+          ]
+        },
+        {
+          "text": "greek",
+          "confidence": 1.0,
+          "bbox": [
+            0.6167,
+            0.6104,
+            0.0556,
+            0.0417
+          ]
+        },
+        {
+          "text": "extra virgin",
+          "confidence": 1.0,
+          "bbox": [
+            0.639,
+            0.6063,
+            0.1013,
+            0.0696
+          ]
+        },
+        {
+          "text": "olive oil",
+          "confidence": 0.5,
+          "bbox": [
+            0.6528,
+            0.6302,
+            0.0764,
+            0.0573
+          ]
+        },
+        {
+          "text": "8.40s",
+          "confidence": 0.5,
+          "bbox": [
+            0.6167,
+            0.7948,
+            0.0618,
+            0.0443
+          ]
+        },
+        {
+          "text": "100mL",
+          "confidence": 1.0,
+          "bbox": [
+            0.6278,
+            0.8021,
+            0.0681,
+            0.051
+          ]
+        },
+        {
+          "text": "338floz e",
+          "confidence": 0.5,
+          "bbox": [
+            0.6417,
+            0.7968,
+            0.0964,
+            0.0686
+          ]
+        }
+      ]
+    },
+    "slide-18/keyframes/scene-18.jpg": {
+      "text": "LDROPS\ngreek\nultra premium\nextra virgin\nOlive oil",
+      "lines": [
+        {
+          "text": "LDROPS",
+          "confidence": 0.5,
+          "bbox": [
+            0.1281,
+            0.8333,
+            0.1007,
+            0.078
+          ]
+        },
+        {
+          "text": "greek",
+          "confidence": 1.0,
+          "bbox": [
+            0.2976,
+            0.9218,
+            0.0524,
+            0.0435
+          ]
+        },
+        {
+          "text": "ultra premium",
+          "confidence": 1.0,
+          "bbox": [
+            0.3096,
+            0.8927,
+            0.0985,
+            0.0798
+          ]
+        },
+        {
+          "text": "extra virgin",
+          "confidence": 1.0,
+          "bbox": [
+            0.3229,
+            0.9157,
+            0.0818,
+            0.0664
+          ]
+        },
+        {
+          "text": "Olive oil",
+          "confidence": 0.5,
+          "bbox": [
+            0.3347,
+            0.9358,
+            0.0731,
+            0.0548
+          ]
+        }
+      ]
+    },
+    "slide-18/keyframes/scene-19.jpg": {
+      "text": "Mitra premium\nextra virgir\nolive al\n100mL",
+      "lines": [
+        {
+          "text": "Mitra premium",
+          "confidence": 0.5,
+          "bbox": [
+            0.9115,
+            0.0372,
+            0.0977,
+            0.0785
+          ]
+        },
+        {
+          "text": "extra virgir",
+          "confidence": 1.0,
+          "bbox": [
+            0.9328,
+            0.0629,
+            0.0741,
+            0.058
+          ]
+        },
+        {
+          "text": "olive al",
+          "confidence": 0.5,
+          "bbox": [
+            0.9411,
+            0.0793,
+            0.0667,
+            0.0549
+          ]
+        },
+        {
+          "text": "100mL",
+          "confidence": 1.0,
+          "bbox": [
+            0.9404,
+            0.2356,
+            0.0623,
+            0.0487
+          ]
+        }
+      ]
+    }
+  }
+}

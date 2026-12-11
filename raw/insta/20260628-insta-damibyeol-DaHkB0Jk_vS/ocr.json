@@ -1,0 +1,654 @@
+{
+  "engine": "ocrmac vision ko-KR,en-US",
+  "items": {
+    "images/01.jpg": {
+      "text": "160년의 세월,\nVassilakis Estate\n다섯 세대의 손끝\nextr virgin oliy\n한 가문의 올리브나무에 스며들었습니다.\n크레타의 바람과 햇살이\nefoupenxo naplevo e\nKoroneiki varie\n올리브가 아니라 시간입니다.\n바실라키스가 지켜온 것은\nnolKAla Kopovi\nra VIgn\nve oil\nsneili variety\nDEXTRACTION\nKaloAa60\nalpeuko naplero\nolkia Kopovelkn\nCSATOTH EN WYXPO\nEL, 40125 / PRODUCT OF GREECE\nVassile\nEAARNIKO IPOION\nBEST BEFORE SEE ON PACE\nANAAODE EPIN ADIO BL DZADAR\nEAF\nEstate\nVassilakis\nPRODUCT OF CREE\nBEST BEFORE: SEE PACKAGINGIAT\nNET QUANT\nNET QUANTITY/KAO TOEOTHE\n200mle\n오래 즐기는 방법\n올리브오일을\n• 뚜껑을 연 뒤에는 2-3개월 안에 드시면 가장 맛있어요.\n• 직사광선을 피해서 실온에 보관해 주세요.\n• 차가운 곳에 두어 탁해지거나 굳어도 자연스러운\n현상이라 상온에 두면 다시 원래 상태로 돌아옵니다.",
+      "lines": [
+        {
+          "text": "160년의 세월,",
+          "confidence": 1.0,
+          "bbox": [
+            0.5011,
+            0.2662,
+            0.3066,
+            0.132
+          ]
+        },
+        {
+          "text": "Vassilakis Estate",
+          "confidence": 1.0,
+          "bbox": [
+            0.5357,
+            0.2489,
+            0.1273,
+            0.0436
+          ]
+        },
+        {
+          "text": "다섯 세대의 손끝",
+          "confidence": 0.5,
+          "bbox": [
+            0.4826,
+            0.3211,
+            0.2212,
+            0.0848
+          ]
+        },
+        {
+          "text": "extr virgin oliy",
+          "confidence": 0.5,
+          "bbox": [
+            0.1849,
+            0.3772,
+            0.2349,
+            0.0339
+          ]
+        },
+        {
+          "text": "한 가문의 올리브나무에 스며들었습니다.",
+          "confidence": 1.0,
+          "bbox": [
+            0.4708,
+            0.3829,
+            0.2794,
+            0.0857
+          ]
+        },
+        {
+          "text": "크레타의 바람과 햇살이",
+          "confidence": 0.5,
+          "bbox": [
+            0.4798,
+            0.3651,
+            0.1628,
+            0.0555
+          ]
+        },
+        {
+          "text": "efoupenxo naplevo e",
+          "confidence": 0.5,
+          "bbox": [
+            0.2062,
+            0.4203,
+            0.1905,
+            0.0309
+          ]
+        },
+        {
+          "text": "Koroneiki varie",
+          "confidence": 1.0,
+          "bbox": [
+            0.2432,
+            0.4061,
+            0.1557,
+            0.0264
+          ]
+        },
+        {
+          "text": "올리브가 아니라 시간입니다.",
+          "confidence": 1.0,
+          "bbox": [
+            0.4521,
+            0.4213,
+            0.1995,
+            0.0653
+          ]
+        },
+        {
+          "text": "바실라키스가 지켜온 것은",
+          "confidence": 1.0,
+          "bbox": [
+            0.4615,
+            0.401,
+            0.1822,
+            0.0628
+          ]
+        },
+        {
+          "text": "nolKAla Kopovi",
+          "confidence": 0.5,
+          "bbox": [
+            0.2427,
+            0.4398,
+            0.1543,
+            0.0289
+          ]
+        },
+        {
+          "text": "ra VIgn",
+          "confidence": 0.5,
+          "bbox": [
+            0.8594,
+            0.5039,
+            0.1233,
+            0.0343
+          ]
+        },
+        {
+          "text": "ve oil",
+          "confidence": 0.5,
+          "bbox": [
+            0.8508,
+            0.5276,
+            0.0872,
+            0.0219
+          ]
+        },
+        {
+          "text": "sneili variety",
+          "confidence": 0.5,
+          "bbox": [
+            0.8399,
+            0.5475,
+            0.1056,
+            0.0232
+          ]
+        },
+        {
+          "text": "DEXTRACTION",
+          "confidence": 1.0,
+          "bbox": [
+            0.836,
+            0.5633,
+            0.1051,
+            0.0194
+          ]
+        },
+        {
+          "text": "KaloAa60",
+          "confidence": 0.5,
+          "bbox": [
+            0.8227,
+            0.5935,
+            0.1006,
+            0.0249
+          ]
+        },
+        {
+          "text": "alpeuko naplero",
+          "confidence": 0.5,
+          "bbox": [
+            0.8305,
+            0.5833,
+            0.1648,
+            0.0233
+          ]
+        },
+        {
+          "text": "olkia Kopovelkn",
+          "confidence": 0.5,
+          "bbox": [
+            0.8166,
+            0.6138,
+            0.1372,
+            0.0236
+          ]
+        },
+        {
+          "text": "CSATOTH EN WYXPO",
+          "confidence": 0.5,
+          "bbox": [
+            0.8093,
+            0.6269,
+            0.1354,
+            0.0191
+          ]
+        },
+        {
+          "text": "EL, 40125 / PRODUCT OF GREECE",
+          "confidence": 1.0,
+          "bbox": [
+            0.8054,
+            0.6424,
+            0.1897,
+            0.0224
+          ]
+        },
+        {
+          "text": "Vassile",
+          "confidence": 0.5,
+          "bbox": [
+            0.1609,
+            0.6568,
+            0.1298,
+            0.0351
+          ]
+        },
+        {
+          "text": "EAARNIKO IPOION",
+          "confidence": 0.5,
+          "bbox": [
+            0.8053,
+            0.654,
+            0.1296,
+            0.0186
+          ]
+        },
+        {
+          "text": "BEST BEFORE SEE ON PACE",
+          "confidence": 1.0,
+          "bbox": [
+            0.8052,
+            0.6661,
+            0.1569,
+            0.0207
+          ]
+        },
+        {
+          "text": "ANAAODE EPIN ADIO BL DZADAR",
+          "confidence": 0.5,
+          "bbox": [
+            0.8054,
+            0.6765,
+            0.1895,
+            0.021
+          ]
+        },
+        {
+          "text": "EAF",
+          "confidence": 0.5,
+          "bbox": [
+            0.2326,
+            0.689,
+            0.0465,
+            0.0174
+          ]
+        },
+        {
+          "text": "Estate",
+          "confidence": 0.5,
+          "bbox": [
+            0.8637,
+            0.7124,
+            0.0888,
+            0.0261
+          ]
+        },
+        {
+          "text": "Vassilakis",
+          "confidence": 0.5,
+          "bbox": [
+            0.889,
+            0.7044,
+            0.0922,
+            0.0169
+          ]
+        },
+        {
+          "text": "PRODUCT OF CREE",
+          "confidence": 1.0,
+          "bbox": [
+            0.114,
+            0.719,
+            0.1461,
+            0.0167
+          ]
+        },
+        {
+          "text": "BEST BEFORE: SEE PACKAGINGIAT",
+          "confidence": 1.0,
+          "bbox": [
+            0.079,
+            0.7315,
+            0.1771,
+            0.0163
+          ]
+        },
+        {
+          "text": "NET QUANT",
+          "confidence": 1.0,
+          "bbox": [
+            0.1723,
+            0.7507,
+            0.076,
+            0.0126
+          ]
+        },
+        {
+          "text": "NET QUANTITY/KAO TOEOTHE",
+          "confidence": 0.5,
+          "bbox": [
+            0.8036,
+            0.7481,
+            0.1911,
+            0.0196
+          ]
+        },
+        {
+          "text": "200mle",
+          "confidence": 1.0,
+          "bbox": [
+            0.8049,
+            0.7576,
+            0.0839,
+            0.0221
+          ]
+        },
+        {
+          "text": "오래 즐기는 방법",
+          "confidence": 1.0,
+          "bbox": [
+            0.2545,
+            0.7874,
+            0.1175,
+            0.0476
+          ]
+        },
+        {
+          "text": "올리브오일을",
+          "confidence": 1.0,
+          "bbox": [
+            0.2831,
+            0.7782,
+            0.0957,
+            0.0398
+          ]
+        },
+        {
+          "text": "• 뚜껑을 연 뒤에는 2-3개월 안에 드시면 가장 맛있어요.",
+          "confidence": 1.0,
+          "bbox": [
+            0.3688,
+            0.8214,
+            0.3019,
+            0.097
+          ]
+        },
+        {
+          "text": "• 직사광선을 피해서 실온에 보관해 주세요.",
+          "confidence": 1.0,
+          "bbox": [
+            0.3773,
+            0.8022,
+            0.2369,
+            0.0788
+          ]
+        },
+        {
+          "text": "• 차가운 곳에 두어 탁해지거나 굳어도 자연스러운",
+          "confidence": 0.5,
+          "bbox": [
+            0.3592,
+            0.8421,
+            0.2748,
+            0.0885
+          ]
+        },
+        {
+          "text": "현상이라 상온에 두면 다시 원래 상태로 돌아옵니다.",
+          "confidence": 1.0,
+          "bbox": [
+            0.3654,
+            0.8588,
+            0.2816,
+            0.0917
+          ]
+        }
+      ]
+    },
+    "images/02.jpg": {
+      "text": "Vassilakis\nEstate\n들었습니다!\nEST CRETE 1865\nextra virgin olive oil\nefapeuo napOevo tarcas\nkoroneiki variety\nROISla Kopovekn\nextra rirgin\nolive oil\nTo\nSapeand repl\nCOLD FETRACTION\nkoroneli mrs\nTaseilati\nVassilakis Dstale\nDARLY HARYEST\nheayne cywon\n155",
+      "lines": [
+        {
+          "text": "Vassilakis",
+          "confidence": 1.0,
+          "bbox": [
+            0.3929,
+            0.3152,
+            0.1288,
+            0.0208
+          ]
+        },
+        {
+          "text": "Estate",
+          "confidence": 1.0,
+          "bbox": [
+            0.3913,
+            0.3397,
+            0.0817,
+            0.0168
+          ]
+        },
+        {
+          "text": "들었습니다!",
+          "confidence": 1.0,
+          "bbox": [
+            0.7791,
+            0.337,
+            0.0517,
+            0.009
+          ]
+        },
+        {
+          "text": "EST CRETE 1865",
+          "confidence": 1.0,
+          "bbox": [
+            0.3928,
+            0.3549,
+            0.1059,
+            0.0146
+          ]
+        },
+        {
+          "text": "extra virgin olive oil",
+          "confidence": 1.0,
+          "bbox": [
+            0.6001,
+            0.5959,
+            0.2465,
+            0.0665
+          ]
+        },
+        {
+          "text": "efapeuo napOevo tarcas",
+          "confidence": 0.5,
+          "bbox": [
+            0.6205,
+            0.6383,
+            0.204,
+            0.0471
+          ]
+        },
+        {
+          "text": "koroneiki variety",
+          "confidence": 1.0,
+          "bbox": [
+            0.6536,
+            0.6386,
+            0.1433,
+            0.0283
+          ]
+        },
+        {
+          "text": "ROISla Kopovekn",
+          "confidence": 0.5,
+          "bbox": [
+            0.6597,
+            0.6615,
+            0.1334,
+            0.0282
+          ]
+        },
+        {
+          "text": "extra rirgin",
+          "confidence": 0.5,
+          "bbox": [
+            0.3199,
+            0.6816,
+            0.1387,
+            0.0638
+          ]
+        },
+        {
+          "text": "olive oil",
+          "confidence": 1.0,
+          "bbox": [
+            0.3205,
+            0.7107,
+            0.104,
+            0.0462
+          ]
+        },
+        {
+          "text": "To",
+          "confidence": 0.5,
+          "bbox": [
+            0.6376,
+            0.7047,
+            0.1492,
+            0.0745
+          ]
+        },
+        {
+          "text": "Sapeand repl",
+          "confidence": 0.5,
+          "bbox": [
+            0.3232,
+            0.7284,
+            0.1325,
+            0.063
+          ]
+        },
+        {
+          "text": "COLD FETRACTION",
+          "confidence": 1.0,
+          "bbox": [
+            0.3254,
+            0.7334,
+            0.1001,
+            0.0397
+          ]
+        },
+        {
+          "text": "koroneli mrs",
+          "confidence": 0.5,
+          "bbox": [
+            0.3256,
+            0.7271,
+            0.0988,
+            0.0367
+          ]
+        },
+        {
+          "text": "Taseilati",
+          "confidence": 0.5,
+          "bbox": [
+            0.3859,
+            0.7894,
+            0.074,
+            0.0474
+          ]
+        },
+        {
+          "text": "Vassilakis Dstale",
+          "confidence": 0.5,
+          "bbox": [
+            0.5922,
+            0.7717,
+            0.2209,
+            0.0602
+          ]
+        },
+        {
+          "text": "DARLY HARYEST",
+          "confidence": 0.5,
+          "bbox": [
+            0.6452,
+            0.8025,
+            0.1306,
+            0.0367
+          ]
+        },
+        {
+          "text": "heayne cywon",
+          "confidence": 0.5,
+          "bbox": [
+            0.6559,
+            0.8204,
+            0.0938,
+            0.0195
+          ]
+        },
+        {
+          "text": "155",
+          "confidence": 1.0,
+          "bbox": [
+            0.2771,
+            0.8416,
+            0.0388,
+            0.0131
+          ]
+        }
+      ]
+    },
+    "images/03.jpg": {
+      "text": "fe\nDeLonghi\nextra virgin olive oil\nempens naptevo exaora60\nkoroneiki variebl\nBOIKIAla KOpOVElKn",
+      "lines": [
+        {
+          "text": "fe",
+          "confidence": 0.5,
+          "bbox": [
+            0.5428,
+            0.0436,
+            0.089,
+            0.0363
+          ]
+        },
+        {
+          "text": "DeLonghi",
+          "confidence": 0.5,
+          "bbox": [
+            0.0242,
+            0.2688,
+            0.1705,
+            0.0429
+          ]
+        },
+        {
+          "text": "extra virgin olive oil",
+          "confidence": 1.0,
+          "bbox": [
+            0.4118,
+            0.4514,
+            0.2637,
+            0.0508
+          ]
+        },
+        {
+          "text": "empens naptevo exaora60",
+          "confidence": 0.5,
+          "bbox": [
+            0.4273,
+            0.4874,
+            0.2249,
+            0.0411
+          ]
+        },
+        {
+          "text": "koroneiki variebl",
+          "confidence": 0.5,
+          "bbox": [
+            0.4544,
+            0.4831,
+            0.1576,
+            0.0346
+          ]
+        },
+        {
+          "text": "BOIKIAla KOpOVElKn",
+          "confidence": 0.5,
+          "bbox": [
+            0.4656,
+            0.5094,
+            0.1436,
+            0.024
+          ]
+        }
+      ]
+    },
+    "images/04.jpg": {
+      "text": "",
+      "lines": []
+    }
+  }
+}

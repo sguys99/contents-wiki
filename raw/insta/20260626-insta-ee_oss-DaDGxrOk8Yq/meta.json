@@ -1,0 +1,80 @@
+{
+  "stem": "20260626-insta-ee_oss-DaDGxrOk8Yq",
+  "platform": "insta",
+  "format": "carousel",
+  "url": "https://www.instagram.com/p/DaDGxrOk8Yq/",
+  "source_url": "https://www.instagram.com/p/DaDGxrOk8Yq/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA%3D%3D",
+  "handle": "ee_oss",
+  "postid": "DaDGxrOk8Yq",
+  "title": "#협찬",
+  "published_at": "2026-06-26",
+  "collected_at": "2026-12-11T18:46:33+09:00",
+  "date_source": "published",
+  "metrics": {
+    "likes": 3,
+    "comments": null,
+    "views": null
+  },
+  "notion": {
+    "name": "ee_oss",
+    "campaign_no": 32,
+    "post_type": "인스타",
+    "route": "쇼핑커넥트",
+    "sponsored_qty": 2,
+    "product_tags": [
+      "트로피코"
+    ],
+    "notion_url": "https://app.notion.com/p/4316150bf13c81e2bf99c560ecab8fdf",
+    "product_slugs": [
+      "trofico-4drops"
+    ]
+  },
+  "disclosure_hint": [
+    {
+      "keyword": "협찬",
+      "source": "caption"
+    },
+    {
+      "keyword": "#협찬",
+      "source": "caption"
+    }
+  ],
+  "extraction": {
+    "tool": "gallery-dl",
+    "tier": 1,
+    "notes": [
+      "gallery-dl은 댓글 수·조회수를 주지 않음"
+    ]
+  },
+  "caption": "#협찬\n저녁은 간단하게 \n그리스산 올리브오일 TROFICO 엑스트라버진 올리브유로 \n바질페스토파스타 \n그리스4개 지역 최상급의 유기농100%올리브를 엄선해 \n블렌딩한 제품으로 \n산도 0.5%이하 프리미엄엑스트라버진올리브오일로 첫맛은 부드럽고 뒷맛은 은은한 후추향이 맴돌아 어떤 요리에도 조화로운 맛이 나더라고요!\n\n바나플레이스 1주년 기념 단독 기간한정 특별할인 진행 중\n6월8일부터 6월28일까지 \n전제품 2~30%할인과 리뷰이벤트로 \n사진/동영상 리뷰 작성시 네이버포인트 2,000 적립\n베스트리뷰 선정시 5,000 추가 적립\n알림설정 고객 대상 차후 특별 쿠폰 지급된다고하니\n올리브오일 구매하실 분들이라면 \n1년에 단한번뿐인 이 기회를 놓치지 마세요!\n\n#엑스트라버진올리브오일 #엑스트라버진올리브오일효능 #올리브오일추천 #올리브오일보관 #올리브오일요리 #오일파스타",
+  "hashtags": [
+    "협찬",
+    "엑스트라버진올리브오일",
+    "엑스트라버진올리브오일효능",
+    "올리브오일추천",
+    "올리브오일보관",
+    "올리브오일요리",
+    "오일파스타"
+  ],
+  "slide_count": 10,
+  "video_slides": [
+    6
+  ],
+  "media": [
+    {
+      "dir": "slide-06",
+      "duration": 5.67,
+      "width": 1078,
+      "height": 720,
+      "has_audio": false,
+      "speech": false,
+      "scene_count": 1
+    }
+  ],
+  "duration": 5.67,
+  "speech": false,
+  "ocr": {
+    "count": 11,
+    "with_text": 7
+  }
+}

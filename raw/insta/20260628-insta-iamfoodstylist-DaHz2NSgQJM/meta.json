@@ -1,0 +1,80 @@
+{
+  "stem": "20260628-insta-iamfoodstylist-DaHz2NSgQJM",
+  "platform": "insta",
+  "format": "carousel",
+  "url": "https://www.instagram.com/p/DaHz2NSgQJM/",
+  "source_url": "https://www.instagram.com/p/DaHz2NSgQJM/?igsh=ZG04c3Q5ZDd2Mjlk",
+  "handle": "iamfoodstylist",
+  "postid": "DaHz2NSgQJM",
+  "title": "#광고 나이들수록 꼭 라벨을 먼저 보게 되네요!",
+  "published_at": "2026-06-28",
+  "collected_at": "2026-12-11T18:46:57+09:00",
+  "date_source": "published",
+  "metrics": {
+    "likes": 3,
+    "comments": null,
+    "views": null
+  },
+  "notion": {
+    "name": "김현학 푸드디렉터",
+    "campaign_no": 33,
+    "post_type": "인스타",
+    "route": "쇼핑커넥트",
+    "sponsored_qty": null,
+    "product_tags": [
+      "EG200",
+      "MG200"
+    ],
+    "notion_url": "https://app.notion.com/p/4316150bf13c8192a599ddb881b24deb",
+    "product_slugs": [
+      "vassilakis-eg200",
+      "vassilakis-mg200"
+    ]
+  },
+  "disclosure_hint": [
+    {
+      "keyword": "광고",
+      "source": "caption"
+    },
+    {
+      "keyword": "#광고",
+      "source": "caption"
+    }
+  ],
+  "extraction": {
+    "tool": "gallery-dl",
+    "tier": 1,
+    "notes": [
+      "gallery-dl은 댓글 수·조회수를 주지 않음"
+    ]
+  },
+  "caption": "#광고 나이들수록 꼭 라벨을 먼저 보게 되네요!\n\n푸드디렉터의 주방에서 절대 타협할 수 없는 단 하나의 식재료,\n바로 요리의 베이스가 되는 ’올리브오일‘입니다.\n\n그리스 산지의 신선함을 냉압착으로 짜낸\n프리미엄 엑스트라 버진, [바나플레이스 TROFICO & 바실라키스] 🌿\n\n열을 가하기보다 요거트 볼이나 빵 위에 생으로 한 바퀴 둘러보세요.\n입안을 감도는 묵직한 고소함과 목을 치는 알싸한 폴리페놀의 향연!\n평범한 식탁이 순식간에 고급 레스토랑으로 변하는 마법을 경험하실 겁니다.\n\n마침 스마트스토어 입점 1주년을 맞이해\n네이버쇼핑페스타(넾다세일) 기획전이 7월 5일까지 진행된다고 하네요!\n파격 할인부터 베스트 후기 빵빵한 리워드 혜택까지, 절대 놓치지 마세요.\n\n컴팩트한 사이즈에 고급스런 패키지까지\n부담없는 선물로도 추천드려요!\n\n👉 [바나플레이스 넾다세일 기획전 구경 가기] 상단 프로필 링크 클릭! \n\n#엑스트라버진올리브오일 #올리브오일추천 #올리브오일요리 #바나플레이스",
+  "hashtags": [
+    "광고",
+    "엑스트라버진올리브오일",
+    "올리브오일추천",
+    "올리브오일요리",
+    "바나플레이스"
+  ],
+  "slide_count": 7,
+  "video_slides": [
+    2
+  ],
+  "media": [
+    {
+      "dir": "slide-02",
+      "duration": 6.96,
+      "width": 720,
+      "height": 960,
+      "has_audio": true,
+      "speech": false,
+      "scene_count": 1
+    }
+  ],
+  "duration": 6.96,
+  "speech": false,
+  "ocr": {
+    "count": 8,
+    "with_text": 4
+  }
+}

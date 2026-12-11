@@ -1,0 +1,82 @@
+{
+  "stem": "20251225-insta-ttong74-DSsAjdxCX0M",
+  "platform": "insta",
+  "format": "reel",
+  "url": "https://www.instagram.com/p/DSsAjdxCX0M/",
+  "source_url": "https://www.instagram.com/p/DSsAjdxCX0M/",
+  "handle": "ttong74",
+  "postid": "DSsAjdxCX0M",
+  "title": "#협찬",
+  "published_at": "2025-12-25",
+  "collected_at": "2026-12-11T18:02:20+09:00",
+  "date_source": "published",
+  "metrics": {
+    "likes": 3,
+    "comments": null,
+    "views": null
+  },
+  "notion": {
+    "name": "엘리펀트 엘여사",
+    "campaign_no": 10,
+    "post_type": "인스타",
+    "route": "쇼핑커넥트",
+    "sponsored_qty": null,
+    "product_tags": [
+      "EG200",
+      "MG200"
+    ],
+    "notion_url": "https://app.notion.com/p/4316150bf13c81549eb3cc944fa37ee2",
+    "product_slugs": [
+      "vassilakis-eg200",
+      "vassilakis-mg200"
+    ]
+  },
+  "disclosure_hint": [
+    {
+      "keyword": "협찬",
+      "source": "caption"
+    },
+    {
+      "keyword": "#협찬",
+      "source": "caption"
+    }
+  ],
+  "extraction": {
+    "tool": "gallery-dl",
+    "tier": 1,
+    "notes": [
+      "gallery-dl은 댓글 수·조회수를 주지 않음"
+    ]
+  },
+  "caption": "#협찬 \n평범한 식탁이 5성급 호텔로 변하는 한 방울의 마법!✨\n\n150년 전통 그리스 명가, \n바실라키스 올리브오일을 드디어 만났어요. \n샐러드에 EG200 한 스푼이면 \n향긋한 허브향이 입안 가득! \n파스타와 식전빵에는 \n부드러운 MG200이 찰떡이에요.\n낮은 산도와 풍부한 폴리페놀로 건강함은 기본, \n깊은 풍미에 입맛이 확 살아나요. \n요리의 완성을 경험하고 싶다면 꼭 소장하세요! 🌿\n\n #바실라키스 #EG200 #MG200 #그리스올리브오일 #엑스트라버진 #피니싱오일 #홈쿡 #온더테이블 #데일리오일 #인생올리브유",
+  "hashtags": [
+    "협찬",
+    "바실라키스",
+    "EG200",
+    "MG200",
+    "그리스올리브오일",
+    "엑스트라버진",
+    "피니싱오일",
+    "홈쿡",
+    "온더테이블",
+    "데일리오일",
+    "인생올리브유"
+  ],
+  "duration": 36.53,
+  "media": [
+    {
+      "dir": ".",
+      "duration": 36.53,
+      "width": 1080,
+      "height": 1920,
+      "has_audio": true,
+      "speech": true,
+      "scene_count": 9
+    }
+  ],
+  "speech": true,
+  "ocr": {
+    "count": 10,
+    "with_text": 10
+  }
+}

@@ -1,0 +1,535 @@
+{
+  "engine": "ocrmac vision ko-KR,en-US",
+  "items": {
+    "images/01.jpg": {
+      "text": "",
+      "lines": []
+    },
+    "images/02.jpg": {
+      "text": "",
+      "lines": []
+    },
+    "images/03.webp": {
+      "text": "extra virgin olive oil\n155\nKoroneiki variety\nolive oil\nCapenx6 aplevo emi6abo\nnOIKiAla xopovelkn\nSmdaso\nVassil akis Estate\nBAREY HARVEST\nDEORESCVERIAHO TIROIOS/EN\nneans orromions\nSPACK JNORMA, 200ml e",
+      "lines": [
+        {
+          "text": "extra virgin olive oil",
+          "confidence": 1.0,
+          "bbox": [
+            0.5838,
+            0.3021,
+            0.1246,
+            0.0219
+          ]
+        },
+        {
+          "text": "155",
+          "confidence": 1.0,
+          "bbox": [
+            0.7195,
+            0.3096,
+            0.0145,
+            0.0102
+          ]
+        },
+        {
+          "text": "Koroneiki variety",
+          "confidence": 1.0,
+          "bbox": [
+            0.6053,
+            0.3194,
+            0.0727,
+            0.0169
+          ]
+        },
+        {
+          "text": "olive oil",
+          "confidence": 1.0,
+          "bbox": [
+            0.3823,
+            0.3372,
+            0.0407,
+            0.0116
+          ]
+        },
+        {
+          "text": "Capenx6 aplevo emi6abo",
+          "confidence": 0.5,
+          "bbox": [
+            0.5909,
+            0.3279,
+            0.1073,
+            0.0191
+          ]
+        },
+        {
+          "text": "nOIKiAla xopovelkn",
+          "confidence": 0.5,
+          "bbox": [
+            0.6069,
+            0.3409,
+            0.0695,
+            0.0145
+          ]
+        },
+        {
+          "text": "Smdaso",
+          "confidence": 0.5,
+          "bbox": [
+            0.3808,
+            0.3706,
+            0.0407,
+            0.0087
+          ]
+        },
+        {
+          "text": "Vassil akis Estate",
+          "confidence": 1.0,
+          "bbox": [
+            0.5749,
+            0.4435,
+            0.1139,
+            0.0324
+          ]
+        },
+        {
+          "text": "BAREY HARVEST",
+          "confidence": 1.0,
+          "bbox": [
+            0.5981,
+            0.4643,
+            0.068,
+            0.0146
+          ]
+        },
+        {
+          "text": "DEORESCVERIAHO TIROIOS/EN",
+          "confidence": 0.5,
+          "bbox": [
+            0.5822,
+            0.4735,
+            0.1202,
+            0.0204
+          ]
+        },
+        {
+          "text": "neans orromions",
+          "confidence": 0.5,
+          "bbox": [
+            0.6011,
+            0.4728,
+            0.0607,
+            0.0141
+          ]
+        },
+        {
+          "text": "SPACK JNORMA, 200ml e",
+          "confidence": 0.5,
+          "bbox": [
+            0.5986,
+            0.4925,
+            0.0832,
+            0.0113
+          ]
+        }
+      ]
+    },
+    "images/04.webp": {
+      "text": "extra virgin oliveal\neapeuki mpbevoandn\nkoroneiki variety\nnolaNia Kopoven\nVassiakis Beate\nBEST BEFORE SEE PACKACING/ANAAOZH KATA TROTDADHIRE\nPRODUCT OF GREECE / EAAHNIKO ToloNIE\nEARLY HARVEST\nNET CUANITY/RAB 000M 200mle\nnpayns osoubis",
+      "lines": [
+        {
+          "text": "extra virgin oliveal",
+          "confidence": 1.0,
+          "bbox": [
+            0.1718,
+            0.3876,
+            0.2319,
+            0.1919
+          ]
+        },
+        {
+          "text": "eapeuki mpbevoandn",
+          "confidence": 0.5,
+          "bbox": [
+            0.2379,
+            0.4419,
+            0.1796,
+            0.1623
+          ]
+        },
+        {
+          "text": "koroneiki variety",
+          "confidence": 1.0,
+          "bbox": [
+            0.2439,
+            0.4411,
+            0.141,
+            0.1185
+          ]
+        },
+        {
+          "text": "nolaNia Kopoven",
+          "confidence": 0.5,
+          "bbox": [
+            0.2908,
+            0.4759,
+            0.1219,
+            0.1093
+          ]
+        },
+        {
+          "text": "Vassiakis Beate",
+          "confidence": 0.5,
+          "bbox": [
+            0.4061,
+            0.6203,
+            0.2218,
+            0.2266
+          ]
+        },
+        {
+          "text": "BEST BEFORE SEE PACKACING/ANAAOZH KATA TROTDADHIRE",
+          "confidence": 0.5,
+          "bbox": [
+            0.4186,
+            0.7024,
+            0.2308,
+            0.2461
+          ]
+        },
+        {
+          "text": "PRODUCT OF GREECE / EAAHNIKO ToloNIE",
+          "confidence": 0.5,
+          "bbox": [
+            0.4375,
+            0.6708,
+            0.2108,
+            0.2445
+          ]
+        },
+        {
+          "text": "EARLY HARVEST",
+          "confidence": 1.0,
+          "bbox": [
+            0.4912,
+            0.6802,
+            0.1137,
+            0.1304
+          ]
+        },
+        {
+          "text": "NET CUANITY/RAB 000M 200mle",
+          "confidence": 0.5,
+          "bbox": [
+            0.5037,
+            0.698,
+            0.1587,
+            0.2017
+          ]
+        },
+        {
+          "text": "npayns osoubis",
+          "confidence": 0.5,
+          "bbox": [
+            0.5169,
+            0.6991,
+            0.0933,
+            0.112
+          ]
+        }
+      ]
+    },
+    "images/05.webp": {
+      "text": "(\nertra vingl\nOlive oil\nCOLD EETRACTIAN\nkonneill wang?\neaa62.000\n15",
+      "lines": [
+        {
+          "text": "(",
+          "confidence": 0.5,
+          "bbox": [
+            0.3314,
+            0.3212,
+            0.0291,
+            0.0218
+          ]
+        },
+        {
+          "text": "ertra vingl",
+          "confidence": 0.5,
+          "bbox": [
+            0.3692,
+            0.3376,
+            0.0925,
+            0.0318
+          ]
+        },
+        {
+          "text": "Olive oil",
+          "confidence": 0.5,
+          "bbox": [
+            0.3679,
+            0.3578,
+            0.0669,
+            0.0228
+          ]
+        },
+        {
+          "text": "COLD EETRACTIAN",
+          "confidence": 0.5,
+          "bbox": [
+            0.3641,
+            0.3787,
+            0.0687,
+            0.0185
+          ]
+        },
+        {
+          "text": "konneill wang?",
+          "confidence": 0.5,
+          "bbox": [
+            0.3671,
+            0.3725,
+            0.0686,
+            0.0153
+          ]
+        },
+        {
+          "text": "eaa62.000",
+          "confidence": 0.5,
+          "bbox": [
+            0.3613,
+            0.4026,
+            0.0581,
+            0.015
+          ]
+        },
+        {
+          "text": "15",
+          "confidence": 1.0,
+          "bbox": [
+            0.3227,
+            0.4562,
+            0.0203,
+            0.0176
+          ]
+        }
+      ]
+    },
+    "images/06.webp": {
+      "text": "Hein olive oil\n1.33\ntho gm6a60\nrariely\nHOVEANDA\nwimmer\nLatC\n2010",
+      "lines": [
+        {
+          "text": "Hein olive oil",
+          "confidence": 0.5,
+          "bbox": [
+            0.3682,
+            0.5539,
+            0.1188,
+            0.0438
+          ]
+        },
+        {
+          "text": "1.33",
+          "confidence": 0.5,
+          "bbox": [
+            0.5029,
+            0.5667,
+            0.0311,
+            0.025
+          ]
+        },
+        {
+          "text": "tho gm6a60",
+          "confidence": 0.5,
+          "bbox": [
+            0.3981,
+            0.5897,
+            0.0741,
+            0.0238
+          ]
+        },
+        {
+          "text": "rariely",
+          "confidence": 0.5,
+          "bbox": [
+            0.4069,
+            0.5834,
+            0.0367,
+            0.0172
+          ]
+        },
+        {
+          "text": "HOVEANDA",
+          "confidence": 0.5,
+          "bbox": [
+            0.4108,
+            0.6035,
+            0.0346,
+            0.0127
+          ]
+        },
+        {
+          "text": "wimmer",
+          "confidence": 0.5,
+          "bbox": [
+            0.504,
+            0.5999,
+            0.0349,
+            0.0203
+          ]
+        },
+        {
+          "text": "LatC",
+          "confidence": 0.5,
+          "bbox": [
+            0.4578,
+            0.702,
+            0.0349,
+            0.0119
+          ]
+        },
+        {
+          "text": "2010",
+          "confidence": 1.0,
+          "bbox": [
+            0.6235,
+            0.7209,
+            0.0363,
+            0.1119
+          ]
+        }
+      ]
+    },
+    "slide-01/keyframes/scene-01.jpg": {
+      "text": "0\ne",
+      "lines": [
+        {
+          "text": "0",
+          "confidence": 1.0,
+          "bbox": [
+            0.4,
+            0.5222,
+            0.0278,
+            0.0333
+          ]
+        },
+        {
+          "text": "e",
+          "confidence": 0.5,
+          "bbox": [
+            0.375,
+            0.6306,
+            0.0278,
+            0.0306
+          ]
+        }
+      ]
+    },
+    "slide-01/keyframes/scene-02.jpg": {
+      "text": "Virein olive 에l",
+      "lines": [
+        {
+          "text": "Virein olive 에l",
+          "confidence": 0.5,
+          "bbox": [
+            0.3783,
+            0.7666,
+            0.1347,
+            0.0553
+          ]
+        }
+      ]
+    },
+    "slide-01/keyframes/scene-03.jpg": {
+      "text": "tr Vrgin olline ol\nC\n1\nEstate",
+      "lines": [
+        {
+          "text": "tr Vrgin olline ol",
+          "confidence": 0.5,
+          "bbox": [
+            0.3296,
+            0.6893,
+            0.1667,
+            0.0498
+          ]
+        },
+        {
+          "text": "C",
+          "confidence": 0.5,
+          "bbox": [
+            0.7583,
+            0.7361,
+            0.025,
+            0.0278
+          ]
+        },
+        {
+          "text": "1",
+          "confidence": 1.0,
+          "bbox": [
+            0.7556,
+            0.7639,
+            0.0167,
+            0.0278
+          ]
+        },
+        {
+          "text": "Estate",
+          "confidence": 1.0,
+          "bbox": [
+            0.4329,
+            0.8302,
+            0.0634,
+            0.0361
+          ]
+        }
+      ]
+    },
+    "slide-01/keyframes/scene-03-t09.59.jpg": {
+      "text": "\" man 에서 에\n_~\nBatare",
+      "lines": [
+        {
+          "text": "\" man 에서 에",
+          "confidence": 0.5,
+          "bbox": [
+            0.3267,
+            0.7041,
+            0.1588,
+            0.0585
+          ]
+        },
+        {
+          "text": "_~",
+          "confidence": 0.3,
+          "bbox": [
+            0.4278,
+            0.7389,
+            0.0389,
+            0.0306
+          ]
+        },
+        {
+          "text": "Batare",
+          "confidence": 0.5,
+          "bbox": [
+            0.4252,
+            0.8429,
+            0.0689,
+            0.0408
+          ]
+        }
+      ]
+    },
+    "slide-02/keyframes/scene-01.jpg": {
+      "text": "",
+      "lines": []
+    },
+    "slide-02/keyframes/scene-02.jpg": {
+      "text": "",
+      "lines": []
+    },
+    "slide-02/keyframes/scene-03.jpg": {
+      "text": "",
+      "lines": []
+    }
+  }
+}

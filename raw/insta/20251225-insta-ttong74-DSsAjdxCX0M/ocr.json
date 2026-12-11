@@ -1,0 +1,395 @@
+{
+  "engine": "ocrmac vision ko-KR,en-US",
+  "items": {
+    "cover.jpg": {
+      "text": "Vassilakis\nextra virgin olive oil",
+      "lines": [
+        {
+          "text": "Vassilakis",
+          "confidence": 1.0,
+          "bbox": [
+            0.1341,
+            0.1613,
+            0.7349,
+            0.0876
+          ]
+        },
+        {
+          "text": "extra virgin olive oil",
+          "confidence": 1.0,
+          "bbox": [
+            0.3094,
+            0.2658,
+            0.3844,
+            0.0246
+          ]
+        }
+      ]
+    },
+    "keyframes/scene-01.jpg": {
+      "text": "Vassilakis\nextra virgin olive oil\nme migh olle ol\n15S\nThL\nAssilakis statc\nHATVEST",
+      "lines": [
+        {
+          "text": "Vassilakis",
+          "confidence": 1.0,
+          "bbox": [
+            0.1392,
+            0.1647,
+            0.7268,
+            0.0834
+          ]
+        },
+        {
+          "text": "extra virgin olive oil",
+          "confidence": 1.0,
+          "bbox": [
+            0.3101,
+            0.266,
+            0.3798,
+            0.0233
+          ]
+        },
+        {
+          "text": "me migh olle ol",
+          "confidence": 0.5,
+          "bbox": [
+            0.7649,
+            0.3052,
+            0.1652,
+            0.0177
+          ]
+        },
+        {
+          "text": "15S",
+          "confidence": 0.5,
+          "bbox": [
+            0.9457,
+            0.3081,
+            0.0223,
+            0.0148
+          ]
+        },
+        {
+          "text": "ThL",
+          "confidence": 0.5,
+          "bbox": [
+            0.9406,
+            0.3241,
+            0.0233,
+            0.0218
+          ]
+        },
+        {
+          "text": "Assilakis statc",
+          "confidence": 1.0,
+          "bbox": [
+            0.7766,
+            0.4117,
+            0.1389,
+            0.0161
+          ]
+        },
+        {
+          "text": "HATVEST",
+          "confidence": 0.5,
+          "bbox": [
+            0.832,
+            0.4259,
+            0.0491,
+            0.0059
+          ]
+        }
+      ]
+    },
+    "keyframes/scene-02.jpg": {
+      "text": "Vassilakis\nextra virgin olive oil\nFigin\nnet variety\nVaseil alis 고",
+      "lines": [
+        {
+          "text": "Vassilakis",
+          "confidence": 1.0,
+          "bbox": [
+            0.1419,
+            0.1607,
+            0.724,
+            0.0856
+          ]
+        },
+        {
+          "text": "extra virgin olive oil",
+          "confidence": 1.0,
+          "bbox": [
+            0.3127,
+            0.266,
+            0.3773,
+            0.0233
+          ]
+        },
+        {
+          "text": "Figin",
+          "confidence": 0.5,
+          "bbox": [
+            0.1536,
+            0.4684,
+            0.07,
+            0.0328
+          ]
+        },
+        {
+          "text": "net variety",
+          "confidence": 0.5,
+          "bbox": [
+            0.1931,
+            0.4667,
+            0.0664,
+            0.0266
+          ]
+        },
+        {
+          "text": "Vaseil alis 고",
+          "confidence": 0.5,
+          "bbox": [
+            0.2381,
+            0.5336,
+            0.1186,
+            0.0561
+          ]
+        }
+      ]
+    },
+    "keyframes/scene-03.jpg": {
+      "text": "Vassilakis\nextra virgin olive oil",
+      "lines": [
+        {
+          "text": "Vassilakis",
+          "confidence": 0.5,
+          "bbox": [
+            0.131,
+            0.1591,
+            0.7328,
+            0.0887
+          ]
+        },
+        {
+          "text": "extra virgin olive oil",
+          "confidence": 1.0,
+          "bbox": [
+            0.3127,
+            0.2672,
+            0.3798,
+            0.0221
+          ]
+        }
+      ]
+    },
+    "keyframes/scene-04.jpg": {
+      "text": "Vassilakis\nextra virgin olive oil",
+      "lines": [
+        {
+          "text": "Vassilakis",
+          "confidence": 1.0,
+          "bbox": [
+            0.1391,
+            0.1643,
+            0.727,
+            0.0827
+          ]
+        },
+        {
+          "text": "extra virgin olive oil",
+          "confidence": 1.0,
+          "bbox": [
+            0.3127,
+            0.266,
+            0.385,
+            0.0233
+          ]
+        }
+      ]
+    },
+    "keyframes/scene-05.jpg": {
+      "text": "Vassilakis\nextra virgin olive oil",
+      "lines": [
+        {
+          "text": "Vassilakis",
+          "confidence": 1.0,
+          "bbox": [
+            0.1421,
+            0.1628,
+            0.7235,
+            0.0843
+          ]
+        },
+        {
+          "text": "extra virgin olive oil",
+          "confidence": 1.0,
+          "bbox": [
+            0.3101,
+            0.266,
+            0.3798,
+            0.0233
+          ]
+        }
+      ]
+    },
+    "keyframes/scene-06.jpg": {
+      "text": "hssilakis\nextra virgin olive oil",
+      "lines": [
+        {
+          "text": "hssilakis",
+          "confidence": 0.5,
+          "bbox": [
+            0.2447,
+            0.1667,
+            0.6191,
+            0.0837
+          ]
+        },
+        {
+          "text": "extra virgin olive oil",
+          "confidence": 1.0,
+          "bbox": [
+            0.3095,
+            0.2626,
+            0.3811,
+            0.0294
+          ]
+        }
+      ]
+    },
+    "keyframes/scene-07.jpg": {
+      "text": "Yassilakis\nextra virgin olive oil",
+      "lines": [
+        {
+          "text": "Yassilakis",
+          "confidence": 1.0,
+          "bbox": [
+            0.1446,
+            0.1668,
+            0.7212,
+            0.0793
+          ]
+        },
+        {
+          "text": "extra virgin olive oil",
+          "confidence": 1.0,
+          "bbox": [
+            0.3101,
+            0.266,
+            0.3798,
+            0.0233
+          ]
+        }
+      ]
+    },
+    "keyframes/scene-08.jpg": {
+      "text": "Vassilakis\nextra virgin olive oil",
+      "lines": [
+        {
+          "text": "Vassilakis",
+          "confidence": 1.0,
+          "bbox": [
+            0.1391,
+            0.1646,
+            0.7269,
+            0.0822
+          ]
+        },
+        {
+          "text": "extra virgin olive oil",
+          "confidence": 1.0,
+          "bbox": [
+            0.3101,
+            0.266,
+            0.3798,
+            0.0247
+          ]
+        }
+      ]
+    },
+    "keyframes/scene-09.jpg": {
+      "text": "Vassilakis\nextra virgin olive oil\nmy\ncan Migin dlivc 에\n0\n1i\ntra Virgi\nMassilakis Bstate",
+      "lines": [
+        {
+          "text": "Vassilakis",
+          "confidence": 1.0,
+          "bbox": [
+            0.155,
+            0.1686,
+            0.7132,
+            0.0772
+          ]
+        },
+        {
+          "text": "extra virgin olive oil",
+          "confidence": 1.0,
+          "bbox": [
+            0.3101,
+            0.266,
+            0.3798,
+            0.0247
+          ]
+        },
+        {
+          "text": "my",
+          "confidence": 0.5,
+          "bbox": [
+            0.2997,
+            0.4026,
+            0.0517,
+            0.0204
+          ]
+        },
+        {
+          "text": "can Migin dlivc 에",
+          "confidence": 0.5,
+          "bbox": [
+            0.5633,
+            0.4156,
+            0.1266,
+            0.0146
+          ]
+        },
+        {
+          "text": "0",
+          "confidence": 1.0,
+          "bbox": [
+            0.3204,
+            0.4288,
+            0.0207,
+            0.0174
+          ]
+        },
+        {
+          "text": "1i",
+          "confidence": 1.0,
+          "bbox": [
+            0.3204,
+            0.4462,
+            0.0233,
+            0.0204
+          ]
+        },
+        {
+          "text": "tra Virgi",
+          "confidence": 0.5,
+          "bbox": [
+            0.3592,
+            0.4462,
+            0.0661,
+            0.0102
+          ]
+        },
+        {
+          "text": "Massilakis Bstate",
+          "confidence": 1.0,
+          "bbox": [
+            0.5607,
+            0.5029,
+            0.1214,
+            0.016
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "stem": "20260112-insta-tourrye-DTaS6aSkzcW",
+  "platform": "insta",
+  "format": "carousel",
+  "url": "https://www.instagram.com/p/DTaS6aSkzcW/",
+  "source_url": "https://www.instagram.com/p/DTaS6aSkzcW/?igsh=MWpnc3YxaTBsczRveQ%3D%3D&img_index=5",
+  "handle": "tourrye",
+  "postid": "DTaS6aSkzcW",
+  "title": "#협찬",
+  "published_at": "2026-01-12",
+  "collected_at": "2026-12-11T18:05:57+09:00",
+  "date_source": "published",
+  "metrics": {
+    "likes": 49,
+    "comments": null,
+    "views": null
+  },
+  "notion": {
+    "name": "tourrye",
+    "campaign_no": 17,
+    "post_type": "인스타",
+    "route": "쇼핑커넥트",
+    "sponsored_qty": 2,
+    "product_tags": [
+      "트로피코"
+    ],
+    "notion_url": "https://app.notion.com/p/4316150bf13c8184bc61ff22277b1f4d",
+    "product_slugs": [
+      "trofico-4drops"
+    ]
+  },
+  "disclosure_hint": [
+    {
+      "keyword": "협찬",
+      "source": "caption"
+    },
+    {
+      "keyword": "#협찬",
+      "source": "caption"
+    }
+  ],
+  "extraction": {
+    "tool": "gallery-dl",
+    "tier": 1,
+    "notes": [
+      "gallery-dl은 댓글 수·조회수를 주지 않음"
+    ]
+  },
+  "caption": "#협찬\n요즘 아침 루틴에 빠지지 않고 챙기는 게 바로\n그리스 전통 방식으로 냉압착해 만든\nTROFICO 4DROPS 올리브오일이에요 🌿\n\n올리브오일은 가공 과정이 정말 중요하다고 하잖아요.\nTROFICO 4DROPS는 그리스 전통 냉압착 방식으로 만들어져서\n불필요한 열을 가하지 않고,\n올리브 본연의 풍미와 영양을 그대로 담아낸 게 특징이에요 ✨\n\n처음 열었을 때 느껴지는 향도 과하지 않고 은은해서\n올리브오일 특유의 쓴맛이나 텁텁함이 거의 없었어요.\n그래서 공복에 먹어도 부담이 덜했고,\n샐러드나 요리에 떨어뜨리기에도 딱 좋더라고요 🫒\n\n저는 아침에 공복으로 한잔씩 먹거나\n샐러드, 오일파스타를 만들 때 쓰고 있어요 🍝\n푸릇푸릇한 맛부터 과일향까지 은은하게 나서\n전체적인 풍미를 올려주는 느낌이에요.\n이래서 프리미엄이 좋다는거구나 싶은 맛이랄까...\n\n올리브오일을 매일 챙기고 싶었는데\n뭘살지 망설이고 계셨다면 진짜 추천하는 \n프리미엄 엑스트라버진 올리브오일🌱\n\n#4drops #엑스트라버진 #올리브오일 #엑스트라버진올리브오일",
+  "hashtags": [
+    "협찬",
+    "4drops",
+    "엑스트라버진",
+    "올리브오일",
+    "엑스트라버진올리브오일"
+  ],
+  "slide_count": 5,
+  "video_slides": [
+    3
+  ],
+  "media": [
+    {
+      "dir": "slide-03",
+      "duration": 7.41,
+      "width": 828,
+      "height": 1102,
+      "has_audio": true,
+      "speech": false,
+      "scene_count": 1
+    }
+  ],
+  "duration": 7.41,
+  "speech": false,
+  "ocr": {
+    "count": 6,
+    "with_text": 6
+  }
+}

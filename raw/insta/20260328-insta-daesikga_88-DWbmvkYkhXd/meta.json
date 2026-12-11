@@ -1,0 +1,63 @@
+{
+  "stem": "20260328-insta-daesikga_88-DWbmvkYkhXd",
+  "platform": "insta",
+  "format": "carousel",
+  "url": "https://www.instagram.com/p/DWbmvkYkhXd/",
+  "source_url": "https://www.instagram.com/p/DWbmvkYkhXd/?igsh=MWxuYWZseXJmejVnNg%3D%3D",
+  "handle": "daesikga_88",
+  "postid": "DWbmvkYkhXd",
+  "title": "#협찬",
+  "published_at": "2026-03-28",
+  "collected_at": "2026-12-11T18:44:35+09:00",
+  "date_source": "published",
+  "metrics": {
+    "likes": 17,
+    "comments": null,
+    "views": null
+  },
+  "notion": {
+    "name": "먹부림일기",
+    "campaign_no": 27,
+    "post_type": "인스타",
+    "route": "쇼핑커넥트",
+    "sponsored_qty": 2,
+    "product_tags": [
+      "트로피코"
+    ],
+    "notion_url": "https://app.notion.com/p/4316150bf13c81eeb27dc058d3bb6102",
+    "product_slugs": [
+      "trofico-4drops"
+    ]
+  },
+  "disclosure_hint": [
+    {
+      "keyword": "협찬",
+      "source": "caption"
+    },
+    {
+      "keyword": "#협찬",
+      "source": "caption"
+    }
+  ],
+  "extraction": {
+    "tool": "gallery-dl",
+    "tier": 1,
+    "notes": [
+      "gallery-dl은 댓글 수·조회수를 주지 않음"
+    ]
+  },
+  "caption": "#협찬\n\n올리브오일 하나 바꿨을 뿐인데\n요리 맛이 확 달라지는 거 아시나요? 👀\n\n요즘 제가 꽂힌\nTROFICO 엑스트라버진 올리브유\n\n✔ 그냥 올리브로 만든 게 아니라\n연구 + 실험 + 블렌딩으로\n‘질리지 않는 맛’을 설계한 오일\n\n✔ 그리스 4가지 지역 올리브 블렌딩\n→ 너무 강하지도, 약하지도 않은 균형\n\n✔ 100% 유기농 올리브 + 콜드프레스\n→ 향이 깔끔하고 자연스럽게 살아있어요\n\n✔ 일부러 30%를 버리는 정제 방식\n→ 남은 70%의 완성도를 높인다고 👏\n\n맛은요?\n첫맛은 부드럽고\n뒤에는 은은하게 남는 후추향✨\n\n샐러드, 파스타, 빵 찍어 먹기까지\n진짜 데일리로 쓰기 좋은 오일이에요\n\n그래서 요즘 제 기준\n찐 올리브오일추천 제품 💛\n\n요리 자주 하시는 분들이라면\n한 번 써보시면 바로 느끼실 듯…\n\n#올리브오일추천 #트로피코 #엑스트라버진올리브유 #유기농올리브유 샐러드오일 파스타오일 요리필수템 홈쿡아이템 주방템추천 건강한식재료",
+  "hashtags": [
+    "협찬",
+    "올리브오일추천",
+    "트로피코",
+    "엑스트라버진올리브유",
+    "유기농올리브유"
+  ],
+  "slide_count": 9,
+  "video_slides": [],
+  "ocr": {
+    "count": 9,
+    "with_text": 9
+  }
+}

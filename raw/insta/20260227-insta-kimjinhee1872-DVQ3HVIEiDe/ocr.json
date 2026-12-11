@@ -1,0 +1,1210 @@
+{
+  "engine": "ocrmac vision ko-KR,en-US",
+  "items": {
+    "cover.jpg": {
+      "text": "DROPS\natma promum\ncrted vrgin\nativ 안\ngreek\nuiltra promium\nextra Virgin\nollve oll",
+      "lines": [
+        {
+          "text": "DROPS",
+          "confidence": 1.0,
+          "bbox": [
+            0.2167,
+            0.6265,
+            0.1882,
+            0.0797
+          ]
+        },
+        {
+          "text": "atma promum",
+          "confidence": 0.5,
+          "bbox": [
+            0.6894,
+            0.7404,
+            0.1397,
+            0.0173
+          ]
+        },
+        {
+          "text": "crted vrgin",
+          "confidence": 0.5,
+          "bbox": [
+            0.6835,
+            0.7511,
+            0.1113,
+            0.0143
+          ]
+        },
+        {
+          "text": "ativ 안",
+          "confidence": 0.5,
+          "bbox": [
+            0.6796,
+            0.7595,
+            0.0842,
+            0.0167
+          ]
+        },
+        {
+          "text": "greek",
+          "confidence": 0.5,
+          "bbox": [
+            0.4488,
+            0.7944,
+            0.1057,
+            0.0514
+          ]
+        },
+        {
+          "text": "uiltra promium",
+          "confidence": 0.5,
+          "bbox": [
+            0.4618,
+            0.7749,
+            0.217,
+            0.0874
+          ]
+        },
+        {
+          "text": "extra Virgin",
+          "confidence": 0.5,
+          "bbox": [
+            0.4807,
+            0.8086,
+            0.1718,
+            0.0683
+          ]
+        },
+        {
+          "text": "ollve oll",
+          "confidence": 0.5,
+          "bbox": [
+            0.4949,
+            0.8371,
+            0.1328,
+            0.0583
+          ]
+        }
+      ]
+    },
+    "keyframes/scene-01.jpg": {
+      "text": "깔끔하게 포장된\n상자안에\n가지런한 TROFICO\n엑스트라버진올리브오일\nCiltra premium\n100mL/3,388 cC\ngreek\n100mL 3380or 1",
+      "lines": [
+        {
+          "text": "깔끔하게 포장된",
+          "confidence": 1.0,
+          "bbox": [
+            0.2661,
+            0.3052,
+            0.4651,
+            0.0393
+          ]
+        },
+        {
+          "text": "상자안에",
+          "confidence": 0.5,
+          "bbox": [
+            0.3704,
+            0.3458,
+            0.2667,
+            0.0458
+          ]
+        },
+        {
+          "text": "가지런한 TROFICO",
+          "confidence": 1.0,
+          "bbox": [
+            0.199,
+            0.3953,
+            0.6021,
+            0.038
+          ]
+        },
+        {
+          "text": "엑스트라버진올리브오일",
+          "confidence": 0.5,
+          "bbox": [
+            0.155,
+            0.4404,
+            0.6848,
+            0.0378
+          ]
+        },
+        {
+          "text": "Ciltra premium",
+          "confidence": 0.5,
+          "bbox": [
+            0.1294,
+            0.6625,
+            0.1133,
+            0.0486
+          ]
+        },
+        {
+          "text": "100mL/3,388 cC",
+          "confidence": 0.5,
+          "bbox": [
+            0.6097,
+            0.6556,
+            0.0993,
+            0.0499
+          ]
+        },
+        {
+          "text": "greek",
+          "confidence": 1.0,
+          "bbox": [
+            0.1207,
+            0.6806,
+            0.0507,
+            0.024
+          ]
+        },
+        {
+          "text": "100mL 3380or 1",
+          "confidence": 0.5,
+          "bbox": [
+            0.299,
+            0.7759,
+            0.1599,
+            0.0882
+          ]
+        }
+      ]
+    },
+    "keyframes/scene-02.jpg": {
+      "text": "^\nIDROPS®\ngreek\nultra premium\nextra virgin\nolive oil\n이자체로 선물해도\n너무 좋을 패키지에요\n00mL/3.38fl oz (",
+      "lines": [
+        {
+          "text": "^",
+          "confidence": 0.3,
+          "bbox": [
+            0.2067,
+            0.2558,
+            0.0956,
+            0.061
+          ]
+        },
+        {
+          "text": "IDROPS®",
+          "confidence": 0.5,
+          "bbox": [
+            0.2384,
+            0.2973,
+            0.1706,
+            0.0416
+          ]
+        },
+        {
+          "text": "greek",
+          "confidence": 1.0,
+          "bbox": [
+            0.35,
+            0.5052,
+            0.0699,
+            0.0213
+          ]
+        },
+        {
+          "text": "ultra premium",
+          "confidence": 1.0,
+          "bbox": [
+            0.3537,
+            0.5108,
+            0.1582,
+            0.0287
+          ]
+        },
+        {
+          "text": "extra virgin",
+          "confidence": 1.0,
+          "bbox": [
+            0.359,
+            0.5285,
+            0.1213,
+            0.0218
+          ]
+        },
+        {
+          "text": "olive oil",
+          "confidence": 1.0,
+          "bbox": [
+            0.3613,
+            0.5439,
+            0.0884,
+            0.0201
+          ]
+        },
+        {
+          "text": "이자체로 선물해도",
+          "confidence": 0.5,
+          "bbox": [
+            0.3101,
+            0.6192,
+            0.5245,
+            0.0378
+          ]
+        },
+        {
+          "text": "너무 좋을 패키지에요",
+          "confidence": 1.0,
+          "bbox": [
+            0.2687,
+            0.6641,
+            0.6072,
+            0.038
+          ]
+        },
+        {
+          "text": "00mL/3.38fl oz (",
+          "confidence": 0.5,
+          "bbox": [
+            0.2316,
+            0.7659,
+            0.1726,
+            0.0311
+          ]
+        }
+      ]
+    },
+    "keyframes/scene-02-t07.44.jpg": {
+      "text": "깔끔하게 포장된\n상자안에\n가지런한 TROFICO\n엑스트라버진올리브오일\ngreek\nultra pren\nextra Virgin\nolive oll",
+      "lines": [
+        {
+          "text": "깔끔하게 포장된",
+          "confidence": 1.0,
+          "bbox": [
+            0.2661,
+            0.3052,
+            0.4651,
+            0.0393
+          ]
+        },
+        {
+          "text": "상자안에",
+          "confidence": 0.5,
+          "bbox": [
+            0.3704,
+            0.3458,
+            0.2667,
+            0.0458
+          ]
+        },
+        {
+          "text": "가지런한 TROFICO",
+          "confidence": 1.0,
+          "bbox": [
+            0.199,
+            0.3953,
+            0.5995,
+            0.038
+          ]
+        },
+        {
+          "text": "엑스트라버진올리브오일",
+          "confidence": 0.5,
+          "bbox": [
+            0.155,
+            0.4404,
+            0.6873,
+            0.0378
+          ]
+        },
+        {
+          "text": "greek",
+          "confidence": 1.0,
+          "bbox": [
+            0.0882,
+            0.653,
+            0.0515,
+            0.0329
+          ]
+        },
+        {
+          "text": "ultra pren",
+          "confidence": 0.5,
+          "bbox": [
+            0.1027,
+            0.6429,
+            0.0766,
+            0.0459
+          ]
+        },
+        {
+          "text": "extra Virgin",
+          "confidence": 1.0,
+          "bbox": [
+            0.1168,
+            0.6405,
+            0.088,
+            0.0528
+          ]
+        },
+        {
+          "text": "olive oll",
+          "confidence": 0.5,
+          "bbox": [
+            0.133,
+            0.6562,
+            0.0671,
+            0.0419
+          ]
+        }
+      ]
+    },
+    "keyframes/scene-03.jpg": {
+      "text": "깔끔하고\n심플한 디자인V\nTROFICO\nSINCE 1952",
+      "lines": [
+        {
+          "text": "깔끔하고",
+          "confidence": 1.0,
+          "bbox": [
+            0.3151,
+            0.3515,
+            0.2612,
+            0.0412
+          ]
+        },
+        {
+          "text": "심플한 디자인V",
+          "confidence": 0.5,
+          "bbox": [
+            0.1922,
+            0.3905,
+            0.5045,
+            0.0564
+          ]
+        },
+        {
+          "text": "TROFICO",
+          "confidence": 0.5,
+          "bbox": [
+            0.3123,
+            0.6009,
+            0.2246,
+            0.0327
+          ]
+        },
+        {
+          "text": "SINCE 1952",
+          "confidence": 1.0,
+          "bbox": [
+            0.389,
+            0.6239,
+            0.0723,
+            0.013
+          ]
+        }
+      ]
+    },
+    "keyframes/scene-04.jpg": {
+      "text": "깔끔하고\nultra premium\n심플한 디자인 V\nextra virgin\nolive ail\ngreek\nultra premium\nextra virgin\nolive oil\n100mL/3.381l o\n5140.53P\n100mL/3.38f.oz (",
+      "lines": [
+        {
+          "text": "깔끔하고",
+          "confidence": 1.0,
+          "bbox": [
+            0.3149,
+            0.351,
+            0.2617,
+            0.0436
+          ]
+        },
+        {
+          "text": "ultra premium",
+          "confidence": 1.0,
+          "bbox": [
+            0.7204,
+            0.3602,
+            0.118,
+            0.0506
+          ]
+        },
+        {
+          "text": "심플한 디자인 V",
+          "confidence": 0.5,
+          "bbox": [
+            0.1549,
+            0.3897,
+            0.542,
+            0.0582
+          ]
+        },
+        {
+          "text": "extra virgin",
+          "confidence": 1.0,
+          "bbox": [
+            0.7355,
+            0.3748,
+            0.0975,
+            0.0427
+          ]
+        },
+        {
+          "text": "olive ail",
+          "confidence": 0.5,
+          "bbox": [
+            0.7496,
+            0.3898,
+            0.0754,
+            0.0365
+          ]
+        },
+        {
+          "text": "greek",
+          "confidence": 1.0,
+          "bbox": [
+            0.3473,
+            0.5131,
+            0.0675,
+            0.0359
+          ]
+        },
+        {
+          "text": "ultra premium",
+          "confidence": 1.0,
+          "bbox": [
+            0.3594,
+            0.4943,
+            0.1355,
+            0.0636
+          ]
+        },
+        {
+          "text": "extra virgin",
+          "confidence": 1.0,
+          "bbox": [
+            0.3728,
+            0.5145,
+            0.1121,
+            0.0508
+          ]
+        },
+        {
+          "text": "olive oil",
+          "confidence": 1.0,
+          "bbox": [
+            0.3886,
+            0.5327,
+            0.0838,
+            0.0422
+          ]
+        },
+        {
+          "text": "100mL/3.381l o",
+          "confidence": 1.0,
+          "bbox": [
+            0.8725,
+            0.5564,
+            0.1392,
+            0.0709
+          ]
+        },
+        {
+          "text": "5140.53P",
+          "confidence": 0.5,
+          "bbox": [
+            0.4626,
+            0.7616,
+            0.0763,
+            0.0415
+          ]
+        },
+        {
+          "text": "100mL/3.38f.oz (",
+          "confidence": 1.0,
+          "bbox": [
+            0.4735,
+            0.7295,
+            0.1734,
+            0.0911
+          ]
+        }
+      ]
+    },
+    "keyframes/scene-05.jpg": {
+      "text": "이토록 색영롱한\n올리브오일\n1\nROPS\ngreek\nultra premium\nextra Virgin\nolive oil\nEL-40 839\n3.38fl oz e",
+      "lines": [
+        {
+          "text": "이토록 색영롱한",
+          "confidence": 0.5,
+          "bbox": [
+            0.2636,
+            0.3358,
+            0.4755,
+            0.0408
+          ]
+        },
+        {
+          "text": "올리브오일",
+          "confidence": 1.0,
+          "bbox": [
+            0.3384,
+            0.3849,
+            0.3207,
+            0.0413
+          ]
+        },
+        {
+          "text": "1",
+          "confidence": 0.5,
+          "bbox": [
+            0.5866,
+            0.5305,
+            0.0775,
+            0.048
+          ]
+        },
+        {
+          "text": "ROPS",
+          "confidence": 0.5,
+          "bbox": [
+            0.199,
+            0.5908,
+            0.115,
+            0.0647
+          ]
+        },
+        {
+          "text": "greek",
+          "confidence": 1.0,
+          "bbox": [
+            0.4174,
+            0.7093,
+            0.0823,
+            0.048
+          ]
+        },
+        {
+          "text": "ultra premium",
+          "confidence": 1.0,
+          "bbox": [
+            0.4341,
+            0.6764,
+            0.1644,
+            0.0943
+          ]
+        },
+        {
+          "text": "extra Virgin",
+          "confidence": 1.0,
+          "bbox": [
+            0.4548,
+            0.7071,
+            0.1341,
+            0.077
+          ]
+        },
+        {
+          "text": "olive oil",
+          "confidence": 1.0,
+          "bbox": [
+            0.4716,
+            0.7347,
+            0.1059,
+            0.0596
+          ]
+        },
+        {
+          "text": "EL-40 839",
+          "confidence": 0.5,
+          "bbox": [
+            0.4134,
+            0.9211,
+            0.0834,
+            0.0469
+          ]
+        },
+        {
+          "text": "3.38fl oz e",
+          "confidence": 0.5,
+          "bbox": [
+            0.4476,
+            0.9286,
+            0.1307,
+            0.0714
+          ]
+        }
+      ]
+    },
+    "keyframes/scene-05-t16.81.jpg": {
+      "text": "깔끔하고\n심플한 디자인 V\nIDROPS®\ngreek\nMitra premium\nextra Vogin\nolive oll",
+      "lines": [
+        {
+          "text": "깔끔하고",
+          "confidence": 1.0,
+          "bbox": [
+            0.3152,
+            0.3516,
+            0.261,
+            0.0409
+          ]
+        },
+        {
+          "text": "심플한 디자인 V",
+          "confidence": 1.0,
+          "bbox": [
+            0.1925,
+            0.3955,
+            0.4965,
+            0.0506
+          ]
+        },
+        {
+          "text": "IDROPS®",
+          "confidence": 0.5,
+          "bbox": [
+            0.6124,
+            0.5727,
+            0.1344,
+            0.0233
+          ]
+        },
+        {
+          "text": "greek",
+          "confidence": 0.5,
+          "bbox": [
+            0.6512,
+            0.7208,
+            0.0465,
+            0.0074
+          ]
+        },
+        {
+          "text": "Mitra premium",
+          "confidence": 1.0,
+          "bbox": [
+            0.6478,
+            0.7272,
+            0.1232,
+            0.0136
+          ]
+        },
+        {
+          "text": "extra Vogin",
+          "confidence": 1.0,
+          "bbox": [
+            0.6478,
+            0.7366,
+            0.0945,
+            0.0113
+          ]
+        },
+        {
+          "text": "olive oll",
+          "confidence": 0.5,
+          "bbox": [
+            0.6486,
+            0.7456,
+            0.0646,
+            0.0087
+          ]
+        }
+      ]
+    },
+    "keyframes/scene-06.jpg": {
+      "text": "DROPS\n디자인자체가 예쁘고\n들기 딱좋은 크기라서\n더 자주먹을 수있어요.\n산패걱정도 덜한 용량^^",
+      "lines": [
+        {
+          "text": "DROPS",
+          "confidence": 0.5,
+          "bbox": [
+            0.6434,
+            0.5464,
+            0.1214,
+            0.0193
+          ]
+        },
+        {
+          "text": "디자인자체가 예쁘고",
+          "confidence": 1.0,
+          "bbox": [
+            0.2171,
+            0.6061,
+            0.5194,
+            0.035
+          ]
+        },
+        {
+          "text": "들기 딱좋은 크기라서",
+          "confidence": 0.5,
+          "bbox": [
+            0.2119,
+            0.6468,
+            0.5271,
+            0.0365
+          ]
+        },
+        {
+          "text": "더 자주먹을 수있어요.",
+          "confidence": 1.0,
+          "bbox": [
+            0.2067,
+            0.689,
+            0.553,
+            0.0423
+          ]
+        },
+        {
+          "text": "산패걱정도 덜한 용량^^",
+          "confidence": 0.5,
+          "bbox": [
+            0.1704,
+            0.725,
+            0.6222,
+            0.0458
+          ]
+        }
+      ]
+    },
+    "keyframes/scene-06-t19.80.jpg": {
+      "text": "Botted by TROFICO SA.\n6th km National Road\nA unique blend of\nof Agrinio-Antimio.\nAgrinio, 30100, Greece.\n+30.2641.051.643\nDROP\nultra premium extra\n0디자인자체가 예쁘고\nails from\natroficosa.com\nsa.com\nvirgin olive,\nof Greece.\n000 들기 딱좋은 크기라서\n더 자주먹을 수있어요.\nIngredients:\nBest betore end:\nsee on the bottle\n350030\n213013\n5",
+      "lines": [
+        {
+          "text": "Botted by TROFICO SA.",
+          "confidence": 1.0,
+          "bbox": [
+            0.312,
+            0.4903,
+            0.2472,
+            0.0701
+          ]
+        },
+        {
+          "text": "6th km National Road",
+          "confidence": 1.0,
+          "bbox": [
+            0.322,
+            0.5055,
+            0.2399,
+            0.0677
+          ]
+        },
+        {
+          "text": "A unique blend of",
+          "confidence": 1.0,
+          "bbox": [
+            0.0606,
+            0.5516,
+            0.2199,
+            0.062
+          ]
+        },
+        {
+          "text": "of Agrinio-Antimio.",
+          "confidence": 0.5,
+          "bbox": [
+            0.3319,
+            0.5257,
+            0.2147,
+            0.0625
+          ]
+        },
+        {
+          "text": "Agrinio, 30100, Greece.",
+          "confidence": 1.0,
+          "bbox": [
+            0.3415,
+            0.5285,
+            0.2487,
+            0.0751
+          ]
+        },
+        {
+          "text": "+30.2641.051.643",
+          "confidence": 1.0,
+          "bbox": [
+            0.3769,
+            0.5506,
+            0.1921,
+            0.0588
+          ]
+        },
+        {
+          "text": "DROP",
+          "confidence": 0.5,
+          "bbox": [
+            0.6434,
+            0.5464,
+            0.1059,
+            0.0177
+          ]
+        },
+        {
+          "text": "ultra premium extra",
+          "confidence": 1.0,
+          "bbox": [
+            0.0685,
+            0.5595,
+            0.2393,
+            0.0715
+          ]
+        },
+        {
+          "text": "0디자인자체가 예쁘고",
+          "confidence": 1.0,
+          "bbox": [
+            0.0863,
+            0.5915,
+            0.6523,
+            0.0663
+          ]
+        },
+        {
+          "text": "ails from",
+          "confidence": 0.5,
+          "bbox": [
+            0.208,
+            0.5785,
+            0.1165,
+            0.0338
+          ]
+        },
+        {
+          "text": "atroficosa.com",
+          "confidence": 1.0,
+          "bbox": [
+            0.4279,
+            0.5651,
+            0.1653,
+            0.0478
+          ]
+        },
+        {
+          "text": "sa.com",
+          "confidence": 1.0,
+          "bbox": [
+            0.5091,
+            0.5811,
+            0.0829,
+            0.0288
+          ]
+        },
+        {
+          "text": "virgin olive,",
+          "confidence": 1.0,
+          "bbox": [
+            0.0772,
+            0.5964,
+            0.1508,
+            0.0489
+          ]
+        },
+        {
+          "text": "of Greece.",
+          "confidence": 1.0,
+          "bbox": [
+            0.0968,
+            0.6324,
+            0.1305,
+            0.0406
+          ]
+        },
+        {
+          "text": "000 들기 딱좋은 크기라서",
+          "confidence": 0.5,
+          "bbox": [
+            0.1059,
+            0.6437,
+            0.6357,
+            0.0469
+          ]
+        },
+        {
+          "text": "더 자주먹을 수있어요.",
+          "confidence": 1.0,
+          "bbox": [
+            0.2041,
+            0.689,
+            0.553,
+            0.0439
+          ]
+        },
+        {
+          "text": "Ingredients:",
+          "confidence": 1.0,
+          "bbox": [
+            0.1805,
+            0.7595,
+            0.1771,
+            0.0632
+          ]
+        },
+        {
+          "text": "Best betore end:",
+          "confidence": 1.0,
+          "bbox": [
+            0.2047,
+            0.7887,
+            0.2089,
+            0.0717
+          ]
+        },
+        {
+          "text": "see on the bottle",
+          "confidence": 1.0,
+          "bbox": [
+            0.2144,
+            0.8021,
+            0.2173,
+            0.0762
+          ]
+        },
+        {
+          "text": "350030",
+          "confidence": 1.0,
+          "bbox": [
+            0.63,
+            0.8044,
+            0.1209,
+            0.0492
+          ]
+        },
+        {
+          "text": "213013",
+          "confidence": 1.0,
+          "bbox": [
+            0.5083,
+            0.841,
+            0.1269,
+            0.0519
+          ]
+        },
+        {
+          "text": "5",
+          "confidence": 1.0,
+          "bbox": [
+            0.4806,
+            0.8866,
+            0.0181,
+            0.0131
+          ]
+        }
+      ]
+    },
+    "keyframes/scene-06-t22.43.jpg": {
+      "text": "TOROPS\n디자인자체가 예쁘고\n들기 딱좋은 크기라서\n더 자주먹을 수있어요.\n산패걱정도 덜한 용량AAiu\nextra virgin\nolive oil",
+      "lines": [
+        {
+          "text": "TOROPS",
+          "confidence": 0.5,
+          "bbox": [
+            0.427,
+            0.5217,
+            0.1946,
+            0.0562
+          ]
+        },
+        {
+          "text": "디자인자체가 예쁘고",
+          "confidence": 1.0,
+          "bbox": [
+            0.2145,
+            0.6031,
+            0.5194,
+            0.038
+          ]
+        },
+        {
+          "text": "들기 딱좋은 크기라서",
+          "confidence": 0.5,
+          "bbox": [
+            0.2119,
+            0.6468,
+            0.5245,
+            0.0378
+          ]
+        },
+        {
+          "text": "더 자주먹을 수있어요.",
+          "confidence": 1.0,
+          "bbox": [
+            0.2067,
+            0.689,
+            0.5504,
+            0.0423
+          ]
+        },
+        {
+          "text": "산패걱정도 덜한 용량AAiu",
+          "confidence": 0.5,
+          "bbox": [
+            0.1757,
+            0.7281,
+            0.6667,
+            0.0422
+          ]
+        },
+        {
+          "text": "extra virgin",
+          "confidence": 1.0,
+          "bbox": [
+            0.6185,
+            0.7562,
+            0.1837,
+            0.0431
+          ]
+        },
+        {
+          "text": "olive oil",
+          "confidence": 0.5,
+          "bbox": [
+            0.6268,
+            0.7828,
+            0.1375,
+            0.0409
+          ]
+        }
+      ]
+    },
+    "keyframes/scene-07.jpg": {
+      "text": "밀봉도 잘 되어있어서\n안심되고",
+      "lines": [
+        {
+          "text": "밀봉도 잘 되어있어서",
+          "confidence": 1.0,
+          "bbox": [
+            0.1473,
+            0.4331,
+            0.6279,
+            0.0465
+          ]
+        },
+        {
+          "text": "안심되고",
+          "confidence": 0.5,
+          "bbox": [
+            0.3307,
+            0.4839,
+            0.2636,
+            0.0423
+          ]
+        }
+      ]
+    },
+    "keyframes/scene-08.jpg": {
+      "text": "용량도 적당히",
+      "lines": [
+        {
+          "text": "용량도 적당히",
+          "confidence": 1.0,
+          "bbox": [
+            0.2557,
+            0.4591,
+            0.4084,
+            0.0426
+          ]
+        }
+      ]
+    },
+    "keyframes/scene-09.jpg": {
+      "text": "음식의 풍미를\n높여주는 올리브오일@",
+      "lines": [
+        {
+          "text": "음식의 풍미를",
+          "confidence": 1.0,
+          "bbox": [
+            0.2583,
+            0.4341,
+            0.4111,
+            0.0431
+          ]
+        },
+        {
+          "text": "높여주는 올리브오일@",
+          "confidence": 0.5,
+          "bbox": [
+            0.1259,
+            0.4792,
+            0.6741,
+            0.05
+          ]
+        }
+      ]
+    },
+    "keyframes/scene-10.jpg": {
+      "text": "TROFICO\n엑스트라버진올리브오일\nDROT\nTDROPS\ngreek\nuitra premium\nextra virgin\nolive oil",
+      "lines": [
+        {
+          "text": "TROFICO",
+          "confidence": 1.0,
+          "bbox": [
+            0.3746,
+            0.3093,
+            0.2974,
+            0.0355
+          ]
+        },
+        {
+          "text": "엑스트라버진올리브오일",
+          "confidence": 0.5,
+          "bbox": [
+            0.1926,
+            0.3542,
+            0.6519,
+            0.0417
+          ]
+        },
+        {
+          "text": "DROT",
+          "confidence": 0.5,
+          "bbox": [
+            0.651,
+            0.5941,
+            0.1347,
+            0.021
+          ]
+        },
+        {
+          "text": "TDROPS",
+          "confidence": 0.5,
+          "bbox": [
+            0.3063,
+            0.6953,
+            0.218,
+            0.0708
+          ]
+        },
+        {
+          "text": "greek",
+          "confidence": 1.0,
+          "bbox": [
+            0.5401,
+            0.8713,
+            0.0987,
+            0.043
+          ]
+        },
+        {
+          "text": "uitra premium",
+          "confidence": 1.0,
+          "bbox": [
+            0.5498,
+            0.8614,
+            0.2113,
+            0.068
+          ]
+        },
+        {
+          "text": "extra virgin",
+          "confidence": 1.0,
+          "bbox": [
+            0.5604,
+            0.8896,
+            0.1661,
+            0.0564
+          ]
+        },
+        {
+          "text": "olive oil",
+          "confidence": 1.0,
+          "bbox": [
+            0.573,
+            0.9171,
+            0.1267,
+            0.0483
+          ]
+        }
+      ]
+    }
+  }
+}

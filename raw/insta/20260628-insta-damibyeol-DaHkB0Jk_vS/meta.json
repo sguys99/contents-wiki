@@ -1,0 +1,56 @@
+{
+  "stem": "20260628-insta-damibyeol-DaHkB0Jk_vS",
+  "platform": "insta",
+  "format": "carousel",
+  "url": "https://www.instagram.com/p/DaHkB0Jk_vS/",
+  "source_url": "https://www.instagram.com/p/DaHkB0Jk_vS/?igsh=MW5lbDdldHJyNGJy",
+  "handle": "damibyeol",
+  "postid": "DaHkB0Jk_vS",
+  "title": "#제품제공",
+  "published_at": "2026-06-28",
+  "collected_at": "2026-12-11T18:46:17+09:00",
+  "date_source": "published",
+  "metrics": {
+    "likes": 13,
+    "comments": null,
+    "views": null
+  },
+  "notion": {
+    "name": "damibyeol",
+    "campaign_no": 31,
+    "post_type": "인스타",
+    "route": "쇼핑커넥트",
+    "sponsored_qty": null,
+    "product_tags": [
+      "EG200",
+      "MG200"
+    ],
+    "notion_url": "https://app.notion.com/p/4316150bf13c81c99675de7cdd0bb43e",
+    "product_slugs": [
+      "vassilakis-eg200",
+      "vassilakis-mg200"
+    ]
+  },
+  "disclosure_hint": [],
+  "extraction": {
+    "tool": "gallery-dl",
+    "tier": 1,
+    "notes": [
+      "gallery-dl은 댓글 수·조회수를 주지 않음"
+    ]
+  },
+  "caption": "#제품제공\n그리스 직수입 프리미엄 올리브오일, \n역대급 40% 할인이 찾아왔어요! 🫒✨\n\n바나플레이스 스마트스토어 \n1주년 & 넾다세일 기념으로 \n7월 5일까지 단독 특가 진행 중이랍니다.\n \n💚싱그럽고 쌉싸름한 풀향 가득한 EG200과 부드럽고 고소해 목 넘김이 편안한 MG200!\n\n💚200ml씩 2병 세트(EG200+MG200)\n로 구성되어 있어요.\n\n매일 아침 공복에 한 스푼씩 챙겨 먹으니 \n개인적으로 하루가 가벼워지는 느낌이에요. \n샐러드나 파스타 요리의 풍미도 확 살려준답니다. 패키지가 고급스러워 선물용으로도 강추해요.\n\n쿠폰 적용 시 최대 40% 할인에 \n리뷰 작성 시 네이버 포인트 최대 7,000점 적립 기회까지! 지금 바나플레이스로 달려가보세요! 💚\n\n#올리브오일추천 #엑스트라버진올리브오일\n#바나플레이스 #그리스올리브오일",
+  "hashtags": [
+    "제품제공",
+    "올리브오일추천",
+    "엑스트라버진올리브오일",
+    "바나플레이스",
+    "그리스올리브오일"
+  ],
+  "slide_count": 4,
+  "video_slides": [],
+  "ocr": {
+    "count": 4,
+    "with_text": 3
+  }
+}

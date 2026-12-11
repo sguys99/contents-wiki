@@ -14,6 +14,8 @@ Notion DB(큐) / 사용자 URL
   → [write-wiki] new_post.py 골격 → Claude가 raw 텍스트·이미지·컨택트 시트를 읽고 작성
   → wiki/posts/{stem}.md + 인플루언서·제품 허브 갱신
   → build_index.py(index.md, 허브 auto 구역) → lint_wiki.py(완료 게이트) → Notion 상태 역기록
+  → (종합) wiki/overviews/ recipes·hooks-and-copy·performance, 허브 서술 갱신
+  → [create-content] index.md → overviews → 제품 허브 → 게시물 → outputs/{...}/draft.md + sources.md → check_draft.py
 ```
 
 ## 운영 규칙
@@ -49,8 +51,9 @@ contents-wiki/              # 레포 루트 = Obsidian Vault
 │   ├── products/{slug}.md
 │   ├── overviews/          # 다수 게시물 종합 (레시피, 훅/카피 모음 등)
 │   └── company/vanaplace.md  # 회사 개요·브랜드 메시지·톤앤매너 (재생성 기준점)
-├── scripts/                # ingest, fetch_*, process_media, new_post, build_index, lint_wiki, wiki_common(공용 frontmatter·페이지·auto 마커), tests/
-├── .claude/skills/         # ingest-post, write-wiki (+ references/)
+├── outputs/{YYYYMMDD}-{산출물}-{slug}/  # create-content 초안 (draft.md, sources.md, caption.txt). 렌더 이미지 `render/`는 git 미추적
+├── scripts/                # ingest, fetch_*, process_media, new_post, build_index, lint_wiki, check_draft, wiki_common(공용 frontmatter·페이지·auto 마커), tests/
+├── .claude/skills/         # ingest-post, write-wiki, create-content (+ references/)
 └── docs/plan.md
 ```
 
@@ -123,6 +126,7 @@ contents-wiki/              # 레포 루트 = Obsidian Vault
 |---|---|---|---|
 | `ingest-post` | URL 또는 Notion 큐를 받아 `ingest.py`로 `raw/{platform}/{stem}/` 생성, 수집 결과 점검 후 write-wiki로 연결 | "이 링크 ingest 해줘 https://blog.naver.com/xxx/123", "Notion에서 미수집 건 10개 처리해줘" | 작성됨 (3-1) |
 | `write-wiki` | raw를 읽고 `wiki/posts/{stem}.md` 작성, 허브 갱신, index 재생성, lint 통과 확인, Notion 상태 기록 | "이 stem 위키 써줘", "수집된 것 위키로 정리해줘" | 작성됨 (3-2) |
+| `create-content` | 위키·회사 자료 근거로 자사 컨텐츠 초안(블로그, 캐러셀·캡션, 릴스 대본, 상세페이지, 광고 소재)을 `outputs/`에 만들고 `check_draft.py`로 점검. 인스타 형식은 전역 스킬 ig-carousel·ig-caption·ig-reel에 넘기고 없으면 직접 씀. 설계 `docs/create-content-design.md` | "EG200 캐러셀 만들어줘", "4DROPS 상세페이지 문구 써줘" | 초안 (6-6, 사용자 검토 대기) |
 
 ## Notion
 
@@ -163,6 +167,7 @@ contents-wiki/              # 레포 루트 = Obsidian Vault
 | `uv run python scripts/new_post.py <stem>` | 게시물 위키 골격 생성(meta.json 값 채움) + 인플루언서 허브 연결·생성 (`--influencer SLUG`, `--force`) | 사용 가능 |
 | `uv run python scripts/build_index.py` | `index.md`와 허브 auto 구역 재생성 (`--check`: 쓰지 않고 최신 여부만 확인, 최신 아니면 종료 코드 1) | 사용 가능 |
 | `uv run python scripts/lint_wiki.py` | 위키 완료 게이트 (schema.md 5절 L1~L29, 오류 있으면 종료 코드 1, `--strict`는 경고도 실패) | 사용 가능 |
+| `uv run python scripts/check_draft.py outputs/{폴더}` | create-content 초안 점검 (게시물 인용 원문 대조 L29, 링크, 금지·주의 표현 D1·D2, 쓰지 않을 표현 D3, sources.md 누락 D4. `--strict`는 경고도 실패) | 사용 가능 |
 
 ## 작업 진행 기록
 

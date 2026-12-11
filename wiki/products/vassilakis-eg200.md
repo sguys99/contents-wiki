@@ -190,6 +190,7 @@ notion_tag: EG200
 - **회사 포지션과 결이 다른 서술**: 회사 자료는 EG200을 피니싱용, MG200을 조리·데일리용으로 나눈다. 두 제품을 나누지 않은 글은 세트를 "여러 요리에 두루" 쓰는 오일로 소개했고(11건, 세트 공통), 가열 요리에도 적합하다고 쓴 글이 1건 있다([[wiki/posts/20260628-blog-dalcomcat_-224329684176]]).
 - **확인 필요 메모가 붙은 주장** (EG200 관련. 주장 → 건수 → 게시물 → 회사 자료):
   - EG200 폴리페놀이 MG200보다 높다·항산화 효과가 뛰어나다 → 7건 → [[wiki/posts/20260228-blog-lovelytime5-224199152316]], [[wiki/posts/20260228-blog-wh35blue-224199587899]], [[wiki/posts/20260306-blog-seryuni-224206662946]], [[wiki/posts/20260306-blog-spoonb-224207031506]], [[wiki/posts/20260306-insta-seryun4fun-DVjAB4bkXI8]], [[wiki/posts/20260628-blog-dalcomcat_-224329684176]], [[wiki/posts/20260628-blog-hyetnee-224329552136]] → 시험성적서 실측은 EG200 841 mg/kg, MG200 856 mg/kg이다[^2].
+  - 산도 0.3~0.5% (두 제품 공통처럼) → 1건 → [[wiki/posts/20251226-blog-wjdfla7929-224123389179]] → "제품 정보"의 시험성적서 산도는 0.23%, 브랜드 표기는 0.3% 이하다.
   - EG200은 쓴맛이 적다 → 2건 → [[wiki/posts/20251025-blog-ccma243-224053701909]], [[wiki/posts/20251102-blog-dldudfks0818-224061910088]] → "맛·용도·페어링"의 풍미 프로필은 쌉싸름함 Medium-High, 키워드는 FRUITY · PEPPERY · BOLD다.
   - 유기농·무농약으로 기른다 → 5건 → [[wiki/posts/20251226-blog-wjdfla7929-224123389179]], [[wiki/posts/20251227-blog-king940-224124172103]], [[wiki/posts/20260306-blog-seryuni-224206662946]], [[wiki/posts/20260306-blog-spoonb-224207031506]], [[wiki/posts/20260306-insta-seryun4fun-DVjAB4bkXI8]] → 자료에 무농약·유기농 인증은 없다[^3].
   - "수확시기를 서두르지 않으면서도" → 2건 → [[wiki/posts/20260228-blog-wh35blue-224199587899]], [[wiki/posts/20260228-insta-wh35blue-DVTaLMsCbqP]] → "제품 정보"의 수확은 조기 수확(Early Harvest)이다.

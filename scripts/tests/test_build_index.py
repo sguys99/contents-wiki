@@ -351,3 +351,21 @@ def test_no_tag_escapes_hash_words():
     import build_index
     assert build_index.no_tag("#협찬 올리브 # 공백 C#") == "\\#협찬 올리브 # 공백 C#"
     assert build_index.no_tag(None) is None
+
+
+def test_index_lists_overview_and_company_pages(tmp_path):
+    idx = build_index.render_all(tmp_path)[0]["index.md"]
+    assert section(idx, "종합 페이지").strip() == "없음"
+
+    put(tmp_path, "wiki/overviews/recipes.md",
+        '---\ntype: overview\ntitle: "레시피 모음"\nupdated_at: 2026-12-11\nsources: [a, b]\n---\n\n## 기준\n')
+    put(tmp_path, "wiki/overviews/broken.md", "---\ntype: overview\ntitle: [\n---\n")
+    put(tmp_path, "wiki/company/vanaplace.md",
+        '---\ntype: company\nslug: vanaplace\nname: "VANAPLACE"\nupdated_at: 2026-12-09\n'
+        'sources: ["references/a.pdf"]\n---\n')
+    lines = section(build_index.render_all(tmp_path)[0]["index.md"], "종합 페이지").strip().split("\n")
+    assert lines == [
+        "- [[wiki/overviews/broken]] broken (근거 게시물 0건, 갱신 -)",
+        "- [[wiki/overviews/recipes]] 레시피 모음 (근거 게시물 2건, 갱신 2026-12-11)",
+        "- [[wiki/company/vanaplace]] VANAPLACE (근거 자료 1건, 갱신 2026-12-09)",
+    ]

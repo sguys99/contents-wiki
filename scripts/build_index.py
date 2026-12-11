@@ -223,6 +223,20 @@ def disclosure_table(posts: list[Post]) -> list[str]:
                    p.wiki_cell(), p.source_link()] for p in posts])
 
 
+def overview_lines(root: Path) -> list[str]:
+    """wiki/overviews·wiki/company 목록. 질의·재생성은 index → wiki 순으로 찾으므로 여기서 찾게 한다."""
+    lines = []
+    for kind in ("overview", "company"):
+        for pg in load_pages(root, kind):
+            fm = pg.fm if isinstance(pg.fm, dict) else {}
+            title = _text(fm.get("title") if kind == "overview" else fm.get("name")) or pg.name
+            sources = fm.get("sources") if isinstance(fm.get("sources"), list) else []
+            unit = "근거 게시물" if kind == "overview" else "근거 자료"
+            updated = _text(fm.get("updated_at")) or EMPTY
+            lines.append(f"- [[{pg.rel[:-3]}]] {title} ({unit} {len(sources)}건, 갱신 {updated})")
+    return lines or ["없음"]
+
+
 def render_index(root: Path, posts: list[Post], product_slugs: list[str], warnings: list[str]) -> str:
     out = [INDEX_HEADER, "", "# 게시물 인덱스", "", "## 요약", ""]
     out.append(f"- 총 게시물: {len(posts)}건")
@@ -246,6 +260,10 @@ def render_index(root: Path, posts: list[Post], product_slugs: list[str], warnin
     out.append(_count_line("유형", _counts(CONTENT_TYPES, [p.content_type for p in posts])))
     influencers = {p.influencer or p.influencer_link for p in posts} - {None}
     out.append(f"- 인플루언서: {len(influencers)}명")
+    out.append("")
+
+    out += ["## 종합 페이지", ""]
+    out += overview_lines(root)
     out.append("")
 
     out += ["## 게시물", ""]

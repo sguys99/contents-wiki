@@ -10,6 +10,10 @@
 - 유형: recipe 7 · review 38 · promo 11 · lifestyle 0 · gift 0 · info 1
 - 인플루언서: 32명
 
+## 종합 페이지
+
+- [[wiki/company/vanaplace]] VANAPLACE (바나플레이스) (근거 자료 5건, 갱신 2026-12-09)
+
 ## 게시물
 
 | 게시일 | 플랫폼/포맷 | 인플루언서 | 제품 | 유형 | 요리/주제 | 위키 | 원본 |

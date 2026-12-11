@@ -19,5 +19,5 @@ handles: {blog: elefixie, insta: null}
 
 | 게시일 | 플랫폼/포맷 | 제품 | 유형 | 캠페인 | 경로 | 위키 |
 |---|---|---|---|---|---|---|
-| 2025-12-25 | blog/blog-post | [[wiki/products/vassilakis-eg200\|EG200]], [[wiki/products/vassilakis-mg200\|MG200]] | - | 10 | 쇼핑커넥트 | [[wiki/posts/20251225-blog-elefixie-224122574495\|251225 elefixie]] |
+| 2025-12-25 | blog/blog-post | [[wiki/products/vassilakis-eg200\|EG200]], [[wiki/products/vassilakis-mg200\|MG200]] | review | 10 | 쇼핑커넥트 | [[wiki/posts/20251225-blog-elefixie-224122574495\|251225 elefixie]] |
 <!-- auto:end -->

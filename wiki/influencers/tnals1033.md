@@ -15,5 +15,9 @@ handles: {blog: tnals1033, insta: null}
 
 ## 게시물
 <!-- auto:start -->
-_(build_index.py가 생성)_
+게시물 1건 · 캠페인 번호: 14 · 경로: 쇼핑커넥트
+
+| 게시일 | 플랫폼/포맷 | 제품 | 유형 | 캠페인 | 경로 | 위키 |
+|---|---|---|---|---|---|---|
+| 2026-01-07 | blog/blog-post | [[wiki/products/trofico-4drops\|4DROPS]] | review | 14 | 쇼핑커넥트 | [[wiki/posts/20260107-blog-tnals1033-224137737298\|260107 tnals1033]] |
 <!-- auto:end -->

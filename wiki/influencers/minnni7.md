@@ -15,5 +15,9 @@ handles: {blog: minnni7, insta: null}
 
 ## 게시물
 <!-- auto:start -->
-_(build_index.py가 생성)_
+게시물 1건 · 캠페인 번호: 19 · 경로: 쇼핑커넥트
+
+| 게시일 | 플랫폼/포맷 | 제품 | 유형 | 캠페인 | 경로 | 위키 |
+|---|---|---|---|---|---|---|
+| 2026-03-03 | blog/blog-post | [[wiki/products/vassilakis-eg200\|EG200]], [[wiki/products/vassilakis-mg200\|MG200]] | review | 19 | 쇼핑커넥트 | [[wiki/posts/20260303-blog-minnni7-224202786289\|260303 minnni7]] |
 <!-- auto:end -->

@@ -15,9 +15,10 @@ handles: {blog: jjii-hhee0505, insta: easy_meal_}
 
 ## 게시물
 <!-- auto:start -->
-게시물 1건 · 캠페인 번호: 16 · 경로: 쇼핑커넥트
+게시물 2건 · 캠페인 번호: 16 · 경로: 쇼핑커넥트
 
 | 게시일 | 플랫폼/포맷 | 제품 | 유형 | 캠페인 | 경로 | 위키 |
 |---|---|---|---|---|---|---|
+| 2026-01-09 | blog/blog-post | [[wiki/products/trofico-4drops\|4DROPS]] | review | 16 | 쇼핑커넥트 | [[wiki/posts/20260109-blog-jjii-hhee0505-224140626915\|260109 jjii-hhee0505]] |
 | 2026-01-09 | insta/carousel | [[wiki/products/trofico-4drops\|4DROPS]] | review | 16 | 쇼핑커넥트 | [[wiki/posts/20260109-insta-easy_meal_-DTR3GVDk1C7\|260109 easy_meal_]] |
 <!-- auto:end -->

@@ -15,5 +15,9 @@ handles: {blog: hellodany_, insta: null}
 
 ## 게시물
 <!-- auto:start -->
-_(build_index.py가 생성)_
+게시물 1건 · 캠페인 번호: 23 · 경로: 쇼핑커넥트
+
+| 게시일 | 플랫폼/포맷 | 제품 | 유형 | 캠페인 | 경로 | 위키 |
+|---|---|---|---|---|---|---|
+| 2026-03-06 | blog/blog-post | [[wiki/products/trofico-4drops\|4DROPS]] | review | 23 | 쇼핑커넥트 | [[wiki/posts/20260306-blog-hellodany_-224207243295\|260306 hellodany_]] |
 <!-- auto:end -->

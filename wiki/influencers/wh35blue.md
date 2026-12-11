@@ -15,5 +15,9 @@ handles: {blog: wh35blue, insta: null}
 
 ## 게시물
 <!-- auto:start -->
-_(build_index.py가 생성)_
+게시물 1건 · 캠페인 번호: 20 · 경로: 쇼핑커넥트
+
+| 게시일 | 플랫폼/포맷 | 제품 | 유형 | 캠페인 | 경로 | 위키 |
+|---|---|---|---|---|---|---|
+| 2026-02-28 | blog/blog-post | [[wiki/products/vassilakis-eg200\|EG200]], [[wiki/products/vassilakis-mg200\|MG200]] | review | 20 | 쇼핑커넥트 | [[wiki/posts/20260228-blog-wh35blue-224199587899\|260228 wh35blue]] |
 <!-- auto:end -->

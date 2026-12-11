@@ -703,3 +703,12 @@ def test_check_argument_errors(argv, fetcher):
         ingest.main(argv)
     assert e.value.code == 2
     assert calls == []
+
+
+def test_detect_disclosure_missed_phrases():
+    """Phase 5 수집에서 놓친 표기: 인스타 #제품제공, 블로그 '제공받고', 쇼핑 커넥트 수수료."""
+    detect_disclosure = ingest.detect_disclosure
+    assert "제품제공" in detect_disclosure("#제품제공 #그리스올리브오일")
+    assert "제공받고" in detect_disclosure("업체에서 제품을 제공받고 체험 후 작성")
+    assert "수수료를 제공받" in detect_disclosure("판매 발생 시 수수료를 제공받습니다.")
+    assert detect_disclosure("제품 정보와 수확 시기") == []

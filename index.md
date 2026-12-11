@@ -12,6 +12,7 @@
 
 ## 종합 페이지
 
+- [[wiki/overviews/recipes]] 레시피 모음 (근거 게시물 43건, 갱신 2026-12-11)
 - [[wiki/company/vanaplace]] VANAPLACE (바나플레이스) (근거 자료 5건, 갱신 2026-12-09)
 
 ## 게시물

@@ -290,7 +290,7 @@ def render_index(root: Path, posts: list[Post], product_slugs: list[str], warnin
         out.append(f"- `{FAILED}` 기록: 0건 (파일 없음)")
     else:
         out.append(f"- `{FAILED}` 기록: {failed}건 (누적 기록, 다시 수집해 성공한 건도 남아 있음) [[{FAILED}]]")
-    out.append("- Notion 미수집 건수: Phase 5에서 Notion 상태 속성을 추가한 뒤 표시")
+    out.append("- Notion 수집 상태: index는 Notion을 읽지 않는다. `uv run python scripts/ingest.py --check --batch .queue/{blog,insta}.jsonl`로 확인 (값은 Notion `수집 상태`와 같은 기준)")
     return "\n".join(out) + "\n"
 
 

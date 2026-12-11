@@ -16,9 +16,10 @@ handles: {blog: dalcomcat_, insta: dalcom_cat}
 
 ## 게시물
 <!-- auto:start -->
-게시물 1건 · 캠페인 번호: 30 · 경로: 쇼핑커넥트
+게시물 2건 · 캠페인 번호: 30 · 경로: 쇼핑커넥트
 
 | 게시일 | 플랫폼/포맷 | 제품 | 유형 | 캠페인 | 경로 | 위키 |
 |---|---|---|---|---|---|---|
 | 2026-06-28 | blog/blog-post | [[wiki/products/vassilakis-eg200\|EG200]], [[wiki/products/vassilakis-mg200\|MG200]] | review | 30 | 쇼핑커넥트 | [[wiki/posts/20260628-blog-dalcomcat_-224329684176\|260628 dalcomcat_]] |
+| 2026-06-27 | insta/reel | [[wiki/products/vassilakis-eg200\|EG200]], [[wiki/products/vassilakis-mg200\|MG200]] | promo | 30 | 쇼핑커넥트 | [[wiki/posts/20260627-insta-dalcom_cat-DaFkW9DBtp8\|260627 dalcom_cat]] |
 <!-- auto:end -->

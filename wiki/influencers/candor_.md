@@ -15,9 +15,10 @@ handles: {blog: candor_, insta: jazzu.look}
 
 ## 게시물
 <!-- auto:start -->
-게시물 1건 · 캠페인 번호: 28 · 경로: 쇼핑커넥트
+게시물 2건 · 캠페인 번호: 28 · 경로: 쇼핑커넥트
 
 | 게시일 | 플랫폼/포맷 | 제품 | 유형 | 캠페인 | 경로 | 위키 |
 |---|---|---|---|---|---|---|
+| 2026-03-16 | insta/reel | [[wiki/products/trofico-4drops\|4DROPS]] | info | 28 | 쇼핑커넥트 | [[wiki/posts/20260316-insta-jazzu.look-DV7KRemkzrx\|260316 jazzu.look]] |
 | 2026-03-13 | blog/blog-post | [[wiki/products/trofico-4drops\|4DROPS]] | promo | 28 | 쇼핑커넥트 | [[wiki/posts/20260313-blog-candor_-224215265166\|260313 candor_]] |
 <!-- auto:end -->

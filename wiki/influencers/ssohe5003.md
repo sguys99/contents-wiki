@@ -15,9 +15,10 @@ handles: {blog: ssohe5003, insta: ee_oss}
 
 ## 게시물
 <!-- auto:start -->
-게시물 1건 · 캠페인 번호: 32 · 경로: 쇼핑커넥트
+게시물 2건 · 캠페인 번호: 32 · 경로: 쇼핑커넥트
 
 | 게시일 | 플랫폼/포맷 | 제품 | 유형 | 캠페인 | 경로 | 위키 |
 |---|---|---|---|---|---|---|
 | 2026-06-26 | blog/blog-post | [[wiki/products/trofico-4drops\|4DROPS]] | review | 32 | 쇼핑커넥트 | [[wiki/posts/20260626-blog-ssohe5003-224328318405\|260626 ssohe5003]] |
+| 2026-06-26 | insta/carousel | [[wiki/products/trofico-4drops\|4DROPS]] | promo | 32 | 쇼핑커넥트 | [[wiki/posts/20260626-insta-ee_oss-DaDGxrOk8Yq\|260626 ee_oss]] |
 <!-- auto:end -->

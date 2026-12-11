@@ -15,9 +15,10 @@ handles: {blog: minnni7, insta: cook_hee_table_}
 
 ## 게시물
 <!-- auto:start -->
-게시물 1건 · 캠페인 번호: 19 · 경로: 쇼핑커넥트
+게시물 2건 · 캠페인 번호: 19 · 경로: 쇼핑커넥트
 
 | 게시일 | 플랫폼/포맷 | 제품 | 유형 | 캠페인 | 경로 | 위키 |
 |---|---|---|---|---|---|---|
+| 2026-03-06 | insta/carousel | [[wiki/products/vassilakis-eg200\|EG200]], [[wiki/products/vassilakis-mg200\|MG200]] | review | 19 | 쇼핑커넥트 | [[wiki/posts/20260306-insta-cook_hee_table_-DVi8iHLkwj8\|260306 cook_hee_table_]] |
 | 2026-03-03 | blog/blog-post | [[wiki/products/vassilakis-eg200\|EG200]], [[wiki/products/vassilakis-mg200\|MG200]] | review | 19 | 쇼핑커넥트 | [[wiki/posts/20260303-blog-minnni7-224202786289\|260303 minnni7]] |
 <!-- auto:end -->

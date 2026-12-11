@@ -16,9 +16,10 @@ handles: {blog: wlsdud5744, insta: 1004.9k}
 
 ## 게시물
 <!-- auto:start -->
-게시물 1건 · 캠페인 번호: 29 · 경로: 쇼핑커넥트
+게시물 2건 · 캠페인 번호: 29 · 경로: 쇼핑커넥트
 
 | 게시일 | 플랫폼/포맷 | 제품 | 유형 | 캠페인 | 경로 | 위키 |
 |---|---|---|---|---|---|---|
 | 2026-06-28 | blog/blog-post | [[wiki/products/vassilakis-eg200\|EG200]], [[wiki/products/vassilakis-mg200\|MG200]] | review | 29 | 쇼핑커넥트 | [[wiki/posts/20260628-blog-wlsdud5744-224329931521\|260628 wlsdud5744]] |
+| 2026-06-28 | insta/carousel | [[wiki/products/vassilakis-eg200\|EG200]], [[wiki/products/vassilakis-mg200\|MG200]] | review | 29 | 쇼핑커넥트 | [[wiki/posts/20260628-insta-1004.9k-DaIZqCRAVbV\|260628 1004.9k]] |
 <!-- auto:end -->

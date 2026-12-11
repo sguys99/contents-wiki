@@ -16,9 +16,10 @@ handles: {blog: damibyeol, insta: damibyeol}
 
 ## 게시물
 <!-- auto:start -->
-게시물 1건 · 캠페인 번호: 31 · 경로: 쇼핑커넥트
+게시물 2건 · 캠페인 번호: 31 · 경로: 쇼핑커넥트
 
 | 게시일 | 플랫폼/포맷 | 제품 | 유형 | 캠페인 | 경로 | 위키 |
 |---|---|---|---|---|---|---|
 | 2026-06-28 | blog/blog-post | [[wiki/products/vassilakis-eg200\|EG200]], [[wiki/products/vassilakis-mg200\|MG200]] | review | 31 | 쇼핑커넥트 | [[wiki/posts/20260628-blog-damibyeol-224329612817\|260628 damibyeol]] |
+| 2026-06-28 | insta/carousel | [[wiki/products/vassilakis-eg200\|EG200]], [[wiki/products/vassilakis-mg200\|MG200]] | promo | 31 | 쇼핑커넥트 | [[wiki/posts/20260628-insta-damibyeol-DaHkB0Jk_vS\|260628 damibyeol]] |
 <!-- auto:end -->

@@ -146,7 +146,7 @@ def test_index_empty_state(tmp_path):
     assert "# 게시물 인덱스" in idx and "- 총 게시물: 0건" in idx
     assert build_index.NO_POSTS in section(idx, "게시물")
     assert "없음" in section(idx, "위키 미작성")
-    assert "기록: 0건 (파일 없음)" in idx and "Notion 미수집" in idx
+    assert "기록: 0건 (파일 없음)" in idx and "Notion 수집 상태" in idx
 
 
 def test_index_table_sort_counts_escape(repo):

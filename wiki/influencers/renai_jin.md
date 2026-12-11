@@ -15,9 +15,10 @@ handles: {blog: renai_jin, insta: kimjinhee1872}
 
 ## 게시물
 <!-- auto:start -->
-게시물 1건 · 캠페인 번호: 26 · 경로: 쇼핑커넥트
+게시물 2건 · 캠페인 번호: 26 · 경로: 쇼핑커넥트
 
 | 게시일 | 플랫폼/포맷 | 제품 | 유형 | 캠페인 | 경로 | 위키 |
 |---|---|---|---|---|---|---|
 | 2026-02-27 | blog/blog-post | [[wiki/products/trofico-4drops\|4DROPS]] | review | 26 | 쇼핑커넥트 | [[wiki/posts/20260227-blog-renai_jin-224198594054\|260227 renai_jin]] |
+| 2026-02-27 | insta/reel | [[wiki/products/trofico-4drops\|4DROPS]] | review | 26 | 쇼핑커넥트 | [[wiki/posts/20260227-insta-kimjinhee1872-DVQ3HVIEiDe\|260227 kimjinhee1872]] |
 <!-- auto:end -->

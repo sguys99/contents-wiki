@@ -90,14 +90,22 @@ _(게시물 누적 후 작성)_
 | 게시일 | 플랫폼/포맷 | 인플루언서 | 유형 | 요리/주제 | 위키 |
 |---|---|---|---|---|---|
 | 2026-06-26 | blog/blog-post | [[wiki/influencers/ssohe5003\|ssohe5003]] | review | 엑스트라버진올리브오일 그리스 TROFICO 엑스트라버진 올리브유 바질페스… | [[wiki/posts/20260626-blog-ssohe5003-224328318405\|260626 ssohe5003]] |
+| 2026-06-26 | insta/carousel | [[wiki/influencers/ssohe5003\|ssohe5003]] | promo | \#협찬 | [[wiki/posts/20260626-insta-ee_oss-DaDGxrOk8Yq\|260626 ee_oss]] |
+| 2026-03-28 | insta/carousel | [[wiki/influencers/jun880512\|jun880512]] | review | \#협찬 | [[wiki/posts/20260328-insta-daesikga_88-DWbmvkYkhXd\|260328 daesikga_88]] |
+| 2026-03-16 | insta/reel | [[wiki/influencers/candor_\|candor_]] | info | 지중해 식단의 첫 발걸음🇬🇷🫒 올리브오일 잘 고르기 | [[wiki/posts/20260316-insta-jazzu.look-DV7KRemkzrx\|260316 jazzu.look]] |
 | 2026-03-13 | blog/blog-post | [[wiki/influencers/candor_\|candor_]] | promo | 엑스트라버진 올리브오일 TROFICO 그리스산 트로피코 올리브유 세트로… | [[wiki/posts/20260313-blog-candor_-224215265166\|260313 candor_]] |
 | 2026-03-07 | blog/blog-post | [[wiki/influencers/jun880512\|jun880512]] | promo | 올리브오일추천 매일 먹어도 질리지 않는 TROFICO 엑스트라버진 올리브… | [[wiki/posts/20260307-blog-jun880512-224208227199\|260307 jun880512]] |
 | 2026-03-06 | blog/blog-post | [[wiki/influencers/hellodany_\|hellodany_]] | review | 혈당다이어트 관심 있다면? 트로피코 올리브오일추천 올레샷 후기 | [[wiki/posts/20260306-blog-hellodany_-224207243295\|260306 hellodany_]] |
+| 2026-03-06 | insta/carousel | [[wiki/influencers/hellodany_\|hellodany_]] | review | \#제품제공 | [[wiki/posts/20260306-insta-damat.zip-DVi6kBaExWY\|260306 damat.zip]] |
 | 2026-02-28 | blog/blog-post | [[wiki/influencers/i_love_living\|i_love_living]] | recipe | 토마토 달걀 볶음 | [[wiki/posts/20260228-blog-i_love_living-224199395357\|260228 i_love_living]] |
+| 2026-02-28 | insta/reel | [[wiki/influencers/i_love_living\|i_love_living]] | recipe | 토달볶 | [[wiki/posts/20260228-insta-i_love_living1114-DVTLWl2k6Dl\|260228 i_love_living1114]] |
 | 2026-02-27 | blog/blog-post | [[wiki/influencers/renai_jin\|renai_jin]] | review | TROFICO 엑스트라버진 올리브유 100ml로 건강식단으로 바꿔가고 있… | [[wiki/posts/20260227-blog-renai_jin-224198594054\|260227 renai_jin]] |
+| 2026-02-27 | insta/reel | [[wiki/influencers/renai_jin\|renai_jin]] | review | 협찬 | [[wiki/posts/20260227-insta-kimjinhee1872-DVQ3HVIEiDe\|260227 kimjinhee1872]] |
 | 2026-01-12 | blog/blog-post | [[wiki/influencers/isu2399\|isu2399]] | review | TROFICO 4DROPS 엑스트라버진 올리브오일 추천 요리 | [[wiki/posts/20260112-blog-isu2399-224144108699\|260112 isu2399]] |
 | 2026-01-12 | blog/blog-post | [[wiki/influencers/jh99716\|jh99716]] | review | TROFICO 엑스트라버진 올리브유 / 샐러드드레싱 올리브오일 추천 | [[wiki/posts/20260112-blog-jh99716-224143957488\|260112 jh99716]] |
 | 2026-01-12 | blog/blog-post | [[wiki/influencers/spoonb\|spoonb]] | review | 부드러움 끝판왕 요리에 사용하기 좋은 TROFICO 엑스트라버진 올리브오… | [[wiki/posts/20260112-blog-spoonb-224143993577\|260112 spoonb]] |
+| 2026-01-12 | insta/carousel | [[wiki/influencers/jh99716\|jh99716]] | review | \#협찬 | [[wiki/posts/20260112-insta-lalajipbop-DTaI-5kkrAh\|260112 lalajipbop]] |
+| 2026-01-12 | insta/carousel | [[wiki/influencers/isu2399\|isu2399]] | review | \#협찬 | [[wiki/posts/20260112-insta-tourrye-DTaS6aSkzcW\|260112 tourrye]] |
 | 2026-01-09 | blog/blog-post | [[wiki/influencers/easy_meal_\|easy_meal_]] | review | 최고급 그리스산 TROFICO 엑스트라버진 올리브오일 리얼후기 | [[wiki/posts/20260109-blog-jjii-hhee0505-224140626915\|260109 jjii-hhee0505]] |
 | 2026-01-09 | insta/carousel | [[wiki/influencers/easy_meal_\|easy_meal_]] | review | 하루에 한스푼으로 건강 챙기세요! | [[wiki/posts/20260109-insta-easy_meal_-DTR3GVDk1C7\|260109 easy_meal_]] |
 | 2026-01-07 | blog/blog-post | [[wiki/influencers/tnals1033\|tnals1033]] | review | 올리브오일 유목민 정착! | [[wiki/posts/20260107-blog-tnals1033-224137737298\|260107 tnals1033]] |
@@ -111,6 +119,7 @@ _(게시물 누적 후 작성)_
 - 봄동전 — [[wiki/posts/20260313-blog-candor_-224215265166]]
 - 샐러드 드레싱 — [[wiki/posts/20260306-blog-hellodany_-224207243295]]
 - 토마토 달걀 볶음 — [[wiki/posts/20260228-blog-i_love_living-224199395357]]
+- 토달볶 — [[wiki/posts/20260228-insta-i_love_living1114-DVTLWl2k6Dl]]
 - 토마토 마리네이드 샐러드 — [[wiki/posts/20260112-blog-spoonb-224143993577]]
 <!-- auto:end -->
 

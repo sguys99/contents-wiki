@@ -15,10 +15,11 @@ handles: {blog: spoonb, insta: spoonb.home}
 
 ## 게시물
 <!-- auto:start -->
-게시물 2건 · 캠페인 번호: 13, 24 · 경로: 쇼핑커넥트
+게시물 3건 · 캠페인 번호: 13, 24 · 경로: 쇼핑커넥트
 
 | 게시일 | 플랫폼/포맷 | 제품 | 유형 | 캠페인 | 경로 | 위키 |
 |---|---|---|---|---|---|---|
 | 2026-03-06 | blog/blog-post | [[wiki/products/vassilakis-eg200\|EG200]], [[wiki/products/vassilakis-mg200\|MG200]] | review | 24 | 쇼핑커넥트 | [[wiki/posts/20260306-blog-spoonb-224207031506\|260306 spoonb]] |
+| 2026-03-06 | insta/carousel | [[wiki/products/vassilakis-eg200\|EG200]], [[wiki/products/vassilakis-mg200\|MG200]] | review | 24 | 쇼핑커넥트 | [[wiki/posts/20260306-insta-spoonb.home-DVieXKlD3d_\|260306 spoonb.home]] |
 | 2026-01-12 | blog/blog-post | [[wiki/products/trofico-4drops\|4DROPS]] | review | 13 | 쇼핑커넥트 | [[wiki/posts/20260112-blog-spoonb-224143993577\|260112 spoonb]] |
 <!-- auto:end -->

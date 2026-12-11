@@ -15,9 +15,10 @@ handles: {blog: i_love_living, insta: i_love_living1114}
 
 ## 게시물
 <!-- auto:start -->
-게시물 1건 · 캠페인 번호: 25 · 경로: 쇼핑커넥트
+게시물 2건 · 캠페인 번호: 25 · 경로: 쇼핑커넥트
 
 | 게시일 | 플랫폼/포맷 | 제품 | 유형 | 캠페인 | 경로 | 위키 |
 |---|---|---|---|---|---|---|
 | 2026-02-28 | blog/blog-post | [[wiki/products/trofico-4drops\|4DROPS]] | recipe | 25 | 쇼핑커넥트 | [[wiki/posts/20260228-blog-i_love_living-224199395357\|260228 i_love_living]] |
+| 2026-02-28 | insta/reel | [[wiki/products/trofico-4drops\|4DROPS]] | recipe | 25 | 쇼핑커넥트 | [[wiki/posts/20260228-insta-i_love_living1114-DVTLWl2k6Dl\|260228 i_love_living1114]] |
 <!-- auto:end -->

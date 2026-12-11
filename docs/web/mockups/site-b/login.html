@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>로그인 | 바나플레이스 위키 시안 B</title>
+<meta name="description" content="바나플레이스 협찬 게시물 위키 로그인">
+<link rel="icon" href="../../../../site/public/favicon.svg" type="image/svg+xml">
+<script>(function(){try{var t=localStorage.getItem('vpb-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body data-page="login">
+<main id="main" class="login">
+  <div class="login__photo" data-theme="dark">
+    <div class="niche"><img src="../../../../site/src/assets/photos/trofico-100ml-dark-portrait.webp" alt="화산석과 고목 위에 놓인 Trofico 4DROPS 100ml 병" fetchpriority="high" width="1600" height="2400"></div>
+  </div>
+  <div class="login__panel">
+    <form class="login__form" id="login-form" novalidate>
+      <span class="wordmark" role="img" aria-label="VANAPLACE"></span>
+      <h1>협찬 게시물 위키</h1>
+      <p class="lede">바나플레이스 마케팅과 디자인 팀이 쓰는 내부 위키입니다.</p>
+      <label class="field" for="login-id"><span>아이디</span><input type="text" id="login-id" name="id" autocomplete="username" required aria-describedby="login-msg"></label>
+      <label class="field" for="login-pw"><span>비밀번호</span><input type="password" id="login-pw" name="pw" autocomplete="current-password" required aria-describedby="login-msg"></label>
+      <label class="check"><input type="checkbox" id="login-remember" name="remember" checked><span>이 브라우저에서 7일 동안 기억</span></label>
+      <button type="submit" class="btn" id="login-submit">로그인</button>
+      <p class="login__msg" id="login-msg" role="status" aria-live="polite"></p>
+      <p class="login__foot"><span id="login-wait" aria-hidden="true"></span></p>
+    </form>
+  </div>
+</main>
+<noscript><p class="wrap">로그인과 본문 복호화에 스크립트가 필요합니다. 브라우저에서 자바스크립트를 켜 주세요.</p></noscript>
+</body>
+</html>

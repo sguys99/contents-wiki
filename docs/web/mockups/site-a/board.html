@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="재생성 소재 보드">
+<title>소재 보드, 바나플레이스 위키</title>
+<link rel="icon" href="../../../../site/public/favicon.svg" type="image/svg+xml">
+<script>(function(){try{var t=localStorage.getItem('vp-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="stylesheet" href="../../../../site/src/styles/tokens.css">
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body data-page="board">
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="head">
+  <div class="head-in wrap">
+    <a class="brand" href="home.html" aria-label="VANAPLACE 위키 홈"><span class="wm" aria-hidden="true"></span><span class="brand-sub">위키</span></a>
+    <nav class="nav" aria-label="주요 메뉴"><a href="home.html">홈</a><a href="posts.html">게시물</a><a href="board.html" aria-current="page">소재 보드</a></nav>
+    <div class="tools">
+      <button class="tool" type="button" data-open-search aria-keyshortcuts="/ Meta+K Control+K"><span class="ic i-search" aria-hidden="true"></span><span class="tool-label">검색</span><kbd>/</kbd><span class="sr">검색 열기</span></button>
+      <div class="theme">
+        <button class="tool" type="button" data-theme-btn aria-expanded="false" aria-controls="theme-pop"><span class="ic i-monitor" aria-hidden="true"></span><span class="tool-label">테마</span><span class="sr">테마 바꾸기</span></button>
+        <div class="pop" id="theme-pop" role="group" aria-label="테마" hidden></div>
+      </div>
+      <button class="tool" type="button" data-logout><span class="ic i-logout" aria-hidden="true"></span><span class="tool-label">로그아웃</span><span class="sr">로그아웃</span></button>
+      <button class="tool menu-btn" type="button" data-menu aria-expanded="false" aria-controls="mobile-menu" aria-label="메뉴 열기"><span class="ic i-menu" aria-hidden="true"></span></button>
+    </div>
+  </div>
+  <div class="mmenu" id="mobile-menu" hidden></div>
+</header>
+<noscript><p class="noscript">이 위키는 스크립트를 켜야 내용이 보입니다. 브라우저에서 자바스크립트를 켠 뒤 새로고침해 주세요.</p></noscript>
+<main id="main" class="wrap">
+  <header class="page-head"><h1>소재 보드</h1><p>게시물 사진, 캐러셀 슬라이드, 영상 장면을 한곳에 모았습니다. 담은 사진은 경로와 출처가 붙은 목록으로 복사해 create-content 요청에 붙여 넣습니다.</p></header>
+  <div id="board-app"><p class="loading">소재를 불러오는 중입니다.</p></div>
+</main>
+<footer class="foot"><div class="wrap foot-in"><span class="wm" aria-hidden="true"></span><span>협찬 게시물 위키, 팀 내부용 읽기 전용</span><dl id="basis"></dl></div></footer>
+</body>
+</html>

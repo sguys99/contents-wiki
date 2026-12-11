@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>로그인 | VANAPLACE 협찬 게시물 위키</title>
+<meta name="description" content="바나플레이스 협찬 게시물 위키 로그인">
+<script>(function(){try{var t=localStorage.getItem('vp-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}})();</script>
+<link rel="preload" href="../../../../site/src/assets/fonts/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../../../site/public/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+<script type="module" src="login.js"></script>
+</head>
+<body data-page="login">
+<main id="main" class="login">
+<div class="login-sheet">
+<figure class="login-photo">
+<div class="pf pf-light"><img src="../../../../site/src/assets/photos/vassilakis-pair-branch-portrait.webp" width="1600" height="2400" alt="크림색 돌 받침 위에 놓인 바실라키스 EG200과 MG200 두 병, 병 위로 걸친 올리브 가지"></div>
+<div class="pf pf-dark"><img src="../../../../site/src/assets/photos/trofico-100ml-dark-portrait.webp" width="1600" height="2400" alt="검은 바탕, 화산석과 고목 위에 선 트로피코 4DROPS 100ml 병" loading="lazy"></div>
+</figure>
+<div class="login-body">
+<span class="wm" role="img" aria-label="VANAPLACE"></span>
+<div>
+<h1>협찬 게시물 위키</h1>
+<p class="lead">인플루언서 협찬 게시물의 원문 인용과 사진을 모아 둔 팀 내부 자료입니다.</p>
+</div>
+<form class="login-form" id="login-form" novalidate>
+<label class="field"><span>아이디</span><input id="uid" name="username" type="text" autocomplete="username" autocapitalize="off" spellcheck="false" required></label>
+<label class="field"><span>비밀번호</span><input id="pw" name="password" type="password" autocomplete="current-password" required></label>
+<label class="check"><input id="remember" type="checkbox" checked><span>이 브라우저에서 7일 동안 기억</span></label>
+<p class="login-msg" id="login-msg" role="alert" aria-live="assertive"></p>
+<button type="submit" class="btn-primary" id="login-btn">로그인</button>
+</form>
+<p class="login-foot">기억을 끄면 이 창을 닫을 때 로그아웃됩니다.</p>
+</div>
+</div>
+</main>
+<noscript><p class="noscript wrap">로그인에는 자바스크립트가 필요합니다.</p></noscript>
+
+</body>
+</html>

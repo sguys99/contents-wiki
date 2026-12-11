@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>게시물 | 바나플레이스 위키 시안 B</title>
+<meta name="description" content="협찬 게시물 57건 목록: 제품, 형식, 유형, 인플루언서, 태그, 기간으로 거르기">
+<link rel="icon" href="../../../../site/public/favicon.svg" type="image/svg+xml">
+<script>(function(){try{var t=localStorage.getItem('vpb-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body data-page="posts">
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="bar" data-theme="dark">
+  <div class="wrap bar__in">
+    <a class="mark" href="home.html"><span class="wordmark" role="img" aria-label="VANAPLACE"></span><span class="mark__sub">협찬 위키</span></a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <ul>
+        <li><a href="home.html">홈</a></li>
+        <li><a href="posts.html" aria-current="page">게시물</a></li>
+        <li><a href="board.html">소재 보드</a></li>
+      </ul>
+    </nav>
+    <div class="bar__tools">
+      <button type="button" class="searchbtn" data-open-search aria-haspopup="dialog" aria-keyshortcuts="/ Meta+K"><span class="i i-search" aria-hidden="true"></span><span>검색</span><kbd>/</kbd></button>
+      <div class="theme" role="group" aria-label="화면 테마">
+        <button type="button" data-theme-set="light" aria-pressed="false" aria-label="라이트 테마" title="라이트"><span class="i i-sun" aria-hidden="true"></span></button>
+        <button type="button" data-theme-set="dark" aria-pressed="false" aria-label="다크 테마" title="다크"><span class="i i-moon" aria-hidden="true"></span></button>
+        <button type="button" data-theme-set="system" aria-pressed="true" aria-label="시스템 설정 따르기" title="시스템 설정"><span class="i i-monitor" aria-hidden="true"></span></button>
+      </div>
+      <button type="button" class="barlink" data-logout>로그아웃</button>
+      <button type="button" class="icon-btn menubtn" aria-expanded="false" aria-controls="mobile-menu" aria-label="메뉴 열기"><span class="i i-menu" aria-hidden="true"></span></button>
+    </div>
+  </div>
+</header>
+<div class="sheet" id="mobile-menu" data-theme="dark" hidden>
+  <div class="wrap sheet__top"><span class="wordmark" role="img" aria-label="VANAPLACE"></span><button type="button" class="icon-btn" data-close-menu aria-label="메뉴 닫기"><span class="i i-x" aria-hidden="true"></span></button></div>
+  <div class="wrap">
+    <nav aria-label="모바일 메뉴"><ul>
+      <li><a href="home.html">홈</a></li>
+        <li><a href="posts.html" aria-current="page">게시물</a></li>
+        <li><a href="board.html">소재 보드</a></li>
+    </ul></nav>
+    <div class="sheet__tools">
+      <div class="theme" role="group" aria-label="화면 테마">
+        <button type="button" data-theme-set="light" aria-pressed="false" aria-label="라이트 테마" title="라이트"><span class="i i-sun" aria-hidden="true"></span></button>
+        <button type="button" data-theme-set="dark" aria-pressed="false" aria-label="다크 테마" title="다크"><span class="i i-moon" aria-hidden="true"></span></button>
+        <button type="button" data-theme-set="system" aria-pressed="true" aria-label="시스템 설정 따르기" title="시스템 설정"><span class="i i-monitor" aria-hidden="true"></span></button>
+      </div>
+      <button type="button" class="ghost" data-logout><span class="i i-logout" aria-hidden="true"></span>로그아웃</button>
+    </div>
+  </div>
+</div>
+<main id="main" class="wrap">
+  <div class="list-head">
+    <div><h1>게시물</h1><p class="count" id="count" role="status" aria-live="polite" tabindex="-1">불러오는 중</p></div>
+    <div class="toolbar">
+      <button type="button" class="ghost filters-toggle" aria-expanded="false" aria-controls="filters"><span class="i i-filter" aria-hidden="true"></span><span id="filter-n">필터</span></button>
+      <label class="field" for="f-sort"><span>정렬</span><span class="select"><select id="f-sort">
+        <option value="date-desc">게시일 최근 순</option><option value="date-asc">게시일 오래된 순</option><option value="likes-desc">좋아요 많은 순</option><option value="likes-asc">좋아요 적은 순</option>
+      </select><span class="i i-down" aria-hidden="true"></span></span></label>
+      <div class="field"><span class="lbl" id="view-l">보기</span><div class="seg" role="group" aria-labelledby="view-l"><button type="button" class="ghost" data-view="photo" aria-pressed="true">사진</button><button type="button" class="ghost" data-view="table" aria-pressed="false">표</button></div></div>
+    </div>
+  </div>
+  <div class="list-body">
+    <form class="filters" id="filters" aria-label="필터"></form>
+    <div>
+      <div class="active-filters" id="active"></div>
+      <div id="results"></div>
+    </div>
+  </div>
+</main>
+<footer class="foot"><div class="wrap"><span data-basis>위키 기준일을 불러오는 중입니다.</span><span>시안 B 셀러, 작업 7-2</span></div></footer>
+<dialog class="search" id="search" aria-label="검색">
+  <div class="search__in"><span class="i i-search" aria-hidden="true"></span><input type="search" id="search-q" placeholder="게시물, 제품, 인플루언서" aria-label="검색어" autocomplete="off"><button type="button" class="icon-btn" data-close-search aria-label="검색 닫기"><span class="i i-x" aria-hidden="true"></span></button></div>
+  <div class="search__res" aria-live="polite"></div>
+</dialog>
+<noscript><p class="wrap">이 위키는 스크립트로 본문을 그립니다. 브라우저에서 자바스크립트를 켜 주세요.</p></noscript>
+</body>
+</html>

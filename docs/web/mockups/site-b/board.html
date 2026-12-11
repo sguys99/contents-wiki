@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>소재 보드 | 바나플레이스 위키 시안 B</title>
+<meta name="description" content="게시물 사진, 슬라이드, 영상 장면에서 재생성 소재를 고르고 경로와 출처를 복사">
+<link rel="icon" href="../../../../site/public/favicon.svg" type="image/svg+xml">
+<script>(function(){try{var t=localStorage.getItem('vpb-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body data-page="board">
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="bar" data-theme="dark">
+  <div class="wrap bar__in">
+    <a class="mark" href="home.html"><span class="wordmark" role="img" aria-label="VANAPLACE"></span><span class="mark__sub">협찬 위키</span></a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <ul>
+        <li><a href="home.html">홈</a></li>
+        <li><a href="posts.html">게시물</a></li>
+        <li><a href="board.html" aria-current="page">소재 보드</a></li>
+      </ul>
+    </nav>
+    <div class="bar__tools">
+      <button type="button" class="searchbtn" data-open-search aria-haspopup="dialog" aria-keyshortcuts="/ Meta+K"><span class="i i-search" aria-hidden="true"></span><span>검색</span><kbd>/</kbd></button>
+      <div class="theme" role="group" aria-label="화면 테마">
+        <button type="button" data-theme-set="light" aria-pressed="false" aria-label="라이트 테마" title="라이트"><span class="i i-sun" aria-hidden="true"></span></button>
+        <button type="button" data-theme-set="dark" aria-pressed="false" aria-label="다크 테마" title="다크"><span class="i i-moon" aria-hidden="true"></span></button>
+        <button type="button" data-theme-set="system" aria-pressed="true" aria-label="시스템 설정 따르기" title="시스템 설정"><span class="i i-monitor" aria-hidden="true"></span></button>
+      </div>
+      <button type="button" class="barlink" data-logout>로그아웃</button>
+      <button type="button" class="icon-btn menubtn" aria-expanded="false" aria-controls="mobile-menu" aria-label="메뉴 열기"><span class="i i-menu" aria-hidden="true"></span></button>
+    </div>
+  </div>
+</header>
+<div class="sheet" id="mobile-menu" data-theme="dark" hidden>
+  <div class="wrap sheet__top"><span class="wordmark" role="img" aria-label="VANAPLACE"></span><button type="button" class="icon-btn" data-close-menu aria-label="메뉴 닫기"><span class="i i-x" aria-hidden="true"></span></button></div>
+  <div class="wrap">
+    <nav aria-label="모바일 메뉴"><ul>
+      <li><a href="home.html">홈</a></li>
+        <li><a href="posts.html">게시물</a></li>
+        <li><a href="board.html" aria-current="page">소재 보드</a></li>
+    </ul></nav>
+    <div class="sheet__tools">
+      <div class="theme" role="group" aria-label="화면 테마">
+        <button type="button" data-theme-set="light" aria-pressed="false" aria-label="라이트 테마" title="라이트"><span class="i i-sun" aria-hidden="true"></span></button>
+        <button type="button" data-theme-set="dark" aria-pressed="false" aria-label="다크 테마" title="다크"><span class="i i-moon" aria-hidden="true"></span></button>
+        <button type="button" data-theme-set="system" aria-pressed="true" aria-label="시스템 설정 따르기" title="시스템 설정"><span class="i i-monitor" aria-hidden="true"></span></button>
+      </div>
+      <button type="button" class="ghost" data-logout><span class="i i-logout" aria-hidden="true"></span>로그아웃</button>
+    </div>
+  </div>
+</div>
+<main id="main">
+  <div class="wrap">
+    <div class="list-head">
+      <div><h1>소재 보드</h1><p class="count" id="b-count" role="status" aria-live="polite">불러오는 중</p></div>
+      <p class="count narrow">사진을 누르면 담깁니다. 담은 사진은 경로와 출처 게시물을 붙여 한 번에 복사하고, create-content 요청에 그대로 붙여 넣습니다.</p>
+    </div>
+    <form class="board-filters" id="board-filters" aria-label="소재 필터"></form>
+    <ul class="tiles" id="tiles" aria-label="소재"></ul>
+    <div class="empty" id="b-empty" hidden><p>조건에 맞는 사진이 없습니다.</p><a class="ghost" href="board.html">필터 지우기</a></div>
+    <p class="more" id="more" aria-live="polite"></p>
+  </div>
+  <section class="tray" aria-labelledby="tray-h">
+    <div class="wrap">
+      <div class="tray__in">
+        <h2 id="tray-h">담은 소재 0장</h2>
+        <p class="empty-note" id="tray-note">사진을 누르면 여기에 쌓입니다. 이 브라우저에 남습니다.</p>
+        <ol class="picks" id="tray-picks" aria-hidden="true"></ol>
+        <div class="acts">
+          <button type="button" class="ghost" id="tray-toggle" aria-expanded="false" aria-controls="tray-list">목록 보기</button>
+          <button type="button" class="ghost" id="tray-clear">비우기</button>
+          <button type="button" class="btn" id="tray-copy"><span class="i i-copy" aria-hidden="true"></span><span class="lbl-t">목록 복사</span></button>
+        </div>
+      </div>
+      <div class="tray__list" id="tray-list" hidden><ol></ol></div>
+    </div>
+  </section>
+</main>
+<footer class="foot"><div class="wrap"><span data-basis>위키 기준일을 불러오는 중입니다.</span><span>시안 B 셀러, 작업 7-2</span></div></footer>
+<dialog class="search" id="search" aria-label="검색">
+  <div class="search__in"><span class="i i-search" aria-hidden="true"></span><input type="search" id="search-q" placeholder="게시물, 제품, 인플루언서" aria-label="검색어" autocomplete="off"><button type="button" class="icon-btn" data-close-search aria-label="검색 닫기"><span class="i i-x" aria-hidden="true"></span></button></div>
+  <div class="search__res" aria-live="polite"></div>
+</dialog>
+<noscript><p class="wrap">이 위키는 스크립트로 본문을 그립니다. 브라우저에서 자바스크립트를 켜 주세요.</p></noscript>
+</body>
+</html>

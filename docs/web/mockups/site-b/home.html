@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>홈 | 바나플레이스 위키 시안 B</title>
+<meta name="description" content="협찬 게시물 위키 홈: 최근 게시물, 제품, 빈칸 셀링포인트, 소재 보드">
+<link rel="icon" href="../../../../site/public/favicon.svg" type="image/svg+xml">
+<script>(function(){try{var t=localStorage.getItem('vpb-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body data-page="home">
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="bar" data-theme="dark">
+  <div class="wrap bar__in">
+    <a class="mark" href="home.html"><span class="wordmark" role="img" aria-label="VANAPLACE"></span><span class="mark__sub">협찬 위키</span></a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <ul>
+        <li><a href="home.html" aria-current="page">홈</a></li>
+        <li><a href="posts.html">게시물</a></li>
+        <li><a href="board.html">소재 보드</a></li>
+      </ul>
+    </nav>
+    <div class="bar__tools">
+      <button type="button" class="searchbtn" data-open-search aria-haspopup="dialog" aria-keyshortcuts="/ Meta+K"><span class="i i-search" aria-hidden="true"></span><span>검색</span><kbd>/</kbd></button>
+      <div class="theme" role="group" aria-label="화면 테마">
+        <button type="button" data-theme-set="light" aria-pressed="false" aria-label="라이트 테마" title="라이트"><span class="i i-sun" aria-hidden="true"></span></button>
+        <button type="button" data-theme-set="dark" aria-pressed="false" aria-label="다크 테마" title="다크"><span class="i i-moon" aria-hidden="true"></span></button>
+        <button type="button" data-theme-set="system" aria-pressed="true" aria-label="시스템 설정 따르기" title="시스템 설정"><span class="i i-monitor" aria-hidden="true"></span></button>
+      </div>
+      <button type="button" class="barlink" data-logout>로그아웃</button>
+      <button type="button" class="icon-btn menubtn" aria-expanded="false" aria-controls="mobile-menu" aria-label="메뉴 열기"><span class="i i-menu" aria-hidden="true"></span></button>
+    </div>
+  </div>
+</header>
+<div class="sheet" id="mobile-menu" data-theme="dark" hidden>
+  <div class="wrap sheet__top"><span class="wordmark" role="img" aria-label="VANAPLACE"></span><button type="button" class="icon-btn" data-close-menu aria-label="메뉴 닫기"><span class="i i-x" aria-hidden="true"></span></button></div>
+  <div class="wrap">
+    <nav aria-label="모바일 메뉴"><ul>
+      <li><a href="home.html" aria-current="page">홈</a></li>
+        <li><a href="posts.html">게시물</a></li>
+        <li><a href="board.html">소재 보드</a></li>
+    </ul></nav>
+    <div class="sheet__tools">
+      <div class="theme" role="group" aria-label="화면 테마">
+        <button type="button" data-theme-set="light" aria-pressed="false" aria-label="라이트 테마" title="라이트"><span class="i i-sun" aria-hidden="true"></span></button>
+        <button type="button" data-theme-set="dark" aria-pressed="false" aria-label="다크 테마" title="다크"><span class="i i-moon" aria-hidden="true"></span></button>
+        <button type="button" data-theme-set="system" aria-pressed="true" aria-label="시스템 설정 따르기" title="시스템 설정"><span class="i i-monitor" aria-hidden="true"></span></button>
+      </div>
+      <button type="button" class="ghost" data-logout><span class="i i-logout" aria-hidden="true"></span>로그아웃</button>
+    </div>
+  </div>
+</div>
+<main id="main">
+  <section class="wrap intro" aria-labelledby="intro-h">
+    <div>
+      <h1 id="intro-h">협찬 게시물 위키</h1>
+      <p class="lede" id="intro-lede">게시물 데이터를 불러오는 중입니다.</p>
+      <div class="acts"><a class="btn" href="posts.html" id="all-posts">게시물 보기</a><a href="board.html">소재 보드 열기</a></div>
+      <dl class="facts" id="basis" aria-label="위키 기준일"></dl>
+    </div>
+    <figure>
+      <div class="niche" data-ratio="landscape"><img src="../../../../site/src/assets/photos/vassilakis-pair-landscape.webp" alt="크림색 돌 받침 위의 Vassilakis EG200과 MG200, 올리브 가지와 열매" fetchpriority="high" width="2400" height="1600"></div>
+      <figcaption class="src">references/img/Vassilakis/EG200+MG200_02.jpg</figcaption>
+    </figure>
+  </section>
+
+  <section class="band" aria-labelledby="recent-h">
+    <div class="wrap">
+      <div class="sec-head"><h2 id="recent-h">최근 게시물</h2><a href="posts.html">게시일 순 전체 목록</a></div>
+      <ul class="strip" id="recent"></ul>
+    </div>
+  </section>
+
+  <section class="band band--2" id="products-sec" aria-labelledby="products-h">
+    <div class="wrap">
+      <div class="sec-head"><h2 id="products-h">제품</h2><p>정가는 회사 자료 기준. 게시물 수를 누르면 그 제품의 게시물만 봅니다.</p></div>
+      <div class="scroll-x"><table class="ptable" id="products">
+        <thead><tr><th scope="col" class="thumb"><span class="vh">사진</span></th><th scope="col">제품</th><th scope="col" class="hide-s">분류</th><th scope="col" class="hide-s">용량과 정가</th><th scope="col" class="r">게시물</th><th scope="col" class="r hide-s">셀링포인트</th></tr></thead>
+        <tbody></tbody>
+      </table></div>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="gaps-h">
+    <div class="wrap">
+      <div class="sec-head"><h2 id="gaps-h">게시물이 다루지 않은 셀링포인트</h2><p>다음 협찬 브리핑용. 위키 제품 페이지의 "회사 자료와 비교" 절에서 옮겼습니다.</p></div>
+      <div class="gaps" id="gaps"></div>
+      <div class="nogap">
+        <h3>발사믹 4종</h3>
+        <div class="scroll-x"><table class="ptable" id="nogap"><thead><tr><th scope="col">제품</th><th scope="col">상태와 회사 자료 셀링포인트</th></tr></thead><tbody></tbody></table></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band--2" aria-labelledby="board-h">
+    <div class="wrap">
+      <div class="sec-head"><h2 id="board-h">소재 보드</h2><a href="board.html">소재 보드 열기</a></div>
+      <p class="count mb" id="board-lede">소재 보드 데이터를 불러오는 중입니다.</p>
+      <ul class="board-peek" id="board-peek" aria-label="글자 없는 대표 이미지 8장"></ul>
+    </div>
+  </section>
+</main>
+<footer class="foot"><div class="wrap"><span data-basis>위키 기준일을 불러오는 중입니다.</span><span>시안 B 셀러, 작업 7-2</span></div></footer>
+<dialog class="search" id="search" aria-label="검색">
+  <div class="search__in"><span class="i i-search" aria-hidden="true"></span><input type="search" id="search-q" placeholder="게시물, 제품, 인플루언서" aria-label="검색어" autocomplete="off"><button type="button" class="icon-btn" data-close-search aria-label="검색 닫기"><span class="i i-x" aria-hidden="true"></span></button></div>
+  <div class="search__res" aria-live="polite"></div>
+</dialog>
+<noscript><p class="wrap">이 위키는 스크립트로 본문을 그립니다. 브라우저에서 자바스크립트를 켜 주세요.</p></noscript>
+</body>
+</html>

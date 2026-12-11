@@ -162,7 +162,7 @@ contents-wiki/              # 레포 루트 = Obsidian Vault
 | `uv run python scripts/process_media.py <dir>` | 폴더 단위 미디어 재처리 확인용 (`--no-whisper`, `--no-ocr`). raw 폴더에 직접 돌리지 않는다(meta.json 미갱신) | 사용 가능 |
 | `uv run python scripts/new_post.py <stem>` | 게시물 위키 골격 생성(meta.json 값 채움) + 인플루언서 허브 연결·생성 (`--influencer SLUG`, `--force`) | 사용 가능 |
 | `uv run python scripts/build_index.py` | `index.md`와 허브 auto 구역 재생성 (`--check`: 쓰지 않고 최신 여부만 확인, 최신 아니면 종료 코드 1) | 사용 가능 |
-| `uv run python scripts/lint_wiki.py` | 위키 완료 게이트 (schema.md 5절 L1~L28, 오류 있으면 종료 코드 1, `--strict`는 경고도 실패) | 사용 가능 |
+| `uv run python scripts/lint_wiki.py` | 위키 완료 게이트 (schema.md 5절 L1~L29, 오류 있으면 종료 코드 1, `--strict`는 경고도 실패) | 사용 가능 |
 
 ## 작업 진행 기록
 

@@ -1,4 +1,5 @@
 import json
+import shutil
 from pathlib import Path
 
 import pytest
@@ -622,6 +623,37 @@ def test_l18_overview_sources(root):
     assert len(hits) == 1 and "20990101-blog-x-1" in hits[0].message
 
 
+STEM2 = "20251028-blog-spspxm123-224054896988"
+
+
+def put_salad(root, sources, body):
+    put(root, "wiki/overviews/salad.md", render(
+        {"type": "overview", "title": '"모음"', "updated_at": "2026-12-20", "sources": f"[{sources}]"}, body))
+
+
+def test_l18_body_links_must_be_in_sources(root):
+    put_raw(root, STEM2)
+    put_post(root, STEM2)
+    body = (f"## 모음\n| 요리 | 게시물 |\n|---|---|\n| 샐러드 | [[wiki/posts/{STEM}\\|251027 spspxm123]] |\n"
+            f"- 메모 ([[wiki/posts/{STEM2}|251028 spspxm123]], [[wiki/posts/{STEM}#요약]])\n")
+    put_salad(root, f"{STEM}, {STEM2}", body)
+    assert not [f for f in lint_after(root) if f.rule == "L18"]
+    put_salad(root, STEM, body)
+    hits = assert_found(lint_after(root), "L18", path="wiki/overviews/salad.md", text="`sources`에 없다")
+    assert len(hits) == 1 and STEM2 in hits[0].message and STEM not in hits[0].message.replace(STEM2, "")
+
+
+def test_l18_unlinked_source_warns_and_code_links_ignored(root):
+    put_raw(root, STEM2)
+    put_post(root, STEM2)
+    put_salad(root, f"{STEM}, {STEM2}", f"## 모음\n- [[wiki/posts/{STEM}]]\n- `[[wiki/posts/{STEM2}]]`\n"
+                                        f"```\n[[wiki/posts/20990101-blog-x-1]]\n```\n")
+    fs = lint_after(root)
+    hits = assert_found(fs, "L18", level=WARN, path="wiki/overviews/salad.md", text="링크하지 않는다")
+    assert len(hits) == 1 and STEM2 in hits[0].message
+    assert not found(fs, "L18")
+
+
 def test_l19_stale_index_and_hub(root):
     put_post(root, content_type="info")  # 허브·index 내용이 바뀜
     fs = lint(root)
@@ -871,6 +903,113 @@ def test_l28_hashtags(root):
     raw.write_text(CONTENT_MD, encoding="utf-8")
     put_post(root, body=post_body().split("## 해시태그")[0])
     assert_found(lint_after(root), "L28", level=WARN, path=POST, text="(0개)")
+
+
+# ---------------------------------------------------------------- L29 허브·종합 페이지 인용
+
+LINK = f"[[wiki/posts/{STEM}]]"
+TLINK = f"[[wiki/posts/{STEM}\\|251027 spspxm123]]"  # 표 안 별칭
+OVERVIEW = "wiki/overviews/hooks-and-copy.md"
+
+
+def put_hub_text(root, text):
+    """인플루언서 허브 소개 아래에 text를 넣는다."""
+    fm = {"type": "influencer", "slug": "spspxm123", "display_name": '"이혜민"',
+          "handles": "{blog: spspxm123, insta: null}"}
+    put(root, INF, hub("influencer", fm, before=f"## 소개\n손으로 쓴 서술\n\n## 스타일 메모\n{text}\n\n"))
+
+
+def put_overview(root, text, sources=STEM):
+    put(root, OVERVIEW, render({"type": "overview", "title": '"훅·카피 모음"', "updated_at": "2026-12-20",
+                                "sources": f"[{sources}]"}, f"## 카피\n{text}\n\n## 근거\n- {LINK}\n"))
+
+
+@pytest.mark.parametrize("text", [
+    f'- 톤: "~요"체. "풀향이 확 올라와요" (본문 3문단, {LINK})',  # 문장 속
+    f'- 톤: "확 올라와요" (본문 3문단, [[wiki/posts/{STEM}|251027 spspxm123]])',  # 표 밖 별칭
+    f'- 이름은 "혬니"로 보인다. "풀향이" (본문 3문단, {LINK}). 또 "공복" (본문 1문단, {LINK})',
+    f'- "첫 줄 "따옴표" 문장이에요" (본문 2문단, {LINK})',  # 원문 속 큰따옴표
+    f'- "둘째 줄은 \\*별표\\*" (본문 2문단, {LINK})',  # 마크다운 이스케이프
+    f'> "풀향이 확 올라와요" (본문 3문단, {LINK})',
+    f'- 톤\n  > "첫 줄 "따옴표" 문장이에요\n  > 둘째 줄은 *별표* | 파이프" (본문 2문단, {LINK})',  # 여러 줄
+    f'| 포인트 | 근거 |\n|---|---|\n| 향 | "풀향이" (본문 3문단, {TLINK}) |',  # 표 칸
+    f'| 포인트 | 근거 |\n|---|---|\n| 향 | "별표* \\| 파이프" (본문 2문단, {TLINK}) |',
+    f'| 카피 | 위치 | 게시물 | 활용 |\n|---|---|---|---|\n| "풀향이" → "공복" | 본문 3문단, 본문 1문단 | {TLINK} | 광고 |',
+    f'| 훅 유형 | 원문 | 게시물 |\n|---|---|---|\n| 감탄형 | "풀향이" (본문 3문단) | {TLINK} |',  # 위치 열 없음
+    f'| 훅 유형 | 원문 | 위치 | 게시물 |\n|---|---|---|---|\n| 감탄형 | "자막" → "자막2" | 장면 1, 00:00~00:02 | {TLINK} |',
+    f'| 요리 | 원문 | 게시물 |\n|---|---|---|\n| 샐러드 | - | {TLINK} |',
+    '> "원문 카피" ([[references/brand.pdf#page=2]])',  # 회사 자료 인용은 대상 아님
+    '- 톤: "풀향기" (본문 3문단)',  # 게시물 링크 없는 문장 속 인용은 보지 않음
+    f'- "자막 글자" (장면 2, 00:03~00:05, {LINK})',  # 장면 위치는 보지 않음
+    f'- 링크만 ({LINK})',
+    f'- `"풀향기" (본문 3문단, {LINK})`',  # 인라인 코드
+    f'```\n> "풀향기" (본문 3문단, {LINK})\n```',
+])
+def test_l29_quotes_ok(root, text):
+    put_hub_text(root, text)
+    put_overview(root, text)
+    assert lint_after(root) == []
+
+
+@pytest.mark.parametrize("text,msg", [
+    (f'- "풀향이 확 올라와여" (본문 3문단, {LINK})', "글자 그대로 있지 않다"),
+    (f'- "풀향이 확 올라와요" (본문 1문단, {LINK})', "원문은 본문 3문단에 있다"),
+    (f'- "풀향이" (본문 2~3문단, {LINK})', "범위가 실제보다 넓다"),
+    (f'- "풀향이" (본문3문단, {LINK})', "형식이 틀리다"),
+    (f'- "풀향이" (캡션 1줄, {LINK})', "caption.txt이(가) 없다"),
+    (f'> "풀향기" (본문 3문단, {LINK})', "글자 그대로 있지 않다"),
+    (f'| 포인트 | 근거 |\n|---|---|\n| 향 | "풀향기" (본문 3문단, {TLINK}) |', "글자 그대로 있지 않다"),
+    (f'| 카피 | 위치 | 게시물 | 활용 |\n|---|---|---|---|\n| "풀향이" → "없는 말" | 본문 3문단 | {TLINK} | 광고 |',
+     '카피 "없는 말"'),
+    (f'| 훅 유형 | 원문 | 게시물 |\n|---|---|---|\n| 감탄형 | "풀향기" (본문 3문단) | {TLINK} |', '원문 "풀향기"'),
+    ('- "풀향이" (본문 3문단, [[wiki/posts/20990101-blog-x-1]])', "wiki/posts/20990101-blog-x-1.md가 없다"),
+])
+def test_l29_quote_mismatch(root, text, msg):
+    put_hub_text(root, text)
+    hits = assert_found(lint_after(root), "L29", path=INF, text=msg)
+    assert len(hits) == 1
+
+
+def test_l29_overview_and_product_hub(root):
+    put_overview(root, f'| 카피 | 위치 | 게시물 | 활용 |\n|---|---|---|---|\n| "풀향기" | 본문 3문단 | {TLINK} | 광고 |')
+    put(root, PROD, (root / PROD).read_text(encoding="utf-8").replace(
+        "## 게시물과 레시피", f'## 인플루언서가 강조한 포인트\n- **향** (1건): {LINK}\n'
+                         f'  > "풀향기" (본문 3문단, {LINK})\n\n## 게시물과 레시피'))
+    fs = lint_after(root)
+    assert_found(fs, "L29", path=OVERVIEW, text='카피 "풀향기"')
+    assert_found(fs, "L29", path=PROD, text='인용 "풀향기"')
+
+
+def test_l29_raw_missing(root):
+    put_hub_text(root, f'- "풀향이" (본문 3문단, {LINK})')
+    shutil.rmtree(root / "raw/blog" / STEM)
+    assert_found(lint_after(root), "L29", path=INF, text="raw 폴더")
+
+
+@pytest.mark.parametrize("text,msg", [
+    ('> "풀향이 확 올라와요" (본문 3문단)', "게시물 링크가 없어"),
+    ('| 카피 | 위치 | 게시물 | 활용 |\n|---|---|---|---|\n| "풀향이" | 본문 3문단 | - | 광고 |', "게시물 링크가 없어"),
+    (f'| 카피 | 위치 | 게시물 | 활용 |\n|---|---|---|---|\n| 풀향이 | 본문 3문단 | {TLINK} | 광고 |', "큰따옴표"),
+])
+def test_l29_unverifiable_warns(root, text, msg):
+    put_hub_text(root, text)
+    fs = lint_after(root)
+    assert_found(fs, "L29", level=WARN, path=INF, text=msg)
+    assert not found(fs, "L29")
+
+
+def test_l29_auto_block_ignored(root):
+    def hub_findings(text):
+        put(root, INF, text)
+        lt = lint_wiki.Linter(root)
+        pages = lint_wiki.collect_pages(lt)
+        page = next(p for p in pages["influencer"] if p.rel == INF)
+        lint_wiki.check_hub_quotes(lt, page, {p.name: p for p in pages["post"]})
+        return lt.findings
+
+    text, bad = (root / INF).read_text(encoding="utf-8"), f'"풀향기" (본문 3문단, {LINK})\n'
+    assert not hub_findings(text.replace("<!-- auto:end -->", bad + "<!-- auto:end -->"))
+    assert hub_findings(text.replace("## 게시물", bad + "\n## 게시물"))
 
 
 # ---------------------------------------------------------------- new_post 골격

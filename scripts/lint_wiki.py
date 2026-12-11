@@ -1,4 +1,4 @@
-"""위키 완료 게이트. schema.md 5절 검사 L1~L28(조건부 규칙 C1~C8은 L11)를 돌린다.
+"""위키 완료 게이트. schema.md 5절 검사 L1~L29(조건부 규칙 C1~C8은 L11)를 돌린다.
 
 사용법:
     uv run python scripts/lint_wiki.py [--strict] [--root DIR]
@@ -69,7 +69,7 @@ VIDEO_EXT = (".mp4", ".m4a", ".mov", ".webm", ".mp3")
 @dataclass(frozen=True)
 class Finding:
     level: str    # ERROR | WARN
-    rule: str     # L1 ~ L28, L16a
+    rule: str     # L1 ~ L29, L16a
     path: str     # Vault 루트 기준 경로
     message: str
 
@@ -682,6 +682,39 @@ def table_cells(line: str) -> list[str]:
     return [x.strip() for x in re.split(r"(?<!\\)\|", s)]
 
 
+def text_locs(where: str) -> list[re.Match] | None:
+    """위치 표기 속 `본문`·`캡션` 위치. 글자 원문 위치가 아니면 [], 형식이 틀리면 None."""
+    locs = list(_LOC_RE.finditer(where))
+    if locs:
+        return locs
+    if _TEXT_LOC_RE.search(where) or re.match(r"(본문|캡션)", where):
+        return None
+    return []
+
+
+def _shown(q: str) -> str:
+    s = q.replace("\n", " / ")
+    return s if len(s) <= 30 else s[:30] + "…"
+
+
+def verify_quotes(lt: Linter, rule: str, rel: str, raws: list[RawText], quotes: list[str], where: str,
+                  what: str, shown_where: str | None = None):
+    """quotes가 raws 중 하나의 where 위치에 글자 그대로 있는지 본다 (L27, L29 공용).
+
+    위치가 여러 개거나 게시물이 여러 개면 어느 한 짝에 맞으면 통과다.
+    """
+    locs = text_locs(where)
+    shown_where = where if shown_where is None else shown_where
+    if locs is None:
+        lt.err(rule, rel, f"{what} 위치 `{shown_where}`의 형식이 틀리다. "
+                          "`본문 N문단`·`캡션 N줄`·`캡션 N~M줄` (templates.md 0절)")
+        return
+    for q in quotes if locs else []:
+        reasons = [raw.mismatch(q, m) for raw in raws for m in locs]
+        if all(reasons):
+            lt.err(rule, rel, f'{what} "{_shown(q)}" ({shown_where}): {reasons[0]}')
+
+
 def check_quotes(lt: Linter, page: Page, raw_dir: Path):
     """L27. 블록 인용과 재활용 포인트 카피 행을 content.md·caption.txt와 대조한다.
 
@@ -690,18 +723,7 @@ def check_quotes(lt: Linter, page: Page, raw_dir: Path):
     rel, raw = page.rel, RawText(raw_dir)
 
     def verify(quotes: list[str], where: str, what: str):
-        locs = list(_LOC_RE.finditer(where))
-        if not locs:
-            if _TEXT_LOC_RE.search(where) or re.match(r"(본문|캡션)", where):
-                lt.err("L27", rel, f"{what} 위치 `{where}`의 형식이 틀리다. "
-                                   "`본문 N문단`·`캡션 N줄`·`캡션 N~M줄` (templates.md 0절)")
-            return
-        for q in quotes:
-            reasons = [raw.mismatch(q, m) for m in locs]
-            if all(reasons):
-                shown = q.replace("\n", " / ")
-                shown = shown if len(shown) <= 30 else shown[:30] + "…"
-                lt.err("L27", rel, f'{what} "{shown}" ({where}): {reasons[0]}')
+        verify_quotes(lt, "L27", rel, [raw], quotes, where, what)
 
     lines = fence_free_lines(page.body)
     for quote, where in block_quotes(lines):
@@ -737,6 +759,145 @@ def check_hashtags(lt: Linter, page: Page, raw_dir: Path, meta: dict):
     if have != want:
         lt.warn("L28", page.rel, f"`## {SEC_HASHTAGS}`({len(have)}개)가 원문 해시태그({len(want)}개)와 다르다. "
                                  f"원문 순서·중복 그대로 쓴다: {' '.join('#' + t for t in want) or '(원문에 없음)'}")
+
+
+# ---------------------------------------------------------------- 허브·종합 페이지 인용 (L29)
+
+_POST_LINK_RE = re.compile(r"\[\[wiki/posts/([^\]|\\#]+)[^\]]*\]\]")
+# 닫는 큰따옴표 + `(위치, [[wiki/posts/...]])`. 여는 따옴표는 inline_quotes가 찾는다
+_CITE_RE = re.compile(r'"[ \t]*\(([^()]*\[\[wiki/posts/[^\]]+\]\][^()]*)\)')
+QUOTE_COLS = ("원문", "카피")  # 표 머리행에서 원문을 담는 열
+COL_POST, COL_LOC = "게시물", "위치"
+
+
+def strip_auto(lines: list[str]) -> list[str]:
+    """auto 구역(마커 포함) 줄을 빈 줄로 바꾼다. 줄 번호는 유지."""
+    out, inside = [], False
+    for line in lines:
+        s = line.strip()
+        if s in (AUTO_START, AUTO_END):
+            inside = s == AUTO_START
+            out.append("")
+            continue
+        out.append("" if inside else line)
+    return out
+
+
+def cite_parts(where: str) -> tuple[list[str], str]:
+    """`본문 3문단, [[wiki/posts/x\\|별칭]]` → (["x"], "본문 3문단")."""
+    stems = [m.group(1).strip() for m in _POST_LINK_RE.finditer(where)]
+    loc = re.sub(r"\s*,(\s*,)+", ",", _POST_LINK_RE.sub("", where))
+    return stems, loc.strip(" \t,")
+
+
+def inline_quotes(seg: str) -> list[tuple[str, str]]:
+    """문장·표 칸 속 `"원문" (위치, [[wiki/posts/...]])`를 [(원문, 괄호 안)]으로.
+
+    여는 따옴표는 닫는 따옴표에서 왼쪽으로 가며 고른다: 앞 글자가 단어 글자가 아니고, 사이의 큰따옴표가
+    짝수 개(원문 속 따옴표 쌍)인 가장 가까운 것. 그래서 `이름은 "달콤캣"으로 … "원문" (…)`에서는 `원문`만 잡힌다.
+    """
+    out, start = [], 0
+    for m in _CITE_RE.finditer(seg):
+        region, start = seg[start:m.start()], m.end()
+        for j in range(len(region) - 1, -1, -1):
+            if region[j] != '"' or (j and re.match(r"\w", region[j - 1])):
+                continue
+            inner = region[j + 1:]
+            if inner.strip() and not inner[0].isspace() and inner.count('"') % 2 == 0:
+                out.append((inner, m.group(1)))
+                break
+    return out
+
+
+def check_hub_quotes(lt: Linter, page: Page, posts: dict[str, Page]):
+    """L29. 인플루언서·제품 허브와 종합 페이지의 게시물 인용을 그 게시물 raw와 대조한다.
+
+    대상: `"원문" (위치, [[wiki/posts/{stem}]])` 꼴의 블록 인용·문장 속 인용·표 칸, 그리고 머리행에
+    `원문`(또는 `카피`)·`게시물` 열이 있는 표의 행(위치는 `위치` 열이나 원문 칸의 `"원문" (위치)`).
+    위치가 `본문`·`캡션`인 것만 L27과 같은 방식으로 본다. auto 구역과 코드는 보지 않는다.
+    """
+    rel, cache = page.rel, {}
+
+    def raw_for(stem: str):
+        if stem not in cache:
+            post = posts.get(stem)
+            if post is None:
+                cache[stem] = f"게시물 wiki/posts/{stem}.md가 없다"
+            else:
+                raw_rel = post.fm.get("raw") if isinstance(post.fm, dict) else None
+                parts = parse_stem(stem)
+                if not isinstance(raw_rel, str) and parts:
+                    raw_rel = f"raw/{parts.platform}/{stem}/"
+                ok = isinstance(raw_rel, str) and (lt.root / raw_rel).is_dir()
+                cache[stem] = RawText(lt.root / raw_rel) if ok else f"게시물 {stem}의 raw 폴더({raw_rel})가 없다"
+        return cache[stem]
+
+    def check(quotes: list[str] | None, text: str, loc: str, stems: list[str], what: str):
+        """quotes가 None이면 표 칸 text에서 큰따옴표 조각을 뽑는다 (L27 카피 행과 같은 방식)."""
+        locs = text_locs(loc)
+        if locs == []:
+            return  # 이미지·슬라이드·장면·시각, 위치 없음
+        shown = f"{loc}, {stems[0]}" if stems else loc
+        if locs is not None and not stems:
+            lt.warn("L29", rel, f'{what} "{_shown(text)}" ({loc}): 게시물 링크가 없어 원문과 대조하지 못했다. '
+                                '`"원문" (위치, [[wiki/posts/{stem}]])`로 쓴다')
+            return
+        raws = []
+        for s in dict.fromkeys(stems):
+            r = raw_for(s)
+            if isinstance(r, str):
+                lt.err("L29", rel, f'{what} "{_shown(text)}" ({shown}): {r}')
+            else:
+                raws.append(r)
+        if not raws and locs is not None:
+            return
+        if quotes is None:
+            parts = re.findall(r'"([^"]+)"', text)
+            if not parts:
+                lt.warn("L29", rel, f"{what} `{_shown(text)}`: 원문을 큰따옴표로 감싼다")
+                return
+            whole = re.match(r'^"(.+)"$', text, re.S)
+            ok_whole = whole and locs and any(r.mismatch(whole.group(1), m) is None for r in raws for m in locs)
+            quotes = [whole.group(1)] if ok_whole else parts
+        verify_quotes(lt, "L29", rel, raws, quotes, loc, what, shown_where=shown)
+
+    fenced = strip_auto(fence_free_lines(page.body))
+    for quote, where in block_quotes(fenced):
+        if where is not None:
+            stems, loc = cite_parts(where)
+            check([quote], quote, loc, stems, "인용")
+
+    lines = strip_auto(code_free_lines(page.body))
+    for line in lines:
+        if re.match(r"^\s*>", line):
+            continue  # 블록 인용은 위에서 봤다
+        for seg in table_cells(line) if is_table_line(line) else [line]:
+            for quote, where in inline_quotes(seg):
+                stems, loc = cite_parts(where)
+                check([quote], quote, loc, stems, "인용")
+
+    for h, rows in table_stats(lines):
+        head = table_cells(lines[h])
+        qi = next((i for i, x in enumerate(head) if x in QUOTE_COLS), None)
+        pi = head.index(COL_POST) if COL_POST in head else None
+        li = head.index(COL_LOC) if COL_LOC in head else None
+        if qi is None or pi is None:
+            continue
+        for line in lines[h + 2:h + 2 + rows]:
+            cells = table_cells(line)
+            if len(cells) <= max(i for i in (qi, pi, li) if i is not None):
+                continue
+            text = cells[qi]
+            if _POST_LINK_RE.search(text):
+                continue  # 칸 안에 게시물 링크까지 있으면 위 문장 속 인용으로 봤다
+            if li is not None:
+                loc = cells[li]
+            elif m := _QUOTE_RE.match(text):
+                text, loc = f'"{m.group(1)}"', m.group(2)
+            else:
+                continue
+            stems = [m.group(1).strip() for m in _POST_LINK_RE.finditer(cells[pi])]
+            check(None, text, loc, stems, head[qi])
 
 
 # ---------------------------------------------------------------- CLAUDE.md (L25)
@@ -1060,10 +1221,24 @@ def check_aliases(lt: Linter, products: list[tuple[Page, set]]):
 
 
 def check_overview(lt: Linter, page: Page, ok: set, posts: set):
-    if "sources" in ok:
-        for s in page.fm["sources"]:
-            if s not in posts:
-                lt.err("L18", page.rel, f"`sources`의 {s}: wiki/posts/{s}.md가 없다 (stem만 쓴다, wikilink 아님)")
+    """L18. `sources` stem 실재, 본문이 링크한 게시물 == `sources` (schema.md 2.4)."""
+    if "sources" not in ok:
+        return
+    sources = [str(s) for s in page.fm["sources"]]
+    for s in sources:
+        if s not in posts:
+            lt.err("L18", page.rel, f"`sources`의 {s}: wiki/posts/{s}.md가 없다 (stem만 쓴다, wikilink 아님)")
+    linked = list(dict.fromkeys(ln.target.removeprefix("wiki/posts/").removesuffix(".md")
+                                for ln in iter_links(code_free_lines(page.body))
+                                if ln.target.startswith("wiki/posts/")))
+    missing = [s for s in linked if s not in sources]
+    if missing:
+        lt.err("L18", page.rel, f"본문이 링크한 게시물 {len(missing)}개가 `sources`에 없다: {', '.join(missing)}. "
+                                "`sources`는 인용·링크한 게시물 stem 전부다")
+    unused = [s for s in sources if s not in linked]
+    if unused:
+        lt.warn("L18", page.rel, f"`sources`의 {', '.join(unused)}: 본문에서 링크하지 않는다. "
+                                 "근거 행을 쓰거나 `sources`에서 뺀다")
 
 
 def check_company(lt: Linter, page: Page, ok: set):
@@ -1135,6 +1310,7 @@ def lint(root) -> list[Finding]:
     hubs = {p.name: p for p in pages["influencer"]}
     product_set = set(product_names)
     post_set = {p.name for p in pages["post"]}
+    posts = {p.name: p for p in pages["post"]}
 
     for page, ok in valid["post"]:
         check_post(lt, page, ok, hubs, product_set)
@@ -1156,13 +1332,15 @@ def lint(root) -> list[Finding]:
                 check_post_body(lt, page, lines, page.fm or {})
             if kind in ("influencer", "product"):
                 check_hub_markers(lt, page)
+            if kind in ("influencer", "product", "overview"):
+                check_hub_quotes(lt, page, posts)
 
     check_index(lt)
     return sort_findings(lt.findings)
 
 
 def main(argv=None) -> int:
-    ap = argparse.ArgumentParser(description="위키 완료 게이트 (schema.md 5절 L1~L28)")
+    ap = argparse.ArgumentParser(description="위키 완료 게이트 (schema.md 5절 L1~L29)")
     ap.add_argument("--strict", action="store_true", help="경고도 실패로 친다 (종료 코드 1)")
     ap.add_argument("--root", default=str(Path(__file__).resolve().parent.parent), help="Vault 루트 (기본: 레포 루트)")
     args = ap.parse_args(argv)

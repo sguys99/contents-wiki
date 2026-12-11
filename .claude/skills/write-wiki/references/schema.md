@@ -1,7 +1,7 @@
 # 위키 frontmatter 스키마
 
 `wiki/` 아래 모든 페이지의 YAML frontmatter 규칙. 위키를 쓰는 Claude와 `scripts/lint_wiki.py`·`build_index.py`(Phase 3)의 기준 문서다.
-본문 섹션 골격, auto 구역 표 형식, 재활용 포인트 표는 [templates.md](templates.md)를 따른다. 이 문서는 frontmatter와 lint 검사 목록(5절, 본문 검사 L22~L24·L27·L28 포함)을 다룬다.
+본문 섹션 골격, auto 구역 표 형식, 재활용 포인트 표는 [templates.md](templates.md)를 따른다. 이 문서는 frontmatter와 lint 검사 목록(5절, 본문 검사 L22~L24·L27~L29 포함)을 다룬다.
 
 허용값은 여기서 다시 정의하지 않는다. `content_type`은 `CLAUDE.md` "분류 체계" 표, 제품 slug는 `wiki/products/*.md` 파일명 목록(= `CLAUDE.md` "제품 slug 목록")이 기준이다.
 
@@ -158,19 +158,19 @@ notion_tag: 트로피코
 
 ### 2.4 종합 페이지 (`wiki/overviews/{name}.md`, `type: overview`)
 
-Phase 6에서 확장한다. 지금은 최소 스키마만 둔다.
+여러 게시물을 한 주제(레시피, 훅·카피, 성과 등)로 묶은 페이지. 본문 골격과 작성 기준은 templates.md 6절.
 
 | 키 | 타입 | 필수 | 허용값·형식 | 출처 | 설명 |
 |---|---|---|---|---|---|
 | `type` | str | Y | `overview` | 고정 | 페이지 종류 |
 | `title` | str | Y | 큰따옴표 문자열 | 판단 | 페이지 제목 |
-| `updated_at` | date | Y | `YYYY-MM-DD` | 판단 | 마지막으로 내용을 고친 날 |
-| `sources` | list[str] | Y | 게시물 stem 리스트, 1개 이상 | 판단 | 근거 게시물. wikilink 아님 |
+| `updated_at` | date | Y | `YYYY-MM-DD` | 판단 | 마지막으로 내용을 고친 날 (새 게시물 반영 포함) |
+| `sources` | list[str] | Y | 게시물 stem 리스트, 1개 이상 | 판단 | 본문이 링크·인용한 게시물 stem 전부(중복 없이). wikilink 아님 |
 
 ```yaml
 ---
 type: overview
-title: "올리브오일 샐러드 레시피 모음"
+title: "레시피 모음"
 updated_at: 2026-12-20
 sources: [20251020-blog-spspxm123-224054896987, 20260105-insta-samplecook-C0aBcDeFgHi]
 ---
@@ -277,7 +277,7 @@ stem 정규식 (블로그 blogId에는 `-`가 들어갈 수 있으나 logNo는 �
 | L16 | 제품 | `category`가 2값 중 하나, `prices` 키 집합 == `sizes` |
 | L16a | 제품 | `aliases` 값이 제품 사이에서 겹치지 않음 (대소문자·공백 무시) |
 | L17 | 제품 | `notion_tag`가 null이 아니면 4절 태그 → slug 표에서 자기 slug와 짝 |
-| L18 | 종합 | `sources`의 각 stem에 대해 `wiki/posts/{stem}.md`가 실재 |
+| L18 | 종합 | `sources`의 각 stem에 대해 `wiki/posts/{stem}.md`가 실재. 본문(코드 제외)이 링크한 `[[wiki/posts/{stem}]]`이 모두 `sources`에 있음(없으면 오류). 본문에서 링크하지 않는 `sources` stem은 경고 |
 | L19 | 위키 전체 | `index.md`와 허브 auto 구역이 최신: `build_index.py`를 메모리에서 실행한 결과와 현재 파일이 같음. 최신이 아닌 파일마다 오류 1개. `build_index.py`의 렌더 경고 중 다른 항목이 이미 잡는 것(파싱 안 되는 게시물 = L1, 마커 문제 허브 = L20)을 뺀 나머지(미작성 raw의 meta.json 오류 등)는 경고 |
 | L20 | 허브 | auto 구역 마커가 정확히 1쌍 (마커 형식은 templates.md). 구역 뒤에 각주 정의(`[^n]: ...`, 들여쓴 이어지는 줄) 아닌 줄이 있으면 경고 |
 | L21 | 회사 | `slug`가 파일명과 같고 `sources`의 각 경로가 `references/`로 시작하며 실재 (`references/` 없으면 경고) |
@@ -288,3 +288,4 @@ stem 정규식 (블로그 blogId에는 `-`가 들어갈 수 있으나 logNo는 �
 | L26 | 게시물 | frontmatter의 기계적 값이 raw meta.json과 같음 (`new_post.mechanical_values()`로 대조, L9 통과 시). `stem`·`platform`·`format`·`url`·`published_at`·`date_source`가 다르면 오류, `title`·`collected_at`·`metrics`·`campaign_no`·`route`·`sponsored_qty`·`notion_url`이 다르면 경고(사용자 승인 `--force` 재수집 뒤 갱신 누락이나 손 편집을 잡는다) |
 | L27 | 게시물 | 인용 대조 (L9 통과 시). 블록 인용 `> "원문" (위치)`와 재활용 포인트 카피 행 중 위치가 `본문 N문단`·`캡션 N줄`(`N~M`, `캡션 N줄 M문장` 포함)인 것이 raw의 content.md·caption.txt 그 위치에 글자 그대로 있음(조각은 부분 문자열, 여러 줄은 줄바꿈까지). 글자·위치가 다르거나, 범위가 실제보다 넓거나, 위치 형식이 틀리면 오류. 블록 인용에 큰따옴표나 위치가 없거나 카피 행에 큰따옴표가 없으면 경고. 이미지·슬라이드·장면·시각 위치는 보지 않는다 |
 | L28 | 게시물 | (경고) `## 해시태그`가 원문 해시태그(content.md·caption.txt의 `#단어` 순서·중복 그대로, 이어서 원문에 없는 meta `hashtags`)와 다름 |
+| L29 | 허브·종합 | 인용 대조 (인플루언서·제품 허브, 종합 페이지). `"원문" (위치, [[wiki/posts/{stem}]])` 꼴(링크 별칭 허용, 표 안은 `\|`)의 블록 인용·문장 속 인용·표 칸과, 머리행에 `원문`(또는 `카피`)·`게시물` 열이 있는 표의 행(위치는 `위치` 열, 없으면 원문 칸의 `"원문" (위치)`)을 그 게시물의 raw(게시물 frontmatter `raw`)와 L27 방식으로 대조. 글자·위치가 다르거나 범위가 넓거나 위치 형식이 틀리거나, 링크한 게시물 페이지나 raw 폴더가 없으면 오류. 위치가 `본문`·`캡션`인데 게시물 링크가 없는 블록 인용·표 행, 큰따옴표 없는 표 원문 칸은 경고. 위치가 없거나 이미지·슬라이드·장면·시각인 인용, `[[references/...]]`를 출처로 단 인용(제품 허브 핵심 카피), 게시물 링크 없는 문장 속 인용, auto 구역·코드는 보지 않는다 |

@@ -416,3 +416,8 @@ gh release delete "$tag" --yes --cleanup-tag
 - **로컬 빌드(기본 base `/contents-wiki/`)**: 112쪽, 내부 주소 18,537개 확인, 배포물 검사 통과(A2·A3·A4·B1·B2·C1·C2 0), 사이트 342.5MB(`dist/m` 335.9MB), 10.1초. `dist` HTML의 `/`로 시작하는 주소 중 `/contents-wiki/` 밖 0건.
 - **Pages 흉내 서버**(`/contents-wiki/` 아래에만 `dist`, 폴더 → `index.html`, 끝 `/` 없는 폴더 → 301, 없는 주소 → `404.html` 상태 404): 봉투 밖 HTML·CSS의 내부 주소 42개 모두 200. `auth-check.mjs --crawl` 40항목 중 39 통과, 전 페이지 110쪽 콘솔 오류 0. 실패 1건 "만료 뒤 다시 로그인 → 보던 페이지(해시 포함)"는 시험의 경쟁 조건이다: 로그인은 `#node=x`까지 붙여 돌려보내지만, 응답이 빠른 서버에서는 그래프 화면이 먼저 그려져 없는 노드 `x`를 해시에서 지운다(`scripts/graph/main.ts` `writeHash`). `astro preview`(같은 dist)에서는 34항목 모두 통과.
 
+## 구현 메모 (7-13 첫 배포, 2026-12-13)
+
+- CI에서 처음 드러난 두 가지: (1) lint의 인용 대조가 `fetch_blog.MARKER_RE`를 import해 `requests`·`beautifulsoup4`가 필요하다. `--with beautifulsoup4==4.15.0 --with requests==2.34.2`(uv.lock 버전)를 build.mjs와 site.yml에 더했다. (2) 장면 클립 `raw/**/clips/`는 gitignore라 CI에 없다. lint L5는 그 `clips/` 폴더가 없으면 경고로 낮춘다(폴더가 있는데 파일이 없으면 오류).
+- 첫 배포는 5.5 씨앗(로컬 `site/.cache/media` 352MB tar, prerelease `media-seed-fe076ad`)으로 했고 캐시 저장 뒤 릴리스·태그를 지웠다. 씨앗 빌드 1분25초, 이후 평소 빌드 1분38초(LFS 받기 0개).
+- 레포를 처음 public으로 바꾸는 커밋들은 `[skip ci]`로 올려 씨앗 없는 자동 빌드(LFS 1.85GB)를 막았다.

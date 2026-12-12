@@ -3,9 +3,10 @@
 // G2 고리(정적 SVG)는 7-11 그래프 설계가 끝나면 빈칸 행 첫 칸(data-graph-slot="ring")에 들어간다. 지금은 그 칸 없이 두 칸으로 그린다.
 import Base from "../layouts/Base.astro";
 import PostCard from "../components/PostCard.astro";
-import { siteData, recentPosts, distinctTitles, boldLead, boardCount, dLong, nf, type ProductInfo } from "../lib/site-data.ts";
+import { siteData, recentPosts, distinctTitles, boldLead, dLong, nf, type ProductInfo } from "../lib/site-data.ts";
+import { dataBundle } from "../lib/data-files.ts";
 import { renderInline } from "../lib/render.ts";
-import { defaultMediaResolver, ManifestMediaResolver } from "../lib/media.ts";
+import { defaultMediaResolver } from "../lib/media.ts";
 import { pictureHtml } from "../lib/html.ts";
 import { withBase } from "../lib/routes.ts";
 
@@ -39,7 +40,8 @@ const strip = [...cleanReps]
   .sort((a, b) => b.post.date.localeCompare(a.post.date) || b.post.id.localeCompare(a.post.id))
   .filter((x) => (seen.has(x.post.influencer) ? false : (seen.add(x.post.influencer), true)))
   .slice(0, 8);
-const boardItems = resolver instanceof ManifestMediaResolver ? boardCount(resolver.manifest.sources, (id) => resolver.manifest.media[id]?.recipe) : 0;
+// 소재 수 = board.vpe의 count(03 6.2). 보드와 같은 함수로 센다
+const boardItems = (await dataBundle(base)).json.board.count;
 const infName = (s: string) => sd.influencer.get(s)?.name ?? s;
 ---
 <Base home description="협찬 게시물 위키 홈">
@@ -124,7 +126,7 @@ const infName = (s: string) => sd.influencer.get(s)?.name ?? s;
     <div class="block-head"><h2 id="h-board">소재 보드</h2><p class="aside"><span class="status">글자 없는 대표 컷 {nf(cleanReps.length)}장 가운데 인플루언서마다 한 장, 최근 순</span> <a href={withBase(base, "board/")}>보드 열기</a></p></div>
     <ul class="strip">
       {strip.map((x) => (
-        <li><a href={`${withBase(base, "board/")}?rep=1&notext=1&inf=${encodeURIComponent(x.post.influencer)}`} aria-label={`${x.post.title}, ${infName(x.post.influencer)}, 보드에서 보기`}>
+        <li><a href={`${withBase(base, "board/")}?rep=1&notext=1&inf=${sd.influencer.get(x.post.influencer)?.h ?? ""}`} aria-label={`${x.post.title}, ${infName(x.post.influencer)}, 보드에서 보기`}>
           <span class="frame r11"><Fragment set:html={pictureHtml(base, x.shot.media, "", { sizes: "(min-width: 60rem) 10rem, 25vw" })} /></span>
         </a></li>
       ))}

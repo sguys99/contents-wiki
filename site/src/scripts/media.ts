@@ -29,3 +29,13 @@ for (const img of document.querySelectorAll<HTMLImageElement>(".frame img")) {
   if (img.complete && img.naturalWidth === 0 && img.currentSrc) mark();
   else img.addEventListener("error", mark, { once: true });
 }
+
+// 목록·보드처럼 스크립트가 나중에 그린 사진도 같은 표시(오류 이벤트는 거품이 없어 잡는 단계에서 받는다, 7-9)
+document.addEventListener(
+  "error",
+  (e) => {
+    const t = e.target;
+    if (t instanceof HTMLImageElement) t.closest(".frame")?.classList.add("is-failed");
+  },
+  true,
+);

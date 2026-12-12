@@ -15,6 +15,7 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, s
 import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { gunzipSync } from "node:zlib";
 
 const CPUS = os.availableParallelism();
 // sharp는 libuv 스레드 풀 크기만큼 동시에 처리한다. 프로세스 시작 전에 정해야 하므로 없으면 자기 자신을 다시 띄운다
@@ -430,7 +431,12 @@ function publish() {
     }
   };
   walkDist(dist);
-  for (const f of textFiles) for (const m of readFileSync(f, "utf8").matchAll(/[0-9a-f]{20}/g)) if (manifest.media[m[0]]) used.add(m[0]);
+  // 데이터 파일(/_data/*.vpe)은 gzip(JSON)이다(7-9). 7-12에서 암호화되면 encrypt.mjs가 평문 단계에서 이 일을 맡는다
+  const textOf = (f) => {
+    const b = readFileSync(f);
+    return (b[0] === 0x1f && b[1] === 0x8b ? gunzipSync(b) : b).toString("utf8");
+  };
+  for (const f of textFiles) for (const m of textOf(f).matchAll(/[0-9a-f]{20}/g)) if (manifest.media[m[0]]) used.add(m[0]);
   // 영상이 쓰이면 그 포스터도 쓰인다
   for (const id of [...used]) if (manifest.media[id].poster) used.add(manifest.media[id].poster);
   const out = path.join(dist, "m");

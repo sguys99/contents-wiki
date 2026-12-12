@@ -1,9 +1,12 @@
 ---
-// 소재 보드 /board/ (01 5.14, 7-9)
+// 소재 보드 /board/ (01 5.14, 7-9). 타일·필터·담은 목록 띠는 board.vpe·posts.vpe로 브라우저가 그린다(src/scripts/board.ts).
+// 상태는 주소 쿼리 product platform inf orient notext rep(02 6.2), 담은 목록은 localStorage["vp-board-picks"](02 8절)
 import Base from "../layouts/Base.astro";
 ---
 <Base title="소재 보드" current="board">
   <div class="wrap">
-    <header class="page-head"><h1>소재 보드</h1><p>소재 보드는 준비 중입니다.</p></header>
+    <header class="page-head"><h1>소재 보드</h1><p>블로그 사진, 캐러셀 슬라이드, 릴스 장면을 한 곳에 모았습니다. 담은 사진은 출처가 붙은 표로 복사됩니다.</p></header>
+    <div id="board-app" class="list-app"></div>
   </div>
 </Base>
+<script>import "../scripts/board.ts";</script>

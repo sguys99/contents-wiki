@@ -52,8 +52,17 @@ function setMenu(open: boolean, focus: "first" | "button" | "none") {
   mm.hidden = !open;
   document.body.classList.toggle("has-menu", open);
   for (const el of outside()) el.inert = open;
-  if (focus === "first") $<HTMLElement>("a[href]", mm)?.focus();
-  if (focus === "button") menuBtn.focus();
+  if (focus === "first") focusKeep($<HTMLElement>("a[href]", mm));
+  if (focus === "button") focusKeep(menuBtn);
+}
+/**
+ * 초점을 옮기되, 요소가 화면에 조금이라도 보이면 스크롤하지 않는다(7-9). 머리글이 고정이 아니어서 조금 내린 상태로
+ * 메뉴를 닫으면 메뉴 단추가 위로 반쯤 걸쳐 있고, 그냥 focus()하면 브라우저가 맨 위로 끌어올려 읽던 자리를 잃었다
+ */
+function focusKeep(el: HTMLElement | null | undefined) {
+  if (!el) return;
+  const r = el.getBoundingClientRect();
+  el.focus({ preventScroll: r.bottom > 0 && r.top < window.innerHeight });
 }
 if (menuBtn && mm) {
   menuBtn.addEventListener("click", () => setMenu(!menuOpen(), menuOpen() ? "button" : "first"));

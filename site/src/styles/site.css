@@ -833,3 +833,93 @@ cite.ref { color: var(--ink-2); }
 .prose .quote blockquote { margin: 0; padding: 0; border-left: 0; }
 .prose .pgrid { padding-left: 0; }
 .prose .pgrid > li + li { margin-top: 0; }
+
+/* ---------- 7-9 구현: 목록·필터·정렬, 인플루언서 표, 제품 표, 소재 보드 ---------- */
+
+/* 데이터를 받는 동안 바닥글이 올라왔다 내려가지 않게 자리를 잡아 둔다 */
+.list-app { min-height: 60vh; }
+.list-app[aria-busy="true"] > .loading { padding-top: 0; }
+
+/* 게시물 필터 레일: 묶음은 위 선으로만 나눈다(상자 없음) */
+.filter-q { padding-bottom: var(--space-md); }
+.filters .checks { display: grid; }
+.filters .tag-item { display: inline-flex; align-items: center; gap: var(--space-2xs); }
+.tag .n { color: var(--ink-muted); }
+.tag[aria-pressed="true"] .n { color: inherit; }
+.tag:disabled { color: var(--ink-muted); border-color: var(--rule); cursor: not-allowed; }
+.tag:disabled:hover { border-color: var(--rule); }
+.tag-more { margin-top: var(--space-sm); }
+.filters .dates { display: grid; gap: var(--space-sm); margin-top: var(--space-sm); }
+.filters .check .muted { margin-left: var(--space-2xs); }
+.check input:disabled ~ .n { opacity: 0.7; }
+.bar .count:focus-visible, .ltools .count:focus-visible, .board-count p:focus-visible { outline-offset: 4px; }
+
+/* 결과 표: 첫 칸(사진)을 건수 띠 왼쪽 끝에 맞춘다(.list-table 규칙) */
+.posts-table td.thumb, .posts-table th.thumb { width: calc(var(--f-thumb) + var(--space-md)); }
+.posts-table td { vertical-align: middle; padding-block: var(--space-xs); }
+.posts-table td.t a { font-family: var(--f-quote-face); font-size: var(--text-md); }
+.table-note { padding-top: var(--space-md); }
+.results .post-grid { padding-top: var(--space-lg); }
+
+/* 인플루언서: 도구 띠(찾기, 제품, 건수) + 표 */
+.ltools { display: flex; flex-wrap: wrap; align-items: end; gap: var(--space-md) var(--space-lg); padding-bottom: var(--space-md); border-bottom: var(--rule-hair) solid var(--rule-strong); }
+.ltools .field { width: min(100%, 16rem); }
+.ltools .field:nth-child(2) { width: min(100%, 18rem); }
+.ltools .count { margin-left: auto; font-size: var(--text-lg); font-weight: 600; font-variant-numeric: tabular-nums lining-nums; min-height: var(--control-height); display: flex; align-items: center; }
+.ltools .count span { font-size: var(--text-sm); font-weight: 400; color: var(--ink-muted); margin-left: var(--space-xs); }
+.inf-table { min-width: 52rem; }
+.inf-table th[scope="row"] { font-weight: 400; text-align: left; }
+.inf-table td, .inf-table th[scope="row"] { vertical-align: top; padding-block: var(--space-sm); }
+.inf-table .handles span { display: block; font-size: var(--text-xs); color: var(--ink-muted); white-space: nowrap; }
+.inf-table .fcell .n { display: block; color: var(--ink); }
+.inf-table .fcell .sub { display: block; font-size: var(--text-xs); color: var(--ink-muted); white-space: nowrap; }
+.inf-table .none, .posts-table .none { color: var(--ink-muted); }
+.inf-table thead th.num .sortbtn { flex-direction: row; }
+.list-table td.t a, .inf-table th.t a { font-family: var(--f-quote-face); font-size: var(--text-md); color: var(--ink); text-decoration: none; }
+.list-table td.t a:hover, .inf-table th.t a:hover { text-decoration: underline; text-decoration-thickness: 1px; }
+.list-table th .sortbtn { color: var(--ink-2); }
+.list-table th.num .sortbtn { margin-left: auto; }
+.list-table th.num { text-align: right; }
+/* 정렬 단추(32px)가 있는 머리 줄에서 단추 없는 머리 글자도 같은 줄에 서게 */
+.list-table thead th { vertical-align: middle; }
+
+/* 제품 표: 분류 묶음 사이는 진한 선, 규격·정가는 줄마다 하나 */
+.products-table tbody + tbody tr:first-child td { border-top: var(--rule-hair) solid var(--rule-strong); }
+.products-table .cell-lines { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-3xs); }
+.products-table .nowrap { white-space: nowrap; }
+
+/* 소재 보드 */
+.board-filters .b-inf { min-width: 14rem; }
+.board-filters .seg .num { color: var(--ink-muted); }
+.board-filters .seg button[aria-pressed="true"] .num { color: var(--ink-2); }
+.more-sentinel { height: 1px; }
+.tray-note { flex-basis: 100%; order: -1; font-size: var(--text-sm); color: var(--ink); background: var(--note-wash); padding: var(--space-xs) var(--space-sm); }
+.tray-note[hidden] { display: none; }
+.tray-list li .tbtn { justify-self: end; }
+.tray [data-t-clear][hidden] { display: none; }
+.viewer-side .pick { min-height: var(--control-height); padding-inline: var(--space-md); font-size: var(--text-sm); }
+
+@media (max-width: 60rem) {
+  .ltools .count { margin-left: 0; width: 100%; min-height: 0; order: -1; }
+}
+@media (max-width: 40rem) {
+  /* 첫 열(이름) 고정, 나머지는 가로로 민다(01 5.5) */
+  .inf-table { min-width: 44rem; }
+  /* 게시물 표: 사진·게시일 열을 접고(게시일은 제목 아래) 제목 열을 고정 */
+  .posts-table { min-width: 44rem; }
+  .posts-table .first { position: sticky; left: 0; z-index: 1; width: 9rem; max-width: 9rem; background: var(--surface); box-shadow: inset -1px 0 0 var(--rule); padding-right: var(--space-sm); }
+  .posts-table tbody tr:hover .first { background: var(--surface-2); }
+  .posts-table .first + * { padding-left: var(--space-sm); }
+  .inf-table .first { position: sticky; left: 0; z-index: 1; width: 8.5rem; max-width: 8.5rem; background: var(--surface); box-shadow: inset -1px 0 0 var(--rule); padding-right: var(--space-sm); overflow-wrap: anywhere; }
+  .inf-table .first + * { padding-left: var(--space-sm); }
+  .inf-table tbody tr:hover .first { background: var(--surface-2); }
+  .ltools .field, .ltools .field:nth-child(2) { width: 100%; }
+  .products-table td.name b { font-size: var(--text-md); }
+  .products-table th, .products-table td { padding-right: var(--space-sm); }
+  .products-table .nowrap { white-space: normal; }
+  .products-table .frame { width: 2rem; }
+  .board-filters .b-inf { min-width: 0; }
+}
+@media print {
+  .ltools, .board-filters, .tray, .more { display: none !important; }
+}

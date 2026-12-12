@@ -371,3 +371,11 @@ CI에서는 이 점검 앞에 `uv run python scripts/lint_wiki.py`를 돌려 오
 - **인라인 렌더 경로**: 홈 빈칸 항목 같은 조각은 가짜 파일 경로 `site/inline/{원본 경로}`로 렌더한다(`renderInline`, `site/src/lib/render.ts`). 원래 경로로 렌더하면 허브 auto 마커 검사(E3)와 게시물 위치 감싸기가 조각에 걸린다.
 - **빈칸 파싱**: `parseGaps`는 "드물게 나온"·"거의 말하지 않은"이 들어간 굵은 항목 아래 목록을 읽는다(제품마다 항목 이름이 달라 MG200·Trofico가 "비교 없음"으로 나오던 것을 고침).
 - **인용 구조**: 따옴표로 시작하는 인용 블록은 `figure.quote > blockquote + figcaption(위치 + 복사 단추)`. 복사 글자는 마크다운 원문 그대로(E6 693건 일치).
+
+## 구현 메모 (7-9)
+
+- **만드는 곳**: `site/src/lib/list-data.ts`(`buildPostsData`, `buildBoardItems`) → `site/src/lib/data-files.ts`(`dataBundle`, 빌드당 한 번) → 엔드포인트 `site/src/pages/[dir]/[file].ts`가 `dist/_data/posts.vpe`·`board.vpe`·`versions.json`을 쓴다. 지금 `.vpe`는 JSON → gzip(레벨 9)이고 7-12는 `encode()` 한 곳에 VPE1 봉투만 더하면 된다. 브라우저(`site/src/scripts/data.ts`)는 `versions.json`을 `no-cache`로 읽고 `{name}.vpe?v={해시}`를 받아 `DecompressionStream`으로 푼다. 첫 4바이트가 `VPE1`이면 지금은 오류(7-12 자리).
+- **6.1 posts.vpe에서 달라진 점**: 맨 위에 `periods`(G2 구간 표: n·from·to·count, 14일 넘게 비면 새 구간, 지금 4개)와 `avoid_tags`(G5, `["천연위고비"]`)를 더했다. `rep` 항목은 `{m, w, h, v, ocr}`이고 `v`는 만들어진 변형 이름 전체(`"480.avif"`, `"960.webp"`), w·h는 가장 큰 변형 크기. `basis.built_at`은 바닥글과 같은 "YYYY-MM-DD HH:MM", `build`는 원본 커밋. `summary1`은 `## 요약` 첫 문장을 4절 규칙으로 바꾼 HTML.
+- **6.2 board.vpe**: 항목은 `{m, w, h, v, o, kind, label, path, stem, ocr, rep, scene, t, video}`, 순서는 게시일 내림차순 → 게시물 안에서 블로그 사진, 슬라이드, 표지, 영상 장면(키프레임, 자막 프레임). 1,351장(블로그 사진 721, 키프레임 384, 자막 프레임 120, 슬라이드 106, 영상 슬라이드 포스터 12, 표지 8), 방향 세로 937·가로 216·정사각 198, OCR 글자 있음 1,049, 대표 이미지 237. 7-8 `boardCount`(manifest 기준)와 같은 수(vitest로 묶음).
+- **크기**: posts.vpe 19.5KB, board.vpe 34.5KB(gzip). `check.mjs --post` E7이 두 파일의 사진 참조 1,588개가 파생본 목록·`dist/m`에 있는지, `versions.json` 해시, 보드 항목의 게시물 소속을 본다. `media.mjs --publish`는 gzip을 풀어 미디어 id를 찾는다.
+- **주소의 식별자**: 인플루언서 필터 값은 h(12자). 제품은 slug(03 2절 공개 식별자 그대로).

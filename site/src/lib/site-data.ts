@@ -7,9 +7,8 @@ import { pageHref, routeKey } from "./routes.ts";
 import { influencerName, productFullName, productShortName } from "./names.ts";
 import { defaultMediaResolver, type MediaResolver, type ResolvedMedia } from "./media.ts";
 
-export const FORMAT: Record<string, string> = { "blog-post": "블로그", carousel: "인스타 캐러셀", reel: "인스타 릴스", "single-image": "인스타 사진" };
-export const FORMAT_SHORT: Record<string, string> = { "blog-post": "블로그 글", carousel: "캐러셀", reel: "릴스", "single-image": "사진" };
-export const TYPE: Record<string, string> = { recipe: "레시피", review: "후기", promo: "홍보", lifestyle: "일상", gift: "선물", info: "정보" };
+import { FORMAT, FORMAT_SHORT, TYPE } from "./list-logic.ts";
+export { FORMAT, FORMAT_SHORT, TYPE };
 export const OUTPUT: Record<string, string> = { blog: "블로그", carousel: "캐러셀", caption: "캡션", reel: "릴스 대본", detail: "상세페이지", ad: "광고" };
 
 export interface Shot {

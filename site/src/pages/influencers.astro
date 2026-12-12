@@ -1,19 +1,14 @@
 ---
-// 인플루언서 목록 /influencers/ (01 5.5, 7-9)
+// 인플루언서 목록 /influencers/ (01 5.5, 7-9). 표는 posts.vpe로 브라우저가 그린다(src/scripts/influencers-list.ts).
 import Base from "../layouts/Base.astro";
-import EntryList from "../components/EntryList.astro";
-import { loadSiteIndex } from "../lib/wiki-index.ts";
+import { siteData, nf } from "../lib/site-data.ts";
 
-const index = loadSiteIndex();
-const count = index.entries.filter((e) => e.collection === "influencers").length;
-const handles = (h: unknown) => {
-  const v = (h ?? {}) as { blog?: string | null; insta?: string | null };
-  return [v.blog ? `블로그 ${v.blog}` : null, v.insta ? `인스타 ${v.insta}` : null].filter(Boolean).join(" ");
-};
+const sd = siteData(import.meta.env.BASE_URL);
 ---
 <Base title="인플루언서" current="influencers">
   <div class="wrap">
-    <header class="page-head"><h1>인플루언서</h1><p class="status">{count.toLocaleString("ko-KR")}명</p></header>
-    <EntryList collections={["influencers"]} sub={(e) => handles(e.data.handles)} />
+    <header class="page-head"><h1>인플루언서</h1><p>인플루언서 {nf(sd.influencers.length)}명. 좋아요는 같은 포맷 안에서만 비교합니다.</p></header>
+    <div id="influencers-app" class="list-app"></div>
   </div>
 </Base>
+<script>import "../scripts/influencers-list.ts";</script>

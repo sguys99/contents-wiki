@@ -34,7 +34,16 @@ function cloneLarge(el: Element | null, alt: string): Node {
   return c;
 }
 
-export function openViewer(items: ViewerItem[], index: number, opts: { onMove?: (i: number) => void; title?: string } = {}) {
+export interface ViewerOpts {
+  onMove?: (i: number) => void;
+  title?: string;
+  /** 옆 칸 정의 목록 아래에 넣을 HTML(보드의 담기 단추 등) */
+  extra?: (i: number) => string;
+  /** 그린 뒤 부른다(extra 단추에 처리기를 단다) */
+  onDraw?: (dlg: HTMLDialogElement, i: number) => void;
+}
+
+export function openViewer(items: ViewerItem[], index: number, opts: ViewerOpts = {}) {
   const back = document.activeElement as HTMLElement | null;
   if (!dlg) {
     dlg = document.createElement("dialog");
@@ -79,7 +88,7 @@ export function openViewer(items: ViewerItem[], index: number, opts: { onMove?: 
         ${opts.title ? `<p class="status">${esc(opts.title)}</p>` : ""}
         <dl>${(it.rows ?? []).map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}
           ${it.path ? `<div><dt>경로</dt><dd class="mono">${esc(it.path)}</dd></div>` : ""}</dl>
-        ${it.path ? `<div class="row"><button class="tbtn" type="button" data-v-copy>${ic("copy")}경로 복사</button></div>` : ""}
+        ${it.path || opts.extra ? `<div class="row">${opts.extra ? opts.extra(i) : ""}${it.path ? `<button class="tbtn" type="button" data-v-copy>${ic("copy")}경로 복사</button>` : ""}</div>` : ""}
         ${items.length > 1 ? `<div class="row">
           <button class="tool" type="button" data-v-prev aria-label="이전 사진"${i === 0 ? " disabled" : ""}>${ic("left")}</button>
           <span class="status num">${i + 1} / ${items.length}</span>
@@ -91,6 +100,7 @@ export function openViewer(items: ViewerItem[], index: number, opts: { onMove?: 
     $("[data-v-close]", dlg!)!.addEventListener("click", () => dlg!.close());
     $("[data-v-prev]", dlg!)?.addEventListener("click", () => dlg!._go!(-1));
     $("[data-v-next]", dlg!)?.addEventListener("click", () => dlg!._go!(1));
+    opts.onDraw?.(dlg!, i);
   };
   dlg._go = (d: number) => {
     const n = i + d;

@@ -3,10 +3,13 @@
 //   --pre : E1 링크 해석, E2 임베드 원본, E3 스키마·본문 조건, E4 대소문자 충돌, E5 원본 수, E8 경로 표·pathSalt
 //   --post: E5 생성 페이지 수, E6 인용 원문 보존, E8 출력 경로, 내부 링크(깨진 주소·base 밖 주소, srcset·poster 포함),
 //           E2 파생본 없는 미디어 자리표시, E7 미디어 id가 모두 파생본 목록·dist/m에 있음, 미디어·사이트 예산(06 4.4), 글꼴 용량(06 8절)
-// E7의 그래프·보드 부분은 7-9·7-11, E9(그래프 배치 재현성)는 7-11에서 더한다.
+//           E7 데이터 파일(/_data/posts.vpe·board.vpe의 사진 참조, versions.json 해시, 7-9)
+// E7의 그래프 부분과 E9(그래프 배치 재현성)는 7-11에서 더한다.
 // 메시지 형식: "ERROR E1 wiki/posts/x.md: ..." 한 줄씩, 끝에 요약.
 // TypeScript 모듈은 Node 24의 타입 제거로 그대로 읽는다(src/lib는 지울 수 있는 문법만 쓴다).
+import { createHash } from "node:crypto";
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
+import { gunzipSync } from "node:zlib";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { repoRoot } from "../src/lib/repo.ts";
@@ -255,7 +258,56 @@ async function post() {
   }
   notes.push(`인용 ${quotes}개 대조(마크업이 섞인 ${skipped}개 제외)`);
   mediaChecks(files, html);
-  notes.push("E7(그래프·보드): 7-9·7-11에서 추가");
+  dataChecks();
+  notes.push("E7(그래프): 7-11에서 추가");
+}
+
+/**
+ * E7 데이터 파일(03 6.1·6.2, 7-9): /_data/versions.json이 파일 해시와 맞고, posts.vpe·board.vpe의 미디어 id와 변형이
+ * 파생본 목록·dist/m에 있고, 보드 항목이 모두 posts.vpe 게시물에 속하는지. 7-12에서 암호화되면(VPE1) 평문 단계에서 본다
+ */
+function dataChecks() {
+  const dir = path.join(dist, "_data");
+  const vf = path.join(dir, "versions.json");
+  if (!existsSync(vf)) return err("E7", "dist/_data/versions.json", "데이터 버전 파일이 없습니다");
+  const versions = JSON.parse(readFileSync(vf, "utf8"));
+  const manifestFile = path.join(site, "src", "data", "media-manifest.json");
+  const manifest = existsSync(manifestFile) ? JSON.parse(readFileSync(manifestFile, "utf8")) : null;
+  const json = {};
+  const sizes = [];
+  for (const name of ["posts", "board"]) {
+    const f = path.join(dir, `${name}.vpe`);
+    if (!existsSync(f)) {
+      err("E7", `dist/_data/${name}.vpe`, "데이터 파일이 없습니다");
+      continue;
+    }
+    const bytes = readFileSync(f);
+    sizes.push(`${name} ${(bytes.length / 1024).toFixed(1)}KB`);
+    if (versions[name] !== createHash("sha256").update(bytes).digest("hex").slice(0, 8)) err("E7", `dist/_data/${name}.vpe`, "versions.json의 해시와 다릅니다");
+    if (bytes.subarray(0, 4).toString("latin1") === "VPE1") {
+      notes.push(`E7 데이터: ${name}.vpe는 암호화되어 있어 내용 점검은 암호화 단계에서 합니다`);
+      continue;
+    }
+    json[name] = JSON.parse(gunzipSync(bytes).toString("utf8"));
+  }
+  const refs = [];
+  if (json.posts) for (const p of json.posts.posts) for (const r of p.rep) refs.push([`posts.vpe ${p.h}`, r]);
+  if (json.board) {
+    if (json.board.count !== json.board.items.length) err("E7", "dist/_data/board.vpe", `count ${json.board.count}와 항목 수 ${json.board.items.length}가 다릅니다`);
+    const stems = new Set((json.posts?.posts ?? []).map((p) => p.stem));
+    for (const it of json.board.items) {
+      refs.push([`board.vpe ${it.path}`, it]);
+      if (json.posts && !stems.has(it.stem)) err("E7", "dist/_data/board.vpe", `posts.vpe에 없는 게시물의 항목: ${it.path}`);
+    }
+  }
+  let n = 0;
+  for (const [where, r] of refs) {
+    n++;
+    if (!/^[0-9a-f]{20}$/.test(r.m)) err("E7", where, `미디어 id 형식 오류: ${r.m}`);
+    else if (manifest && !manifest.media[r.m]) err("E7", where, `파생본 목록에 없는 미디어 id: ${r.m}`);
+    else for (const v of r.v) if (!existsSync(path.join(dist, "m", `${r.m}-${v}`))) err("E7", where, `dist/m에 없는 파생본: ${r.m}-${v}`);
+  }
+  notes.push(`E7 데이터: ${sizes.join(", ")}, 사진 참조 ${n}개 확인${json.board ? `, 보드 ${json.board.count}장` : ""}`);
 }
 
 /** E2·E7 미디어와 예산(06 4.4·7·8절) */

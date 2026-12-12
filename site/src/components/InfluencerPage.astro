@@ -7,12 +7,14 @@ import { siteData, distinctTitles, type PostInfo } from "../lib/site-data.ts";
 import { liftLede, dropHeading } from "../lib/page-text.ts";
 import { renderWiki, renderInline } from "../lib/render.ts";
 import PostCard from "./PostCard.astro";
+import { graphModel, miniFoot, miniPerson } from "../lib/graph/mini.ts";
 
 interface Props { id: string }
 const { id } = Astro.props;
 const base = import.meta.env.BASE_URL;
 const sd = siteData(base);
 const inf = sd.influencer.get(id)!;
+const mini = miniPerson(graphModel(base), base, inf.href);
 const entry = loadSiteIndex().byKey.get(`influencers/${id}`)!;
 const { lede, body } = liftLede(dropHeading(entry.body, "게시물"), "소개");
 const { html } = await renderWiki(base, body, entry.file);
@@ -102,6 +104,6 @@ const titles = distinctTitles(posts);
     ) : <p class="status">연결된 게시물이 없습니다.</p>}
   </section>
   <div class="prose hub-notes" set:html={html} />
-  {/* 7-11: 관계 미니 그래프(인플루언서 → 게시물 → 제품) 자리 */}
-  <section class="mini" data-graph-slot="mini" data-graph-node={`influencer:${id}`} aria-labelledby="h-mini" hidden><h2 class="after-h" id="h-mini">관계</h2></section>
+  {/* 관계 미니 그래프(04 12절, 제품 → 사람 → 게시물) */}
+  {mini && <section class="mini" data-graph-slot="mini" aria-labelledby="h-mini"><h2 class="after-h" id="h-mini">관계</h2><div class="mini-scroll" set:html={mini.svg} /><Fragment set:html={miniFoot(mini)} /></section>}
 </article>

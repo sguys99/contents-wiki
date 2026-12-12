@@ -1,9 +1,45 @@
 ---
-// 그래프 /graph/ (01 5.15, 04, 7-11)
+// 그래프 /graph/ (01 5.15, 04, 7-11). 껍데기에는 데이터 글자가 없다(04 14절): 막대·보기 탭·빈 판·빈 패널만.
+// graph.vpe를 받아 src/scripts/graph/main.ts가 그리고, 보기(별자리·지도·도구)는 탭마다 따로 불러온다(04 13절).
 import Base from "../layouts/Base.astro";
+import "../styles/graph.css";
 ---
-<Base title="그래프" current="graph" skipLabel="그래프로 건너뛰기" page="graph">
-  <div class="wrap">
-    <header class="page-head"><h1>그래프</h1><p>그래프는 준비 중입니다.</p></header>
+<Base title="그래프" current="graph" skipLabel="그래프로 건너뛰기" page="graph" mainClass="gmain">
+  <div class="gapp" id="gapp" data-view="sky">
+    <div class="gbar">
+      <h1 class="gbar__title">그래프</h1>
+      <div class="gtabs" role="tablist" aria-label="보기">
+        <button type="button" role="tab" id="gtab-sky" data-view="sky" aria-selected="true" aria-controls="gwell" tabindex="0">별자리</button>
+        <button type="button" role="tab" id="gtab-map" data-view="map" aria-selected="false" aria-controls="gwell" tabindex="-1">지도</button>
+        <button type="button" role="tab" id="gtab-tool" data-view="tool" aria-selected="false" aria-controls="gwell" tabindex="-1">도구</button>
+      </div>
+      <div class="gseg" role="group" aria-label="보는 기준">
+        <button type="button" data-mode="product" aria-pressed="true">제품</button>
+        <button type="button" data-mode="topic" aria-pressed="false">주제</button>
+      </div>
+      <div class="gslot" id="gslot" hidden></div>
+      <div class="gfind" role="search">
+        <span class="ic i-search" aria-hidden="true"></span>
+        <label class="sr" for="gfind">그래프에서 찾기</label>
+        <input id="gfind" type="search" autocomplete="off" spellcheck="false" placeholder="게시물, 사람, 주제 찾기" role="combobox" aria-expanded="false" aria-controls="gfind-list" aria-autocomplete="list" aria-keyshortcuts="/">
+        <kbd class="gfind__key" aria-hidden="true">/</kbd>
+        <ul id="gfind-list" class="gfind__list" role="listbox" aria-label="찾은 항목" hidden></ul>
+      </div>
+      <button type="button" class="gbtn" id="glist-toggle" aria-pressed="false">목록으로 보기</button>
+    </div>
+    <div class="gwell" id="gwell" role="tabpanel" aria-labelledby="gtab-sky">
+      <section class="gstage" id="gstage" aria-label="그래프 판">
+        <div class="gview" id="gview" aria-busy="true"></div>
+        <div class="gctl" role="group" aria-label="그래프 조작">
+          <button type="button" class="gctl__b gctl__motion" id="gmotion" aria-pressed="false">움직임 멈추기</button>
+          <button type="button" class="gctl__b" data-zoom="out" aria-label="축소"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8h9"/></svg></button>
+          <button type="button" class="gctl__b" data-zoom="in" aria-label="확대"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8h9M8 3.5v9"/></svg></button>
+          <button type="button" class="gctl__b" data-zoom="fit">맞춤</button>
+        </div>
+      </section>
+      <section class="glist" id="glist" aria-label="목록 판" hidden></section>
+      <aside class="gpanel" id="gpanel" aria-labelledby="panel-title" hidden></aside>
+    </div>
   </div>
 </Base>
+<script>import "../scripts/graph/main.ts";</script>

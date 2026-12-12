@@ -400,3 +400,9 @@ CI에서는 이 점검 앞에 `uv run python scripts/lint_wiki.py`를 돌려 오
 - **질의**: 6.4대로 낱말마다 2-gram AND → 저장 글에서 실제로 찾아 거짓 일치를 지움. 한 글자 낱말은 후보를 거르지 않고 t·s·n 칸에서만 찾는다(01 구현 메모 7-10). 점수는 낱말마다 들어 있는 칸 무게의 합 + 제목 덤(질의 전체가 t·s와 같으면 +6, 맨 앞이면 +3, 낱말 경계에서 시작하면 +1). 같으면 본문에 나온 횟수(20까지) → 날짜 내림차순 → 제목 가나다.
 - **빌드 점검 S1**(`check.mjs --post`): 문서 수 = 페이지 수(101), 경로 표의 모든 `h`가 정확히 한 번, 종류·id가 경로 표와 같음, 제목·본문이 비지 않음, 05 9.2 A2 패턴과 `pathSalt`가 없음. 위키 본문이 파일 이름을 낱말로 말하는 곳(`meta.json` 4곳, `references/` 1곳)은 페이지 본문에도 같은 글자라 오류가 아니라 경고로 센다(8-2 A3에서 페이지와 함께 판단).
 - **검색 정확성(11절)**: `search-7-10.test.ts`가 실제 데이터로 "토마토"(제목에 토마토가 있는 게시물이 1위), "EG200"(제품 묶음 먼저, Vassilakis EG200 1위), "lalajipbop"(허브 `jh99716` 먼저, 그 사람 게시물 4건), 거짓 일치 없음(5개 질의의 모든 결과에 낱말이 실제로 있음)을 확인한다.
+
+## 구현 메모 (7-11)
+
+- **graph.vpe**(04 2절, 6.3): `v: 2`. 태그 노드의 갈래별 수는 `by: {갈래 키: 수}`(04 2.3의 `nT`·`nV` 대신), `common: true`(10건 이상). 게시물·제품 `image`는 `{m, w, h, disc?, loc?}`(`disc` = 160 원형 썸네일 있음, `loc` = 출처 위치 글자). 최상위 `format_max`(포맷별 최대 좋아요), `periods[{n, from, to, count}]`, `families[{key, side, products, people, posts}]`, `avoid`(피할 표현 이유 표, `site/src/data/avoid-tags.json`), `layout{sky, map, tool, input}`. 평문 74.7KB, gzip 15.4KB.
+- **피할 표현**: 이유 문구를 `list-data.ts`의 상수에서 `avoid-tags.json`으로 옮겨 목록·그래프가 같은 파일을 읽는다.
+- **versions.json**: `graph` 키가 더해졌다(`posts`·`board`·`search`·`graph`).

@@ -341,7 +341,7 @@ describe("실제 데이터 묶음(03 6.1·6.2)", async () => {
     expect([posts[0], posts[1]]).toEqual([0x1f, 0x8b]);
     expect(JSON.parse(gunzipSync(posts).toString("utf8")).posts.length).toBe(57);
     const v = JSON.parse(new TextDecoder().decode(b.files.get("versions.json")!));
-    expect(Object.keys(v).sort()).toEqual(["board", "posts", "search"]);
+    expect(Object.keys(v).sort()).toEqual(["board", "graph", "posts", "search"]);
     expect(v.posts).toMatch(/^[0-9a-f]{8}$/);
   });
   it("보드 경로는 모두 같은 데이터의 게시물에 속한다", () => {

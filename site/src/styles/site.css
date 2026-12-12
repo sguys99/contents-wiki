@@ -418,19 +418,43 @@ a:visited { color: var(--link); }
 
 .post-after { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 4fr); gap: var(--space-2xl); margin-top: var(--space-3xl); padding-top: var(--space-xl); border-top: var(--rule-hair) solid var(--rule-strong); }
 .after-h { font-family: var(--font-body); font-size: var(--text-sm); font-weight: 600; color: var(--ink-muted); margin-bottom: var(--space-sm); }
-.mini { display: grid; gap: var(--space-sm); }
-.mini svg { width: 100%; height: auto; max-height: 24rem; display: block; overflow: visible; }
-.mini .e { stroke: var(--ink-muted); stroke-opacity: 0.5; stroke-width: 1; fill: none; }
-.mini .e.pair { stroke-dasharray: 4 3; stroke: var(--ink-2); stroke-opacity: 0.8; }
-.mini .lab { fill: var(--ink); font-family: var(--font-body); font-size: 13px; paint-order: stroke; stroke: var(--surface); stroke-width: 5px; stroke-linejoin: round; }
-.mini .lab .sub { fill: var(--ink-muted); font-size: 12px; font-variant-numeric: tabular-nums; }
-.mini .lab.dim { fill: var(--ink-2); }
-.mini .lab.anchor { font-size: 14px; font-weight: 600; }
-.mini svg a { text-decoration: none; }
-.mini a:focus-visible { outline: none; }
-.mini a:focus-visible .hl { stroke: var(--focus); stroke-width: 2; }
-.mini .hl { fill: none; stroke: none; }
-.mini-foot { display: flex; flex-wrap: wrap; gap: var(--space-xs) var(--space-lg); font-size: var(--text-sm); }
+/* 미니 그래프(04 12절, 지도 양식, 빌드 정적 SVG). 곡선 1px 불투명도 0.42, 잎은 제품 색, 글자는 바탕색 테두리 5px. 좁은 화면은 칸 안에서 가로로 민다 */
+.mini { display: grid; gap: var(--space-sm); min-width: 0; }
+.mini-scroll { overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: thin; }
+.mini-svg { display: block; width: 100%; max-width: 45rem; height: auto; overflow: visible; }
+@media (max-width: 45rem) { .mini-svg { width: 36rem; max-width: none; } }
+.mini-svg .s { fill: none; stroke-width: 1; opacity: 0.42; stroke-linecap: round; }
+.mini-svg .ferry { fill: none; stroke: var(--ink-muted); stroke-width: 1; stroke-dasharray: 3 3; }
+.mini-svg .lf, .sprig .lf { fill: var(--c); stroke: none; }
+.mini-svg .lh, .sprig .lh { fill: none; stroke: var(--c); stroke-width: 1.5; }
+.mini-svg .pip { fill: var(--ink); }
+.mini-svg .jt { fill: var(--ink-2); }
+.mini-svg .ring { fill: none; stroke: var(--ink); stroke-width: 1.5; }
+.mini-svg .lab { fill: var(--ink-2); font-family: var(--font-body); font-size: 13px; paint-order: stroke; stroke: var(--surface); stroke-width: 5px; stroke-linejoin: round; }
+.mini-svg .lab.pt { fill: var(--ink); }
+.mini-svg .cur .lab.pt { font-weight: 600; }
+.mini-svg .lab.sub { fill: var(--ink-muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+.mini-svg .lab.who { fill: var(--ink); font-weight: 500; }
+.mini-svg .lab.who.sm { font-size: 12px; font-weight: 400; fill: var(--ink-2); }
+.mini-svg .lab.pn { fill: var(--ink); font-size: 12px; font-weight: 600; }
+.mini-svg a { cursor: pointer; text-decoration: none; }
+.mini-svg text, .prose .mini-svg a, .prose .mini-svg text { text-decoration: none; }
+.mini-svg a:hover .lab.pt, .mini-svg a:hover .lab.who, .mini-svg a:hover .lab.pn { text-decoration: underline; text-decoration-thickness: 1px; }
+.mini-svg a:focus { outline: none; }
+.mini-svg .hl { fill: transparent; stroke: none; }
+.mini-svg a:focus-visible .hl { stroke: var(--focus); stroke-width: 2; }
+.mini-foot { display: flex; flex-wrap: wrap; gap: var(--space-xs) var(--space-lg); margin: 0; font-size: var(--text-sm); }
+.mini-foot span { color: var(--ink-muted); }
+/* 빈칸 고리 자리(홈 빈칸 행·제품 빈칸 절) */
+.sprig { display: block; width: fit-content; color: inherit; }
+.sprig svg { display: block; width: 100%; max-width: 9rem; height: auto; }
+.sprig .s { fill: none; stroke: var(--c); stroke-width: 0.8; opacity: 0.42; }
+.sprig .lf { fill: var(--c); }
+.sprig .lh { stroke-width: 1; }
+.sprig .jt { fill: var(--ink-2); }
+.sprig .tone { fill: var(--c); }
+.sprig:focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; }
+.ring-slot.is-mini { margin: var(--space-md) 0 var(--space-lg); }
 .side-after { display: grid; gap: var(--space-xl); align-content: start; }
 .pair { display: grid; grid-template-columns: 5rem minmax(0, 1fr); gap: var(--space-lg); align-items: start; }
 .pair-title { font-family: var(--f-quote-face); font-size: var(--text-lg); line-height: 1.5; }

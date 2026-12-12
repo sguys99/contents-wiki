@@ -6,6 +6,7 @@ import { loadSiteIndex, type IndexEntry, type SiteIndex } from "./wiki-index.ts"
 import { pageHref, routeKey } from "./routes.ts";
 import { influencerName, productFullName, productShortName } from "./names.ts";
 import { defaultMediaResolver, type MediaResolver, type ResolvedMedia } from "./media.ts";
+import { pickCover } from "./media-core.ts";
 
 import { FORMAT, FORMAT_SHORT, TYPE } from "./list-logic.ts";
 export { FORMAT, FORMAT_SHORT, TYPE };
@@ -210,7 +211,7 @@ export function siteData(base: string, opts: { index?: SiteIndex; media?: MediaR
       disclosure: typeof d.disclosure === "boolean" ? d.disclosure : null,
       checkNeeded: countChecks(e.body),
       reps,
-      cover: reps.find((r) => !r.text) ?? reps[0] ?? null,
+      cover: pickCover(reps),
       pair: [],
     };
   });

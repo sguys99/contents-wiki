@@ -10,12 +10,14 @@ import { renderWiki } from "../lib/render.ts";
 import { pictureHtml } from "../lib/html.ts";
 import Toc from "./Toc.astro";
 import PostCard from "./PostCard.astro";
+import { graphModel, miniFoot, miniProduct } from "../lib/graph/mini.ts";
 
 interface Props { id: string }
 const { id } = Astro.props;
 const base = import.meta.env.BASE_URL;
 const sd = siteData(base);
 const pr = sd.product.get(id)!;
+const mini = miniProduct(graphModel(base), base, pr.href);
 const entry = loadSiteIndex().byKey.get(`products/${id}`)!;
 const d = entry.data;
 const posts = pr.posts;
@@ -37,7 +39,7 @@ let { html, headings } = await renderWiki(base, body, entry.file);
 html = html.replace(/<h2 id="제품별-빈칸">제품별 빈칸<\/h2>/, () =>
   `<h2 id="gaps" class="gaps-h">제품별 빈칸</h2>` +
   (span ? `<p class="status gaps-span">${span}. 회사 셀링포인트 가운데 게시물에 드물게 나온 것이 자사 컨텐츠에서 채울 빈칸입니다.</p>` : "") +
-  `<div class="ring-slot" data-graph-slot="ring" data-product="${id}" hidden></div>`,
+  (mini ? `<div class="ring-slot is-mini mini" data-graph-slot="ring"><div class="mini-scroll">${mini.svg}</div>${miniFoot(mini)}</div>` : ""),
 );
 headings = headings.map((x) => (x.slug === "제품별-빈칸" ? { ...x, slug: "gaps" } : x));
 const toc = headings.filter((x) => x.depth === 2);

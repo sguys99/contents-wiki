@@ -36,6 +36,19 @@ export const RECIPES: Record<RecipeName, Recipe> = {
   "page-full": { name: "page-full", version: "1", avif: [], webp: [] },
 };
 
+/**
+ * 160 원형 썸네일(04 13절, 7-11): 별자리 게시물 사진. 가운데 정사각 자르기 160×160 WebP, 원은 그릴 때 캔버스 clip.
+ * 사진 레시피의 같은 id에 변형 "d160.webp"로 붙는다(공개 이름 /m/{id}-d160.webp). 게시물 카드 사진(pickCover)에만 만든다.
+ * 설정을 바꾸면 version을 올린다(캐시 색인의 disc 값이 달라져 다시 만든다). 사진 srcset에는 들어가지 않는다(photoVariants)
+ */
+export const DISC = { name: "disc", version: "1", size: 160, variant: "d160.webp", webp: { quality: 70, effort: 4 } } as const;
+export const DISC_TAG = `${DISC.name}@${DISC.version}`;
+
+/** 게시물 카드 사진: 대표 이미지 중 글자 없는 첫 컷 → 첫 대표 이미지(7-8). site-data와 media.mjs가 같은 규칙을 쓴다 */
+export function pickCover<T extends { text: boolean }>(reps: T[]): T | null {
+  return reps.find((r) => !r.text) ?? reps[0] ?? null;
+}
+
 /** 미디어 id = sha256(oid + "\0" + 레시피 이름 + 레시피 버전)의 앞 20자(80비트), 06 4.1 */
 export function mediaId(oid: string, recipe: Recipe): string {
   if (!/^[0-9a-f]{64}$/.test(oid)) throw new Error(`oid 형식 오류(sha256 64자 16진): ${oid}`);
@@ -134,7 +147,7 @@ export interface MediaManifest {
 /** 사진 변형 정렬: 형식별로 폭이 작은 것부터 */
 export function photoVariants(m: Pick<ManifestMedia, "v">, ext: "avif" | "webp"): Array<{ name: string; w: number; h: number }> {
   return Object.entries(m.v)
-    .filter(([k]) => k.endsWith(`.${ext}`) && !k.startsWith("t"))
+    .filter(([k]) => k.endsWith(`.${ext}`) && !/^[td]/.test(k))
     .map(([k, [w, h]]) => ({ name: k, w, h }))
     .sort((a, b) => a.w - b.w);
 }

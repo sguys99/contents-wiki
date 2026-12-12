@@ -1,0 +1,133 @@
+/* 도구 보기 (04 4.2·6.1·8·11·17절, 시안 graph-v2/v2 graph.css). 판은 --surface + --rule 점 격자, 표식은 잉크 세 단계.
+ * 제품 색은 가리키거나 고른 갈래에만. 오른쪽 칸은 머리줄·가는 선으로만 나눈다(카드·그림자 없음) */
+.gtool { display: grid; grid-template-columns: minmax(0, 1fr) 22rem; }
+.gtool__board { position: relative; min-width: 0; overflow: hidden; background-color: var(--surface); background-image: radial-gradient(circle, var(--rule) 1px, transparent 1.2px); touch-action: none; }
+.gtool__svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; user-select: none; -webkit-user-select: none; }
+.gtool__pane { min-width: 0; overflow: auto; padding: var(--space-lg) var(--space-lg) var(--space-2xl); border-left: var(--rule-hair) solid var(--rule); background: var(--surface); scrollbar-width: thin; }
+.gtool__h { margin: 0 0 var(--space-xs); font-family: var(--font-display); font-weight: var(--weight-display); font-size: var(--text-xl); line-height: var(--leading-heading); }
+.gtool__h3 { margin: var(--space-lg) 0 var(--space-xs); padding-top: var(--space-sm); border-top: var(--rule-hair) solid var(--rule); font-size: var(--text-sm); font-weight: var(--weight-strong); }
+.gtool__lede { margin: 0 0 var(--space-md); color: var(--ink-2); font-size: var(--text-sm); line-height: var(--leading-ui); }
+.gtool__prods, .gtool__who, .gtool__plain, .gtool__tags, .gtool__bars { margin: 0; padding: 0; list-style: none; }
+.gtool__prod { padding: var(--space-xs) 0; border-bottom: var(--rule-hair) solid var(--rule); }
+.gtool__row { display: grid; grid-template-columns: 8px auto 1fr; align-items: baseline; gap: var(--space-xs); width: 100%; min-height: 40px; padding: var(--space-2xs) var(--space-2xs); border: 0; background: none; color: var(--ink); font: inherit; text-align: left; cursor: pointer; }
+.gtool__who .gtool__row { grid-template-columns: auto 1fr; min-height: 36px; }
+.gtool__row.is-static { cursor: default; }
+.gtool__row:not(.is-static):hover { background: var(--surface-2); }
+.gtool__row b { font-family: var(--font-display); font-size: var(--text-lg); font-weight: var(--weight-display); }
+.gtool__who .gtool__row b { font-family: var(--font-body); font-size: var(--text-sm); font-weight: var(--weight-strong); }
+.gtool__row span:last-child { justify-self: end; color: var(--ink-muted); font-size: var(--text-xs); font-variant-numeric: tabular-nums; }
+.gtool__tone { width: 6px; height: 6px; transform: translateY(-2px); }
+.gtool__tone.is-none { border: 1px dashed var(--rule-strong); }
+.gtool__bars li { display: grid; grid-template-columns: 7.5rem 1fr 2rem; align-items: center; gap: var(--space-xs); min-height: 22px; font-size: var(--text-xs); color: var(--ink-2); }
+.gtool__bars.is-fmt li { grid-template-columns: 4.5rem 1fr 2rem; padding-left: 18px; }
+.gtool__bars b { justify-self: end; font-weight: var(--weight-strong); font-variant-numeric: tabular-nums; color: var(--ink); }
+.gtool__bar { display: block; height: 4px; background: linear-gradient(var(--ink-2), var(--ink-2)) no-repeat left / var(--w) 100%, var(--surface-2); }
+.gtool__plain li { padding: 3px 0; color: var(--ink-2); font-size: var(--text-sm); line-height: 1.55; }
+.gtool__plain li > span:first-child { color: var(--ink-muted); }
+.gtool__plain a { color: var(--link); text-decoration-thickness: 1px; text-underline-offset: 0.22em; }
+.gtool__tags { display: flex; flex-wrap: wrap; gap: var(--space-2xs) var(--space-sm); color: var(--ink-muted); font-size: var(--text-sm); }
+.gtool__link { padding: 0; border: 0; background: none; color: var(--link); font: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.22em; cursor: pointer; }
+.gtool__dl { display: grid; grid-template-columns: max-content 1fr; gap: 2px var(--space-md); margin: 0 0 var(--space-sm); font-size: var(--text-sm); }
+.gtool__dl > div { display: contents; }
+.gtool__dl dt { color: var(--ink-muted); }
+.gtool__dl dd { margin: 0; font-variant-numeric: tabular-nums; }
+.gtool__photo { display: block; width: 100%; max-height: 11rem; object-fit: contain; object-position: center top; margin: 0 0 var(--space-sm); background: var(--photo-well); }
+.gtool__crumb { margin: 0 0 var(--space-sm); }
+.gtool__btn { height: 36px; padding: 0 var(--space-md); border: var(--rule-hair) solid var(--ink); border-radius: var(--radius-control); background: none; color: var(--ink); font: inherit; font-size: var(--text-sm); cursor: pointer; }
+.gtool__btn:hover { background: var(--surface-2); }
+.gtool__avoid { display: inline-flex; align-items: baseline; gap: 6px; margin: 0 0 var(--space-xs); color: var(--danger); font-size: var(--text-sm); }
+.gtool__avoid::before { content: ""; width: 7px; height: 7px; border: 1.5px solid var(--danger); transform: rotate(45deg); }
+.gtool :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+/* 칩(막대 칸) */
+.gchips { display: flex; gap: 4px; }
+.gchip { min-height: 32px; padding: 0 var(--space-sm); border: var(--rule-hair) solid var(--rule-strong); border-radius: var(--radius-control); background: none; color: var(--ink-2); font: inherit; font-size: var(--text-xs); white-space: nowrap; cursor: pointer; }
+.gchip:hover { border-color: var(--ink-2); color: var(--ink); }
+.gchip[aria-pressed="true"] { border-color: var(--ink); background: var(--ink); color: var(--ink-inverse); }
+.gchips + .gchips { padding-left: var(--space-xs); border-left: var(--rule-hair) solid var(--rule); }
+.gchips__n { color: var(--ink-2); font-size: var(--text-xs); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.gchips__clear { padding: 0; border: 0; background: none; color: var(--link); font: inherit; font-size: var(--text-xs); text-decoration: underline; text-underline-offset: 0.22em; cursor: pointer; }
+/* SVG */
+.gtool__svg .e { fill: none; stroke: var(--ink-2); stroke-width: 1; opacity: 0.34; transition: opacity var(--dur-short) var(--ease-out); }
+.gtool__svg .e--carry { stroke: var(--rule-strong); stroke-dasharray: 2 3; opacity: 0.8; }
+.gtool__svg .e--tag { stroke: var(--data-topic); opacity: 0.7; }
+.gtool__svg .e--pair { stroke: var(--ink); stroke-dasharray: 3 3; opacity: 0.8; }
+.gtool__svg .e.is-off, .gtool__svg .n.is-off, .gtool__svg .t.is-off, .gtool__svg .arc.is-off { display: none; }
+.gtool__svg.has-hot .e:not(.is-hot) { opacity: 0.18; }
+.gtool__svg .e.is-hot { opacity: 0.9; stroke: var(--ink); stroke-width: 1.4; }
+.gtool__svg .e.is-tone { stroke: var(--tone); }
+.gtool__svg .e.is-flow { stroke-dasharray: 10 6; animation: gt-flow 1.8s linear infinite; }
+@keyframes gt-flow { to { stroke-dashoffset: -32; } }
+.gtool__svg .arc { fill: none; stroke: var(--ink-muted); stroke-width: 1.5; opacity: 0.55; }
+.gtool__svg .arc.is-hot { stroke: var(--ink); opacity: 1; }
+.gtool__svg .arc--empty { stroke: var(--rule-strong); stroke-dasharray: 3 4; stroke-width: 1; opacity: 1; }
+.gtool__svg .n { cursor: pointer; transition: opacity var(--dur-short) var(--ease-out); }
+.gtool__svg .famhub { cursor: default; pointer-events: none; }
+.gtool__svg .famhub circle { fill: var(--ink-muted); }
+.gtool__svg .hit { fill: transparent; }
+.gtool__svg.has-hot .n:not(.is-hot):not(.famhub):not(.is-sel) { opacity: 0.2; }
+.gtool__svg .co circle { fill: none; stroke: var(--ink-2); stroke-width: 1.2; }
+.gtool__svg .co .in { fill: var(--ink-2); stroke: none; }
+.gtool__svg .co .hit { stroke: none; }
+.gtool__svg .badge .b { fill: var(--ink); }
+.gtool__svg .badge text { font: 600 13px var(--font-body); fill: var(--ink-inverse); dominant-baseline: middle; }
+.gtool__svg .badge .c { font-weight: 450; }
+.gtool__svg .badge line { stroke: var(--ink-inverse); opacity: 0.35; }
+.gtool__svg .badge--empty .b { fill: var(--surface); stroke: var(--rule-strong); stroke-dasharray: 3 2; }
+.gtool__svg .badge--empty text { fill: var(--ink-muted); font-weight: 500; }
+.gtool__svg .badge.is-sel .b { stroke: var(--focus); stroke-width: 2; }
+.gtool__svg .hub .dot { fill: var(--ink-2); }
+.gtool__svg .post .gly { stroke: none; transition: fill var(--dur-short); }
+.gtool__svg .gly.s1 { fill: var(--ink); }
+.gtool__svg .gly.s2 { fill: var(--ink-2); }
+.gtool__svg .gly.s3 { fill: var(--ink-muted); }
+.gtool__svg .post.is-tone .gly { fill: var(--tone); }
+.gtool__svg .post.is-out { opacity: 0.22; }
+.gtool__svg .post.is-sel .mk { outline: none; }
+.gtool__svg .n.is-sel .gly { stroke: var(--ink); stroke-width: 2; paint-order: stroke; }
+.gtool__svg .tag text { font-family: var(--font-body); fill: var(--ink-2); paint-order: stroke; stroke: var(--surface); stroke-width: 4px; stroke-linejoin: round; }
+.gtool__svg .tag .is-common { font-weight: 600; fill: var(--ink); }
+.gtool__svg .tag.is-hot text, .gtool__svg .tag.is-sel text { fill: var(--ink); font-weight: 600; }
+.gtool__svg .tag .avoid { fill: none; stroke: var(--danger); stroke-width: 1.5; }
+.gtool__svg .t { font: 400 13px var(--font-body); fill: var(--ink-2); paint-order: stroke; stroke: var(--surface); stroke-width: 4px; stroke-linejoin: round; pointer-events: none; }
+.gtool__svg .t--inf { font-weight: 500; fill: var(--ink); }
+.gtool__svg .t--post { fill: var(--ink); }
+.gtool__svg .t--meta { fill: var(--ink-muted); font-variant-numeric: tabular-nums; }
+.gtool__svg .t--note { fill: var(--ink-muted); font-size: 12px; }
+.gtool__svg.is-moving .t { opacity: 0; }
+.gtool__svg .kfocus { fill: none; stroke: var(--focus); stroke-width: 2; opacity: 0; pointer-events: none; }
+.gtool__svg .kfocus.is-on { opacity: 1; }
+/* 들어오기: 점이 12시부터 시계 방향, 글자 760ms부터 */
+.gtool__svg.enter .post { opacity: 0; animation: gt-in 300ms var(--ease-out) var(--d, 0ms) forwards; }
+.gtool__svg.enter .e--feat, .gtool__svg.enter .arc { opacity: 0; animation: gt-in 380ms var(--ease-out) 320ms forwards; }
+.gtool__svg.enter .t, .gtool__svg.enter .tag { opacity: 0; animation: gt-in 400ms var(--ease-out) 760ms forwards; }
+@keyframes gt-in { to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .gtool__svg .e.is-flow { animation: none; stroke-dasharray: none; }
+  .gtool__svg.enter * { animation: none !important; opacity: 1 !important; }
+  .gtool__svg .n, .gtool__svg .e { transition: none !important; }
+}
+@media (forced-colors: active) {
+  .gtool__svg .gly, .gtool__svg .badge .b { fill: CanvasText; }
+  .gtool__svg .e { stroke: CanvasText; }
+}
+@media (max-width: 64rem) { .gtool { grid-template-columns: minmax(0, 1fr) 18rem; } }
+@media (max-width: 45rem) {
+  .gtool { display: block; overflow-y: auto; overscroll-behavior: contain; }
+  .gtool__board { position: relative; height: min(32rem, 100vw + 40px); }
+  .gtool__pane { border-left: 0; border-top: var(--rule-hair) solid var(--rule); padding: var(--space-md) var(--gutter) var(--space-2xl); }
+  .gchip { min-height: 36px; }
+}
+.gapp[data-view="tool"] .gctl { right: calc(22rem + var(--space-md)); }
+@media (max-width: 64rem) { .gapp[data-view="tool"] .gctl { right: calc(18rem + var(--space-md)); } }
+@media (max-width: 45rem) { .gapp[data-view="tool"] .gctl { right: var(--space-xs); top: calc(min(32rem, 100vw + 40px) - 52px); bottom: auto; } }
+/* 도구 보기의 패널은 오른쪽 칸 자리를 그대로 덮는다(판을 가리지 않음, 04 11절) */
+@media (min-width: 45.01rem) {
+  .gapp[data-view="tool"] .gpanel { top: 0; right: 0; bottom: 0; width: 22rem; border-width: 0 0 0 var(--rule-hair); }
+}
+@media (min-width: 45.01rem) and (max-width: 64rem) { .gapp[data-view="tool"] .gpanel { width: 18rem; } }
+/* 칩(형식·구간·결과·지우기)은 막대 아래 줄. 한 줄에 두면 거른 결과 글자가 찾기 칸에 밀린다 */
+.gbar__title, .gtabs, .gseg { flex: none; }
+@media (min-width: 45.01rem) {
+  .gapp[data-view="tool"] .gbar { flex-wrap: wrap; row-gap: var(--space-2xs); }
+  .gapp[data-view="tool"] .gslot { order: 5; flex: 1 0 100%; padding-bottom: var(--space-2xs); }
+}

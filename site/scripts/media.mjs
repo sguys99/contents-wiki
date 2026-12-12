@@ -29,7 +29,8 @@ if (!process.env.UV_THREADPOOL_SIZE) {
 
 const { default: sharp } = await import("sharp");
 const core = await import("../src/lib/media-core.ts");
-const { RECIPES, AVIF_OPTIONS, WEBP_OPTIONS, PAGE_FULL, GIF_LOOP_MAX_WIDTH, X264_ARGS, mediaId, plannedWidths, videoTargetSize, orientedSize, sourceRecipe, parseLfsList, posterCandidates, fallbackVariant } = core;
+const { RECIPES, AVIF_OPTIONS, WEBP_OPTIONS, PAGE_FULL, GIF_LOOP_MAX_WIDTH, X264_ARGS, DISC, DISC_TAG, mediaId, plannedWidths, videoTargetSize, orientedSize, sourceRecipe, parseLfsList, posterCandidates, fallbackVariant, pickCover } = core;
+const { splitFrontmatter } = await import("../src/lib/wiki-index.ts");
 
 const site = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const root = path.resolve(site, "..");
@@ -117,6 +118,38 @@ if (failures.length) {
   fail(`파생본 실패 ${failures.length}건`);
 }
 
+// 160 원형 썸네일(04 13절, 7-11): 게시물 카드 사진의 같은 id에 d160.webp. 카드 사진이 바뀌면 옛 변형을 지운다
+const discIds = discSources();
+let discMade = 0;
+for (const [id, src] of discIds) {
+  const e = index[id];
+  if (!e) continue;
+  const file = path.join(cacheDir, `${id}-${DISC.variant}`);
+  if (e.disc === DISC_TAG && e.variants[DISC.variant] && existsSync(file)) continue;
+  const tmp = path.join(cacheDir, `.${id}-${DISC.variant}`);
+  try {
+    if (isLfsPointer(path.join(root, src))) throw new Error("LFS 객체가 없습니다(git lfs pull --include 필요)");
+    const info = await sharp(path.join(root, src), { autoOrient: true, page: 0 }).resize(DISC.size, DISC.size, { fit: "cover", position: "centre" }).webp(DISC.webp).toFile(tmp);
+    renameSync(tmp, file);
+    e.variants[DISC.variant] = { w: info.width, h: info.height, bytes: statSync(file).size };
+    e.disc = DISC_TAG;
+    discMade++;
+  } catch (err) {
+    failures.push({ path: src, message: `원형 썸네일: ${err.message}` });
+  }
+}
+for (const [id, e] of Object.entries(index)) {
+  if (discIds.has(id) || !e.variants?.[DISC.variant]) continue;
+  delete e.variants[DISC.variant];
+  delete e.disc;
+  rmSync(path.join(cacheDir, `${id}-${DISC.variant}`), { force: true });
+}
+flushIndex();
+if (failures.length) {
+  for (const f of failures) console.error(`ERROR 미디어 ${f.path}: ${f.message}`);
+  fail(`파생본 실패 ${failures.length}건`);
+}
+
 // 정리: 목록에 없는 id의 파일과 색인 항목을 지운다
 let pruned = 0;
 for (const name of readdirSync(cacheDir)) {
@@ -170,6 +203,7 @@ writeFileSync(manifestFile, JSON.stringify(manifest) + "\n");
 
 for (const [k, r] of Object.entries(perRecipe).sort()) log(`  ${k.padEnd(9)} 원본 ${String(r.sources).padStart(4)} · 파일 ${String(r.files).padStart(5)} · ${mb(r.bytes).padStart(7)}MB`);
 log(`미디어 합계 ${mb(total)}MB / 예산 500MB, 가장 큰 파일 ${mb(largest.bytes)}MB ${largest.name}`);
+log(`원형 썸네일 ${discIds.size}장(새로 ${discMade}) · ${(Object.keys(index).filter((id) => index[id].variants?.[DISC.variant]).reduce((a, id) => a + index[id].variants[DISC.variant].bytes, 0) / 1024).toFixed(0)}KB`);
 log(`새로 ${missing.length} · 정리 ${pruned}개 파일 · ${((Date.now() - t0) / 1000).toFixed(1)}초 → site/src/data/media-manifest.json`);
 if (total > BUDGET.media) failures.push({ path: "(합계)", message: `미디어 ${mb(total)}MB, 예산 500MB 초과(06 4.4 줄이는 순서를 따른다)` });
 if (failures.length) {
@@ -187,6 +221,41 @@ function posterFor(videoPath) {
     if (id) return id;
   }
   return null;
+}
+
+/**
+ * 원형 썸네일을 만들 원본: 게시물마다 카드 사진 하나(04 13절). 위키 `## 대표 이미지` 임베드 중 파생본 목록에 있는 것,
+ * 그중 OCR 글자가 없는 첫 컷(site-data.ts와 같은 pickCover). 돌려주는 값: 사진 id → 원본 경로
+ */
+function discSources() {
+  const out = new Map();
+  const pathId = new Map(sources.map((s) => [s.path, s.id]));
+  const postsDir = path.join(root, "wiki", "posts");
+  for (const name of readdirSync(postsDir).filter((n) => n.endsWith(".md")).sort()) {
+    const { data, body } = splitFrontmatter(readFileSync(path.join(postsDir, name), "utf8"));
+    const rawDir = String(data.raw ?? "").replace(/\/$/, "");
+    if (!rawDir) continue;
+    const lines = body.split("\n");
+    const i = lines.findIndex((l) => l.trim() === "## 대표 이미지");
+    if (i < 0) continue;
+    const sec = [];
+    for (const l of lines.slice(i + 1)) {
+      if (/^## /.test(l)) break;
+      sec.push(l);
+    }
+    const ocrFile = path.join(root, rawDir, "ocr.json");
+    const ocr = existsSync(ocrFile) ? (JSON.parse(readFileSync(ocrFile, "utf8")).items ?? {}) : {};
+    const reps = [];
+    for (const m of sec.join("\n").matchAll(/!\[\[(raw\/[^\]|]+)\]\]/g)) {
+      const id = pathId.get(m[1]);
+      const recipe = id && needed.get(id)?.recipe;
+      if (!id || !(recipe === "photo" || recipe === "frame" || recipe === "gif")) continue;
+      reps.push({ id, path: m[1], text: !!ocr[m[1].slice(rawDir.length + 1)]?.text?.trim() });
+    }
+    const c = pickCover(reps);
+    if (c) out.set(c.id, c.path);
+  }
+  return out;
 }
 
 function listSources() {

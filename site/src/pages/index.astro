@@ -9,9 +9,11 @@ import { renderInline } from "../lib/render.ts";
 import { defaultMediaResolver } from "../lib/media.ts";
 import { pictureHtml } from "../lib/html.ts";
 import { withBase } from "../lib/routes.ts";
+import { graphModel, sprig } from "../lib/graph/mini.ts";
 
 const base = import.meta.env.BASE_URL;
 const sd = siteData(base);
+const gm = graphModel(base);
 const resolver = defaultMediaResolver();
 const lead = resolver.resolveAsset?.("site/src/assets/photos/vassilakis-pair-landscape.webp") ?? null;
 const leadHtml = lead ? pictureHtml(base, lead, "크림색 돌 받침 위에 놓인 Vassilakis EG200과 MG200 두 병, 올리브 가지와 열매", { eager: true, sizes: "(min-width: 90rem) 84rem, 100vw" }) : null;
@@ -98,8 +100,8 @@ const infName = (s: string) => sd.influencer.get(s)?.name ?? s;
     <div class="block-head"><h2 id="h-gaps">제품별 빈칸</h2><p>자사 컨텐츠에서 채울 거리입니다. 목록은 제품 위키 "회사 자료와 비교" 절에서 옮겼습니다.</p></div>
     <ul class="gaps-list">
       {withPosts.map((p) => (
-        <li class="gap-row no-ring" id={`gap-${p.id}`}>
-          <div class="ring-slot" data-graph-slot="ring" data-product={p.id} hidden></div>
+        <li class="gap-row" id={`gap-${p.id}`}>
+          <div class="ring-slot" data-graph-slot="ring" set:html={sprig(gm, base, p.href) ?? ""} />
           <div><h3><a href={p.href}>{p.fullName}</a></h3><p class="status">게시물 {p.posts.length}건, {firstOf(p)}부터 {lastOf(p)}까지</p></div>
           {p.gaps ? (
             <div class="gp"><ul>{gapHtml.get(p.id)!.map((g) => <li set:html={g} />)}</ul></div>

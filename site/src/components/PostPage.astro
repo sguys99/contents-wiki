@@ -15,6 +15,7 @@ import { pictureHtml } from "../lib/html.ts";
 import Toc from "./Toc.astro";
 import Icon from "./Icon.astro";
 import PostCover from "./PostCover.astro";
+import { graphModel, miniFoot, miniPerson } from "../lib/graph/mini.ts";
 
 interface Props { id: string }
 const { id } = Astro.props;
@@ -22,6 +23,7 @@ const base = import.meta.env.BASE_URL;
 const index = loadSiteIndex();
 const sd = siteData(base);
 const p = sd.post.get(id)!;
+const mini = miniPerson(graphModel(base), base, p.href);
 const entry = index.byKey.get(`posts/${id}`)!;
 const d = entry.data;
 const resolver = defaultMediaResolver(index.root);
@@ -234,8 +236,8 @@ const backName = blog ? "네이버 블로그" : "인스타그램";
 
   <div class="wrap">
     <div class="post-after">
-      {/* 7-11: 관계 미니 그래프(G1 이웃, 빌드 정적 SVG)가 이 자리에 들어온다. 그래프를 다시 설계하는 중이라 비워 둔다(04) */}
-      <section class="mini" data-graph-slot="mini" data-graph-node={`post:${id}`} aria-labelledby="h-mini" hidden><h2 class="after-h" id="h-mini">관계</h2></section>
+      {/* 관계 미니 그래프(04 12절, 빌드 정적 SVG, 지도 양식) */}
+      {mini && <section class="mini" data-graph-slot="mini" aria-labelledby="h-mini"><h2 class="after-h" id="h-mini">관계</h2><div class="mini-scroll" set:html={mini.svg} /><Fragment set:html={miniFoot(mini)} /></section>}
       <div class="side-after">
         <section aria-labelledby="h-pair">
           <h2 class="after-h" id="h-pair">같은 협찬 번호의 다른 게시물</h2>

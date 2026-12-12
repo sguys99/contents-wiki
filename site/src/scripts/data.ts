@@ -2,9 +2,10 @@
 // 지금 파일은 gzip(JSON)이다. 7-12가 VPE1 봉투(05 4절)를 씌우면 open()의 암호 단계만 채운다.
 import type { BoardData, PostsData } from "../lib/list-logic.ts";
 import type { SearchData } from "../lib/search-core.ts";
+import type { GraphData } from "../lib/graph/types.ts";
 
-type Name = "posts" | "board" | "search";
-type Shape = { posts: PostsData; board: BoardData; search: SearchData };
+type Name = "posts" | "board" | "search" | "graph";
+type Shape = { posts: PostsData; board: BoardData; search: SearchData; graph: GraphData };
 
 /** 받은 파일을 열지 못함(암호문을 풀 수 없음). 받기 실패(네트워크·404)와 화면 문장이 다르다(01 6.1 "검색 색인을 열 수 없습니다") */
 export class DataOpenError extends Error {

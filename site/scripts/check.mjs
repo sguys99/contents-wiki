@@ -5,7 +5,8 @@
 //           E2 파생본 없는 미디어 자리표시, E7 미디어 id가 모두 파생본 목록·dist/m에 있음, 미디어·사이트 예산(06 4.4), 글꼴 용량(06 8절)
 //           E7 데이터 파일(/_data/posts.vpe·board.vpe의 사진 참조, versions.json 해시, 7-9)
 //           S1 검색 색인(/_data/search.vpe: 문서 수 = 페이지 수, 페이지마다 한 건, 금지 문자열 없음, 7-10)
-// E7의 그래프 부분과 E9(그래프 배치 재현성)는 7-11에서 더한다.
+// E7 그래프(04 19절, 7-11): graph.vpe 노드 수가 원본 파일 수와 같고, 엣지 끝·노드 주소·사진 id가 모두 있으며, 금지 문자열(A2)이 없고,
+//   gzip 60KB 이하. E9(배치 재현성)는 build.mjs 5단계 graph-layout.mjs --check.
 // 메시지 형식: "ERROR E1 wiki/posts/x.md: ..." 한 줄씩, 끝에 요약.
 // TypeScript 모듈은 Node 24의 타입 제거로 그대로 읽는다(src/lib는 지울 수 있는 문법만 쓴다).
 import { createHash } from "node:crypto";
@@ -260,7 +261,6 @@ async function post() {
   notes.push(`인용 ${quotes}개 대조(마크업이 섞인 ${skipped}개 제외)`);
   mediaChecks(files, html);
   dataChecks();
-  notes.push("E7(그래프): 7-11에서 추가");
 }
 
 /**
@@ -276,7 +276,7 @@ function dataChecks() {
   const manifest = existsSync(manifestFile) ? JSON.parse(readFileSync(manifestFile, "utf8")) : null;
   const json = {};
   const sizes = [];
-  for (const name of ["posts", "board", "search"]) {
+  for (const name of ["posts", "board", "search", "graph"]) {
     const f = path.join(dir, `${name}.vpe`);
     if (!existsSync(f)) {
       err("E7", `dist/_data/${name}.vpe`, "데이터 파일이 없습니다");
@@ -310,6 +310,7 @@ function dataChecks() {
   }
   notes.push(`E7 데이터: ${sizes.join(", ")}, 사진 참조 ${n}개 확인${json.board ? `, 보드 ${json.board.count}장` : ""}`);
   if (json.search) searchChecks(json.search);
+  if (json.graph) graphChecks(json.graph, manifest, readFileSync(path.join(dir, "graph.vpe")).length);
 }
 
 /**
@@ -346,6 +347,54 @@ function searchChecks(data) {
   if (salt && text.includes(salt)) err("S1", "dist/_data/search.vpe", "pathSalt가 들어 있습니다");
   const chars = docs.reduce((a, d) => a + d.t.length + d.s.length + d.n.length + d.h2.length + d.x.length, 0);
   notes.push(`S1 검색: 문서 ${docs.length}건 = 페이지 ${sources.length}쪽, 글자 ${chars.toLocaleString("en-US")}자, A2 오류 ${[...hits.keys()].filter((w) => !MENTION.has(w)).length}`);
+}
+
+/**
+ * E7 그래프(04 2·13·19절, 7-11): 종류별 노드 수 = 원본 수(회사·제품·종합·인플루언서·게시물), 태그는 2건 이상 붙은 태그 수,
+ * 엣지 끝이 모두 노드, 노드 주소(href)가 경로 표의 페이지, 사진 id·변형이 dist/m에 있음, 갈래·구간 합, A2 금지 문자열 없음, gzip 60KB 이하
+ */
+function graphChecks(g, manifest, bytes) {
+  const F = "dist/_data/graph.vpe";
+  const KIND = { company: "company", product: "products", overview: "overviews", influencer: "influencers", post: "posts" };
+  const by = {};
+  for (const n of g.nodes) by[n.kind] = (by[n.kind] ?? 0) + 1;
+  for (const [k, c] of Object.entries(KIND)) if ((by[k] ?? 0) !== expected[c]) err("E7", F, `${k} 노드 ${by[k] ?? 0}개, 원본 ${expected[c]}개`);
+  const ids = new Set(g.nodes.map((n) => n.id));
+  if (ids.size !== g.nodes.length) err("E7", F, "같은 id 노드가 있습니다");
+  let bad = 0;
+  for (const [s, t, k] of g.edges) if (!ids.has(s) || !ids.has(t)) (bad++, bad < 5 && err("E7", F, `끝이 없는 엣지 ${k}: ${s} → ${t}`));
+  for (const n of g.nodes) {
+    if (n.kind === "tag") {
+      if (!/^tag:/.test(n.id)) err("E7", F, `태그 id 형식: ${n.id}`);
+      continue;
+    }
+    if (!HASH_RE.test(n.id)) err("E7", F, `노드 id가 12자 16진이 아닙니다: ${n.id}`);
+    const r = index.routes.byHash.get(n.id);
+    if (!r) err("E7", F, `경로 표에 없는 노드: ${n.id} (${n.name})`);
+    if (n.href !== `${base}p/${n.id}/`) err("E7", F, `노드 주소가 페이지와 다릅니다: ${n.href}`);
+    else if (!existsSync(path.join(dist, "p", n.id, "index.html"))) err("E7", F, `노드 페이지가 없습니다: ${n.href}`);
+    const im = n.image;
+    if (im) {
+      const vs = ["480.webp", ...(im.disc ? ["d160.webp"] : [])];
+      if (manifest && !manifest.media[im.m]) err("E7", F, `파생본 목록에 없는 미디어 id: ${im.m}`);
+      for (const v of vs) if (!existsSync(path.join(dist, "m", `${im.m}-${v}`))) err("E7", F, `dist/m에 없는 파생본: ${im.m}-${v}`);
+    }
+  }
+  const tags = g.nodes.filter((n) => n.kind === "tag");
+  const famPosts = g.families.reduce((a, f) => a + f.posts.length, 0);
+  if (famPosts !== (by.post ?? 0)) err("E7", F, `갈래 게시물 합 ${famPosts}, 게시물 ${by.post}`);
+  const perPosts = g.periods.reduce((a, p) => a + p.count, 0);
+  if (perPosts !== (by.post ?? 0)) err("E7", F, `구간 게시물 합 ${perPosts}, 게시물 ${by.post}`);
+  for (const t of tags) if (t.count < 2) err("E7", F, `1건 태그가 들어 있습니다: ${t.name}`);
+  const text = JSON.stringify(g);
+  const A2 = /references\/|\.pdf\b|meta\.json|ocr\.json|scenes\.json|pstatic|cdninstagram|fbcdn|cookies|Chrome\/|sessionid|notion\.(so|com)|ntn_|secret_|ghp_|github_pat_|@gmail|\b\d{8}-(blog|insta)-/g;
+  const hits = [...new Set([...text.matchAll(A2)].map((x) => x[0]))];
+  if (hits.length) err("E7", F, `금지 문자열(05 9.2 A2, stem): ${hits.join(", ")}`);
+  if (salt && text.includes(salt)) err("E7", F, "pathSalt가 들어 있습니다");
+  if (bytes > 60 * 1024) err("E7", F, `gzip ${(bytes / 1024).toFixed(1)}KB가 60KB를 넘습니다(04 13절)`);
+  const ek = {};
+  for (const e of g.edges) ek[e[2]] = (ek[e[2]] ?? 0) + 1;
+  notes.push(`E7 그래프: 노드 ${g.nodes.length}(태그 ${tags.length}) 엣지 ${g.edges.length} ${JSON.stringify(ek)}, 갈래 ${g.families.map((f) => `${f.key} ${f.posts.length}`).join("·")}, 구간 ${g.periods.map((p) => p.count).join("·")}, ${(bytes / 1024).toFixed(1)}KB, 지문 ${g.layout.input}`);
 }
 
 /** E2·E7 미디어와 예산(06 4.4·7·8절) */

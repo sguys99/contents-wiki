@@ -12,12 +12,14 @@ import type { MediaResolver, ResolvedMedia } from "./media.ts";
 import type { Basis } from "./basis.ts";
 import type { IndexEntry } from "./wiki-index.ts";
 import type { BoardItem, PhotoRef, PostsData } from "./list-logic.ts";
+import avoidJson from "../data/avoid-tags.json" with { type: "json" };
 
 /**
  * 회사 피할 표현(wiki/company/vanaplace.md "피할 표현", 건강 효능 주장)에 닿는 위키 태그(G5). 숨기지 않고 표시만 붙인다.
- * 통합 시안 AVOID_TAGS와 같다. 공복·다이어트식단은 먹는 때·장면이라 넣지 않는다(final-review 5절)
+ * 목록은 site/src/data/avoid-tags.json(태그 → 이유, 04 2.1). 공복·다이어트식단은 먹는 때·장면이라 넣지 않는다(final-review 5절)
  */
-export const AVOID_TAGS = ["천연위고비"];
+export const AVOID_REASONS: Record<string, string> = avoidJson;
+export const AVOID_TAGS = Object.keys(AVOID_REASONS);
 
 /** 사진 파생본 → 목록·보드용 짧은 참조. w·h는 가장 큰 변형의 크기(변형 폭 = min(단계, w)) */
 export function photoRef(r: ResolvedMedia | null | undefined): PhotoRef | null {

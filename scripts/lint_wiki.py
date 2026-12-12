@@ -376,6 +376,7 @@ def iter_links(lines: list[str]):
 def check_body_links(lt: Linter, page: Page, lines: list[str]):
     """L4, L5, L24."""
     unchecked_refs = 0
+    unchecked_clips = 0
     no_alias = []
     for ln in iter_links(lines):
         shown = ("!" if ln.embed else "") + f"[[{ln.raw}]]"
@@ -411,6 +412,8 @@ def check_body_links(lt: Linter, page: Page, lines: list[str]):
             continue
         if t.startswith("references/") and not lt.has_refs:
             unchecked_refs += 1
+        elif t.startswith("raw/") and path.parent.name == "clips" and not path.parent.is_dir():
+            unchecked_clips += 1  # 장면 클립은 gitignore 파생본이라 만들지 않은 PC·CI에는 폴더째 없다(CLAUDE.md 폴더 구조)
         elif path.is_dir():
             lt.err("L5", page.rel, f"{shown}: 폴더가 아니라 파일을 가리켜야 한다")
         else:
@@ -421,6 +424,9 @@ def check_body_links(lt: Linter, page: Page, lines: list[str]):
     if unchecked_refs:  # 다른 PC에서는 정상인 상황이라 페이지당 한 줄로 줄인다
         lt.warn("L5", page.rel, f"references/ 폴더가 없어 references 링크 {unchecked_refs}개를 확인하지 못했다 "
                                 "(로컬 전용 자료)")
+    if unchecked_clips:
+        lt.warn("L5", page.rel, f"clips/ 폴더가 없어 장면 클립 링크 {unchecked_clips}개를 확인하지 못했다 "
+                                "(gitignore 파생본, `ingest.py --reprocess-media`로 만듦)")
 
     for line in lines:
         for m in _MDLINK_RE.finditer(line):

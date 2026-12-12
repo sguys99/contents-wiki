@@ -377,6 +377,17 @@ def test_l5_missing_raw_and_dir_target(root):
     assert_found(fs, "L5", path=POST, text="폴더가 아니라 파일")
 
 
+def test_l5_clips_folder_absent_downgrades_to_warning(root):
+    # 장면 클립은 gitignore 파생본: clips/ 폴더가 없으면 경고, 폴더가 있는데 파일이 없으면 오류
+    add_to_body(root, f"\n[[raw/blog/{STEM}/video-01/clips/scene-02.mp4|클립 2]]\n")
+    fs = lint_after(root)
+    assert not found(fs, "L5", level=ERROR)
+    assert_found(fs, "L5", level=WARN, path=POST, text="clips/ 폴더가 없어 장면 클립 링크 1개")
+    (root / f"raw/blog/{STEM}/video-01/clips").mkdir(parents=True)
+    fs = lint_after(root)
+    assert_found(fs, "L5", level=ERROR, path=POST, text="scene-02.mp4|클립 2]]: 파일이 없다")
+
+
 def test_l5_references_page_anchor_and_alias_stripped(root):
     put(root, "wiki/products/trofico-4drops.md",
         (root / "wiki/products/trofico-4drops.md").read_text(encoding="utf-8")

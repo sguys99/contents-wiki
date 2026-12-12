@@ -133,7 +133,14 @@ function init(ui: Ui, island: Island) {
       scr.textContent = note ? note.screen : "위키에 이 장면의 자막 정리가 없습니다.";
     }
     $("[data-sc-ocr]", pv)!.textContent = sc.ocr ?? "읽힌 글자가 없습니다.";
-    $$("[data-scene]", $(`[data-chips="${CSS.escape(curVideo.dir)}"]`, pv) ?? pv).forEach((b) => b.setAttribute("aria-current", String(Number(b.dataset.scene) === sc.id)));
+    const strip = $(`[data-chips="${CSS.escape(curVideo.dir)}"]`, pv);
+    $$("[data-scene]", strip ?? pv).forEach((b, i) => {
+      b.setAttribute("aria-current", String(Number(b.dataset.scene) === sc.id));
+      // 띠의 현재 장면 ±4 키프레임은 바로 받는다(사진 띠와 같은 규칙)
+      if (Math.abs(i - j) <= 4) for (const img of b.querySelectorAll("img")) if (img.loading !== "eager") img.loading = "eager";
+    });
+    const cb = strip ? $<HTMLElement>(`[data-scene="${sc.id}"]`, strip) : null;
+    if (cb && strip && strip.scrollWidth > strip.clientWidth) strip.scrollTo({ left: cb.offsetLeft - strip.clientWidth / 2 + cb.offsetWidth / 2, behavior: reduceMotion() ? "auto" : "smooth" });
     $<HTMLButtonElement>('[data-scene-step="-1"]', pv)!.disabled = j === 0;
     $<HTMLButtonElement>('[data-scene-step="1"]', pv)!.disabled = j === curVideo.scenes.length - 1;
   };
@@ -330,11 +337,12 @@ function init(ui: Ui, island: Island) {
     const dlg = document.createElement("dialog");
     dlg.className = "viewer scene-dlg";
     dlg.setAttribute("aria-labelledby", "scene-dlg-h");
-    dlg.innerHTML = `<div class="viewer-in"><div class="viewer-photo"><video controls playsinline preload="metadata" ${v.poster ? `poster="${esc(v.poster)}"` : ""} aria-label="${esc(`장면 ${sc.id}부터, ${v.label}`)}"><source src="${esc(v.src)}#t=${t}" type="video/mp4"></video></div>
-      <div class="viewer-side"><h2 id="scene-dlg-h">장면 ${sc.id}</h2><p class="status num">${mmss(sc.start)}~${mmss(sc.end)}, ${esc(v.label)}</p>
+    dlg.innerHTML = `<div class="viewer-in">
+      <div class="viewer-head"><h2 id="scene-dlg-h">장면 ${sc.id}</h2><button class="tool viewer-close" type="button" aria-label="닫기"><span class="ic i-x" aria-hidden="true"></span></button></div>
+      <div class="viewer-photo"><video controls playsinline preload="metadata" ${v.poster ? `poster="${esc(v.poster)}"` : ""} aria-label="${esc(`장면 ${sc.id}부터, ${v.label}`)}"><source src="${esc(v.src)}#t=${t}" type="video/mp4"></video></div>
+      <div class="viewer-side"><p class="status num">${mmss(sc.start)}~${mmss(sc.end)}, ${esc(v.label)}</p>
       ${note ? `<p class="sub-text">${esc(note.sub)}</p><p class="status">${esc(note.screen)}</p>` : ""}
-      <details><summary>화면 글자 인식 원문</summary><p class="ocr">${esc(sc.ocr ?? "읽힌 글자가 없습니다.")}</p></details></div></div>
-      <button class="tool viewer-close" type="button" aria-label="닫기"><span class="ic i-x" aria-hidden="true"></span></button>`;
+      <details><summary>화면 글자 인식 원문</summary><p class="ocr">${esc(sc.ocr ?? "읽힌 글자가 없습니다.")}</p></details></div></div>`;
     document.body.append(dlg);
     dlg.addEventListener("close", () => {
       $<HTMLVideoElement>("video", dlg)?.pause();

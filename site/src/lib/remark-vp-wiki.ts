@@ -29,7 +29,7 @@ import { photoVariants, fallbackVariant } from "./media-core.ts";
 import { linkLabel, productShortName } from "./names.ts";
 import { repoRoot, toRepoPath } from "./repo.ts";
 import { postMediaData, type PostMedia } from "./post-media.ts";
-import { quoteFigures, checkNotes, wrapPostLocations, refIds, overviewTables } from "./remark-vp-blocks.ts";
+import { quoteFigures, checkNotes, wrapPostLocations, refIds, overviewTables, clock, sceneTimeLabel, glueLocPunct } from "./remark-vp-blocks.ts";
 
 export type IssueRule = "E1" | "E2" | "E3";
 
@@ -116,8 +116,9 @@ export function locationName(rawPath: string): string {
     if (s) return `슬라이드 ${Number(s[1])} `;
     return "";
   };
+  // 자막 프레임(scene-09-t36.85.jpg)의 시각은 "장면 9, 00:36"(보드 위치 표기와 같은 형식, 8-3 B7)
   if ((m = /^(?:([a-z]+-\d+)\/)?keyframes\/scene-(\d+)(?:-t([\d.]+))?\.\w+$/.exec(rel)))
-    return `${prefix(m[1])}장면 ${Number(m[2])}${m[3] ? ` t${m[3]}` : ""}`;
+    return `${prefix(m[1])}장면 ${Number(m[2])}${m[3] ? `, ${clock(Number(m[3]))}` : ""}`;
   if ((m = /^(?:([a-z]+-\d+)\/)?clips\/scene-(\d+)\.mp4$/.exec(rel))) return `${prefix(m[1])}클립 ${Number(m[2])}`;
   if ((m = /^([a-z]+-\d+)\/thumbnail\.jpg$/.exec(rel))) return `${prefix(m[1]).trim()} 표지`;
   return rel.split("/").pop() ?? rel;
@@ -316,6 +317,12 @@ export function remarkVpWiki(options: VpWikiOptions = {}) {
     // 10. 회사 자료 출처만 든 괄호 "([[references/...]], ...)"를 작은 출처 글자(span.srcs)로. 인용 위치(span.loc) 안은 그대로
     wrapSourceParens(tree, self?.collection === "influencers");
 
+    // 10b. 제품 페이지: 출처 괄호 안의 회사 사진 파일 이름(문장마다 "(05_상세페이지_….jpg)")을 "사진 N"으로, 파일 이름은 쪽 끝 "출처 사진" 목록에(8-3 B10)
+    if (self?.collection === "products") numberPhotoSources(tree);
+
+    // 11. 위치 단추 뒤 ")." 같은 부호가 혼자 다음 줄로 떨어지지 않게(8-3 B8)
+    glueLocPunct(tree);
+
     // ---- 내부 함수 ----
     function productImageGrid(t: Root, me: IndexEntry) {
       const kids = t.children;
@@ -446,7 +453,7 @@ export function remarkVpWiki(options: VpWikiOptions = {}) {
           if (!scenes || !sc) return fail("E2", "장면 시각을 찾지 못했습니다(scenes.json)");
           if (!video) return fail("E2", "원본 영상 또는 파생본이 없습니다(media.mjs)");
           links.push({ kind: "clip", target, resolved: video.source });
-          return inline(h("button", { type: "button", className: ["seek"], ...mediaAttr(video), dataT: String(sc.start) }, [alias ?? locationName(target)]));
+          return inline(h("button", { type: "button", className: ["seek"], ...mediaAttr(video), dataT: String(sc.start) }, [alias ? sceneTimeLabel(alias) : locationName(target)]));
         }
         const kind = rawKind(target);
         if (kind === "page-full") {
@@ -467,7 +474,7 @@ export function remarkVpWiki(options: VpWikiOptions = {}) {
             return embedFigure(m, alt, loc);
           }
           links.push({ kind: "raw-image-ref", target, resolved: m.source });
-          return inline(h("button", { type: "button", className: ["imgref"], ...mediaAttr(m) }, [alias ?? loc]));
+          return inline(h("button", { type: "button", className: ["imgref"], ...mediaAttr(m) }, [alias ? sceneTimeLabel(alias) : loc]));
         }
         if (RAW_TEXT_EXT.test(target) && !embed) {
           links.push({ kind: "raw-file", target, resolved: null });
@@ -492,8 +499,10 @@ export function remarkVpWiki(options: VpWikiOptions = {}) {
             return embedFigure(m, alt, fileName);
           }
           links.push({ kind: "product-photo-ref", target, resolved: m?.source ?? null });
-          if (m?.id) return refNode(inline(h("button", { type: "button", className: ["imgref"], ...mediaAttr(m) }, [alias ?? fileName])));
-          return refNode({ type: "text", value: alias ?? fileName });
+          // 별칭 없는 사진 출처는 표시(photo)를 달아 둔다: 제품 페이지에서 출처 괄호 안이면 "사진 N"으로 번호를 매긴다(numberPhotoSources)
+          const info = alias ? {} : { photo: fileName };
+          if (m?.id) return refNode(inline(h("button", { type: "button", className: ["imgref"], ...mediaAttr(m) }, [alias ?? fileName])), info);
+          return refNode({ type: "text", value: alias ?? fileName }, info);
         }
         if (embed) return fail("E1", "자료 파일은 임베드하지 않습니다");
         const pdf = /^references\/(?:.*\/)?([^/]+)\.pdf$/i.exec(target);
@@ -656,7 +665,7 @@ export function foldPostRuns(tree: Root) {
   });
 }
 
-type RefInfo = { doc?: string; page?: string | null };
+type RefInfo = { doc?: string; page?: string | null; photo?: string };
 type RefMarked = PhrasingContent & { vpRef?: RefInfo };
 const refNode = (n: PhrasingContent, info: RefInfo = {}): PhrasingContent => Object.assign(n, { vpRef: info });
 const refOf = (n: unknown): RefInfo | undefined => (n as RefMarked | undefined)?.vpRef;
@@ -726,6 +735,41 @@ export function wrapSourceParens(tree: Root, posts = false) {
       i += before.length;
     }
   });
+}
+
+/**
+ * 출처 괄호(span.srcs) 안의 회사 사진 출처를 처음 나온 순서로 "사진 N" 링크(#src-photo-N)로 바꾸고,
+ * 문서 끝(각주 앞)에 "출처 사진" 번호 목록으로 파일 이름을 모은다. 위키 원문·표 안 파일 이름은 그대로(8-3 B10)
+ */
+export function numberPhotoSources(tree: Root) {
+  const nums = new Map<string, number>();
+  visit(tree, (node) => {
+    const p = node as Parent & { data?: { hProperties?: Properties } };
+    const cls = p.data?.hProperties?.className;
+    if ((node.type as string) !== "vpSpan" || !Array.isArray(cls) || !cls.includes("srcs")) return;
+    const kids = p.children as PhrasingContent[];
+    for (let i = 0; i < kids.length; i++) {
+      const photo = refOf(kids[i])?.photo;
+      if (!photo) continue;
+      let n = nums.get(photo);
+      if (!n) nums.set(photo, (n = nums.size + 1));
+      kids[i] = inline(h("a", { href: `#src-photo-${n}`, className: ["srcn"], title: photo }, [`사진 ${n}`]));
+    }
+    return SKIP;
+  });
+  if (!nums.size) return;
+  const items = [...nums.keys()].map(
+    (f, i) => ({ type: "listItem", data: { hProperties: { id: `src-photo-${i + 1}` } }, children: [{ type: "paragraph", children: [{ type: "text", value: f }] }] }) as unknown as RootContent,
+  );
+  const section: HBlock = {
+    type: "vpBlock",
+    data: { hName: "section", hProperties: { className: ["src-photos"] } },
+    children: [
+      { type: "heading", depth: 2, children: [{ type: "text", value: "출처 사진" }] } as unknown as RootContent,
+      { type: "list", ordered: true, spread: false, children: items } as unknown as RootContent,
+    ],
+  };
+  tree.children.push(section as unknown as RootContent);
 }
 
 /** 표 머리 칸의 글자(링크는 글자만) */

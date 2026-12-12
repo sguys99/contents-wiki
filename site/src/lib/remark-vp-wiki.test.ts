@@ -7,6 +7,7 @@ import { beforeAll, describe, expect, it } from "vitest";
 import { createVpRenderer } from "./markdown.ts";
 import { type ResolvedMedia, type MediaResolver, SourceOnlyMediaResolver } from "./media.ts";
 import { type WikiIssue, locationName, splitTarget } from "./remark-vp-wiki.ts";
+import { sceneTimeLabel } from "./remark-vp-blocks.ts";
 import { pathHash } from "./routes.ts";
 import { type IndexEntry, type SiteIndex, indexFromEntries } from "./wiki-index.ts";
 
@@ -185,6 +186,13 @@ describe("raw 미디어", () => {
     expect(html).toContain(">표지</button>");
   });
 
+  it("자막 프레임 별칭의 't36.85'는 화면에서 'mm:ss'(8-3 B7), 위치 단추 뒤 닫는 부호는 span.nb로 묶는다(8-3 B8)", async () => {
+    const { html } = await render(`가([[raw/insta/${REEL}/keyframes/scene-06-t08.50.jpg\\|장면 6 t08.50]]). 나 [[raw/insta/${REEL}/keyframes/scene-06-t08.50.jpg]]`);
+    expect(html).toContain('<span class="nb"><button type="button" class="imgref"');
+    expect(html).toContain(">장면 6, 00:08</button>).</span>");
+    expect(html).not.toContain("t08.50<");
+  });
+
   it("클립: scenes.json 시작 초로 가는 버튼, 클립 파일은 싣지 않는다", async () => {
     const { html, issues } = await render(
       `[[raw/insta/${REEL}/clips/scene-08.mp4\\|클립 8]] [[raw/blog/${BLOG}/video-01/clips/scene-15.mp4\\|동영상 01 클립 15]]`,
@@ -218,7 +226,10 @@ describe("raw 미디어", () => {
   it("위치 이름 규칙", () => {
     expect(locationName(`raw/blog/${BLOG}/images/007.jpg`)).toBe("이미지 007");
     expect(locationName(`raw/insta/${REEL}/images/03.jpg`)).toBe("슬라이드 3");
-    expect(locationName(`raw/insta/${REEL}/keyframes/scene-06-t08.50.jpg`)).toBe("장면 6 t08.50");
+    expect(locationName(`raw/insta/${REEL}/keyframes/scene-06-t08.50.jpg`)).toBe("장면 6, 00:08");
+    expect(sceneTimeLabel("장면 7 t09.60에")).toBe("장면 7, 00:09에");
+    expect(sceneTimeLabel("장면 16 t58.22")).toBe("장면 16, 00:58");
+    expect(sceneTimeLabel("장면 3 t12.5, 00:12~00:15")).toBe("장면 3, 00:12~00:15");
     expect(locationName(`raw/blog/${BLOG}/video-01/keyframes/scene-04.jpg`)).toBe("동영상 01 장면 4");
     expect(locationName(`raw/insta/${REEL}/slide-18/keyframes/scene-01.jpg`)).toBe("슬라이드 18 장면 1");
     expect(locationName(`raw/blog/${BLOG}/video-01/thumbnail.jpg`)).toBe("동영상 01 표지");
@@ -292,6 +303,18 @@ describe("references (W8, W9)", () => {
     const { html } = await render("([[references/img/Castelli Iotti/detail_01.jpg]])");
     expect(html).toContain("(detail_01.jpg)");
     expect(html).not.toContain("<a");
+  });
+
+  it("제품 페이지: 출처 괄호 안 사진 파일 이름은 '사진 N' 번호 링크, 쪽 끝 '출처 사진' 목록(8-3 B10). 다른 쪽은 파일 이름 그대로", async () => {
+    const md = "가 ([[references/img/Trofico/05_상세.jpg]]). 나 ([[references/img/Trofico/02_상세.jpg]], [[references/img/Trofico/05_상세.jpg]]). 다 [[references/img/Trofico/07_상세.jpg\\|상세 7]]\n\n<!-- auto:start -->\n<!-- auto:end -->";
+    const { html, issues } = await render(md, { file: "wiki/products/trofico-4drops.md" });
+    expect(issues).toEqual([]);
+    expect(html).toContain('<a href="#src-photo-1" class="srcn" title="05_상세.jpg">사진 1</a>');
+    expect(html).toContain('<a href="#src-photo-2" class="srcn" title="02_상세.jpg">사진 2</a>, <a href="#src-photo-1"');
+    expect(html).toContain("상세 7");
+    expect(html).toMatch(/<section class="src-photos"><h2[^>]*>출처 사진<\/h2>\s*<ol>\s*<li id="src-photo-1">(<p>)?05_상세.jpg/);
+    const other = await render("가 ([[references/img/Trofico/05_상세.jpg]])");
+    expect(other.html).toContain("(05_상세.jpg)");
   });
 
   it("제품 사진 임베드: 대응 표가 생기기 전(7-7)에는 자리표시, 대체 텍스트는 제품 이름", async () => {

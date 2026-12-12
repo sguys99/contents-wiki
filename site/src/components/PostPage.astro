@@ -41,17 +41,21 @@ const original = blog ? String(d.title ?? "") : instaTitle((d.title as string | 
 const mainVideo = view.videos[0] ?? null;
 const prodLinks = p.products.map((s) => sd.product.get(s)).filter(Boolean);
 
-const meta: Array<{ k: string; v: string; sub?: string; href?: string; html?: string; wide?: boolean }> = [];
+// 메타 칸 두 줄(8-3 B6): 첫 줄 = 누구·언제·무엇, 둘째 줄(작게) = 반응·표기·원문 제목
+type MetaCell = { k: string; v: string; sub?: string; href?: string; html?: string; wide?: boolean };
+const meta: MetaCell[] = [];
+const meta2: MetaCell[] = [];
 meta.push({ k: "인플루언서", v: inf?.name ?? p.influencer, href: inf?.href });
 meta.push({ k: "게시일", v: dLong(p.date) });
 meta.push({ k: "플랫폼", v: FORMAT[p.format] ?? p.format });
 if (p.format === "reel" && mainVideo?.duration) meta.push({ k: "길이", v: `${mainVideo.duration.toFixed(1)}초` });
 meta.push({ k: "제품", v: "", html: prodLinks.map((x) => `<a href="${x!.href}">${x!.shortName}</a>`).join(", ") || "기록 없음" });
 meta.push({ k: "유형", v: TYPE[String(d.content_type)] ?? String(d.content_type) });
-meta.push({ k: "좋아요", v: metrics.likes == null ? "기록 없음" : nf(metrics.likes), sub: `${d.collected_at} 수집` });
-meta.push({ k: "댓글", v: metrics.comments == null ? "기록 없음" : nf(metrics.comments) });
-meta.push({ k: "협찬 표기", v: p.disclosure == null ? "기록 없음" : p.disclosure ? "있음" : "없음" });
-if (original && original !== p.title) meta.push({ k: "원문 제목", v: original, wide: true });
+meta2.push({ k: "좋아요", v: metrics.likes == null ? "기록 없음" : nf(metrics.likes), sub: `${d.collected_at} 수집` });
+meta2.push({ k: "댓글", v: metrics.comments == null ? "기록 없음" : nf(metrics.comments) });
+meta2.push({ k: "협찬 표기", v: p.disclosure == null ? "기록 없음" : p.disclosure ? "있음" : "없음" });
+// 원문 제목이 이모지뿐이면(해시태그를 뺀 "🫒") 칸을 두지 않는다
+if (original && original !== p.title && /[\p{L}\p{N}]/u.test(original)) meta2.push({ k: "원문 제목", v: original, wide: true });
 
 // 이전·다음(게시일 순), 같은 협찬 번호의 짝
 const at = sd.byDate.findIndex((x) => x.id === id);
@@ -69,6 +73,13 @@ const videoSummary = (v: (typeof view.videos)[number]) =>
   [v.duration ? `${v.duration.toFixed(1)}초` : null, `장면 ${v.scenes.length}개`, v.speech === false ? "음성 없음" : null].filter(Boolean).join(", ");
 const firstScene = mainVideo?.scenes[0] ?? null;
 const note1 = firstScene ? view.notes[firstScene.id] : undefined;
+// 장면 띠 사진: 03 6.5 섬의 키프레임 미디어 id → 해석된 파생본
+const kfById = new Map(view.media.videos.flatMap((v) => v.scenes.map((sc) => [`${v.dir}#${sc.id}`, sc.kf] as const)));
+const sceneKf = (dir: string, id: number) => {
+  const m = kfById.get(`${dir}#${id}`);
+  const pth = m ? view.paths[m] : null;
+  return pth ? resolver.resolveRaw(pth) : null;
+};
 // 캐러셀 영상 슬라이드만 있는 경우 칸의 영상 자리는 그 슬라이드를 고를 때 보인다
 const pvHiddenAtStart = view.kind === "carousel" && !(startItem?.video);
 const pvStart = view.kind === "carousel" ? (view.videos.find((v) => v.dir === startItem?.video) ?? mainVideo) : mainVideo;
@@ -101,6 +112,7 @@ const ownPicture = (it: (typeof view.items)[number], opts: { eager?: boolean; lo
   pictureHtml(base, it.media, `${it.label}, ${p.title}`, { sizes: opts.sizes ?? "(min-width: 48rem) 8rem, 30vw", eager: opts.eager, loading: opts.loading, still: opts.still });
 // 미디어 칸 띠: 현재 장 ±4는 바로 받고(스크롤 영역 안 lazy가 늦게 떠 빈 칸이 보이던 문제), 나머지는 lazy. GIF는 정지 화면(7-8b)
 const STRIP_NEAR = 4;
+// 갤러리 캡션은 "글자 없음"(재사용 후보)·GIF·영상만 적는다. 45칸이 모두 "글자 있음/없음"이면 표시가 소음이 된다(8-3 B9)
 const stateText = (it: (typeof view.items)[number]) => (it.gif ? "GIF" : it.text == null ? "" : it.text ? "글자 있음" : "글자 없음");
 const backName = blog ? "네이버 블로그" : "인스타그램";
 ---
@@ -117,14 +129,16 @@ const backName = blog ? "네이버 블로그" : "인스타그램";
         <button class="btn-line copy" type="button" data-copy={id}><Icon name="copy" />stem 복사</button>
         <span class="stem">{id}</span>
       </div>
-      <dl class="meta">
-        {meta.map((c) => (
-          <div class:list={{ wide: c.wide }}>
-            <dt>{c.k}</dt>
-            <dd>{c.html ? <Fragment set:html={c.html} /> : c.href ? <a href={c.href}>{c.v}</a> : c.v}{c.sub && <span class="sub">{c.sub}</span>}</dd>
-          </div>
-        ))}
-      </dl>
+      {[meta, meta2].map((cells, row) => (
+        <dl class:list={["meta", { "meta-2": row === 1 }]}>
+          {cells.map((c) => (
+            <div class:list={{ wide: c.wide }}>
+              <dt>{c.k}</dt>
+              <dd>{c.html ? <Fragment set:html={c.html} /> : c.href ? <a href={c.href}>{c.v}</a> : c.v}{c.sub && <span class="sub">{c.sub}</span>}</dd>
+            </div>
+          ))}
+        </dl>
+      ))}
       <div class="internal" role="group" aria-labelledby="h-internal">
         <p id="h-internal">내부 정보</p>
         <dl>
@@ -180,13 +194,26 @@ const backName = blog ? "네이버 블로그" : "인스타그램";
                 <source src={pvStart!.src} type="video/mp4" />
               </video>
             </div>
-            <div class="scene-now">
-              <p class="k">
-                <b data-sc-label aria-live="polite">{firstScene ? `장면 ${firstScene.id}` : ""}</b>
-                <span class="t num" data-sc-time>{firstScene ? `${mmss(firstScene.start)}~${mmss(firstScene.end)}` : ""}</span>
-                <button class="tool" type="button" data-scene-step="-1" aria-label="이전 장면" disabled><Icon name="left" /></button>
-                <button class="tool" type="button" data-scene-step="1" aria-label="다음 장면" disabled={!pvStart || pvStart.scenes.length < 2}><Icon name="right" /></button>
-              </p>
+            <p class="scene-now k">
+              <b data-sc-label aria-live="polite">{firstScene ? `장면 ${firstScene.id}` : ""}</b>
+              <span class="t num" data-sc-time>{firstScene ? `${mmss(firstScene.start)}~${mmss(firstScene.end)}` : ""}</span>
+              <button class="tool" type="button" data-scene-step="-1" aria-label="이전 장면" disabled><Icon name="left" /></button>
+              <button class="tool" type="button" data-scene-step="1" aria-label="다음 장면" disabled={!pvStart || pvStart.scenes.length < 2}><Icon name="right" /></button>
+            </p>
+            {/* 장면 띠: 캐러셀 슬라이드 띠와 같은 문법(키프레임 4:5 + 시작 시각). 키프레임은 이미 있는 frame 파생본(8-3 B2) */}
+            {view.videos.map((v) => (
+              <ol class="pp-strip scene-strip" data-chips={v.dir} aria-label={`${v.label} 장면 ${v.scenes.length}개`} hidden={v.dir !== pvStart!.dir}>
+                {v.scenes.map((sc, i) => {
+                  const kf = sceneKf(v.dir, sc.id);
+                  return (
+                    <li><button type="button" data-scene={sc.id} aria-current={v.dir === pvStart!.dir && i === 0 ? "true" : "false"} aria-label={`장면 ${sc.id}, ${mmss(sc.start)}`}>
+                      <span class="frame">{kf && <Fragment set:html={pictureHtml(base, kf, "", { sizes: "3rem", still: true, loading: i < 8 ? "eager" : "lazy" })} />}</span><span class="num">{mmss(sc.start)}</span>
+                    </button></li>
+                  );
+                })}
+              </ol>
+            ))}
+            <div class="scene-notes">
               {view.kind === "reel" ? (
                 <>
                   <p class="sub-text" data-sc-sub>{note1?.sub ?? ""}</p>
@@ -200,11 +227,6 @@ const backName = blog ? "네이버 블로그" : "인스타그램";
               )}
               <details><summary>화면 글자 인식 원문<Icon name="down" /></summary><p data-sc-ocr>{firstScene?.ocr ?? "읽힌 글자가 없습니다."}</p></details>
             </div>
-            {view.videos.map((v) => (
-              <ol class="scene-chips" data-chips={v.dir} aria-label={`${v.label} 장면으로 이동`} hidden={v.dir !== pvStart!.dir}>
-                {v.scenes.map((sc, i) => <li><button type="button" data-scene={sc.id} aria-current={v.dir === pvStart!.dir && i === 0 ? "true" : "false"} aria-label={`장면 ${sc.id}, ${mmss(sc.start)}`}><b>{sc.id}</b>{mmss(sc.start)}</button></li>)}
-              </ol>
-            ))}
           </div>
         )}
       </aside>
@@ -227,7 +249,7 @@ const backName = blog ? "네이버 블로그" : "인스타그램";
         {view.items.map((it) => (
           <li class="gimg">
             <button type="button" data-gal={it.k} aria-label={`${it.label} 크게 보기`}><span class="frame r45"><Fragment set:html={ownPicture(it)} /></span></button>
-            <div class="cap"><b>{it.n}</b><span>{it.video ? "영상" : stateText(it)}</span></div>
+            <div class="cap"><b>{it.n}</b><span>{it.video ? "영상" : !it.gif && it.text ? "" : stateText(it)}</span></div>
           </li>
         ))}
       </ul>

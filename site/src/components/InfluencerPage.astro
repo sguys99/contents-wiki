@@ -1,5 +1,5 @@
 ---
-// 인플루언서 허브 (01 5.6). 머리(이름, 핸들, 요약, 메타 칸, 내부 정보) → 협찬 번호마다 블로그 | 인스타 카드 줄 → 소개·스타일 메모.
+// 인플루언서 허브 (01 5.6). 머리(이름, 핸들, 요약, 메타 칸, 내부 정보) → 협찬 번호마다 블로그 | 인스타 카드 묶음 → 소개·스타일 메모 → 관계.
 // 카드를 소개 앞에 둔다: 찾는 대상이 게시물이고, 1440 첫 화면에 사진이 보이게(7-8b, 사용자 승인)
 // auto 구역 표는 렌더하지 않고(렌더러 dropAutoZone) 같은 값을 카드로 그린다.
 import { loadSiteIndex } from "../lib/wiki-index.ts";
@@ -23,11 +23,14 @@ const ledeHtml = lede ? await renderInline(base, lede, entry.file) : null;
 const posts = inf.posts;
 const count = (f: string) => posts.filter((p) => p.format === f).length;
 const dates = posts.map((p) => p.date).sort();
+// 형식별 건수는 한 칸에 0건을 빼고(8-3 B6): "블로그 1건, 릴스 2건"
+const formats = ([["blog-post", "블로그"], ["carousel", "캐러셀"], ["reel", "릴스"]] as const)
+  .map(([f, name]) => [name, count(f)] as const)
+  .filter(([, n]) => n > 0)
+  .map(([name, n]) => `${name} ${n}건`);
 const meta: Array<[string, string]> = [
   ["게시물", `${posts.length}건`],
-  ["블로그", `${count("blog-post")}건`],
-  ["캐러셀", `${count("carousel")}건`],
-  ["릴스", `${count("reel")}건`],
+  ["형식", formats.join(", ") || "기록 없음"],
   ["첫 게시일", dates[0] ?? "기록 없음"],
   ["최근 게시일", dates.at(-1) ?? "기록 없음"],
 ];
@@ -36,13 +39,17 @@ const camps = uniq(posts.map((p) => p.campaign).filter((x): x is number => x != 
 const routes = uniq(posts.map((p) => p.route).filter((x): x is string => !!x));
 const checks = posts.reduce((n, p) => n + p.checkNeeded, 0);
 
-// 협찬 번호마다 한 줄(최근 번호 먼저): 블로그 칸 | 인스타 칸. 같은 번호에 같은 플랫폼이 여럿이면 다음 줄로
-interface Row { head: string; blog: PostInfo | null; insta: PostInfo | null }
-const rows: Row[] = [];
+// 협찬 번호마다 한 묶음(최근 번호 먼저): 블로그 칸 | 인스타 칸을 번갈아. 같은 번호에 같은 플랫폼이 여럿이면 묶음 안 다음 줄로.
+// 묶음은 카드 격자 4열 중 2열(한 플랫폼만 쓰는 사람은 1열)을 차지하고 다음 묶음이 옆에 이어진다(8-3 B13)
+interface Group { head: string; cells: Array<PostInfo | null> }
+const groupsOut: Group[] = [];
 const range = (ps: PostInfo[]) => {
   const ds = ps.map((p) => p.date).sort();
   return ds[0] === ds.at(-1) ? ds[0] : `${ds[0]}~${ds.at(-1)}`;
 };
+const hasBlog = posts.some((p) => p.platform === "blog");
+const hasInsta = posts.some((p) => p.platform === "insta");
+const both = hasBlog && hasInsta;
 const groups = new Map<string, PostInfo[]>();
 for (const p of posts) {
   const k = p.campaign == null ? "none" : String(p.campaign);
@@ -63,7 +70,10 @@ for (const k of order) {
       : [`협찬 번호 ${k}`, uniq(ps.map((p) => p.route).filter(Boolean)).join(", ") || null, range(ps)].filter(Boolean).join(", ");
   const blogs = ps.filter((p) => p.platform === "blog");
   const instas = ps.filter((p) => p.platform === "insta");
-  for (let i = 0; i < Math.max(blogs.length, instas.length); i++) rows.push({ head: i === 0 ? head : "", blog: blogs[i] ?? null, insta: instas[i] ?? null });
+  const cells: Array<PostInfo | null> = [];
+  if (both) for (let i = 0; i < Math.max(blogs.length, instas.length); i++) cells.push(blogs[i] ?? null, instas[i] ?? null);
+  else cells.push(...ps);
+  groupsOut.push({ head, cells });
 }
 const titles = distinctTitles(posts);
 ---
@@ -74,7 +84,7 @@ const titles = distinctTitles(posts);
       <p class="who"><span class="handles">{inf.handles.blog && <span>블로그 {inf.handles.blog}</span>}{inf.handles.insta && <span>인스타 {inf.handles.insta}</span>}</span></p>
     )}
     {ledeHtml && <p class="lede" set:html={ledeHtml} />}
-    <dl class="meta">{meta.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+    <dl class="meta">{meta.map(([k, v]) => <div class:list={{ wide: k === "형식" && formats.length > 1 }}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
     <div class="internal" role="group" aria-labelledby="h-internal">
       <p id="h-internal">내부 정보</p>
       <dl>
@@ -87,16 +97,15 @@ const titles = distinctTitles(posts);
   <section class="hub-posts" aria-labelledby="h-posts">
     <div class="block-head">
       <h2 id="h-posts">게시물 {posts.length}건</h2>
-      <p class="aside status">협찬 번호마다 한 줄, 블로그 왼쪽, 인스타 오른쪽</p>
+      <p class="aside status">{both ? "협찬 번호마다 묶음, 블로그 왼쪽, 인스타 오른쪽" : "협찬 번호마다 묶음"}</p>
     </div>
-    {rows.length ? (
-      <ol class="camp-rows">
-        {rows.map((r) => (
-          <li class:list={["camp-row", { cont: !r.head }]}>
-            {r.head && <h3 class="camp-head">{r.head}</h3>}
+    {groupsOut.length ? (
+      <ol class:list={["camp-rows", { one: !both }]}>
+        {groupsOut.map((g) => (
+          <li class="camp-row">
+            <h3 class="camp-head">{g.head}</h3>
             <ul class="post-grid camp-grid">
-              {r.blog ? <PostCard post={r.blog} sd={sd} facts who={false} title={titles.get(r.blog.id)} /> : <li class="card-empty" aria-hidden="true"></li>}
-              {r.insta ? <PostCard post={r.insta} sd={sd} facts who={false} title={titles.get(r.insta.id)} /> : <li class="card-empty" aria-hidden="true"></li>}
+              {g.cells.map((c) => (c ? <PostCard post={c} sd={sd} facts who={false} title={titles.get(c.id)} /> : <li class="card-empty" aria-hidden="true"></li>))}
             </ul>
           </li>
         ))}
@@ -105,5 +114,5 @@ const titles = distinctTitles(posts);
   </section>
   <div class="prose hub-notes" set:html={html} />
   {/* 관계 미니 그래프(04 12절, 제품 → 사람 → 게시물) */}
-  {mini && <section class="mini" data-graph-slot="mini" aria-labelledby="h-mini"><h2 class="after-h" id="h-mini">관계</h2><div class="mini-scroll" set:html={mini.svg} /><Fragment set:html={miniFoot(mini)} /></section>}
+  {mini && <section class="mini hub-mini" data-graph-slot="mini" aria-labelledby="h-mini"><h2 id="h-mini">관계</h2><div class="mini-scroll" set:html={mini.svg} /><Fragment set:html={miniFoot(mini)} /></section>}
 </article>

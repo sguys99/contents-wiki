@@ -81,20 +81,20 @@ export function openViewer(items: ViewerItem[], index: number, opts: ViewerOpts 
   const draw = () => {
     const it = items[i];
     dlg!.setAttribute("aria-label", it.label);
+    // 머리 줄(제목 + 닫기)을 사진과 따로 둔다: 넓은 화면은 오른쪽 칸 위, 640px 이하 전체 화면에서는 사진 위(8-3 B3)
     dlg!.innerHTML = `<div class="viewer-in">
+      <div class="viewer-head"><h2>${esc(it.label)}</h2><button class="tool viewer-close" type="button" data-v-close aria-label="닫기">${ic("x")}</button></div>
       <div class="viewer-photo" data-v-photo></div>
       <div class="viewer-side">
-        <h2>${esc(it.label)}</h2>
         ${opts.title ? `<p class="status">${esc(opts.title)}</p>` : ""}
         <dl>${(it.rows ?? []).map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}
           ${it.path ? `<div><dt>경로</dt><dd class="mono">${esc(it.path)}</dd></div>` : ""}</dl>
         ${it.path || opts.extra ? `<div class="row">${opts.extra ? opts.extra(i) : ""}${it.path ? `<button class="tbtn" type="button" data-v-copy>${ic("copy")}경로 복사</button>` : ""}</div>` : ""}
-        ${items.length > 1 ? `<div class="row">
+        ${items.length > 1 ? `<div class="row v-nav">
           <button class="tool" type="button" data-v-prev aria-label="이전 사진"${i === 0 ? " disabled" : ""}>${ic("left")}</button>
           <span class="status num">${i + 1} / ${items.length}</span>
           <button class="tool" type="button" data-v-next aria-label="다음 사진"${i === items.length - 1 ? " disabled" : ""}>${ic("right")}</button></div>` : ""}
-      </div></div>
-      <button class="tool viewer-close" type="button" data-v-close aria-label="닫기">${ic("x")}</button>`;
+      </div></div>`;
     $("[data-v-photo]", dlg!)!.append(cloneLarge(it.source(), `${it.label}${opts.title ? `, ${opts.title}` : ""}`));
     $("[data-v-copy]", dlg!)?.addEventListener("click", (e) => void copyText(it.path ?? "", e.currentTarget as HTMLElement));
     $("[data-v-close]", dlg!)!.addEventListener("click", () => dlg!.close());

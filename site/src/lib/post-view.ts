@@ -52,6 +52,8 @@ export interface PostView {
 
 interface MetaVideo { dir: string; speech?: boolean }
 
+const kindOf = (format: string): PostView["kind"] => (format === "reel" ? "reel" : format === "carousel" ? "carousel" : format === "blog-post" ? "blog" : "single");
+
 export function postView(root: string, rawDir: string, format: string, body: string, resolver: MediaResolver, base: string, repPaths: string[]): PostView {
   const media = postMediaData(root, rawDir, resolver);
   const meta = JSON.parse(readFileSync(path.join(root, rawDir, "meta.json"), "utf8")) as { media?: MetaVideo[] };
@@ -95,8 +97,9 @@ export function postView(root: string, rawDir: string, format: string, body: str
     speech: speech.get(v.dir) ?? null,
     scenes: v.scenes.map((s) => ({ id: s.id, start: s.start, end: s.end, ocr: s.ocr })),
   }));
-  const kind = format === "reel" ? "reel" : format === "carousel" ? "carousel" : format === "blog-post" ? "blog" : "single";
-  const startPath = repPaths.find((p) => items.some((it) => it.path === p));
+  const kind = kindOf(format);
+  // 블로그만 위키 대표 이미지 첫 장에서 연다. 캐러셀은 슬라이드 1(01 구현 메모 7-8, 8-3 B11)
+  const startPath = kindOf(format) === "blog" ? repPaths.find((p) => items.some((it) => it.path === p)) : undefined;
   const start = Math.max(0, startPath ? items.findIndex((it) => it.path === startPath) : 0);
   return { media, kind, items, videos, cover, notes: format === "reel" ? sceneNotes(body) : {}, paths, start, pageFull: media.page_full };
 }

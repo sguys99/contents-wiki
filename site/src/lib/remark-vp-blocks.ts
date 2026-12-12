@@ -95,7 +95,8 @@ export function quoteFigures(tree: Root, file: { value?: unknown }, stem: string
       }
     }
     const copy = quoteCopyText(text, stem);
-    const btn = inline(h("button", { type: "button", className: ["tbtn", "copy"], dataCopy: copy }, [COPY_ICON(), "인용 복사"]));
+    // 아이콘 없이 흐린 글자(8-3 B4). 인용을 가리키거나 단추에 초점이 오면 링크 색
+    const btn = inline(h("button", { type: "button", className: ["tbtn", "copy", "qcopy"], dataCopy: copy }, ["인용 복사"]));
     const cap = block("figcaption", {}, [...(locNode ? [locNode as unknown as RootContent] : []), btn as unknown as RootContent]);
     const fig = block("figure", { className: ["quote"] }, [node as unknown as RootContent, cap]);
     parent.children.splice(idx, 1, fig);
@@ -115,6 +116,16 @@ export function checkNotes(tree: Root) {
 }
 
 // ---- 게시물 위치 표기 ----
+
+/** 초 → "mm:ss"(버림). post-view mmss와 같은 값 */
+export const clock = (t: number) => {
+  const x = Math.floor(t || 0);
+  return `${String(Math.floor(x / 60)).padStart(2, "0")}:${String(x % 60).padStart(2, "0")}`;
+};
+
+/** 위키 별칭·문장의 "장면 9 t36.85"(파일명 조각) → "장면 9, 00:36". 시각 범위가 이미 붙은 표기는 t만 뺀다(8-3 B7) */
+export const sceneTimeLabel = (s: string) =>
+  s.replace(/(장면 \d+) t(\d+(?:\.\d+)?)(,\s\d\d:\d\d)?/g, (_, sc: string, t: string, range?: string) => (range ? `${sc}${range}` : `${sc}, ${clock(Number(t))}`));
 
 interface LocCtx {
   media: PostMedia;
@@ -162,7 +173,8 @@ export function splitLocations(value: string, media: PostMedia): LocPart[] | nul
       const sc = v?.scenes.find((s) => s.id === id);
       if (v && sc) {
         const t = m[6] ? Number(m[6]) : sc.start;
-        parts.push({ kind: "scene", text: m[1], m: v.m, t, scene: id });
+        // 화면 글자는 "장면 7, 00:09"(위키의 "장면 7 t09.60" 파일명 조각을 렌더에서만 바꿈, 8-3 B7)
+        parts.push({ kind: "scene", text: sceneTimeLabel(m[1]), m: v.m, t, scene: id });
       }
     } else if (m[11]) {
       // 시각만
@@ -230,6 +242,37 @@ export function wrapPostLocations(tree: Root, ctx: LocCtx) {
     const nodes = parts.map(partNode);
     parent.children.splice(idx, 1, ...(nodes as RootContent[]));
     return [SKIP, idx + nodes.length];
+  });
+}
+
+/**
+ * 위치 단추(button.seek·imgref) 바로 뒤의 닫는 괄호·문장부호를 단추와 함께 span.nb(줄바꿈 없음)로 묶는다.
+ * 단추는 원자 인라인이라 뒤에 줄바꿈 기회가 생겨 ")."만 다음 줄로 떨어졌다(8-3 B8). 글자는 그대로다
+ */
+export function glueLocPunct(tree: Root) {
+  const isLoc = (n: unknown) => {
+    const d = (n as { type?: string; data?: { hName?: string; hProperties?: { className?: unknown } } }).data;
+    const cls = d?.hProperties?.className;
+    return (n as { type?: string }).type === "vpEl" && d?.hName === "button" && Array.isArray(cls) && (cls.includes("seek") || cls.includes("imgref"));
+  };
+  visit(tree, (node) => {
+    const cls = (node as { data?: { hProperties?: { className?: unknown } } }).data?.hProperties?.className;
+    if ((node.type as string) === "vpSpan" && Array.isArray(cls) && cls.includes("nb")) return SKIP;
+    const kids = (node as Parent).children as PhrasingContent[] | undefined;
+    if (!Array.isArray(kids)) return;
+    for (let i = 0; i < kids.length; i++) {
+      if (!isLoc(kids[i])) continue;
+      const next = kids[i + 1];
+      const m = next?.type === "text" ? /^[)\]」』〉》,.;:!?]+/.exec(next.value) : null;
+      if (!m || next?.type !== "text") continue;
+      const span = {
+        type: "vpSpan",
+        data: { hName: "span", hProperties: { className: ["nb"] } },
+        children: [kids[i], { type: "text", value: m[0] }],
+      } as unknown as PhrasingContent;
+      next.value = next.value.slice(m[0].length);
+      kids.splice(i, next.value ? 1 : 2, span);
+    }
   });
 }
 

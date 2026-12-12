@@ -58,7 +58,7 @@
 .gctl__b:focus-visible { position: relative; z-index: 1; outline: 2px solid var(--focus); outline-offset: 2px; }
 .gctl__b:disabled { color: var(--ink-muted); cursor: default; }
 .gctl__b[aria-pressed="true"] { background: var(--surface-2); }
-.is-room .gctl__b { border-color: #3a3b30; background: var(--g-room); color: var(--g-room-ink-2); }
+.is-room .gctl__b { border-color: var(--g-room-rule-strong); background: var(--g-room); color: var(--g-room-ink-2); }
 .is-room .gctl__b:hover { background: var(--g-room-panel); color: var(--g-room-ink); }
 .is-room .gctl__b:disabled { color: var(--g-room-muted); }
 .is-room .gctl__b[aria-pressed="true"] { background: var(--g-room-panel); }
@@ -68,7 +68,7 @@
 /* ---------- 상세 패널: 데스크톱은 판 오른쪽에 뜬 칸, 45rem 이하는 바닥 시트(04 7·11절) */
 .gpanel { position: absolute; top: var(--space-md); right: var(--space-md); bottom: var(--space-md); z-index: 5; width: min(23rem, 42%); overflow: auto; overscroll-behavior: contain; background: var(--surface); color: var(--ink); border: var(--rule-hair) solid var(--rule-strong); scrollbar-width: thin; }
 .gpanel[hidden] { display: none; }
-.gpanel.is-room { --surface: var(--g-room-panel); --surface-2: #1f2018; --ink: var(--g-room-ink); --ink-2: var(--g-room-ink-2); --ink-muted: var(--g-room-muted); --rule: #2d2e24; --rule-strong: #4a4a3e; --focus: var(--g-room-focus); --link: var(--g-room-ink); --danger: var(--g-room-danger); --photo-well: #0b0c09; }
+.gpanel.is-room { --surface: var(--g-room-panel); --surface-2: var(--g-room-surface-2); --ink: var(--g-room-ink); --ink-2: var(--g-room-ink-2); --ink-muted: var(--g-room-muted); --rule: var(--g-room-rule); --rule-strong: var(--g-room-rule-focus); --focus: var(--g-room-focus); --link: var(--g-room-ink); --danger: var(--g-room-danger); --photo-well: var(--g-room-well); }
 .gp-head { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; gap: var(--space-xs); min-height: 48px; padding: 0 var(--space-xs) 0 var(--space-md); background: var(--surface); border-bottom: var(--rule-hair) solid var(--rule); }
 .gp-kind { flex: 1; color: var(--ink-muted); font-size: var(--text-xs); }
 .gp-close, .gp-grip { display: inline-grid; place-items: center; width: 40px; height: 40px; border: 0; background: none; color: var(--ink); cursor: pointer; }
@@ -155,14 +155,15 @@ th[aria-sort="descending"] .glist__sort::after { content: " ↓"; color: var(--i
   .gfind__key { display: none; }
   .gslot { order: 5; flex: 1 0 100%; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
   .gtabs button, .gseg button { min-height: 44px; }
-  .gpanel { position: fixed; top: auto; left: 0; right: 0; bottom: 0; width: auto; height: 50dvh; border-width: 1px 0 0; z-index: var(--z-sticky); }
+  .gpanel { position: fixed; top: auto; left: 0; right: 0; bottom: 0; width: auto; height: 40dvh; border-width: 1px 0 0; z-index: var(--z-sticky); }
   .gpanel.is-tall { height: 90dvh; }
   .glist__in { padding: var(--space-md) var(--gutter) var(--space-2xl); }
-  .gpanel:not([hidden]) ~ .glist .glist__in, .glist:has(~ .gpanel:not([hidden])) .glist__in { padding-right: var(--gutter); padding-bottom: 55dvh; }
+  .gpanel:not([hidden]) ~ .glist .glist__in, .glist:has(~ .gpanel:not([hidden])) .glist__in { padding-right: var(--gutter); padding-bottom: 45dvh; }
   .hide-s { display: none; }
   .gctl { right: var(--space-xs); bottom: var(--space-xs); }
   .gctl__motion { max-width: 7.5rem; overflow: hidden; text-overflow: ellipsis; }
-  body.has-gsheet .gctl { bottom: calc(50dvh + var(--space-xs)); }
+  /* 시트가 열리면 판 단추를 숨겨 남은 판(시트 위)을 그림에 다 쓴다. 확대는 두 손가락, 단추는 시트를 닫으면 돌아온다(8-3 C6) */
+  body.has-gsheet .gctl { display: none; }
 }
 @media (forced-colors: active) {
   .gpanel, .gctl__b, .gfind { border-color: CanvasText; }

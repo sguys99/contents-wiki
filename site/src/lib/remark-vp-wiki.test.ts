@@ -103,6 +103,12 @@ describe("위키 페이지 링크", () => {
     expect(html).toMatch(/<div class="table-wrap" tabindex="0" role="region" aria-label="게시물, 제품 표"><table>/);
   });
 
+  it("표 숫자 열: 값이 모두 숫자면 머리·칸에 num(8-3 C7)", async () => {
+    const { html } = await render(`| 순위 | 이름 | 좋아요 |\n|---|---|---|\n| 1 | 가 | 38 |\n| 2 | 나 | - |\n| 3 | 다 | 1,204 |\n`);
+    expect(html.match(/<t[hd] class="num">/g)).toHaveLength(8);
+    expect(html).toContain("<td>가</td>");
+  });
+
   it("인플루언서: display_name, null이면 slug", async () => {
     const { html } = await render("[[wiki/influencers/lalajipbop]] [[wiki/influencers/byobyoblog]]");
     expect(html).toContain(">라라 집밥</a>");

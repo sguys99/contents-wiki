@@ -1,13 +1,13 @@
 /* 별자리 보기 (04 4.2·6.1·11절). 늘 어두운 방(--g-room-*). 장부는 판 왼쪽 위 글자 칸(그림자·그라디언트 없음), 45rem 이하는 위쪽 가로 줄 */
 .gsky { color: var(--g-room-ink); }
 .gsky__cv { position: absolute; inset: 0; display: block; touch-action: none; }
-.gsky__ledger { position: absolute; z-index: 2; left: max(var(--gutter), calc((100% - var(--container)) / 2 + var(--gutter))); top: var(--space-lg); width: 17.5rem; max-height: calc(100% - var(--space-lg) * 2 - 48px); overflow: auto; scrollbar-width: thin; scrollbar-color: #3a3b30 transparent; }
+.gsky__ledger { position: absolute; z-index: 2; left: max(var(--gutter), calc((100% - var(--container)) / 2 + var(--gutter))); top: var(--space-lg); width: 17.5rem; max-height: calc(100% - var(--space-lg) * 2 - 48px); overflow: auto; scrollbar-width: thin; scrollbar-color: var(--g-room-rule-strong) transparent; }
 .gsky__ledger.is-compact { width: auto; max-width: 22rem; }
 .gsky__ledger.is-topic { width: 16rem; }
 .gsky__h { margin: 0 0 var(--space-xs); font-family: var(--font-display); font-weight: var(--weight-display); font-size: var(--text-xl); line-height: var(--leading-heading); color: var(--g-room-ink); }
 .gsky__lede { margin: 0 0 var(--space-md); color: var(--g-room-ink-2); font-size: var(--text-sm); line-height: var(--leading-ui); }
-.gsky__rows { display: grid; border-top: var(--rule-hair) solid #2d2e24; }
-.gsky__row, .gsky__trow { display: grid; grid-template-columns: 10px 1fr auto; align-items: baseline; gap: 2px var(--space-sm); width: 100%; min-height: 44px; padding: var(--space-xs) var(--space-2xs); border: 0; border-bottom: var(--rule-hair) solid #2d2e24; background: none; color: var(--g-room-ink); font: inherit; text-align: left; cursor: pointer; transition: background-color var(--dur-micro) var(--ease-out); }
+.gsky__rows { display: grid; border-top: var(--rule-hair) solid var(--g-room-rule); }
+.gsky__row, .gsky__trow { display: grid; grid-template-columns: 10px 1fr auto; align-items: baseline; gap: 2px var(--space-sm); width: 100%; min-height: 44px; padding: var(--space-xs) var(--space-2xs); border: 0; border-bottom: var(--rule-hair) solid var(--g-room-rule); background: none; color: var(--g-room-ink); font: inherit; text-align: left; cursor: pointer; transition: background-color var(--dur-micro) var(--ease-out); }
 .gsky__trow { grid-template-columns: 1fr auto; min-height: 36px; padding-block: 6px; }
 .gsky__row:hover, .gsky__trow:hover { background: var(--g-room-panel); }
 .gsky__row[aria-pressed="true"], .gsky__trow[aria-pressed="true"] { background: var(--g-room-panel); box-shadow: inset 2px 0 0 var(--g-room-ink); }
@@ -18,9 +18,9 @@
 .gsky__n { color: var(--g-room-ink-2); font-size: var(--text-sm); font-variant-numeric: tabular-nums; }
 .gsky__sub { grid-column: 2 / -1; color: var(--g-room-muted); font-size: var(--text-xs); line-height: 1.5; }
 .gsky__row.is-none .gsky__name { color: var(--g-room-ink-2); }
-.gsky__split { grid-column: 1 / -1; display: flex; height: 2px; background: #2d2e24; }
+.gsky__split { grid-column: 1 / -1; display: flex; height: 2px; background: var(--g-room-rule); }
 .gsky__split i { display: block; height: 100%; }
-.gsky__avoid { display: inline-flex; align-items: baseline; gap: 5px; margin-left: var(--space-xs); color: var(--g-room-danger); font-size: var(--text-xs); }
+.gsky__avoid { display: inline-flex; align-items: baseline; gap: var(--space-2xs); margin-left: var(--space-xs); color: var(--g-room-danger); font-size: var(--text-xs); }
 .gsky__avoid::before { content: ""; width: 6px; height: 6px; border: 1.5px solid var(--g-room-danger); transform: rotate(45deg); }
 .gsky__note { margin: var(--space-md) 0 0; color: var(--g-room-ink-2); font-size: var(--text-sm); line-height: var(--leading-ui); }
 .gsky__link { padding: 0; border: 0; background: none; color: var(--g-room-ink); font: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.22em; cursor: pointer; }
@@ -33,9 +33,9 @@
 .gsky :focus-visible { outline: 2px solid var(--g-room-focus); outline-offset: 2px; }
 @media (max-width: 64rem) { .gsky__ledger { width: 15rem; } }
 @media (max-width: 45rem) {
-  .gsky__ledger, .gsky__ledger.is-topic, .gsky__ledger.is-compact { left: 0; right: 0; top: 0; width: auto; max-width: none; max-height: none; padding: var(--space-xs) var(--gutter); overflow-x: auto; overflow-y: hidden; scrollbar-width: none; background: var(--g-room); border-bottom: var(--rule-hair) solid #2d2e24; }
+  .gsky__ledger, .gsky__ledger.is-topic, .gsky__ledger.is-compact { left: 0; right: 0; top: 0; width: auto; max-width: none; max-height: none; padding: var(--space-xs) var(--gutter); overflow-x: auto; overflow-y: hidden; scrollbar-width: none; background: var(--g-room); border-bottom: var(--rule-hair) solid var(--g-room-rule); }
   .gsky__rows { display: flex; gap: var(--space-xs); border: 0; width: max-content; }
-  .gsky__row, .gsky__trow { display: inline-flex; align-items: center; gap: var(--space-xs); width: auto; padding: 0 var(--space-sm); border: var(--rule-hair) solid #3a3b30; border-radius: var(--radius-control); white-space: nowrap; }
+  .gsky__row, .gsky__trow { display: inline-flex; align-items: center; gap: var(--space-xs); width: auto; padding: 0 var(--space-sm); border: var(--rule-hair) solid var(--g-room-rule-strong); border-radius: var(--radius-control); white-space: nowrap; }
   .gsky__name { font-size: var(--text-base); }
   .gsky__avoid { margin-left: 4px; }
 }

@@ -1,5 +1,5 @@
 ---
-// 종합 목록 /overviews/ (01 5.9). 표 하나: 제목 / 근거 게시물 / 고친 날 / 한 줄 설명(`## 기준` 첫 문장). 구분선 뒤 회사 기준 행
+// 종합 목록 /overviews/ (01 5.9). 표 하나: 제목 / 근거 게시물 / 고친 날 / 한 줄 설명(`## 기준` 첫 문장, 평문). 구분선 뒤 회사 기준 행(라벨 없이 선으로만, 8-3 C2)
 import Base from "../layouts/Base.astro";
 import { loadSiteIndex } from "../lib/wiki-index.ts";
 import { routeKey, pageHref } from "../lib/routes.ts";
@@ -42,7 +42,7 @@ const company = index.entries.filter((e) => e.collection === "company");
         <tbody class="ruled">
           {company.map((e) => (
             <tr>
-              <td class="t"><span class="row-kind">기준 문서</span><a href={href("company", e.id)}>회사 기준</a><p class="row-sub show-s">{String(e.data.name)}</p></td>
+              <td class="t"><a href={href("company", e.id)}>회사 기준</a><p class="row-sub show-s">{String(e.data.name)}</p></td>
               <td class="num nowrap">자료 {Array.isArray(e.data.sources) ? e.data.sources.length : 0}개</td>
               <td class="num nowrap">{String(e.data.updated_at)}</td>
               <td class="hide-s blurb">{String(e.data.name)}의 개요, 브랜드 메시지, 톤앤매너</td>

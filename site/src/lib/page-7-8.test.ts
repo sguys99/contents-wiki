@@ -172,6 +172,11 @@ describe("목록 글자", () => {
     expect(overviewBlurb("- 대상: 게시물 57건(블로그 35). 훅은 구성 분석에서.\n- 둘째")).toBe("게시물 57건(블로그 35).");
     expect(overviewBlurb("| 표 |")).toBeNull();
   });
+  it("종합 한 줄 설명은 평문: 절 이름 코드, frontmatter 키, 괄호 안 식별자를 걷는다(8-3 C2)", () => {
+    expect(overviewBlurb("- 대상: `## 레시피` 섹션이 있는 게시물(= `dish`가 있는 게시물) 19건. 한 게시물에")).toBe("레시피 섹션이 있는 게시물 19건.");
+    expect(overviewBlurb("- 수치는 게시물 frontmatter `metrics`, 수집일(`collected_at`, 2026-12-09~11) 시점 스냅샷 한 번이다. 다시")).toBe("수치는 게시물 수집일(2026-12-09~11) 시점 스냅샷 한 번이다.");
+    expect(overviewBlurb("- [[wiki/company/vanaplace|회사 기준]]의 **톤앤매너** 표현.")).toBe("회사 기준의 톤앤매너 표현.");
+  });
   it("인스타 원문 제목은 해시태그를 뺀다", () => expect(instaTitle("오늘의 샐러드 #협찬 #올리브")).toBe("오늘의 샐러드"));
   it("확인 필요 메모 수", () => expect(countChecks("확인 필요: a\n확인 필요： b\n확인")).toBe(2));
   it("소재 보드 항목 수: 영상·전체 캡처·영상 썸네일 제외", () => {

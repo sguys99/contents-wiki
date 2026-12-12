@@ -94,6 +94,12 @@
   --g-room-glow-eg200: #a2ce72;
   --g-room-glow-mg200: #efa6bb;
   --g-room-dawn: #2a2a22;
+  /* 방 안 선·면(8-3 C6, graph CSS에 흩어 있던 값을 이름으로) */
+  --g-room-rule: #2d2e24;
+  --g-room-rule-strong: #3a3b30;
+  --g-room-rule-focus: #4a4a3e;
+  --g-room-surface-2: #1f2018;
+  --g-room-well: #0b0c09;
 
   /* 글꼴 */
   --font-display: "EB Garamond", "Noto Serif KR", "AppleMyungjo", serif;

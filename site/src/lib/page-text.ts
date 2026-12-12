@@ -99,9 +99,31 @@ export function draftFiles(dir: string, read: (file: string) => string | null): 
   };
 }
 
-/** 종합 목록 한 줄 설명: `## 기준` 절 첫 문단(또는 첫 목록 항목)의 첫 문장, 마크다운 그대로 */
+/**
+ * 종합 목록 한 줄 설명: `## 기준` 절 첫 문단(또는 첫 목록 항목)의 첫 문장을 평문으로(8-3 C2).
+ * 위키에 설명 필드가 없어 렌더에서만 마크다운 기호·스키마 식별자를 걷는다(위키 원문은 그대로)
+ */
 export function overviewBlurb(sec: string): string | null {
   const line = sec.split("\n").map((l) => l.trim()).find((l) => l && !/^(\||#|>)/.test(l));
   if (!line) return null;
-  return firstSentence(line.replace(/^[-*]\s+/, "").replace(/^\*\*[^*]+\*\*[:：]\s*/, "").replace(/^[^:：`]{1,8}[:：]\s+/, ""));
+  const s = firstSentence(plainBlurb(line.replace(/^[-*]\s+/, "").replace(/^\*\*[^*]+\*\*[:：]\s*/, "").replace(/^[^:：`]{1,8}[:：]\s+/, "")));
+  return s || null;
+}
+
+const PARTICLE = /^[가이는은을를의와과로도에]/;
+/**
+ * 설명 글자를 평문으로: `## 절` → 절, "frontmatter `키`," 빼기, 괄호 안 영문 식별자 코드 빼기(남는 것이 조사·"="로 시작하면 괄호째),
+ * 나머지 코드 표시·굵게·위키링크(별칭 또는 마지막 이름)를 글자로
+ */
+export function plainBlurb(md: string): string {
+  let t = md.replace(/`#{1,6}\s+([^`]+)`/g, "$1");
+  t = t.replace(/\s*frontmatter\s*(`[^`]*`\s*)?,?\s*/gi, " ");
+  t = t.replace(/\(([^()]*`[A-Za-z_][\w.-]*`[^()]*)\)/g, (_, inner: string) => {
+    const rest = inner.replace(/`[A-Za-z_][\w.-]*`\s*,?\s*/g, "").trim();
+    return !rest || rest.startsWith("=") || PARTICLE.test(rest) ? "" : `(${rest})`;
+  });
+  t = t.replace(/\s*`[A-Za-z_][\w.-]*`\s*,?/g, " ").replace(/`([^`]*)`/g, "$1");
+  t = t.replace(/\[\[([^\]|]+)\|([^\]]+)\]\]/g, "$2").replace(/\[\[([^\]]+)\]\]/g, (_, x: string) => x.split("/").pop()!);
+  t = t.replace(/\*\*([^*]+)\*\*/g, "$1");
+  return t.replace(/\s+([,.)])/g, "$1").replace(/\s{2,}/g, " ").trim();
 }

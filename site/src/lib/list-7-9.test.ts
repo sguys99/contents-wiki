@@ -56,6 +56,7 @@ const post = (o: Partial<PostRow> & Pick<PostRow, "stem">): PostRow => ({
   metrics: { likes: null, comments: null, views: null },
   summary1: null,
   rep: [],
+  ci: -1,
   pair: [],
   period: null,
   internal: { campaign_no: null, route: null, sponsored_qty: null, notion_url: null, product_tags: [] },

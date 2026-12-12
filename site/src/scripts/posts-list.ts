@@ -3,6 +3,7 @@
 // 960px 이하: 필터는 전체 화면 시트(role=dialog, 바깥 inert, Tab 순환, Esc·"결과 N건 보기"로 닫고 "필터" 단추로 초점).
 import { loadData, withData } from "./data.ts";
 import { announce } from "./live.ts";
+import { filterSheet } from "./sheet.ts";
 import {
   FORMAT,
   FORMAT_SHORT,
@@ -63,6 +64,7 @@ function start(root: HTMLElement, data: PostsData) {
 
   root.innerHTML = `<div class="posts-layout">
     <aside class="filters" id="filters" data-open="false" aria-label="필터">
+      <div class="sheet-head"><h2 id="filters-h">필터</h2><button class="tool" type="button" data-sheet-close aria-label="필터 닫기">${ic("x")}</button></div>
       <form id="filter-form" novalidate>
         <div class="field filter-q"><label class="label" for="f-q">제목·요약에서 찾기</label><input class="input" id="f-q" name="q" type="search" autocomplete="off" spellcheck="false"></div>
         <fieldset><legend>제품</legend><div class="checks">${checks("product", products.map((p) => [p.slug, p.full_name]))}</div></fieldset>
@@ -257,63 +259,13 @@ function start(root: HTMLElement, data: PostsData) {
     else if (b.hasAttribute("data-filters-toggle")) openSheet();
   });
 
-  // ---- 960px 이하 필터 시트 ----
-  const sheet = $("#filters", root)!;
-  const toggle = $<HTMLButtonElement>("[data-filters-toggle]", root)!;
-  const wide = window.matchMedia("(min-width: 60.0625rem)");
+  // ---- 960px 이하 필터 시트(sheet.ts) ----
+  const sheet = filterSheet($("#filters", root)!, $<HTMLButtonElement>("[data-filters-toggle]", root)!);
   function sheetOpen() {
-    return sheet.dataset.open === "true";
+    return sheet.isOpen();
   }
-  /** 시트 바깥: 시트의 조상마다 형제들. 알림 줄(#vp-live)은 남긴다 */
-  const outside = () => {
-    const out: HTMLElement[] = [];
-    for (let el: HTMLElement | null = sheet; el && el !== document.body; el = el.parentElement)
-      for (const sib of el.parentElement?.children ?? []) if (sib !== el && !["SCRIPT", "TEMPLATE", "DIALOG"].includes(sib.tagName) && sib.id !== "vp-live") out.push(sib as HTMLElement);
-    return out;
-  };
-  function openSheet() {
-    sheet.dataset.open = "true";
-    sheet.setAttribute("role", "dialog");
-    sheet.setAttribute("aria-modal", "true");
-    toggle.setAttribute("aria-expanded", "true");
-    document.body.classList.add("has-sheet");
-    for (const el of outside()) el.inert = true;
-    sheet.scrollTop = 0;
-    q.focus({ preventScroll: true });
-  }
-  function closeSheet(focus: boolean) {
-    if (!sheetOpen()) return;
-    sheet.dataset.open = "false";
-    sheet.removeAttribute("role");
-    sheet.removeAttribute("aria-modal");
-    toggle.setAttribute("aria-expanded", "false");
-    document.body.classList.remove("has-sheet");
-    for (const el of outside()) el.inert = false;
-    if (focus) toggle.focus({ preventScroll: true });
-  }
-  sheet.addEventListener("keydown", (e) => {
-    if (!sheetOpen() || e.isComposing) return;
-    if (e.key === "Escape") {
-      e.preventDefault();
-      e.stopPropagation();
-      closeSheet(true);
-      return;
-    }
-    if (e.key !== "Tab") return;
-    const items = $$<HTMLElement>("input, select, button, a[href]", sheet).filter((el) => !(el as HTMLButtonElement).disabled && el.offsetParent !== null);
-    const first = items[0];
-    const last = items.at(-1);
-    if (e.shiftKey && document.activeElement === first) {
-      e.preventDefault();
-      last?.focus();
-    } else if (!e.shiftKey && document.activeElement === last) {
-      e.preventDefault();
-      first?.focus();
-    }
-  });
-  wide.addEventListener("change", (e) => {
-    if (e.matches) closeSheet(false);
-  });
+  const openSheet = () => sheet.open();
+  const closeSheet = (focus: boolean) => sheet.close(focus);
 
   draw();
 }

@@ -71,6 +71,7 @@ export async function buildPostsData(
     const d = p.data;
     const lede = liftLede(e.body, "요약").lede;
     const metrics = (d.metrics ?? {}) as Record<string, unknown>;
+    const rep = p.reps.map((r) => ({ ...photoRef(r.media)!, ocr: r.text })).filter((r) => r.m);
     posts.push({
       h: p.h,
       stem: p.id,
@@ -89,7 +90,8 @@ export async function buildPostsData(
       disclosure: p.disclosure,
       metrics: { likes: num(metrics.likes), comments: num(metrics.comments), views: num(metrics.views) },
       summary1: lede ? await inline(lede, e.file) : null,
-      rep: p.reps.map((r) => ({ ...photoRef(r.media)!, ocr: r.text })).filter((r) => r.m),
+      rep,
+      ci: p.cover ? rep.findIndex((r) => r.m === p.cover!.media.id) : -1,
       pair: p.pair,
       period: periodOf(p.date),
       internal: {

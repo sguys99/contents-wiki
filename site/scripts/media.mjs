@@ -30,7 +30,7 @@ if (!process.env.UV_THREADPOOL_SIZE) {
 
 const { default: sharp } = await import("sharp");
 const core = await import("../src/lib/media-core.ts");
-const { RECIPES, AVIF_OPTIONS, WEBP_OPTIONS, PAGE_FULL, GIF_LOOP_MAX_WIDTH, X264_ARGS, DISC, DISC_TAG, mediaId, plannedWidths, videoTargetSize, orientedSize, sourceRecipe, parseLfsList, posterCandidates, fallbackVariant, pickCover } = core;
+const { RECIPES, AVIF_OPTIONS, WEBP_OPTIONS, PAGE_FULL, GIF_LOOP_MAX_WIDTH, X264_ARGS, DISC, DISC_TAG, mediaId, plannedWidths, videoTargetSize, orientedSize, sourceRecipe, parseLfsList, posterCandidates, fallbackVariant, pickCover, pairRanks } = core;
 const { splitFrontmatter } = await import("../src/lib/wiki-index.ts");
 
 const site = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -234,10 +234,12 @@ function posterFor(videoPath) {
 
 /**
  * 원형 썸네일을 만들 원본: 게시물마다 카드 사진 하나(04 13절). 위키 `## 대표 이미지` 임베드 중 파생본 목록에 있는 것,
- * 그중 OCR 글자가 없는 첫 컷(site-data.ts와 같은 pickCover). 돌려주는 값: 사진 id → 원본 경로
+ * 그중 OCR 글자가 없는 첫 컷, 블로그·인스타 짝의 둘째는 다음 후보(site-data.ts와 같은 pickCover·pairRanks, 8-3 C5).
+ * 돌려주는 값: 사진 id → 원본 경로
  */
 function discSources() {
   const out = new Map();
+  const posts = [];
   const pathId = new Map(sources.map((s) => [s.path, s.id]));
   const postsDir = path.join(root, "wiki", "posts");
   for (const name of readdirSync(postsDir).filter((n) => n.endsWith(".md")).sort()) {
@@ -261,7 +263,14 @@ function discSources() {
       if (!id || !(recipe === "photo" || recipe === "frame" || recipe === "gif")) continue;
       reps.push({ id, path: m[1], text: !!ocr[m[1].slice(rawDir.length + 1)]?.text?.trim() });
     }
-    const c = pickCover(reps);
+    const id = name.slice(0, -3);
+    const influencer = /\[\[wiki\/influencers\/([^\]|]+)\]\]/.exec(String(data.influencer ?? ""))?.[1] ?? "";
+    const campaign = typeof data.campaign_no === "number" ? data.campaign_no : null; // site-data num()과 같게
+    posts.push({ id, date: String(data.published_at), influencer, campaign, platform: String(data.platform), reps });
+  }
+  const ranks = pairRanks(posts);
+  for (const p of posts) {
+    const c = pickCover(p.reps, ranks.get(p.id) ?? 0);
     if (c) out.set(c.id, c.path);
   }
   return out;

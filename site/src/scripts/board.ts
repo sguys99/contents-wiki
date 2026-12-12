@@ -5,6 +5,7 @@
 import { loadData, withData } from "./data.ts";
 import { copyText } from "./copy.ts";
 import { openViewer } from "./viewer.ts";
+import { filterSheet } from "./sheet.ts";
 import {
   PICKS_KEY,
   boardQueryString,
@@ -59,7 +60,9 @@ function start(root: HTMLElement, data: PostsData, board: BoardData) {
   const ORIENT: Array<["" | Orient, string]> = [["", "전체"], ["landscape", "가로"], ["portrait", "세로"], ["square", "정사각"]];
 
   // ---- 틀 ----
-  root.innerHTML = `<form class="board-filters" id="b-form" novalidate aria-label="소재 필터">
+  root.innerHTML = `<div class="board-sheet" id="b-sheet" data-open="false" aria-label="소재 필터">
+    <div class="sheet-head"><h2 id="b-sheet-h">필터</h2><button class="tool" type="button" data-sheet-close aria-label="필터 닫기">${ic("x")}</button></div>
+    <form class="board-filters" id="b-form" novalidate aria-label="소재 필터">
       <div class="field"><label class="label" for="b-product">제품</label><div class="select-wrap"><select class="select" id="b-product"><option value=""></option>${products.map((p) => `<option value="${p.slug}"></option>`).join("")}</select>${ic("down")}</div></div>
       <div class="field"><label class="label" for="b-platform">플랫폼</label><div class="select-wrap"><select class="select" id="b-platform"><option value=""></option><option value="blog"></option><option value="insta"></option></select>${ic("down")}</div></div>
       <div class="field b-inf"><label class="label" for="b-inf">인플루언서</label><div class="select-wrap"><select class="select" id="b-inf"><option value="">전체 ${infs.length}명</option>${infs.map((i) => `<option value="${i.h}"></option>`).join("")}</select>${ic("down")}</div></div>
@@ -69,11 +72,14 @@ function start(root: HTMLElement, data: PostsData, board: BoardData) {
         <label class="check"><input type="checkbox" id="b-rep"><span>위키 대표 이미지</span><span class="n"></span></label></div></fieldset>
       <button class="tbtn b-clear" type="button" data-b-clear>필터 지우기</button>
     </form>
-    <div class="board-count"><p id="b-count" tabindex="-1" aria-live="polite"></p></div>
+    <div class="filters-end b-end"><button class="btn filters-done" type="button" data-b-done>결과 보기</button></div></div>
+    <div class="board-count"><p id="b-count" tabindex="-1" aria-live="polite"></p>
+      <button class="tool filters-toggle" type="button" aria-expanded="false" aria-controls="b-sheet" data-b-toggle>${ic("filter")}<span>필터</span></button></div>
     <ul class="tiles" id="tiles"></ul>
     <div class="more" id="more"></div>
     <div class="more-sentinel" id="more-sentinel" aria-hidden="true"></div>`;
   const form = $<HTMLFormElement>("#b-form", root)!;
+  const sheet = filterSheet($("#b-sheet", root)!, $<HTMLButtonElement>("[data-b-toggle]", root)!);
   form.addEventListener("submit", (e) => e.preventDefault());
   const selProduct = $<HTMLSelectElement>("#b-product", root)!;
   const selPlatform = $<HTMLSelectElement>("#b-platform", root)!;
@@ -172,6 +178,11 @@ function start(root: HTMLElement, data: PostsData, board: BoardData) {
     $("#tiles", root)!.innerHTML = "";
     const filtered = boardQueryString(st) !== "";
     $("#b-count", root)!.innerHTML = `${nf(res.length)}장${filtered ? `<span>전체 ${nf(items.length)}장</span>` : ""}`;
+    const nOn = [st.product, st.platform, st.inf, st.orient, st.notext, st.rep].filter(Boolean).length;
+    const tg = $("[data-b-toggle]", root)!;
+    tg.querySelector("span:last-child")!.textContent = nOn ? `필터 ${nOn}` : "필터";
+    tg.setAttribute("aria-label", nOn ? `필터, ${nOn}개 적용` : "필터");
+    $("[data-b-done]", root)!.textContent = `결과 ${nf(res.length)}장 보기`;
     syncFilters();
     if (!res.length) $("#more", root)!.innerHTML = `<div class="empty"><p>조건에 맞는 소재가 없습니다.</p><button class="tbtn" type="button" data-b-clear>필터 지우기</button></div>`;
     else more();
@@ -280,7 +291,9 @@ function start(root: HTMLElement, data: PostsData, board: BoardData) {
     else if (b.hasAttribute("data-b-clear")) {
       const inForm = !!b.closest("#b-form");
       set(emptyBoardState(), () => (inForm ? b : $("#b-count", root)));
-    } else if (b.hasAttribute("data-more")) {
+    } else if (b.hasAttribute("data-b-toggle")) sheet.open();
+    else if (b.hasAttribute("data-b-done")) sheet.close(true);
+    else if (b.hasAttribute("data-more")) {
       const at = shown;
       more();
       $<HTMLButtonElement>(`#tiles > li:nth-child(${at + 1}) .open`, root)?.focus();

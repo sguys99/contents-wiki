@@ -14,6 +14,8 @@ import {
   posterCandidates,
   photoVariants,
   fallbackVariant,
+  pickCover,
+  pairRanks,
 } from "./media-core.ts";
 
 const OID = "88bbbb75156e2cdf150eb0ba64afd37b48a8cb6694f3138bbf30cb5a47ee6540";
@@ -149,5 +151,26 @@ describe("변형 고르기", () => {
   });
   it("page-full 타일은 사진 변형에 섞이지 않는다", () => {
     expect(photoVariants({ v: { "t01.webp": [390, 2048] } }, "webp")).toEqual([]);
+  });
+});
+
+describe("카드 표지와 짝 (7-8, 8-3 C5)", () => {
+  const reps = [{ p: "a", text: true }, { p: "b", text: false }, { p: "c", text: true }, { p: "d", text: false }];
+  it("글자 없는 컷 먼저, 짝의 둘째는 다음 후보, 모자라면 첫 후보", () => {
+    expect(pickCover(reps)?.p).toBe("b");
+    expect(pickCover(reps, 1)?.p).toBe("d");
+    expect(pickCover(reps, 2)?.p).toBe("a");
+    expect(pickCover([{ p: "x", text: false }], 1)?.p).toBe("x");
+    expect(pickCover([])).toBeNull();
+  });
+  it("짝 순서: 같은 사람·같은 협찬 번호에 플랫폼이 둘 이상일 때만, 게시일 → stem 순", () => {
+    const r = pairRanks([
+      { id: "20260628-insta-a-X", date: "2026-06-28", influencer: "a", campaign: 3, platform: "insta" },
+      { id: "20260628-blog-a-1", date: "2026-06-28", influencer: "a", campaign: 3, platform: "blog" },
+      { id: "20260101-blog-b-1", date: "2026-01-01", influencer: "b", campaign: 4, platform: "blog" },
+      { id: "20260102-blog-b-2", date: "2026-01-02", influencer: "b", campaign: 4, platform: "blog" },
+      { id: "20260103-insta-c-Y", date: "2026-01-03", influencer: "c", campaign: null, platform: "insta" },
+    ]);
+    expect([...r]).toEqual([["20260628-blog-a-1", 0], ["20260628-insta-a-X", 1]]);
   });
 });

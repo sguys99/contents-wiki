@@ -233,7 +233,7 @@ export const mount: MountView = (ctx) => {
     const pi = noPanel ? { left: 0, right: 0, top: 0, bottom: 0 } : ctx.insets();
     const li = ledgerInset();
     const pad = narrowNow() ? 14 : 28;
-    const ins = { left: li.left + sidePx, right: pi.right + sidePx, top: li.top, bottom: pi.bottom + (narrowNow() ? 52 : 40) };
+    const ins = { left: li.left + sidePx, right: pi.right + sidePx, top: li.top, bottom: pi.bottom + (narrowNow() ? (pi.bottom ? 8 : 52) : 40) }; // 좁은 화면에서 시트가 열리면 판 단추를 숨긴다(graph.css, 8-3 C6)
     return Camera.fit(b, W, H, ins, pad);
   };
   const homeCam = () => {
@@ -725,13 +725,25 @@ export const mount: MountView = (ctx) => {
   const hits = new Map<string, { x: number; y: number; w: number; h: number }>();
   const drawLabels = (la: number, rel: Set<string> | null, act: string | null, cols: boolean, star: number, top: number) => {
     const placed: Array<{ x: number; y: number; w: number; h: number }> = [];
+    // 판 안쪽 여백 24px(8-3 C6): 판 가장자리에 붙거나 잘리는 이름표를 막는다
+    const EDGE = 24;
     const free = (x: number, y: number, w: number, h: number) => {
       for (const r of placed) if (x < r.x + r.w && x + w > r.x && y < r.y + r.h && y + h > r.y) return false;
-      return x >= 4 && y >= 4 && x + w <= W - 4 && y + h <= H - 4;
+      return x >= EDGE && y >= 4 && x + w <= W - EDGE && y + h <= H - 4;
     };
+    // 판 위 HTML(장부·머리 띠, 판 단추)이 덮는 자리도 막는다(8-3 C6 겹침)
+    const sr = stage.getBoundingClientRect();
+    for (const el of [ledger, ...document.querySelectorAll<HTMLElement>(".gctl")]) {
+      const r = el.getBoundingClientRect();
+      if (r.width && r.height) placed.push({ x: r.left - sr.left - 4, y: r.top - sr.top - 4, w: r.width + 8, h: r.height + 8 });
+    }
     const lab = (text: string, x: number, y: number, font: string, col: string, align: CanvasTextAlign = "center", alpha = 1, force = false, mid = false) => {
       const w = textW(text, font);
       const h = parseInt(/(\d+(?:\.\d+)?)px/.exec(font)![1], 10) + 4;
+      // 강제로 다는 이름표도 판 밖으로 잘리지 않게 안쪽으로 민다
+      const xa = align === "center" ? x - w / 2 : align === "right" ? x - w : x;
+      const shift = xa < EDGE ? EDGE - xa : xa + w > W - EDGE ? W - EDGE - (xa + w) : 0;
+      if (force && shift && x >= 0 && x <= W && w < W - EDGE * 2) x += shift;
       const x0 = align === "center" ? x - w / 2 : align === "right" ? x - w : x;
       const y0 = mid ? y - h / 2 : y;
       if (!force && !free(x0 - 3, y0 - 1, w + 6, h + 2)) return null;
@@ -777,6 +789,8 @@ export const mount: MountView = (ctx) => {
     // 제품 이름·건수
     const size = Math.round(clamp(20 * Math.sqrt(k), 17, 26));
     for (const f of m.families) {
+      // 다른 별자리 안에 들어가 있으면 이 별자리는 흐린 배경이라 이름을 달지 않는다(8-3 C6)
+      if (st.focus && st.focus !== f.key) continue;
       const prods = f.products.map((id) => m.node.get(id) as ProductNode);
       prods.forEach((p, i) => {
         const n = N.get(p.id)!;
@@ -798,11 +812,13 @@ export const mount: MountView = (ctx) => {
         }
       });
     }
-    for (const c of m.company) {
-      const n = N.get(c.id)!;
-      lab(c.name, sx(n.dx), sy(n.dy) + 11, `500 12px ${SANS}`, INK2, "center", top * Math.max(n.a, 0.4), true);
-    }
-    if (k > 0.62)
+    // 위쪽 줄(회사·게시물 없는 제품): 별자리 안에 들어가면 흐린 노드라 이름표를 달지 않는다(8-3 C6)
+    if (!st.focus)
+      for (const c of m.company) {
+        const n = N.get(c.id)!;
+        lab(c.name, sx(n.dx), sy(n.dy) + 11, `500 12px ${SANS}`, INK2, "center", top * Math.max(n.a, 0.4), true);
+      }
+    if (k > 0.62 && !st.focus)
       for (const p of m.products) {
         if (p.family) continue;
         const n = N.get(p.id)!;

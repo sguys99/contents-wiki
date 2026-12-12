@@ -6,7 +6,7 @@ import { loadSiteIndex, type IndexEntry, type SiteIndex } from "./wiki-index.ts"
 import { pageHref, routeKey } from "./routes.ts";
 import { influencerName, productFullName, productShortName } from "./names.ts";
 import { defaultMediaResolver, type MediaResolver, type ResolvedMedia } from "./media.ts";
-import { pickCover } from "./media-core.ts";
+import { pairRanks, pickCover } from "./media-core.ts";
 
 import { FORMAT, FORMAT_SHORT, TYPE } from "./list-logic.ts";
 export { FORMAT, FORMAT_SHORT, TYPE };
@@ -233,10 +233,13 @@ export function siteData(base: string, opts: { index?: SiteIndex; media?: MediaR
       disclosure: typeof d.disclosure === "boolean" ? d.disclosure : null,
       checkNeeded: countChecks(e.body),
       reps,
-      cover: pickCover(reps),
+      cover: null,
       pair: [],
     };
   });
+  // 표지: 짝의 둘째는 다른 대표 이미지(8-3 C5, media.mjs 원형 썸네일과 같은 규칙)
+  const ranks = pairRanks(posts.map((p) => ({ id: p.id, date: p.date, influencer: p.influencer, campaign: p.campaign, platform: p.platform })));
+  for (const p of posts) p.cover = pickCover(p.reps, ranks.get(p.id) ?? 0);
   for (const p of posts) {
     p.pair = posts
       .filter((q) => q !== p && q.influencer === p.influencer && p.campaign != null && q.campaign === p.campaign && q.platform !== p.platform)

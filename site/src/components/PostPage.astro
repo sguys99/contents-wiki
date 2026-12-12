@@ -51,6 +51,8 @@ meta.push({ k: "플랫폼", v: FORMAT[p.format] ?? p.format });
 if (p.format === "reel" && mainVideo?.duration) meta.push({ k: "길이", v: `${mainVideo.duration.toFixed(1)}초` });
 meta.push({ k: "제품", v: "", html: prodLinks.map((x) => `<a href="${x!.href}">${x!.shortName}</a>`).join(", ") || "기록 없음" });
 meta.push({ k: "유형", v: TYPE[String(d.content_type)] ?? String(d.content_type) });
+// 넓은 화면의 열 수(8-3 B6 후속): 첫 줄 칸 수에 맞춘다. 6칸(릴스)은 3열 두 줄, 5칸은 한 줄. 둘째 줄도 같은 열
+const metaCols = meta.length === 6 ? 3 : meta.length;
 meta2.push({ k: "좋아요", v: metrics.likes == null ? "기록 없음" : nf(metrics.likes), sub: `${d.collected_at} 수집` });
 meta2.push({ k: "댓글", v: metrics.comments == null ? "기록 없음" : nf(metrics.comments) });
 meta2.push({ k: "협찬 표기", v: p.disclosure == null ? "기록 없음" : p.disclosure ? "있음" : "없음" });
@@ -130,7 +132,7 @@ const backName = blog ? "네이버 블로그" : "인스타그램";
         <span class="stem">{id}</span>
       </div>
       {[meta, meta2].map((cells, row) => (
-        <dl class:list={["meta", { "meta-2": row === 1 }]}>
+        <dl class:list={["meta", `cols-${metaCols}`, { "meta-2": row === 1 }]}>
           {cells.map((c) => (
             <div class:list={{ wide: c.wide }}>
               <dt>{c.k}</dt>

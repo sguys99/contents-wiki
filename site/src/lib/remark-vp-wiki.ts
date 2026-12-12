@@ -83,6 +83,8 @@ declare module "vfile" {
 
 const WIKILINK = /(!?)\[\[([^[\]\n]+?)\]\]/g;
 const RAW_TEXT_EXT = /\.(json|srt|txt|md|m4a)$/i;
+/** 표 숫자 칸(8-3 C7): table-tools.ts NUM_RE와 같은 꼴 */
+const NUM_CELL = /^-?[\d,]+(\.\d+)?(%|건|개|원|초|장|단계|일)?$/;
 const AUTO_START = "<!-- auto:start -->";
 const AUTO_END = "<!-- auto:end -->";
 
@@ -281,6 +283,18 @@ export function remarkVpWiki(options: VpWikiOptions = {}) {
     visit(tree, "table", (node: Table, idx, parent: Parent | undefined) => {
       if (!parent || idx === undefined || (parent as unknown as HBlock).data?.hName === "div") return;
       const head = node.children[0]?.children.map((c) => mdText(c)).join(", ") ?? "";
+      // 숫자 열: 값이 모두 숫자(빈칸·"-" 빼고)면 머리·칸에 num(오른쪽 정렬·고정폭, 8-3 C7, DESIGN.md "표 숫자")
+      const ncol = node.children[0]?.children.length ?? 0;
+      for (let ci = 0; ci < ncol; ci++) {
+        const vals = node.children.slice(1).map((r) => mdText(r.children[ci] ?? { type: "text", value: "" }).trim()).filter((v) => v && v !== "-");
+        if (!vals.length || !vals.every((v) => NUM_CELL.test(v))) continue;
+        for (const r of node.children) {
+          const c = r.children[ci];
+          if (!c) continue;
+          const d = ((c as { data?: Record<string, unknown> }).data ??= {});
+          d.hProperties = { ...((d.hProperties as object) ?? {}), className: ["num"] };
+        }
+      }
       const wrap: HBlock = {
         type: "vpBlock",
         data: {

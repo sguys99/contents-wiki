@@ -39,6 +39,8 @@ export interface PostRow {
   metrics: { likes: number | null; comments: number | null; views: number | null };
   summary1: string | null;
   rep: Array<PhotoRef & { ocr: boolean }>;
+  /** 카드 표지의 rep 번호(site-data pickCover·pairRanks, 8-3 C5). 없으면 -1 */
+  ci: number;
   pair: string[];
   period: number | null;
   internal: { campaign_no: number | null; route: string | null; sponsored_qty: number | null; notion_url: string | null; product_tags: string[] };
@@ -167,7 +169,8 @@ export function pictureMarkup(base: string, r: PhotoRef, alt: string, opts: { si
 }
 
 /** 카드 사진: 대표 이미지 중 글자 없는 첫 컷 → 첫 대표 이미지(01 5.3) */
-export const coverOf = (p: PostRow) => p.rep.find((r) => !r.ocr) ?? p.rep[0] ?? null;
+/** 카드 표지: 빌드가 정한 번호(ci, 짝의 둘째는 다른 컷). 옛 데이터는 글자 없는 첫 컷 */
+export const coverOf = (p: PostRow) => p.rep[p.ci ?? -1] ?? p.rep.find((r) => !r.ocr) ?? p.rep[0] ?? null;
 
 // ---------- 게시물 목록 /posts/ (01 5.3, 02 6.2) ----------
 

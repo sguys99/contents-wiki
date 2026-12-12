@@ -44,9 +44,45 @@ export const RECIPES: Record<RecipeName, Recipe> = {
 export const DISC = { name: "disc", version: "1", size: 160, variant: "d160.webp", webp: { quality: 70, effort: 4 } } as const;
 export const DISC_TAG = `${DISC.name}@${DISC.version}`;
 
-/** 게시물 카드 사진: 대표 이미지 중 글자 없는 첫 컷 → 첫 대표 이미지(7-8). site-data와 media.mjs가 같은 규칙을 쓴다 */
-export function pickCover<T extends { text: boolean }>(reps: T[]): T | null {
-  return reps.find((r) => !r.text) ?? reps[0] ?? null;
+/**
+ * 게시물 카드 사진: 대표 이미지 중 글자 없는 첫 컷 → 첫 대표 이미지(7-8). site-data와 media.mjs가 같은 규칙을 쓴다.
+ * rank: 블로그·인스타 짝 안의 순서(pairRanks). 짝의 둘째는 후보 순서(글자 없는 컷들 → 글자 있는 컷들)의 둘째 컷을 쓴다(8-3 C5).
+ * 후보가 모자라면 첫 후보 그대로. 사진 내용은 비교하지 않는다(같은 요리의 다른 컷은 남을 수 있음)
+ */
+export function pickCover<T extends { text: boolean }>(reps: T[], rank = 0): T | null {
+  const cands = [...reps.filter((r) => !r.text), ...reps.filter((r) => r.text)];
+  return cands[rank] ?? cands[0] ?? null;
+}
+
+export interface PairRow {
+  id: string;
+  date: string;
+  /** 인플루언서 slug */
+  influencer: string;
+  campaign: number | null;
+  platform: string;
+}
+
+/**
+ * 짝 순서(8-3 C5): 같은 인플루언서·같은 협찬 번호에 플랫폼이 둘 이상이면 게시일 → stem 순으로 0, 1, 2…
+ * 짝이 없는 게시물은 목록에 없다(순서 0). 결정적: 위키 frontmatter만 본다
+ */
+export function pairRanks(rows: PairRow[]): Map<string, number> {
+  const groups = new Map<string, PairRow[]>();
+  for (const r of rows) {
+    if (r.campaign == null || !r.influencer) continue;
+    const k = `${r.influencer}\0${r.campaign}`;
+    const g = groups.get(k);
+    if (g) g.push(r);
+    else groups.set(k, [r]);
+  }
+  const out = new Map<string, number>();
+  for (const g of groups.values()) {
+    if (new Set(g.map((r) => r.platform)).size < 2) continue;
+    g.sort((a, b) => a.date.localeCompare(b.date) || a.id.localeCompare(b.id));
+    g.forEach((r, i) => out.set(r.id, i));
+  }
+  return out;
 }
 
 /** 미디어 id = sha256(oid + "\0" + 레시피 이름 + 레시피 버전)의 앞 20자(80비트), 06 4.1 */

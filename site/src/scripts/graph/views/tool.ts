@@ -458,14 +458,15 @@ export const mount: MountView = (ctx) => {
       kf.setAttribute("height", String(h));
       kf.classList.add("is-on");
     } else kf.classList.remove("is-on");
-    const gs = 24 * k;
-    board.style.backgroundSize = `${gs}px ${gs}px`;
-    board.style.backgroundPosition = `${cx % gs}px ${cy % gs}px`;
   };
   const drawLabels = (hot: Set<string> | null) => {
     const k = cam.c.k;
     const slotPx = ((2 * Math.PI * R) / Math.max(1, (LT as { total?: number }).total ?? 100)) * k;
     const moving = animOn;
+    // 고리(전체) 이름표는 수평 글자(8-3 C6). 고리 바깥 방향으로 두고, 우선순위 순으로 겹치지 않는 자리(그 자리, 한 줄 더 바깥)를 찾고 없으면 뺀다(5절)
+    interface Cand { l: Lab; text: string; font: string; x: number; y: number; ux: number; uy: number; steps: number[]; prio: number; force: boolean }
+    const cands: Cand[] = [];
+    const blocked: Array<[number, number, number, number]> = [];
     for (const l of LABEL) {
       let on = false;
       if (l.kind === "note") {
@@ -474,22 +475,19 @@ export const mount: MountView = (ctx) => {
         if (on) {
           l.el.setAttribute("transform", `translate(${sx(p!).toFixed(1)} ${sy(p!).toFixed(1)})`);
           l.el.setAttribute("text-anchor", "middle");
+          const w = textW(l.el.textContent ?? "", `400 13px ${FONT}`);
+          blocked.push([sx(p!) - w / 2 - 2, sy(p!) - 12, w + 4, 18]);
         }
       } else if (l.kind === "inf") {
         const g = groups.find((x) => x.id === l.id)!;
         if (!st.focus) {
           // 좁은 판은 고리 밖 자리가 없어 가리키거나 고른 사람만
-          on = !moving && ((!narrowNow() && slotPx * g.posts.length >= 14.5) || !!hot?.has(g.person) || st.node === g.person) && !st.topic;
-          if (on) {
+          const force = !!hot?.has(g.person) || st.node === g.person;
+          if (!moving && ((!narrowNow() && slotPx * g.posts.length >= 14.5) || force) && !st.topic) {
             const a = ang(LT.slot[g.id]);
             const rr = R * k + 14;
-            const x = cam.c.ox - cam.c.x * k + rr * Math.cos(a);
-            const y = cam.c.oy - cam.c.y * k + rr * Math.sin(a);
-            const flip = Math.cos(a) < 0;
-            const deg = (a * 180) / Math.PI + (flip ? 180 : 0);
-            l.el.setAttribute("transform", `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${deg.toFixed(2)})`);
-            l.el.setAttribute("text-anchor", flip ? "end" : "start");
-            l.el.setAttribute("dy", "0.35em");
+            const font = `500 13px ${FONT}`;
+            cands.push({ l, text: fitText(m.node.get(g.person)!.name, 160, font), font, x: cam.c.ox - cam.c.x * k + rr * Math.cos(a), y: cam.c.oy - cam.c.y * k + rr * Math.sin(a), ux: Math.cos(a), uy: Math.sin(a), steps: [0, 18], prio: st.node === g.person ? 100 : force ? 90 : 20 + g.posts.length, force });
           }
         } else if (g.fam === st.focus && tree && !moving) {
           on = true;
@@ -516,18 +514,39 @@ export const mount: MountView = (ctx) => {
             l.el.setAttribute("text-anchor", "end");
           }
           l.el.setAttribute("dy", "0.35em");
-        } else if (!st.focus && l.kind === "post" && !moving && (slotPx >= 30 || hover === l.id || st.node === l.id)) {
-          on = true;
+        } else if (!st.focus && l.kind === "post" && !moving && (slotPx >= 30 || hover === l.id || st.node === l.id) && !(filtering() && !passes(l.id))) {
           const a = ang(LT.slot[l.id]);
-          const flip = Math.cos(a) < 0;
-          l.el.textContent = (m.node.get(l.id) as PostNode).name;
-          l.el.setAttribute("transform", `translate(${(sx(p) + Math.cos(a) * 12).toFixed(1)} ${(sy(p) + Math.sin(a) * 12).toFixed(1)})`);
-          l.el.setAttribute("text-anchor", flip ? "end" : "start");
-          l.el.setAttribute("dy", "0.35em");
+          const force = hover === l.id || st.node === l.id;
+          const pn = m.node.get(l.id) as PostNode;
+          cands.push({ l, text: pn.name, font: `400 13px ${FONT}`, x: sx(p) + Math.cos(a) * 12, y: sy(p) + Math.sin(a) * 12, ux: Math.cos(a), uy: Math.sin(a), steps: [0, 16], prio: st.node === l.id ? 100 : force ? 90 : 10 + likeShare(m, pn), force });
         }
         if (filtering() && !passes(l.id)) on = false;
       }
       l.el.classList.toggle("is-off", !on);
+    }
+    if (!cands.length) return;
+    const placed: Array<[number, number, number, number]> = [...blocked];
+    const free = (x: number, y: number, w: number, h: number) => x >= 4 && y >= 4 && x + w <= boardW() - 4 && y + h <= H - 4 && placed.every(([a, b, c, d]) => x >= a + c || x + w <= a || y >= b + d || y + h <= b);
+    for (const [id, n] of NODE) if (n.kind === "product" && n.w && visibleNode(id)) placed.push([sx(P.get(id)!) - n.w / 2 - 2, sy(P.get(id)!) - 14, n.w + 4, 28]);
+    for (const c of cands.sort((a, b) => b.prio - a.prio)) {
+      const w = textW(c.text, c.font);
+      const right = c.ux >= 0;
+      let at: [number, number] | null = null;
+      for (const d of c.steps) {
+        const x = c.x + c.ux * d;
+        const y = c.y + c.uy * d;
+        if (c.force || free(right ? x : x - w, y - 9, w, 18)) {
+          at = [x, y];
+          break;
+        }
+      }
+      if (!at) continue;
+      placed.push([right ? at[0] : at[0] - w, at[1] - 9, w, 18]);
+      c.l.el.textContent = c.text;
+      c.l.el.setAttribute("transform", `translate(${at[0].toFixed(1)} ${at[1].toFixed(1)})`);
+      c.l.el.setAttribute("text-anchor", right ? "start" : "end");
+      c.l.el.setAttribute("dy", "0.35em");
+      c.l.el.classList.remove("is-off");
     }
   };
 

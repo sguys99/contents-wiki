@@ -3,7 +3,7 @@
 import { announce } from "./live.ts";
 
 const NAME_COLS = new Set(["제품", "분류", "유형", "포맷", "플랫폼"]);
-const NUM_RE = /^-?[\d,]+(\.\d+)?(%|건|개|원|초|장|단계)?$/;
+const NUM_RE = /^-?[\d,]+(\.\d+)?(%|건|개|원|초|장|단계|일)?$/;
 const DATE_RE = /^\d{4}-\d{2}-\d{2}/;
 const cellText = (td: Element | undefined) => (td?.textContent ?? "").replace(/\s+/g, " ").trim();
 const numOf = (s: string) => Number(s.replace(/[^\d.-]/g, ""));

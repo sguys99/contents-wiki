@@ -2,7 +2,7 @@
 // 종합 페이지(01 5.10)와 회사 기준(5.11): 머리(제목 → 메타 칸) → 목차 + 본문.
 // - 8행 이상 표에는 "표에서 찾기"와 정렬(변환기가 data-tools를 달고 table-tools.ts가 붙인다)
 // - 원문·위치·게시물 열이 있는 표는 행 끝 복사 단추(변환기)
-// - performance: `## 기준과 한계`를 머리 바로 아래 "확인 필요" 메모 모양으로
+// - `## 기준`·`## 기준과 한계`는 절 머리 아래 본문을 <details>로 접는다(8-3 C2, 옛 performance 메모 상자 대신)
 import { loadSiteIndex } from "../lib/wiki-index.ts";
 import { renderWiki } from "../lib/render.ts";
 import Toc from "./Toc.astro";
@@ -15,8 +15,23 @@ const d = entry.data;
 const sources = Array.isArray(d.sources) ? d.sources.length : 0;
 let { html, headings } = await renderWiki(base, entry.body, entry.file);
 if (collection === "overviews") {
-  // 기준·한계 절을 메모 상자로 감싼다(절 머리부터 다음 h2 앞까지)
-  html = html.replace(/<h2 id="기준과-한계">[\s\S]*?(?=<h2 |$)/, (m) => `<section class="limits" aria-labelledby="기준과-한계">${m}</section>\n`);
+  // 작성 기준 절(`## 기준`, `## 기준과 한계`)은 절 머리를 남기고 본문을 접는다(8-3 C2, 사이트에서만. 위키 원문 순서 그대로)
+  html = html.replace(/(<h2 id="(기준|기준과-한계)">[\s\S]*?<\/h2>)([\s\S]*?)(?=<h2 |$)/, (_m, h: string, _id: string, rest: string) => {
+    const n = topLevelItems(rest);
+    return `${h}\n<details class="basis"><summary>${n ? `항목 ${n}개` : "펼치기"}<span class="ic i-down" aria-hidden="true"></span></summary>${rest}</details>\n`;
+  });
+}
+/** 첫 목록의 바깥 항목 수 */
+function topLevelItems(html: string): number {
+  let depth = 0;
+  let n = 0;
+  for (const m of html.matchAll(/<(\/?)(ul|ol|li)\b/g)) {
+    if (m[2] === "li") {
+      if (!m[1] && depth === 1) n++;
+    } else if (m[1]) depth--;
+    else depth++;
+  }
+  return n;
 }
 const toc = headings.filter((x) => x.depth === 2);
 const title = collection === "company" ? "회사 기준" : String(d.title ?? id);

@@ -430,7 +430,6 @@ function start(data: GraphData) {
     posts: () => postsReady,
   };
 
-  well.classList.add("has-edge");
   syncChrome(null);
   void mountView(state.view, null);
   writeHash();

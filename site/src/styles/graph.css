@@ -43,7 +43,6 @@
 .gwell { position: relative; flex: 1; min-height: 0; overflow: hidden; background: var(--surface); color: var(--ink); transition: background-color var(--dur-long) var(--ease-out), color var(--dur-long) var(--ease-out); }
 /* 별자리: 사이트 아래 열린 어두운 방. 위 가장자리 금빛 선 한 줄(04 18절 7, 사용자 확인 대기) */
 .gwell.is-room { background: var(--g-room); color: var(--g-room-ink); }
-.gwell.is-room.has-edge::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1px; background: var(--g-room-trofico); opacity: 0.42; z-index: 3; pointer-events: none; }
 .gstage { position: absolute; inset: 0; }
 .gstage[hidden] { display: none; }
 .gview { position: absolute; inset: 0; }

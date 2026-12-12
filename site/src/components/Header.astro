@@ -1,0 +1,61 @@
+---
+// 머리글 (01 2.1, S6, 시안 renderHead). 메뉴 7개, 검색, 테마 메뉴, 로그아웃. 1024px 이하는 메뉴 단추 하나로 접는다.
+import type { NavKey } from "../lib/names.ts";
+import { withBase } from "../lib/routes.ts";
+
+interface Props {
+  /** 현재 메뉴. 목록 페이지는 page, 상세 페이지(/p/{h}/)는 true. 홈·안내는 없음 */
+  current?: NavKey | null;
+  currentMode?: "page" | "true";
+  /** 홈에서는 워드마크에 aria-current */
+  home?: boolean;
+}
+const { current = null, currentMode = "page", home = false } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const NAV: Array<[NavKey, string, string]> = [
+  ["posts", "게시물", "posts/"],
+  ["influencers", "인플루언서", "influencers/"],
+  ["products", "제품", "products/"],
+  ["overviews", "종합", "overviews/"],
+  ["board", "소재 보드", "board/"],
+  ["graph", "그래프", "graph/"],
+  ["drafts", "초안", "drafts/"],
+];
+const THEMES: Array<[string, string, string]> = [
+  ["light", "라이트", "sun"],
+  ["dark", "다크", "moon"],
+  ["system", "시스템 설정", "monitor"],
+];
+const cur = (k: NavKey) => (k === current ? currentMode : undefined);
+---
+<header class="head" id="head">
+  <div class="head-in wrap">
+    <a class="brand" href={base} aria-label="VANAPLACE 위키 홈" aria-current={home ? "page" : undefined}><span class="wm" aria-hidden="true"></span><span class="brand-sub">위키</span></a>
+    <nav class="nav" aria-label="주요 메뉴">
+      {NAV.map(([k, label, href]) => <a href={withBase(base, href)} aria-current={cur(k)}>{label}</a>)}
+    </nav>
+    <div class="tools">
+      <button class="tool" type="button" data-open-search aria-keyshortcuts="/ Meta+K Control+K"><span class="ic i-search" aria-hidden="true"></span><span class="tool-label">검색</span><kbd aria-hidden="true">/</kbd><span class="sr">검색 열기</span></button>
+      <div class="theme">
+        <button class="tool" type="button" data-theme-btn aria-expanded="false" aria-controls="theme-pop"><span class="ic i-monitor" aria-hidden="true"></span><span class="tool-label">테마</span><span class="sr">테마 바꾸기</span></button>
+        <div class="pop" id="theme-pop" role="group" aria-label="테마" hidden>
+          {THEMES.map(([v, label, icon]) => <button class="opt" type="button" data-set-theme={v} aria-pressed="false"><span class={`ic i-${icon}`} aria-hidden="true"></span>{label}</button>)}
+        </div>
+      </div>
+      <button class="tool" type="button" data-logout><span class="ic i-logout" aria-hidden="true"></span><span class="tool-label">로그아웃</span></button>
+      <button class="tool menu-btn" type="button" data-menu aria-expanded="false" aria-controls="mobile-menu" aria-label="메뉴 열기"><span class="ic i-menu" aria-hidden="true"></span></button>
+    </div>
+  </div>
+  <div class="mmenu" id="mobile-menu" hidden>
+    <div class="wrap">
+      <nav class="mmenu-nav" aria-label="주요 메뉴">
+        {NAV.map(([k, label, href]) => <a href={withBase(base, href)} aria-current={cur(k)}>{label}</a>)}
+      </nav>
+      <p class="mmenu-label" id="mmenu-theme">테마</p>
+      <div class="mmenu-row" role="group" aria-labelledby="mmenu-theme">
+        {THEMES.map(([v, label, icon]) => <button class="opt" type="button" data-set-theme={v} aria-pressed="false"><span class={`ic i-${icon}`} aria-hidden="true"></span>{label}</button>)}
+      </div>
+      <button class="tool" type="button" data-logout><span class="ic i-logout" aria-hidden="true"></span>로그아웃</button>
+    </div>
+  </div>
+</header>

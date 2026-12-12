@@ -64,3 +64,5 @@ docs/web/mockups/**/node_modules/
 
 # hallmark sloplint --render 스크린샷·기록 (시안 점검 산출물)
 .hallmark/
+site/.cache/
+site/src/data/media-manifest.json

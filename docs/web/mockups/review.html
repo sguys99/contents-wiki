@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>통합 시안 보기 (7-4)</title>
+<link rel="icon" href="../../../site/public/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../site/src/styles/tokens.css">
+<style>
+  * { box-sizing: border-box; }
+  html { background: var(--surface); color: var(--ink); scroll-padding-top: 72px; }
+  body { margin: 0; font-family: var(--font-body); font-size: 15px; line-height: 1.65; padding-bottom: 96px; }
+  a { color: var(--link); text-underline-offset: 3px; }
+  code { font-family: var(--font-mono); font-size: 0.88em; }
+  .wrap { max-width: 1360px; margin: 0 auto; padding: 0 32px; }
+
+  header.top { position: sticky; top: 0; z-index: 5; background: var(--surface); border-bottom: 1px solid var(--rule); }
+  header.top .wrap { display: flex; align-items: center; gap: 28px; height: 60px; }
+  .wm { width: 105px; height: 14px; flex: none; background: var(--ink); -webkit-mask: url(../../../site/src/assets/brand/vanaplace-wordmark.svg) no-repeat left center / contain; mask: url(../../../site/src/assets/brand/vanaplace-wordmark.svg) no-repeat left center / contain; }
+  nav.jump { display: flex; gap: 18px; font-size: 14px; overflow-x: auto; scrollbar-width: none; }
+  nav.jump a { color: var(--ink-2); text-decoration: none; white-space: nowrap; padding: 4px 0; border-bottom: 1px solid transparent; }
+  nav.jump a:hover { color: var(--ink); border-bottom-color: var(--rule-strong); }
+  nav.jump a.done::after { content: " ✓"; color: var(--accent); }
+  .spacer { flex: 1; }
+  .theme { display: flex; border: 1px solid var(--rule-strong); border-radius: 2px; flex: none; }
+  .theme button { font: inherit; font-size: 13px; background: none; color: var(--ink-2); border: 0; padding: 4px 12px; cursor: pointer; }
+  .theme button[aria-pressed="true"] { background: var(--surface-3); color: var(--ink); }
+
+  .intro { display: grid; grid-template-columns: 7fr 5fr; gap: 56px; padding: 56px 0 44px; border-bottom: 1px solid var(--rule); }
+  h1 { font-family: var(--font-display); font-weight: 500; font-size: 40px; line-height: 1.2; margin: 0 0 16px; }
+  .intro p { margin: 0 0 10px; color: var(--ink-2); max-width: 62ch; }
+  .intro dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; font-size: 14px; align-self: end; }
+  .intro dt { color: var(--ink-muted); }
+  .intro dd { margin: 0; }
+  .live-box { margin-top: 18px; padding: 14px 16px; background: var(--surface-2); border-radius: 2px; font-size: 14px; }
+  .live-box p { margin: 0 0 6px; color: var(--ink-2); }
+  .live-box p:last-child { margin: 0; }
+
+  section.screen { padding: 56px 0 40px; border-bottom: 1px solid var(--rule); }
+  .s-head { display: grid; grid-template-columns: 1fr auto; gap: 8px 32px; align-items: end; margin-bottom: 20px; }
+  .s-head h2 { font-family: var(--font-display); font-weight: 500; font-size: 30px; line-height: 1.25; margin: 0; }
+  .s-head .num { font-family: var(--font-display); color: var(--ink-muted); font-size: 18px; margin-right: 12px; }
+  .s-head .open { font-size: 14px; white-space: nowrap; }
+  .s-lead { grid-column: 1 / -1; margin: 0; color: var(--ink-2); max-width: 80ch; }
+  .tags { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+  .tag { font-size: 12.5px; padding: 1px 8px; border: 1px solid var(--rule-strong); border-radius: 2px; color: var(--ink-2); }
+
+  .main-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.62fr); gap: 14px; align-items: start; }
+  .side { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .side .wide { grid-column: 1 / -1; }
+  .shot { display: block; width: 100%; padding: 0; border: 1px solid var(--rule); background: var(--surface-2); cursor: zoom-in; border-radius: 2px; overflow: hidden; text-align: left; color: inherit; font: inherit; }
+  .shot:hover { border-color: var(--rule-strong); }
+  .shot:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+  .shot img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top center; }
+  .shot.m img { aspect-ratio: 375 / 844; }
+  .shot span { display: block; font-size: 12.5px; color: var(--ink-muted); padding: 5px 8px; border-top: 1px solid var(--rule); }
+
+  h3 { font-size: 15px; font-weight: 600; margin: 30px 0 10px; }
+  h3 small { font-weight: 400; color: var(--ink-muted); font-size: 13px; margin-left: 8px; }
+  .states { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; }
+  .states .shot.m { max-width: 140px; }
+
+  .ba { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .ba-row { display: contents; }
+  .ba-note { grid-column: 1 / -1; margin: -4px 0 10px; font-size: 13.5px; color: var(--ink-2); }
+  .ba-label { font-size: 12.5px; color: var(--ink-muted); margin-bottom: 4px; }
+
+  .fb { margin-top: 26px; display: grid; grid-template-columns: auto 1fr; gap: 10px 20px; align-items: start; }
+  .fb fieldset { border: 0; margin: 0; padding: 0; display: flex; gap: 6px; }
+  .fb legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .fb label.pill { position: relative; font-size: 13.5px; padding: 6px 12px; border: 1px solid var(--rule-strong); border-radius: 2px; cursor: pointer; white-space: nowrap; }
+  .fb label.pill input { position: absolute; opacity: 0; }
+  .fb label.pill:has(input:checked) { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+  .fb label.pill:has(input:focus-visible) { outline: 2px solid var(--focus); outline-offset: 2px; }
+  .fb textarea { width: 100%; min-height: 40px; font: inherit; font-size: 14px; color: var(--ink); background: var(--surface); border: 1px solid var(--rule-strong); border-radius: 2px; padding: 7px 10px; resize: vertical; }
+
+  .bar { position: fixed; left: 0; right: 0; bottom: 0; background: var(--surface-2); border-top: 1px solid var(--rule-strong); z-index: 10; }
+  .bar .wrap { display: flex; align-items: center; gap: 16px; height: 60px; }
+  .bar .count { font-variant-numeric: tabular-nums; }
+  .btn { font: inherit; font-size: 14px; padding: 8px 16px; border-radius: 2px; cursor: pointer; border: 1px solid var(--rule-strong); background: var(--surface); color: var(--ink); }
+  .btn.primary { background: var(--ink); color: var(--ink-inverse); border-color: var(--ink); }
+  .btn:focus-visible, .theme button:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+  .status { font-size: 13px; color: var(--ok); min-width: 6em; }
+
+  dialog.lb { width: min(1520px, 97vw); height: 95vh; max-height: none; padding: 0; border: 0; background: var(--surface); color: var(--ink); border-radius: 3px; }
+  dialog.lb::backdrop { background: var(--scrim); }
+  .lb-head { position: sticky; top: 0; display: flex; align-items: center; gap: 12px; padding: 10px 16px; background: var(--surface-2); border-bottom: 1px solid var(--rule); font-size: 14px; z-index: 1; }
+  .lb-head .cap { flex: 1; min-width: 0; }
+  .lb-head .pos { color: var(--ink-muted); font-variant-numeric: tabular-nums; }
+  .lb-body { padding: 16px; }
+  .lb-body img { display: block; margin: 0 auto; max-width: 100%; border: 1px solid var(--rule); }
+  .lb-body img.m { max-width: 420px; width: 100%; }
+
+  @media (max-width: 960px) {
+    .wrap { padding: 0 18px; }
+    .intro { grid-template-columns: 1fr; gap: 24px; padding-top: 36px; }
+    h1 { font-size: 30px; }
+    .main-grid { grid-template-columns: 1fr; }
+    .ba { grid-template-columns: 1fr; }
+    .fb { grid-template-columns: 1fr; }
+    nav.jump { display: none; }
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <span class="wm" role="img" aria-label="VANAPLACE"></span>
+    <nav class="jump" id="jump" aria-label="화면으로 이동"></nav>
+    <span class="spacer"></span>
+    <div class="theme" role="group" aria-label="이 페이지 테마">
+      <button type="button" data-t="light" aria-pressed="true">라이트</button>
+      <button type="button" data-t="dark" aria-pressed="false">다크</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="intro">
+    <div>
+      <h1>통합 시안</h1>
+      <p>고르신 대로 A를 뼈대로 하고 본문 글꼴은 Pretendard, 복사 형식은 C, 상세 머리 아래 내부 정보 띠, 릴스는 정리본 자막 먼저로 만들었습니다. 그래프는 관계, 제품 초점, 태그 지도 세 가지입니다.</p>
+      <p>화면마다 1440 라이트를 크게, 다크와 휴대폰 폭을 옆에 두었습니다. 아래에는 눌렀을 때의 상태와, A 시안에서 무엇이 바뀌었는지가 있습니다. 스크린샷을 누르면 크게 열리고 화살표 키로 같은 화면의 다른 컷으로 넘어갑니다.</p>
+      <p>화면마다 "좋음" 또는 "고칠 것"을 고르고 메모를 남긴 뒤 아래 "의견 복사"를 눌러 Claude Code에 붙여 넣으면 7-8 페이지 구현에 반영합니다.</p>
+      <div class="live-box">
+        <p>직접 만져 보기: <a href="http://127.0.0.1:8775/docs/web/mockups/final/login.html" target="_blank" rel="noopener">로그인부터 열기</a> (데모 계정 admin / vanaplace)</p>
+        <p>각 화면 제목 옆 "직접 열기"도 같은 서버로 열립니다. 영상 장면 이동까지 되는 서버(8775)로 띄워 두었습니다.</p>
+      </div>
+    </div>
+    <dl>
+      <dt>화면</dt><dd>7개 (메뉴의 인플루언서·제품·종합·초안은 7-8에서)</dd>
+      <dt>스크린샷</dt><dd>60장, 실제 위키 데이터</dd>
+      <dt>독립 검토</dt><dd>조건부 통과 → 20건 고친 뒤 FAIL 0</dd>
+      <dt>점검</dt><dd>콘솔 오류 0, 가로 스크롤 0(320~1440), 대비 AA 미달 0, 키보드 문제 0</dd>
+      <dt>근거</dt><dd><code>final/README.md</code>, <code>final-review.md</code></dd>
+    </dl>
+  </div>
+
+  <div id="screens"></div>
+</main>
+
+<div class="bar">
+  <div class="wrap">
+    <span class="count">본 화면 <b id="done">0</b> / <span id="total">0</span></span>
+    <span class="status" id="status" role="status" aria-live="polite"></span>
+    <span class="spacer"></span>
+    <button class="btn" type="button" id="reset">지우기</button>
+    <button class="btn primary" type="button" id="copy">의견 복사</button>
+  </div>
+</div>
+
+<dialog class="lb" id="lb" aria-label="스크린샷 크게 보기">
+  <div class="lb-head">
+    <span class="cap" id="lb-cap"></span>
+    <span class="pos" id="lb-pos"></span>
+    <button class="btn" type="button" id="lb-prev" aria-label="이전 컷">이전</button>
+    <button class="btn" type="button" id="lb-next" aria-label="다음 컷">다음</button>
+    <button class="btn" type="button" id="lb-close">닫기</button>
+  </div>
+  <div class="lb-body"><img id="lb-img" alt=""></div>
+</dialog>
+
+<script>
+const F = 'shots/final/';
+const LIVE = 'http://127.0.0.1:8775/docs/web/mockups/final/';
+const m = (src, cap) => ({ src, cap, m: true });
+const d = (src, cap) => ({ src, cap });
+
+const SCREENS = [
+  { id: 'login', title: '로그인', file: 'login.html', tags: ['W5', 'W14', 'S12'],
+    lead: '로그인 전에도 보이는 화면이라 회사 연출컷만 씁니다. "7일 동안 기억"을 끄면 탭을 닫을 때 로그아웃됩니다. 5번 틀리면 30초 기다립니다.',
+    main: d(F+'login-1440-light.webp', '1440 라이트'),
+    side: [d(F+'login-1440-dark.webp', '1440 다크'), m(F+'login-375-light.webp', '375 라이트'), m(F+'login-375-dark.webp', '375 다크')],
+    states: [d(F+'login-error-1440-light.webp', '비밀번호 틀림'), d(F+'login-locked-1440-dark.webp', '5번 틀려 잠김')],
+    ba: [{ note: 'A의 7:5 분할과 사진을 그대로 두었습니다.', a: d('shots/site-a/login-1440-light.webp', 'A 시안'), b: d(F+'login-1440-light.webp', '통합') }] },
+
+  { id: 'home', title: '홈', file: 'home.html', tags: ['S1', 'S12', 'S13', 'D4', 'G6'],
+    lead: '21:9 첫 사진 아래 최근 게시물 6건, 제품 표, 제품별 빈칸(회사 자료의 셀링포인트 중 게시물이 다루지 않은 것), 보드 미리보기 순서입니다.',
+    main: d(F+'home-1440-light.webp', '1440 라이트 첫 화면'),
+    side: [d(F+'home-1440-dark.webp', '1440 다크'), m(F+'home-375-light.webp', '375 라이트'), m(F+'home-375-dark.webp', '375 다크')],
+    states: [d(F+'home-full-1440-light.webp', '1440 전체 길이'), m(F+'home-full-375-light.webp', '375 전체 길이'), d(F+'theme-menu-1440-dark.webp', '테마 메뉴'), d(F+'search-dialog-1440-light.webp', '검색 (/ 키)'), m(F+'menu-mobile-375-dark.webp', '모바일 메뉴')],
+    ba: [{ note: '첫 사진과 글 배치는 A 그대로, 아래 묶음은 짧은 제목과 실제 건수로 채웠습니다.', a: d('shots/site-a/home-1440-light.webp', 'A 시안'), b: d(F+'home-1440-light.webp', '통합') }] },
+
+  { id: 'posts', title: '게시물 목록', file: 'posts.html', tags: ['S5', 'S9', 'G2', 'G6', 'D4'],
+    lead: '사진 판이 기본이고 표 판으로 바꿀 수 있습니다. 필터 옆 건수는 고를 때마다 바뀌고, 필터와 정렬은 주소에 남아 링크로 보낼 수 있습니다. 협찬 구간 4개로도 거릅니다.',
+    main: d(F+'posts-1440-light.webp', '1440 라이트 (사진 판)'),
+    side: [d(F+'posts-1440-dark.webp', '1440 다크'), m(F+'posts-375-light.webp', '375 라이트'), m(F+'posts-375-dark.webp', '375 다크')],
+    states: [d(F+'posts-table-1440-light.webp', '표 판'), d(F+'posts-filtered-1440-dark.webp', '필터 적용'), m(F+'posts-mobile-filter-375-light.webp', '모바일 필터 시트 ("결과 N건 보기")')],
+    ba: [{ note: '카드 제목이 짧은 제목으로 통일되고, 모바일 필터 단추에 선택 개수가 붙었습니다.', a: d('shots/site-a/posts-1440-light.webp', 'A 시안'), b: d(F+'posts-1440-light.webp', '통합') }] },
+
+  { id: 'reel', title: '게시물 상세: 릴스', file: 'post-reel.html', tags: ['S8', 'S9', 'S10', 'S11', 'W10'],
+    lead: '제목, 요약, 원문 열기·stem 복사, 정보, 내부 정보 띠 순서입니다. 영상은 오른쪽 고정 칸 맨 위에 있고, 장면 목록은 위키 정리본 자막을 먼저 보입니다. 본문의 "장면 N"을 누르면 칸만 바뀌고 읽던 자리는 그대로입니다.',
+    main: d(F+'post-reel-1440-light.webp', '1440 라이트'),
+    side: [d(F+'post-reel-1440-dark.webp', '1440 다크'), m(F+'post-reel-375-light.webp', '375 라이트'), m(F+'post-reel-375-dark.webp', '375 다크')],
+    states: [d(F+'reel-scene-ref-1440-light.webp', '본문 "장면 N"을 누른 뒤'), m(F+'reel-scene-mobile-375-dark.webp', '모바일 장면 보기'), d(F+'post-mini-1440-light.webp', '미니 그래프')],
+    ba: [{ note: 'A에서는 장면 참조를 누르면 플레이어로 스크롤이 튀고 자막 칸이 장면 1에 머물렀습니다. 이제 스크롤 0px에 칸만 바뀝니다.', a: d('shots/compare/t2ref-a-1440.webp', 'A 시안: 장면 참조 뒤'), b: d(F+'reel-scene-ref-1440-light.webp', '통합: 장면 참조 뒤') }] },
+
+  { id: 'blog', title: '게시물 상세: 블로그', file: 'post-blog.html', tags: ['S4', 'S8', 'S10', 'W10', 'D4'],
+    lead: '오른쪽 고정 칸에 원문 사진 45장이 있습니다. 본문의 "이미지 038"을 누르면 그 사진이 칸에 뜨고, 칸의 링크로 본문 언급 위치에 돌아갑니다. 인용 옆 "복사"는 "…" (위치, [[wiki/posts/…]]) 형식입니다.',
+    main: d(F+'post-blog-1440-light.webp', '1440 라이트'),
+    side: [d(F+'post-blog-1440-dark.webp', '1440 다크'), m(F+'post-blog-375-light.webp', '375 라이트'), m(F+'post-blog-375-dark.webp', '375 다크')],
+    states: [d(F+'blog-image-ref-1440-light.webp', '본문 이미지 참조를 누른 뒤'), d(F+'blog-image-ref-1440-dark.webp', '같은 상태, 다크 (어두운 사진 틀)'), d(F+'blog-quote-copied-1440-light.webp', '인용 복사'), m(F+'blog-image-mobile-375-light.webp', '모바일: 그 자리에서 크게')],
+    ba: [
+      { note: 'A에서는 이미지 참조가 페이지 끝 갤러리로 2,200px 내려갔습니다. 이제 옆 칸에서 바로 보입니다.', a: d('shots/compare/t3-a-1440-gallery.webp', 'A 시안: 이미지 참조 뒤'), b: d(F+'blog-image-ref-1440-light.webp', '통합: 이미지 참조 뒤') },
+      { note: '오른쪽 위 내부 정보 상자를 머리 아래 띠로 옮기고 제목 위 빈 공간을 줄였습니다.', a: d('shots/compare/a-post-blog-top-1440-light.webp', 'A 시안: 상세 머리'), b: d(F+'post-blog-1440-light.webp', '통합: 상세 머리') },
+    ] },
+
+  { id: 'board', title: '소재 보드', file: 'board.html', tags: ['S4', 'S8', 'G6'],
+    lead: '게시물 사진, 캐러셀 슬라이드, 영상 장면 1,351장에서 재생성 소재를 담습니다. 담아도 사진 번호가 보이고, 목록 복사는 파일·위치·게시물·인플루언서·게시일·협찬 표기 마크다운 표입니다.',
+    main: d(F+'board-1440-light.webp', '1440 라이트'),
+    side: [d(F+'board-1440-dark.webp', '1440 다크'), m(F+'board-375-light.webp', '375 라이트'), m(F+'board-375-dark.webp', '375 다크')],
+    states: [d(F+'board-picked-1440-light.webp', '담은 상태'), d(F+'board-picked-1440-dark.webp', '담은 상태, 다크'), d(F+'board-viewer-1440-dark.webp', '크게 보기'), m(F+'board-mobile-picked-375-light.webp', '모바일 담기 단추')],
+    ba: [{ note: '담김 표시는 A 그대로 두고, 복사 형식을 위키링크 표로 바꿨습니다.', a: d('shots/compare/t4-a-1440.webp', 'A 시안'), b: d(F+'board-picked-1440-light.webp', '통합') }] },
+
+  { id: 'graph', title: '그래프', file: 'graph.html', tags: ['G1', 'G2', 'G3', 'G4', 'G5', 'G6'],
+    lead: '관계(G1)에서 제품을 누르면 그 제품의 게시물이 게시일 순 고리(G2)로 펼쳐집니다. 태그 지도(G5)에서 "천연위고비"에는 회사 피할 표현 표시가 붙습니다. "목록으로 보기"는 같은 내용을 표로 보여 줍니다.',
+    main: d(F+'graph-1440-light.webp', '1440 라이트: 관계'),
+    side: [d(F+'graph-1440-dark.webp', '1440 다크'), m(F+'graph-375-light.webp', '375 라이트'), m(F+'graph-375-dark.webp', '375 다크')],
+    states: [d(F+'graph-g2-focus-1440-light.webp', '제품 초점 (4DROPS)'), d(F+'graph-g2-hover-1440-light.webp', '초점에서 점 가리키기'), d(F+'graph-g2-focus-1440-dark.webp', '제품 초점, 다크'), d(F+'graph-post-selected-1440-light.webp', '게시물 선택'), d(F+'graph-tags-1440-light.webp', '태그 지도'), d(F+'graph-tags-avoid-1440-light.webp', '피할 표현 표시'), d(F+'graph-tags-1440-dark.webp', '태그 지도, 다크'), d(F+'graph-list-1440-light.webp', '목록으로 보기'), m(F+'graph-mobile-sheet-375-light.webp', '모바일 정보 시트'), m(F+'graph-tags-375-light.webp', '모바일 태그 지도')],
+    ba: [
+      { note: '사이트 머리글에 맞추고 탭을 관계·태그 지도로 줄였습니다.', a: d('shots/graph/g1-1440-light.webp', 'G1 시안'), b: d(F+'graph-1440-light.webp', '통합') },
+      { note: '시안에서는 이름표 34개가 겹쳤습니다. 이제 평소엔 이름을 숨기고 가리킨 점만 보이며, 전체 이름은 옆 목록에 있습니다.', a: d('shots/graph/g2-focus-1440-light.webp', 'G2 시안'), b: d(F+'graph-g2-focus-1440-light.webp', '통합') },
+    ] },
+];
+
+const KEY = 'vp-7-4-review';
+const state = JSON.parse(localStorage.getItem(KEY) || '{}');
+const save = () => localStorage.setItem(KEY, JSON.stringify(state));
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+const shotBtn = (s, sid, cls = '') => `<button type="button" class="shot ${s.m ? 'm' : ''} ${cls}" data-sid="${sid}" data-src="${s.src}" data-cap="${esc(s.cap)}" data-m="${s.m ? 1 : 0}"><img src="${s.src}" alt="" loading="lazy"><span>${esc(s.cap)}</span></button>`;
+
+document.getElementById('screens').innerHTML = SCREENS.map((s, i) => {
+  const st = state[s.id] || {};
+  return `<section class="screen" id="${s.id}" aria-labelledby="h-${s.id}">
+    <div class="s-head">
+      <h2 id="h-${s.id}"><span class="num">${i + 1}</span>${esc(s.title)}</h2>
+      <a class="open" href="${LIVE + s.file}" target="_blank" rel="noopener">직접 열기</a>
+      <p class="s-lead">${esc(s.lead)}</p>
+      <div class="tags" aria-label="적용된 결정">${s.tags.map(t => `<span class="tag">${t}</span>`).join('')}</div>
+    </div>
+    <div class="main-grid">
+      ${shotBtn(s.main, s.id)}
+      <div class="side">${shotBtn(s.side[0], s.id, 'wide')}${s.side.slice(1).map(x => shotBtn(x, s.id)).join('')}</div>
+    </div>
+    <h3>눌렀을 때<small>${s.states.length}컷</small></h3>
+    <div class="states">${s.states.map(x => shotBtn(x, s.id)).join('')}</div>
+    <h3>A 시안에서 바뀐 점</h3>
+    <div class="ba">${s.ba.map(p => `<p class="ba-note">${esc(p.note)}</p><div><div class="ba-label">전</div>${shotBtn(p.a, s.id)}</div><div><div class="ba-label">후</div>${shotBtn(p.b, s.id)}</div>`).join('')}</div>
+    <div class="fb">
+      <fieldset><legend>${esc(s.title)} 평가</legend>
+        <label class="pill"><input type="radio" name="v-${s.id}" value="good" ${st.v === 'good' ? 'checked' : ''}>좋음</label>
+        <label class="pill"><input type="radio" name="v-${s.id}" value="fix" ${st.v === 'fix' ? 'checked' : ''}>고칠 것</label>
+      </fieldset>
+      <textarea data-note="${s.id}" aria-label="${esc(s.title)} 메모" placeholder="고칠 점이나 바라는 점">${esc(st.note || '')}</textarea>
+    </div>
+  </section>`;
+}).join('');
+
+function renderNav() {
+  document.getElementById('jump').innerHTML = SCREENS.map(s => `<a href="#${s.id}" class="${state[s.id]?.v ? 'done' : ''}">${esc(s.title.replace('게시물 상세: ', ''))}</a>`).join('');
+  document.getElementById('done').textContent = SCREENS.filter(s => state[s.id]?.v).length;
+}
+document.getElementById('total').textContent = SCREENS.length;
+renderNav();
+
+document.addEventListener('change', e => {
+  const t = e.target;
+  if (t.type !== 'radio') return;
+  const id = t.name.slice(2); state[id] = { ...state[id], v: t.value }; save(); renderNav();
+});
+document.addEventListener('input', e => {
+  const id = e.target.dataset.note; if (!id) return;
+  state[id] = { ...state[id], note: e.target.value }; save();
+});
+
+// 크게 보기: 같은 화면 안에서 이전·다음
+const lb = document.getElementById('lb'), lbImg = document.getElementById('lb-img');
+let list = [], idx = 0, opener = null;
+function show(i) {
+  idx = (i + list.length) % list.length;
+  const b = list[idx];
+  lbImg.src = b.dataset.src; lbImg.className = b.dataset.m === '1' ? 'm' : '';
+  document.getElementById('lb-cap').textContent = `${SCREENS.find(s => s.id === b.dataset.sid).title}: ${b.dataset.cap}`;
+  document.getElementById('lb-pos').textContent = `${idx + 1} / ${list.length}`;
+  lb.scrollTop = 0;
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('.shot'); if (!b) return;
+  opener = b;
+  list = [...new Map([...document.querySelectorAll(`.shot[data-sid="${b.dataset.sid}"]`)].map(x => [x.dataset.src + x.dataset.cap, x])).values()];
+  show(list.indexOf(b)); lb.showModal();
+});
+document.getElementById('lb-prev').onclick = () => show(idx - 1);
+document.getElementById('lb-next').onclick = () => show(idx + 1);
+document.getElementById('lb-close').onclick = () => lb.close();
+lb.addEventListener('click', e => { if (e.target === lb) lb.close(); });
+lb.addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight') { e.preventDefault(); show(idx + 1); }
+  if (e.key === 'ArrowLeft') { e.preventDefault(); show(idx - 1); }
+});
+lb.addEventListener('close', () => opener && opener.focus());
+
+const status = document.getElementById('status');
+const flash = msg => { status.textContent = msg; clearTimeout(flash.t); flash.t = setTimeout(() => status.textContent = '', 2500); };
+document.getElementById('copy').onclick = async () => {
+  const lines = ['7-4 통합 시안 의견', ''];
+  SCREENS.forEach(s => {
+    const st = state[s.id] || {};
+    const v = st.v === 'good' ? '좋음' : st.v === 'fix' ? '고칠 것' : '(안 봄)';
+    lines.push(`- ${s.title}: ${v}`);
+    if (st.note?.trim()) lines.push(`  ${st.note.trim().replace(/\n/g, ' / ')}`);
+  });
+  const text = lines.join('\n');
+  try { await navigator.clipboard.writeText(text); }
+  catch { const ta = document.createElement('textarea'); ta.value = text; document.body.append(ta); ta.select(); document.execCommand('copy'); ta.remove(); }
+  flash('복사됨');
+};
+document.getElementById('reset').onclick = () => {
+  Object.keys(state).forEach(k => delete state[k]); save();
+  document.querySelectorAll('.fb input').forEach(r => r.checked = false);
+  document.querySelectorAll('.fb textarea').forEach(t => t.value = '');
+  renderNav(); flash('지웠습니다');
+};
+
+const setTheme = t => {
+  document.documentElement.dataset.theme = t;
+  document.querySelectorAll('.theme button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.t === t)));
+  localStorage.setItem(KEY + '-theme', t);
+};
+document.querySelectorAll('.theme button').forEach(b => b.onclick = () => setTheme(b.dataset.t));
+setTheme(localStorage.getItem(KEY + '-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+</script>
+</body>
+</html>

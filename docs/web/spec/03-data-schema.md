@@ -340,3 +340,14 @@ CI에서는 이 점검 앞에 `uv run python scripts/lint_wiki.py`를 돌려 오
 | 데이터 크기 | `.vpe` 4종 크기가 6절 목표 이하 | 7-9~7-11, 8-7 |
 | 검색 정확성 | 질의 "토마토", "EG200", "lalajipbop"가 기대 문서를 돌려줌, 2-gram 거짓 일치가 남지 않음 | 7-10 |
 | 표본 비교 | 게시물 10건을 Obsidian 화면과 나란히(표·각주·인용·이미지) | 8-1 |
+
+## 구현 메모 (7-6)
+
+명세와 다르게 구현한 곳과 이유. 2026-12-12 기준.
+
+- **gfm**: `markdown.gfm: true` 대신 `gfm: false`로 두고 remark-gfm을 `{ singleTilde: false }`로 직접 넣었다. 기본값은 물결 하나(`2~3개월 … 2~30%`)를 취소선으로 읽는다. 그러면 본문 252곳이 `<del>`이 되고 인용 3개가 원문과 어긋난다(E6). 물결 두 개(`~~지움~~`)는 그대로 취소선이다.
+- **references 루트 이미지**: 4절 표에는 `references/img/`만 있다. 회사 페이지가 `references/valaplace_logo.png`와 포스터 png를 임베드하고 있어서 `references/*.png|jpg|webp`도 제품 사진과 같은 줄로 처리한다.
+- **제품 사진 E2**: `site/src/data/product-photos.json`(7-7)이 아직 없다. 그동안 제품 사진 임베드는 자리표시로 두고, 파일이 생긴 뒤부터 빠진 대응을 E2로 본다.
+- **미디어 속성**: 7-7 전에는 파생본 id가 없다. 그래서 `data-media` 대신 임시 `data-media-src`(raw 상대 경로)를 쓴다. 이 경로는 화면에 나오지 않는다. 7-7에서 `MediaResolver`(`site/src/lib/media.ts`)가 id를 돌려주면 `data-media`와 `<picture>`로 바뀐다.
+- **위치 이름 감싸기**: 본문에 그냥 글자로 적힌 "이미지 007" 같은 위치를 미디어 칸 버튼으로 감싸는 일은 7-8로 미뤘다. 지금 미디어 칸 버튼이 되는 것은 위키링크뿐이다.
+- **표**: 표마다 `div.table-wrap[tabindex=0][role=region]`으로 감싼다. 4열 이상이면 `t-wide`를 더한다. 시안의 renderTable과 같고, 375 폭에서 가로 스크롤을 막는다.

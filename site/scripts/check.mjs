@@ -1,0 +1,294 @@
+#!/usr/bin/env node
+// 빌드 점검 (03 9절). astro build 앞(--pre)과 뒤(--post)에서 돈다. 하나라도 걸리면 종료 코드 1.
+//   --pre : E1 링크 해석, E2 임베드 원본, E3 스키마·본문 조건, E4 대소문자 충돌, E5 원본 수, E8 경로 표·pathSalt
+//   --post: E5 생성 페이지 수, E6 인용 원문 보존, E8 출력 경로, 내부 링크(깨진 주소·base 밖 주소)
+// E7(그래프·보드·미디어 id)은 7-9·7-11, E9(그래프 배치 재현성)는 7-11에서 더한다.
+// 메시지 형식: "ERROR E1 wiki/posts/x.md: ..." 한 줄씩, 끝에 요약.
+// TypeScript 모듈은 Node 24의 타입 제거로 그대로 읽는다(src/lib는 지울 수 있는 문법만 쓴다).
+import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
+import path from "node:path";
+import { pathToFileURL } from "node:url";
+import { repoRoot } from "../src/lib/repo.ts";
+import { COLLECTIONS, FIXED_PAGES, HASH_RE, RouteError, loadPathSalt, routeKey } from "../src/lib/routes.ts";
+import { listSources, readEntry, indexFromEntries, splitFrontmatter } from "../src/lib/wiki-index.ts";
+import { SCHEMAS, STEM } from "../src/lib/schemas.ts";
+import { createVpRenderer } from "../src/lib/markdown.ts";
+import { SourceOnlyMediaResolver } from "../src/lib/media.ts";
+
+const args = new Set(process.argv.slice(2));
+const mode = args.has("--post") ? "post" : "pre";
+const root = repoRoot();
+const site = path.join(root, "site");
+const dist = path.join(site, process.env.VP_DIST ?? "dist");
+const base = (process.env.VP_BASE ?? "/contents-wiki-site").replace(/\/?$/, "/");
+
+const ENT = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: "\u00a0" };
+const errors = [];
+const notes = [];
+const err = (rule, file, msg) => errors.push(`ERROR ${rule} ${file}: ${msg}`);
+
+// ---------- 공통: 원본·색인 ----------
+let salt = null;
+try {
+  salt = loadPathSalt(root);
+} catch (e) {
+  err("E8", "site/crypto/paths.json", e.message);
+}
+
+const sources = listSources(root);
+const entries = [];
+for (const s of sources) {
+  try {
+    entries.push(readEntry(s, root));
+  } catch (e) {
+    err("E3", s.file, `frontmatter를 읽지 못했습니다: ${e.message}`);
+  }
+}
+let index = null;
+if (salt) {
+  try {
+    index = indexFromEntries(entries, salt, root);
+  } catch (e) {
+    for (const x of e instanceof RouteError ? (e.all ?? [e]) : [e]) err(x.rule ?? "E8", "경로 표", x.message);
+  }
+}
+
+const countBy = (list) => Object.fromEntries(COLLECTIONS.map((c) => [c, list.filter((x) => x.collection === c).length]));
+const expected = countBy(sources);
+
+if (mode === "pre") await pre();
+else await post();
+
+// ---------- 결과 ----------
+for (const n of notes) console.log(n);
+for (const e of errors) console.error(e);
+console.log(`${mode === "pre" ? "빌드 전" : "빌드 후"} 점검: 오류 ${errors.length}`);
+process.exit(errors.length ? 1 : 0);
+
+// =====================================================================
+async function pre() {
+  // E5: 원본 수 (폴더를 따로 세어 목록 함수와 비교)
+  const direct = {
+    posts: mdCount("wiki/posts"),
+    influencers: mdCount("wiki/influencers"),
+    products: mdCount("wiki/products"),
+    overviews: mdCount("wiki/overviews"),
+    company: mdCount("wiki/company"),
+    drafts: existsSync(path.join(root, "outputs"))
+      ? readdirSync(path.join(root, "outputs")).filter((d) => existsSync(path.join(root, "outputs", d, "draft.md"))).length
+      : 0,
+  };
+  for (const c of COLLECTIONS) if (direct[c] !== expected[c]) err("E5", c, `원본 ${direct[c]}개, 목록 ${expected[c]}개`);
+  notes.push(`원본 수: ${COLLECTIONS.map((c) => `${c} ${expected[c]}`).join(", ")} = ${sources.length}`);
+
+  // E4: raw 폴더 대소문자 충돌
+  for (const p of ["blog", "insta"]) {
+    const dir = path.join(root, "raw", p);
+    if (!existsSync(dir)) continue;
+    const seen = new Map();
+    for (const name of readdirSync(dir)) {
+      const low = name.toLowerCase();
+      if (seen.has(low)) err("E4", `raw/${p}/${name}`, `raw/${p}/${seen.get(low)}와 대소문자만 다릅니다`);
+      seen.set(low, name);
+    }
+  }
+
+  const byKey = new Map(entries.map((e) => [routeKey(e.collection, e.id), e]));
+  for (const e of entries) {
+    // E3: zod 스키마
+    const r = SCHEMAS[e.collection].safeParse(e.data);
+    if (!r.success) for (const i of r.error.issues) err("E3", e.file, `${i.path.join(".") || "(전체)"}: ${i.message}`);
+    // E3: id == frontmatter stem/slug
+    if (e.collection === "posts" && e.data.stem !== e.id) err("E3", e.file, `stem(${e.data.stem})이 파일명과 다릅니다`);
+    if (["influencers", "products", "company"].includes(e.collection) && e.data.slug !== e.id)
+      err("E3", e.file, `slug(${e.data.slug})가 파일명과 다릅니다`);
+    // E4: 해시 입력 id가 원형인지(파일명 그대로)
+    if (e.id !== path.basename(e.collection === "drafts" ? path.dirname(e.file) : e.file, ".md").normalize("NFC"))
+      err("E4", e.file, "id가 파일명 원형과 다릅니다");
+    if (e.collection === "posts") postChecks(e, byKey);
+    if (e.collection === "overviews")
+      for (const s of Array.isArray(e.data.sources) ? e.data.sources : [])
+        if (!byKey.has(`posts/${s}`)) err("E1", e.file, `sources의 ${s} 게시물이 없습니다`);
+  }
+
+  // E1·E2·E3: 변환기를 모든 본문에 돌린다(Astro와 같은 처리기, 오류를 모두 모음)
+  if (index) {
+    const issues = [];
+    const media = new SourceOnlyMediaResolver(root);
+    const renderer = await createVpRenderer({ base, index, media, onIssue: (i) => issues.push(i) });
+    const docs = entries.map((e) => ({ file: e.file, body: e.body, data: e.data }));
+    for (const e of entries.filter((x) => x.collection === "drafts")) {
+      const f = path.join(root, path.dirname(e.file), "sources.md");
+      if (existsSync(f)) docs.push({ file: path.relative(root, f).split(path.sep).join("/"), ...splitFrontmatter(readFileSync(f, "utf8")) });
+    }
+    let links = 0;
+    for (const d of docs) {
+      await renderer.render(d.body, { fileURL: pathToFileURL(path.join(root, d.file)), frontmatter: d.data });
+      links += (d.body.match(/!?\[\[/g) ?? []).length;
+    }
+    for (const i of issues) err(i.rule, i.file, i.message);
+    notes.push(`변환: 문서 ${docs.length}개, 위키링크 ${links}개, 문제 ${issues.length}`);
+    notes.push(`경로 표: ${index.routes.byKey.size}개, 충돌 0`);
+  }
+}
+
+function postChecks(e, byKey) {
+  const d = e.data;
+  const body = e.body;
+  // E1: influencer·products 대상, C7
+  const inf = typeof d.influencer === "string" ? /^\[\[wiki\/influencers\/([^\]|#]+)\]\]$/.exec(d.influencer)?.[1] : null;
+  const hub = inf ? byKey.get(`influencers/${inf}`) : null;
+  if (!hub) err("E1", e.file, `influencer ${d.influencer} 허브가 없습니다`);
+  for (const p of Array.isArray(d.products) ? d.products : []) if (!byKey.has(`products/${p}`)) err("E1", e.file, `제품 ${p}이 없습니다`);
+  const m = typeof d.stem === "string" ? STEM.exec(d.stem) : null;
+  if (hub && m) {
+    const handle = d.stem.replace(/^\d{8}-(blog|insta)-/, "").replace(d.platform === "blog" ? /-\d+$/ : /-[A-Za-z0-9_-]+$/, "");
+    const hh = hub.data.handles?.[d.platform];
+    // 인스타 shortcode에 -가 들어갈 수 있어 계정명 뒤를 정확히 자르려면 허브 값과 접두 비교를 쓴다
+    const ok = d.platform === "insta" ? typeof hh === "string" && d.stem.startsWith(`${m[1]}-insta-${hh}-`) : hh === handle;
+    if (!ok) err("E1", e.file, `C7: 허브 handles.${d.platform}(${hh})가 stem의 계정과 다릅니다`);
+  }
+  // E3: C1 본문 조건, 필수 절(L22), auto 마커 없음
+  const has = (h) => new RegExp(`^## ${h}\\s*$`, "m").test(body);
+  if (has("레시피") && d.dish === null) err("E3", e.file, "C1: ## 레시피가 있으면 dish가 필요합니다");
+  const need = ["요약", "구성 분석", "재활용 포인트", "대표 이미지"];
+  if (d.content_type === "recipe") need.push("레시피");
+  if (Array.isArray(d.products) && d.products.length) need.push("제품 언급과 셀링포인트");
+  for (const h of need) if (!has(h)) err("E3", e.file, `L22: ## ${h} 절이 없습니다`);
+}
+
+function mdCount(rel) {
+  const dir = path.join(root, rel);
+  return existsSync(dir) ? readdirSync(dir).filter((n) => n.endsWith(".md") && !n.startsWith(".")).length : 0;
+}
+
+// =====================================================================
+async function post() {
+  if (!existsSync(dist)) {
+    err("E5", "dist", "빌드 결과가 없습니다(astro build 먼저)");
+    return;
+  }
+  if (!index) return;
+  const files = walk(dist).map((f) => path.relative(dist, f).split(path.sep).join("/"));
+  const html = files.filter((f) => f.endsWith(".html"));
+
+  // E5: 생성 페이지 수
+  const pageDirs = existsSync(path.join(dist, "p")) ? readdirSync(path.join(dist, "p")) : [];
+  const got = Object.fromEntries(COLLECTIONS.map((c) => [c, 0]));
+  for (const h of pageDirs) {
+    const r = index.routes.byHash.get(h);
+    if (!HASH_RE.test(h)) err("E8", `dist/p/${h}`, "페이지 폴더 이름이 12자 16진이 아닙니다");
+    else if (!r) err("E8", `dist/p/${h}`, "경로 표에 없는 주소입니다");
+    else if (!existsSync(path.join(dist, "p", h, "index.html"))) err("E5", `dist/p/${h}`, "index.html이 없습니다");
+    else got[r.collection]++;
+  }
+  for (const c of COLLECTIONS) if (got[c] !== expected[c]) err("E5", c, `생성 ${got[c]}쪽, 원본 ${expected[c]}개`);
+  for (const [key, h] of index.routes.byKey) if (!existsSync(path.join(dist, "p", h, "index.html"))) err("E5", key, `/p/${h}/ 페이지가 없습니다`);
+  const fixed = FIXED_PAGES.map((p) => (p.endsWith(".html") ? p : `${p}index.html`));
+  for (const f of fixed) if (!existsSync(path.join(dist, f))) err("E5", f, "고정 페이지가 없습니다");
+  const total = sources.length + FIXED_PAGES.length;
+  if (html.length !== total) err("E5", "dist", `HTML ${html.length}개, 기대 ${total}개(내용 ${sources.length} + 고정 ${FIXED_PAGES.length})`);
+  notes.push(`페이지: ${COLLECTIONS.map((c) => `${c} ${got[c]}`).join(", ")}, 고정 ${fixed.filter((f) => existsSync(path.join(dist, f))).length}, HTML 합계 ${html.length}`);
+
+  // E8: 출력 경로. HTML은 고정 주소 또는 p/{h}/index.html만
+  const allowedHtml = new Set(fixed);
+  for (const f of html) if (!allowedHtml.has(f) && !/^p\/[0-9a-f]{12}\/index\.html$/.test(f)) err("E8", `dist/${f}`, "고정 주소도 p/{h}/도 아닌 페이지");
+  // 출력 경로에 stem·인플루언서 slug·핸들이 없어야 한다(05 9절 B2)
+  const secrets = new Set();
+  for (const e of entries) {
+    if (e.collection === "posts") secrets.add(e.id.toLowerCase());
+    if (e.collection === "influencers") {
+      secrets.add(e.id.toLowerCase());
+      for (const v of Object.values(e.data.handles ?? {})) if (typeof v === "string") secrets.add(v.toLowerCase());
+    }
+  }
+  for (const f of files) {
+    const low = f.toLowerCase();
+    for (const s of secrets) if (low.includes(s)) err("E8", `dist/${f}`, `출력 경로에 식별자 "${s}"가 있습니다`);
+  }
+  // pathSalt가 결과물에 들어가면 안 된다(05 9.3 A4)
+  for (const f of files) {
+    if (!/\.(html|js|css|json|txt|xml|svg)$/.test(f)) continue;
+    if (readFileSync(path.join(dist, f), "utf8").includes(salt)) err("E8", `dist/${f}`, "pathSalt가 들어 있습니다");
+  }
+
+  // 내부 주소: 모두 base로 시작하고 실제 파일로 이어져야 한다(06 11절, 8-1 깨진 링크 0)
+  let internal = 0;
+  for (const f of html) {
+    const text = readFileSync(path.join(dist, f), "utf8");
+    for (const m of text.matchAll(/\s(?:href|src|srcset)="([^"]+)"/g)) {
+      const url = m[1];
+      if (/^(https?:|mailto:|#|data:)/.test(url)) continue;
+      if (!url.startsWith(base)) {
+        err("E1", `dist/${f}`, `base(${base}) 밖 주소: ${url}`);
+        continue;
+      }
+      internal++;
+      const rel = decodeURI(url.slice(base.length).split(/[?#]/)[0]);
+      const target = rel === "" || rel.endsWith("/") ? `${rel}index.html` : rel;
+      if (!existsSync(path.join(dist, target))) err("E1", `dist/${f}`, `깨진 내부 주소: ${url}`);
+    }
+  }
+  notes.push(`내부 주소 ${internal}개 확인`);
+
+  // E6: 인용 원문 보존. 원본의 > "..." 글자열이 렌더 HTML 본문 글자에 그대로 있어야 한다
+  let quotes = 0;
+  let skipped = 0;
+  for (const e of entries) {
+    const h = index.routes.byKey.get(routeKey(e.collection, e.id));
+    const page = path.join(dist, "p", h, "index.html");
+    if (!existsSync(page)) continue;
+    const text = mainText(readFileSync(page, "utf8"));
+    for (const q of blockQuotes(e.body)) {
+      if (/\[\[|`|\*\*|\\|<|(^|\s)[*_]\S/.test(q)) {
+        skipped++;
+        continue;
+      }
+      quotes++;
+      if (!text.includes(norm(q))) err("E6", e.file, `인용이 렌더 결과와 다릅니다: ${q.slice(0, 60)}`);
+    }
+  }
+  notes.push(`인용 ${quotes}개 대조(마크업이 섞인 ${skipped}개 제외)`);
+  notes.push("E7(그래프·보드·미디어 id): 7-9·7-11에서 추가");
+}
+
+function walk(dir) {
+  const out = [];
+  for (const name of readdirSync(dir)) {
+    const p = path.join(dir, name);
+    if (statSync(p).isDirectory()) out.push(...walk(p));
+    else out.push(p);
+  }
+  return out;
+}
+
+/** 원본 본문의 > "..." 인용에서 따옴표로 감싼 원문 부분(여러 줄이면 줄바꿈 포함) */
+function blockQuotes(body) {
+  const out = [];
+  const lines = body.split("\n");
+  for (let i = 0; i < lines.length; i++) {
+    if (!/^> ?"/.test(lines[i])) continue;
+    const block = [];
+    while (i < lines.length && lines[i].startsWith(">")) block.push(lines[i++].replace(/^> ?/, ""));
+    const text = block.join("\n");
+    const m = /^("[\s\S]*["”])/.exec(text.replace(/\s*\([^()]*(?:\([^()]*\)[^()]*)*\)\s*$/, ""));
+    if (m) out.push(m[1]);
+  }
+  return out;
+}
+
+function mainText(htmlText) {
+  const m = /<main[^>]*>([\s\S]*)<\/main>/.exec(htmlText);
+  const s = (m ? m[1] : htmlText)
+    .replace(/<script[\s\S]*?<\/script>/g, "")
+    .replace(/<br\s*\/?>/g, "\n")
+    .replace(/<[^>]+>/g, "")
+    .replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (all, g) =>
+      g[0] === "#" ? String.fromCodePoint(g[1].toLowerCase() === "x" ? parseInt(g.slice(2), 16) : Number(g.slice(1))) : (ENT[g.toLowerCase()] ?? all),
+    );
+  return norm(s);
+}
+/** 줄바꿈·연속 공백만 하나의 공백으로 맞춘다(글자는 그대로) */
+function norm(s) {
+  return s.replace(/\s+/g, " ").trim();
+}

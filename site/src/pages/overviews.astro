@@ -1,0 +1,11 @@
+---
+// 종합 목록 /overviews/ (01 5.9). 회사 페이지도 이 목록에 둔다
+import Base from "../layouts/Base.astro";
+import EntryList from "../components/EntryList.astro";
+---
+<Base title="종합" current="overviews">
+  <div class="wrap">
+    <header class="page-head"><h1>종합</h1></header>
+    <EntryList collections={["overviews", "company"]} sub={(e) => (e.data.updated_at ? `${e.data.updated_at} 고침` : null)} />
+  </div>
+</Base>

@@ -1,0 +1,29 @@
+---
+// 목록 자리 (7-9에서 posts.vpe 기반 사진 판·필터로 바뀐다). 경로 표의 h로만 링크한다.
+import { loadSiteIndex, type IndexEntry } from "../lib/wiki-index.ts";
+import { linkLabel, pageTitle } from "../lib/names.ts";
+import { pageHref, routeKey, type Collection } from "../lib/routes.ts";
+
+interface Props {
+  collections: Collection[];
+  /** 항목 오른쪽 작은 글자 */
+  sub?: (e: IndexEntry) => string | null;
+  sort?: (a: IndexEntry, b: IndexEntry) => number;
+}
+const { collections, sub, sort } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const index = loadSiteIndex();
+const items = index.entries.filter((e) => collections.includes(e.collection));
+if (sort) items.sort(sort);
+---
+<ul class="plain-list">
+  {items.map((e) => {
+    const s = sub?.(e) ?? null;
+    return (
+      <li>
+        <a href={pageHref(base, index.routes.byKey.get(routeKey(e.collection, e.id))!)}>{e.collection === "posts" ? linkLabel(e.collection, e.data, e.id) : pageTitle(e.collection, e.data, e.id)}</a>
+        {s && <span class="sub">{s}</span>}
+      </li>
+    );
+  })}
+</ul>

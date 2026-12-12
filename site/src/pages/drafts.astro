@@ -1,0 +1,11 @@
+---
+// 초안 목록 /drafts/ (01 5.12)
+import Base from "../layouts/Base.astro";
+import EntryList from "../components/EntryList.astro";
+---
+<Base title="초안" current="drafts">
+  <div class="wrap">
+    <header class="page-head"><h1>초안</h1></header>
+    <EntryList collections={["drafts"]} sub={(e) => (e.data.created_at ? `${e.data.created_at} 작성` : null)} />
+  </div>
+</Base>

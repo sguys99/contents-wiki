@@ -1,0 +1,11 @@
+---
+// 제품 목록 /products/ (01 5.7, 7-9)
+import Base from "../layouts/Base.astro";
+import EntryList from "../components/EntryList.astro";
+---
+<Base title="제품" current="products">
+  <div class="wrap">
+    <header class="page-head"><h1>제품</h1></header>
+    <EntryList collections={["products"]} sub={(e) => String(e.data.category ?? "")} />
+  </div>
+</Base>

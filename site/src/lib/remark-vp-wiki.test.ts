@@ -1,0 +1,335 @@
+// 위키 문법 변환기 시험 (03 4절 표의 행마다, 11절 "변환기 표 각 행"). Astro와 같은 처리기(createVpRenderer)로 돌린다.
+import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import path from "node:path";
+import { pathToFileURL } from "node:url";
+import { beforeAll, describe, expect, it } from "vitest";
+import { createVpRenderer } from "./markdown.ts";
+import { type ResolvedMedia, type MediaResolver, SourceOnlyMediaResolver } from "./media.ts";
+import { type WikiIssue, locationName, splitTarget } from "./remark-vp-wiki.ts";
+import { pathHash } from "./routes.ts";
+import { type IndexEntry, type SiteIndex, indexFromEntries } from "./wiki-index.ts";
+
+const SALT = "00112233445566778899aabbccddeeff";
+const BASE = "/contents-wiki-site/";
+const REEL = "20260306-insta-lalajipbop-DVi-5NAEtK2";
+const BLOG = "20251226-blog-byobyoblog-224122689518";
+const H = (key: string) => {
+  const [c, ...rest] = key.split("/");
+  return pathHash(SALT, c as never, rest.join("/"));
+};
+
+let root: string;
+let index: SiteIndex;
+
+const entry = (collection: IndexEntry["collection"], id: string, data: Record<string, unknown>, body = ""): IndexEntry => ({
+  collection,
+  id,
+  file: collection === "drafts" ? `outputs/${id}/draft.md` : `wiki/${collection}/${id}.md`,
+  data,
+  body,
+});
+
+beforeAll(() => {
+  root = mkdtempSync(path.join(tmpdir(), "vp-wiki-"));
+  const put = (rel: string, content = "x") => {
+    mkdirSync(path.dirname(path.join(root, rel)), { recursive: true });
+    writeFileSync(path.join(root, rel), content);
+  };
+  const reel = `raw/insta/${REEL}`;
+  put(`${reel}/images/01.jpg`);
+  put(`${reel}/cover.jpg`);
+  put(`${reel}/keyframes/scene-06.jpg`);
+  put(`${reel}/keyframes/scene-06-t08.50.jpg`);
+  put(`${reel}/video.mp4`);
+  put(`${reel}/source/gallery-dl.json`, "{}");
+  put(`${reel}/scenes.json`, JSON.stringify([{ id: 8, start: 29.5, end: 34.2 }]));
+  const blog = `raw/blog/${BLOG}`;
+  put(`${blog}/images/007.jpg`);
+  put(`${blog}/images/012.gif`);
+  put(`${blog}/page-full.png`);
+  put(`${blog}/video-01/video.mp4`);
+  put(`${blog}/video-01/thumbnail.jpg`);
+  put(`${blog}/video-01/scenes.json`, JSON.stringify([{ id: 15, start: 52.25, end: 57 }]));
+  index = indexFromEntries(
+    [
+      entry("posts", REEL, { short_title: "토마토 샐러드", raw: `${reel}/`, platform: "insta" }, "## 요약\n\n본문"),
+      entry("posts", BLOG, { short_title: "브루스케타와 해물 오일파스타", raw: `${blog}/`, platform: "blog" }, "## 요약\n\n## 레시피\n\n### 과카몰리 브루스케타\n"),
+      entry("influencers", "lalajipbop", { display_name: "라라 집밥", slug: "lalajipbop" }),
+      entry("influencers", "byobyoblog", { display_name: null, slug: "byobyoblog" }),
+      entry("products", "vassilakis-eg200", { slug: "vassilakis-eg200", brand: "Vassilakis", name: "EG200", category: "엑스트라버진 올리브오일" }),
+      entry("products", "trofico-4drops", { slug: "trofico-4drops", brand: "Trofico (4Drops)", name: "4DROPS", category: "엑스트라버진 올리브오일" }),
+      entry("products", "castelli-iotti-dark", { slug: "castelli-iotti-dark", brand: "Castelli Iotti", name: "Dark", category: "발사믹 식초" }),
+      entry("overviews", "recipes", { title: "레시피 모음" }),
+      entry("company", "vanaplace", { name: "VANAPLACE (바나플레이스)", slug: "vanaplace" }),
+      entry("drafts", "20261211-carousel-vassilakis-eg200-mg200", { topic: "샐러드엔 EG200" }),
+    ],
+    SALT,
+    root,
+  );
+});
+
+async function render(md: string, opts: { file?: string; media?: MediaResolver } = {}) {
+  const issues: WikiIssue[] = [];
+  const file = opts.file ?? "wiki/overviews/recipes.md";
+  const r = await createVpRenderer({ base: BASE, index, media: opts.media ?? new SourceOnlyMediaResolver(root), onIssue: (i) => issues.push(i) });
+  const out = await r.render(md, { fileURL: pathToFileURL(path.join(root, file)) });
+  return { html: out.code, issues };
+}
+const rules = (issues: WikiIssue[]) => issues.map((i) => i.rule);
+
+describe("위키 페이지 링크", () => {
+  it("게시물: 별칭 없으면 short_title, 주소는 /p/{h}/", async () => {
+    const { html, issues } = await render(`보기 [[wiki/posts/${REEL}]] 끝`);
+    expect(issues).toEqual([]);
+    expect(html).toContain(`<a href="${BASE}p/${H(`posts/${REEL}`)}/">토마토 샐러드</a>`);
+    expect(html).not.toContain(REEL); // stem은 주소에 나오지 않는다
+  });
+
+  it("별칭이 있으면 별칭", async () => {
+    const { html } = await render(`[[wiki/posts/${REEL}|릴스 한 편]]`);
+    expect(html).toContain(`>릴스 한 편</a>`);
+  });
+
+  it("표 안 \\| 별칭: 칸을 가르지 않고 별칭으로 읽는다", async () => {
+    const md = `| 게시물 | 제품 |\n|---|---|\n| [[wiki/posts/${REEL}\\|260306 lalajipbop]] | [[wiki/products/vassilakis-eg200\\|EG200]] |\n`;
+    const { html, issues } = await render(md);
+    expect(issues).toEqual([]);
+    expect(html.match(/<td>/g)).toHaveLength(2);
+    expect(html).toContain(`<a href="${BASE}p/${H(`posts/${REEL}`)}/">260306 lalajipbop</a>`);
+    expect(html).toContain(`<a href="${BASE}p/${H("products/vassilakis-eg200")}/">EG200</a>`);
+    // 표는 가로 스크롤 영역으로 감싼다(375에서 가로 스크롤 없음). 4열 미만이라 t-wide 아님
+    expect(html).toMatch(/<div class="table-wrap" tabindex="0" role="region" aria-label="게시물, 제품 표"><table>/);
+  });
+
+  it("인플루언서: display_name, null이면 slug", async () => {
+    const { html } = await render("[[wiki/influencers/lalajipbop]] [[wiki/influencers/byobyoblog]]");
+    expect(html).toContain(">라라 집밥</a>");
+    expect(html).toContain(">byobyoblog</a>");
+  });
+
+  it("제품: 올리브오일은 name, 발사믹은 brand + name, 괄호 브랜드는 뺀다", async () => {
+    const { html } = await render("[[wiki/products/vassilakis-eg200]] [[wiki/products/castelli-iotti-dark]] [[wiki/products/trofico-4drops]]");
+    expect(html).toContain(">EG200</a>");
+    expect(html).toContain(">Castelli Iotti Dark</a>");
+    expect(html).toContain(">4DROPS</a>");
+  });
+
+  it("종합·회사: title·name", async () => {
+    const { html } = await render("[[wiki/overviews/recipes]] [[wiki/company/vanaplace]]");
+    expect(html).toContain(">레시피 모음</a>");
+    expect(html).toContain(">VANAPLACE (바나플레이스)</a>");
+  });
+
+  it("#헤딩: 대상에 있으면 github-slugger 앵커", async () => {
+    const { html, issues } = await render(`[[wiki/posts/${BLOG}#과카몰리 브루스케타|브루스케타 만들기]]`);
+    expect(issues).toEqual([]);
+    expect(html).toContain(`href="${BASE}p/${H(`posts/${BLOG}`)}/#과카몰리-브루스케타"`);
+  });
+
+  it("#헤딩이 대상에 없으면 E1", async () => {
+    const { issues } = await render(`[[wiki/posts/${BLOG}#없는 절]]`);
+    expect(rules(issues)).toEqual(["E1"]);
+  });
+
+  it("대상 페이지가 없으면 E1", async () => {
+    const { html, issues } = await render("[[wiki/posts/20990101-blog-nobody-1]] [[wiki/products/nope|노프]]");
+    expect(rules(issues)).toEqual(["E1", "E1"]);
+    expect(html).not.toContain("<a");
+  });
+
+  it("onIssue가 없으면 첫 해석 실패에서 렌더가 실패한다(빌드 중단)", async () => {
+    const r = await createVpRenderer({ base: BASE, index, media: new SourceOnlyMediaResolver(root) });
+    await expect(r.render("[[wiki/posts/없음]]", { fileURL: pathToFileURL(path.join(root, "wiki/overviews/recipes.md")) })).rejects.toThrow(/E1/);
+  });
+
+  it("경로가 전체 경로가 아니면 E1", async () => {
+    const { issues } = await render("[[recipes]] [[wiki/unknown/x]]");
+    expect(rules(issues)).toEqual(["E1", "E1"]);
+  });
+});
+
+describe("raw 미디어", () => {
+  it("임베드: 사진 격자 figure, 캡션은 위치 이름, 대체 텍스트는 위치 + 게시물 short_title", async () => {
+    const { html, issues } = await render(`![[raw/blog/${BLOG}/images/007.jpg]]\n![[raw/insta/${REEL}/keyframes/scene-06.jpg]]`);
+    expect(issues).toEqual([]);
+    expect(html).toContain('<ul class="embeds">');
+    expect(html.match(/<figure class="embed">/g)).toHaveLength(2);
+    expect(html).toContain("<figcaption>이미지 007</figcaption>");
+    expect(html).toContain("<figcaption>장면 6</figcaption>");
+    expect(html).toContain('aria-label="이미지 007, 브루스케타와 해물 오일파스타"');
+  });
+
+  it("임베드 원본이 없으면 E2", async () => {
+    const { issues } = await render(`![[raw/blog/${BLOG}/images/099.jpg]]`);
+    expect(rules(issues)).toEqual(["E2"]);
+  });
+
+  it("파생본이 있으면 <picture>: AVIF 480·960·1600 + WebP 480·960, 크기 속성", async () => {
+    const media: MediaResolver = {
+      resolveRaw: (p): ResolvedMedia => ({ kind: "image", source: p, id: "0123456789abcdef0123", width: 960, height: 1200, variants: ["480", "960", "1600"] }),
+      resolveProductPhoto: () => null,
+    };
+    const { html } = await render(`![[raw/blog/${BLOG}/images/007.jpg]]`, { media });
+    expect(html).toContain(`<source type="image/avif" srcset="${BASE}m/0123456789abcdef0123-480.avif 480w, ${BASE}m/0123456789abcdef0123-960.avif 960w, ${BASE}m/0123456789abcdef0123-1600.avif 1600w">`);
+    expect(html).toContain(`src="${BASE}m/0123456789abcdef0123-960.webp"`);
+    expect(html).toContain('width="960" height="1200" loading="lazy" decoding="async"');
+    expect(html).not.toContain("raw/blog"); // 원본 경로는 나오지 않는다
+  });
+
+  it("링크(임베드 아님): 미디어 칸 버튼, 글자는 별칭 또는 위치 이름", async () => {
+    const { html } = await render(`[[raw/blog/${BLOG}/images/007.jpg]], [[raw/insta/${REEL}/images/01.jpg\\|첫 장]], [[raw/insta/${REEL}/cover.jpg]]`);
+    expect(html).toContain('class="imgref"');
+    expect(html).toContain(">이미지 007</button>");
+    expect(html).toContain(">첫 장</button>");
+    expect(html).toContain(">표지</button>");
+  });
+
+  it("클립: scenes.json 시작 초로 가는 버튼, 클립 파일은 싣지 않는다", async () => {
+    const { html, issues } = await render(
+      `[[raw/insta/${REEL}/clips/scene-08.mp4\\|클립 8]] [[raw/blog/${BLOG}/video-01/clips/scene-15.mp4\\|동영상 01 클립 15]]`,
+    );
+    expect(issues).toEqual([]);
+    expect(html).toContain('class="seek" data-media-src="raw/insta/' + REEL + '/video.mp4" data-t="29.5">클립 8</button>');
+    expect(html).toContain('data-t="52.25">동영상 01 클립 15</button>');
+  });
+
+  it("클립 장면이 scenes.json에 없으면 E2", async () => {
+    const { issues } = await render(`[[raw/insta/${REEL}/clips/scene-99.mp4|클립 99]]`);
+    expect(rules(issues)).toEqual(["E2"]);
+  });
+
+  it("원문 전체 캡처: 단추 글자 고정", async () => {
+    const { html } = await render(`[[raw/blog/${BLOG}/page-full.png]] 상단`);
+    expect(html).toContain(">원문 전체 캡처</button>");
+  });
+
+  it("미디어가 아닌 raw 파일: 링크 없는 고정폭 경로", async () => {
+    const { html, issues } = await render(`[[raw/insta/${REEL}/source/gallery-dl.json]]`);
+    expect(issues).toEqual([]);
+    expect(html).toContain(`<code class="path">raw/insta/${REEL}/source/gallery-dl.json</code>`);
+  });
+
+  it("다루지 않는 raw 확장자는 E1", async () => {
+    const { issues } = await render(`[[raw/insta/${REEL}/contact-sheet.pdf]]`);
+    expect(rules(issues)).toEqual(["E1"]);
+  });
+
+  it("위치 이름 규칙", () => {
+    expect(locationName(`raw/blog/${BLOG}/images/007.jpg`)).toBe("이미지 007");
+    expect(locationName(`raw/insta/${REEL}/images/03.jpg`)).toBe("슬라이드 3");
+    expect(locationName(`raw/insta/${REEL}/keyframes/scene-06-t08.50.jpg`)).toBe("장면 6 t08.50");
+    expect(locationName(`raw/blog/${BLOG}/video-01/keyframes/scene-04.jpg`)).toBe("동영상 01 장면 4");
+    expect(locationName(`raw/insta/${REEL}/slide-18/keyframes/scene-01.jpg`)).toBe("슬라이드 18 장면 1");
+    expect(locationName(`raw/blog/${BLOG}/video-01/thumbnail.jpg`)).toBe("동영상 01 표지");
+  });
+});
+
+describe("references (W8, W9)", () => {
+  it("PDF는 링크 없이 '자료명 p.N', 별칭은 쓰지 않는다", async () => {
+    const { html, issues } = await render("근거 [[references/바실라키스 소개서.pdf#page=7|소개서 p7]], [[references/VANAPLACE Introduction.pdf]]");
+    expect(issues).toEqual([]);
+    expect(html).toContain('<cite class="ref">바실라키스 소개서 p.7</cite>');
+    expect(html).toContain('<cite class="ref">VANAPLACE Introduction</cite>');
+    expect(html).not.toMatch(/href="[^"]*references/);
+    expect(html).not.toContain("소개서 p7");
+  });
+
+  it("#page 형식이 틀리면 E1", async () => {
+    const { issues } = await render("[[references/자료.pdf#p7]]");
+    expect(rules(issues)).toEqual(["E1"]);
+  });
+
+  it("제품 사진 링크(임베드 아님): 축소본이 없으면 파일명 글자", async () => {
+    const { html } = await render("([[references/img/Castelli Iotti/detail_01.jpg]])");
+    expect(html).toContain("(detail_01.jpg)");
+    expect(html).not.toContain("<a");
+  });
+
+  it("제품 사진 임베드: 대응 표가 생기기 전(7-7)에는 자리표시, 대체 텍스트는 제품 이름", async () => {
+    const { html, issues } = await render("![[references/img/Vassilakis/EG200_항공샷.jpg]]\n\n<!-- auto:start -->\n<!-- auto:end -->", {
+      file: "wiki/products/vassilakis-eg200.md",
+    });
+    expect(issues).toEqual([]);
+    expect(html).toContain('aria-label="EG200 제품 사진"');
+  });
+
+  it("제품 사진 대응 표에 없으면 E2", async () => {
+    const media: MediaResolver = { resolveRaw: () => null, resolveProductPhoto: () => null };
+    const { issues } = await render("![[references/img/Vassilakis/없는.jpg]]", { media });
+    expect(rules(issues)).toEqual(["E2"]);
+  });
+});
+
+describe("본문 요소", () => {
+  it("인용: 곧은따옴표·특수 문자를 글자 그대로, 굽은따옴표로 바꾸지 않는다(smartypants 꺼짐)", async () => {
+    const q = `"곧은 '작은따옴표'와 "큰따옴표" -- 그리고... & <b>태그 아님</b>?! 2~3개월, 2~30%" (본문 3문단)`;
+    const { html } = await render(`> ${q.replace("<b>", "&lt;b>").replace("</b>", "&lt;/b>")}`);
+    expect(html).not.toMatch(/[“”‘’–—…]/);
+    expect(html).not.toContain("<del>");
+    const text = html.replace(/<[^>]+>/g, "").replace(/&#x26;|&amp;/g, "&").replace(/&#x3C;|&lt;/g, "<");
+    expect(text).toContain(`"곧은 '작은따옴표'와 "큰따옴표" -- 그리고... & <b>태그 아님</b>?! 2~3개월, 2~30%"`);
+    expect(html).toContain('<span class="loc">(본문 3문단)</span>');
+  });
+
+  it("여러 줄 인용과 위치 안 위키링크", async () => {
+    const { html } = await render(`> "첫 줄\n> 둘째 줄" (캡션 3~4줄, [[wiki/posts/${REEL}]])`);
+    expect(html).toContain("첫 줄\n둘째 줄");
+    expect(html).toMatch(/<span class="loc">\(캡션 3~4줄, <a href="[^"]+">토마토 샐러드<\/a>\)<\/span>/);
+  });
+
+  it("물결 하나는 취소선이 아니다(범위 표기), 두 개는 취소선", async () => {
+    const { html } = await render("장면 3, 00:07~00:15와 이미지 007~009\n\n~~지움~~");
+    expect(html).toContain("00:07~00:15와 이미지 007~009");
+    expect(html).toContain("<del>지움</del>");
+  });
+
+  it("각주: 한글 라벨과 되돌아가기", async () => {
+    const { html } = await render("본문[^1]\n\n[^1]: 각주 내용");
+    expect(html).toMatch(/<section data-footnotes="?"? class="footnotes">/);
+    expect(html).toContain(">각주</h2>");
+    expect(html).toContain('aria-label="본문 위치로 돌아가기 (각주 1)"');
+    expect(html).toMatch(/<sup><a href="#user-content-fn-1"/);
+  });
+
+  it("auto 구역: 마커만 지우고 사이 내용은 div.auto-zone", async () => {
+    const md = "## 게시물\n\n<!-- auto:start -->\n게시물 1건\n\n| 게시일 |\n|---|\n| 2026-01-01 |\n<!-- auto:end -->\n";
+    const { html, issues } = await render(md, { file: "wiki/influencers/lalajipbop.md" });
+    expect(issues).toEqual([]);
+    expect(html).not.toContain("auto:start");
+    expect(html).toMatch(/<div class="auto-zone" data-auto="">\s*<p>게시물 1건<\/p>\s*<table>/);
+  });
+
+  it("허브에 auto 마커가 1쌍이 아니면 E3, 허브가 아닌 곳의 마커도 E3", async () => {
+    expect(rules((await render("본문", { file: "wiki/influencers/lalajipbop.md" })).issues)).toEqual(["E3"]);
+    expect(rules((await render("<!-- auto:start -->\nx\n<!-- auto:end -->", { file: `wiki/posts/${REEL}.md` })).issues)).toEqual(["E3"]);
+  });
+
+  it("인라인 코드·펜스 코드 안의 [[...]]는 바꾸지 않는다", async () => {
+    const { html, issues } = await render("`easy_meal_` `[[wiki/posts/없음]]`\n\n```\n[[wiki/posts/없음]]\n```");
+    expect(issues).toEqual([]);
+    expect(html).toContain("<code>easy_meal_</code>");
+    expect(html).toContain("<code>[[wiki/posts/없음]]</code>");
+  });
+
+  it("Markdown 내부 링크는 E1, http(s)는 새 창 링크", async () => {
+    const { issues } = await render("[파일](raw/x.md)");
+    expect(rules(issues)).toEqual(["E1"]);
+    const { html } = await render("[원문](https://blog.naver.com/x)");
+    expect(html).toContain('href="https://blog.naver.com/x" class="ext" target="_blank" rel="noopener noreferrer"');
+    expect(html).toContain('<span class="sr">새 창</span>');
+  });
+
+  it("인용·강조로 갈라진 위키링크는 E1로 알린다", async () => {
+    const { issues } = await render("[[wiki/posts/*강조*]]");
+    expect(issues.length).toBeGreaterThan(0);
+  });
+});
+
+describe("splitTarget", () => {
+  it("별칭·앵커 분리", () => {
+    expect(splitTarget("wiki/posts/a\\|별칭")).toEqual({ target: "wiki/posts/a", anchor: null, alias: "별칭" });
+    expect(splitTarget("references/x.pdf#page=3|소개서")).toEqual({ target: "references/x.pdf", anchor: "page=3", alias: "소개서" });
+    expect(splitTarget("wiki/products/eg")).toEqual({ target: "wiki/products/eg", anchor: null, alias: null });
+  });
+});

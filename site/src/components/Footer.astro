@@ -1,0 +1,26 @@
+---
+// 바닥글 (01 2.2): 워드마크 + 기준일 정의 목록 + "회사 기준"·"사용 안내". 가운뎃점으로 잇지 않고 칸으로 나눈다(W13).
+import { loadSiteIndex } from "../lib/wiki-index.ts";
+import { siteBasis } from "../lib/basis.ts";
+import { pageHref, withBase } from "../lib/routes.ts";
+
+const base = import.meta.env.BASE_URL;
+const index = loadSiteIndex();
+const basis = siteBasis(index);
+const company = index.entries.find((e) => e.collection === "company");
+const companyHref = company ? pageHref(base, index.routes.byKey.get(`company/${company.id}`)!) : null;
+---
+<footer class="foot">
+  <div class="foot-in wrap">
+    <span class="wm" role="img" aria-label="VANAPLACE"></span>
+    <dl id="basis">
+      <div><dt>마지막 빌드</dt><dd>{basis.built_at}</dd></div>
+      <div><dt>최신 게시일</dt><dd>{basis.latest_published_at ?? "기록 없음"}</dd></div>
+      <div><dt>최신 수집일</dt><dd>{basis.latest_collected_at ?? "기록 없음"}</dd></div>
+    </dl>
+    <nav class="foot-links" aria-label="바닥글 링크">
+      {companyHref && <a href={companyHref}>회사 기준</a>}
+      <a href={withBase(base, "guide/")}>사용 안내</a>
+    </nav>
+  </div>
+</footer>

@@ -1,0 +1,15 @@
+---
+// 게시물 목록 /posts/ (01 5.3, 7-9). 지금은 게시일 순 목록만.
+import Base from "../layouts/Base.astro";
+import EntryList from "../components/EntryList.astro";
+import { loadSiteIndex } from "../lib/wiki-index.ts";
+
+const FORMAT: Record<string, string> = { "blog-post": "블로그", carousel: "인스타 캐러셀", reel: "인스타 릴스", "single-image": "인스타 사진" };
+const count = loadSiteIndex().entries.filter((e) => e.collection === "posts").length;
+---
+<Base title="게시물" current="posts">
+  <div class="wrap">
+    <header class="page-head"><h1>게시물</h1><p class="status">{count.toLocaleString("ko-KR")}건, 최근 게시일 순</p></header>
+    <EntryList collections={["posts"]} sort={(a, b) => String(b.data.published_at).localeCompare(String(a.data.published_at)) || a.id.localeCompare(b.id)} sub={(e) => `${e.data.published_at} ${FORMAT[String(e.data.format)] ?? ""}`} />
+  </div>
+</Base>

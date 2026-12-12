@@ -1,0 +1,38 @@
+{
+  "name": "vanaplace-wiki-site",
+  "private": true,
+  "type": "module",
+  "description": "바나플레이스 협찬 게시물 웹 위키 (Phase 7). wiki/·outputs/·raw/를 읽기만 하는 Astro 정적 빌드",
+  "packageManager": "npm@11.16.0",
+  "engines": {
+    "node": ">=24.18.0 <25"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "node scripts/build.mjs",
+    "build:astro": "astro build --force",
+    "check": "node scripts/check.mjs --pre && node scripts/check.mjs --post",
+    "check:pre": "node scripts/check.mjs --pre",
+    "check:post": "node scripts/check.mjs --post",
+    "typecheck": "astro check",
+    "test": "vitest run",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@astrojs/markdown-remark": "7.4.0",
+    "astro": "7.5.1",
+    "github-slugger": "2.0.0",
+    "remark-gfm": "4.0.1",
+    "sharp": "0.35.6",
+    "unist-util-visit": "5.2.0",
+    "yaml": "2.9.1"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "@types/hast": "3.0.5",
+    "@types/mdast": "4.0.4",
+    "@types/node": "24.19.5",
+    "typescript": "6.0.3",
+    "vitest": "5.1.2"
+  }
+}

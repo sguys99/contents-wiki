@@ -1,0 +1,76 @@
+---
+// 개별 컨텐츠 페이지 /p/{h}/ (W17, 03 2.1). 여섯 컬렉션을 이 라우트 하나가 만든다.
+// h는 경로 표(routes.ts)에서만 온다. id(stem·slug)는 출력 경로에 나오지 않는다(E8).
+// 7-8에서 종류별 화면(게시물 머리·미디어 칸, 허브, 초안 칸)으로 바꾼다. 지금은 제목 + 변환한 본문.
+import { readFileSync, existsSync } from "node:fs";
+import path from "node:path";
+import { getCollection, render } from "astro:content";
+import Base from "../../layouts/Base.astro";
+import { loadSiteIndex } from "../../lib/wiki-index.ts";
+import { COLLECTIONS, routeKey, type Collection } from "../../lib/routes.ts";
+import { navOf, pageTitle } from "../../lib/names.ts";
+import { createVpRenderer } from "../../lib/markdown.ts";
+import { splitFrontmatter } from "../../lib/wiki-index.ts";
+
+export async function getStaticPaths() {
+  const index = loadSiteIndex();
+  const paths = [];
+  for (const collection of COLLECTIONS) {
+    for (const entry of await getCollection(collection)) {
+      const h = index.routes.byKey.get(routeKey(collection, entry.id));
+      if (!h) throw new Error(`E5 ${collection}/${entry.id}: 경로 표에 없는 컬렉션 항목`);
+      paths.push({ params: { h }, props: { collection, id: entry.id } });
+    }
+  }
+  return paths;
+}
+
+interface Props {
+  collection: Collection;
+  id: string;
+}
+const { collection, id } = Astro.props;
+const entry = (await getCollection(collection)).find((e) => e.id === id)!;
+const { Content } = await render(entry);
+const data = entry.data as Record<string, unknown>;
+const title = pageTitle(collection, data, id);
+
+// 초안: 같은 폴더의 sources.md·caption.txt를 나란히(W11). 지금은 차례로 둔다
+let sourcesHtml: string | null = null;
+let caption: string | null = null;
+if (collection === "drafts") {
+  const index = loadSiteIndex();
+  const dir = path.join(index.root, "outputs", id);
+  const sf = path.join(dir, "sources.md");
+  if (existsSync(sf)) {
+    const { body } = splitFrontmatter(readFileSync(sf, "utf8"));
+    const r = await createVpRenderer({ base: import.meta.env.BASE_URL, index, file: `outputs/${id}/sources.md` });
+    sourcesHtml = (await r.render(body)).code;
+  }
+  const cf = path.join(dir, "caption.txt");
+  if (existsSync(cf)) caption = readFileSync(cf, "utf8");
+}
+---
+<Base title={title} current={navOf(collection)} currentMode="true">
+  <article class="wrap read" data-collection={collection}>
+    <header class="page-head">
+      <h1>{title}</h1>
+      {collection === "company" && <p>{String(data.name)}</p>}
+    </header>
+    <div class="prose">
+      <Content />
+    </div>
+    {caption !== null && (
+      <section class="prose" aria-labelledby="h-caption">
+        <h2 id="h-caption">캡션</h2>
+        <pre class="caption">{caption}</pre>
+      </section>
+    )}
+    {sourcesHtml !== null && (
+      <section class="prose" aria-labelledby="h-sources">
+        <h2 id="h-sources">출처</h2>
+        <Fragment set:html={sourcesHtml} />
+      </section>
+    )}
+  </article>
+</Base>

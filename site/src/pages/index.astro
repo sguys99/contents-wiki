@@ -1,0 +1,19 @@
+---
+// 홈 / (01 5.2). 7-8에서 첫 사진, 최근 게시물, 제품 표, 제품별 빈칸, 보드 미리보기를 만든다. 지금은 제목과 건수 문장만.
+import Base from "../layouts/Base.astro";
+import { loadSiteIndex } from "../lib/wiki-index.ts";
+import { withBase } from "../lib/routes.ts";
+
+const base = import.meta.env.BASE_URL;
+const index = loadSiteIndex();
+const n = (c: string) => index.entries.filter((e) => e.collection === c).length.toLocaleString("ko-KR");
+---
+<Base home description="협찬 게시물 위키 홈">
+  <div class="wrap">
+    <header class="page-head">
+      <h1>협찬 게시물 위키</h1>
+      <p>인플루언서 {n("influencers")}명이 쓴 협찬 게시물 {n("posts")}건과 제품 {n("products")}종을 원문 인용과 함께 정리했습니다.</p>
+      <p><a href={withBase(base, "posts/")}>게시물 목록</a></p>
+    </header>
+  </div>
+</Base>

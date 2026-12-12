@@ -1,0 +1,19 @@
+---
+// 인플루언서 목록 /influencers/ (01 5.5, 7-9)
+import Base from "../layouts/Base.astro";
+import EntryList from "../components/EntryList.astro";
+import { loadSiteIndex } from "../lib/wiki-index.ts";
+
+const index = loadSiteIndex();
+const count = index.entries.filter((e) => e.collection === "influencers").length;
+const handles = (h: unknown) => {
+  const v = (h ?? {}) as { blog?: string | null; insta?: string | null };
+  return [v.blog ? `블로그 ${v.blog}` : null, v.insta ? `인스타 ${v.insta}` : null].filter(Boolean).join(" ");
+};
+---
+<Base title="인플루언서" current="influencers">
+  <div class="wrap">
+    <header class="page-head"><h1>인플루언서</h1><p class="status">{count.toLocaleString("ko-KR")}명</p></header>
+    <EntryList collections={["influencers"]} sub={(e) => handles(e.data.handles)} />
+  </div>
+</Base>

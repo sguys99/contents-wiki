@@ -33,7 +33,7 @@
 
 ## 3. 주소 체계 (W17)
 
-- 사이트 기준 경로 `base` = 배포 레포 이름(`/contents-wiki-site/`, 최종 이름은 7-13). 아래 경로는 모두 `base` 뒤에 붙는다. `trailingSlash: "always"`.
+- 사이트 기준 경로 `base` = 레포 이름 `/contents-wiki/`(W16 변경, 7-13 확정. `site/src/lib/site-base.ts`). 아래 경로는 모두 `base` 뒤에 붙는다. `trailingSlash: "always"`.
 - 내용 페이지(게시물·인플루언서·제품·종합·회사·초안)는 모두 `/p/{h}/`. `h` = SHA-256(UTF-8 `"vp-path-v1\0" + pathSalt + "\0" + collection + "/" + id`)의 16진 앞 12자. `collection`은 `posts|influencers|products|overviews|company|drafts`, `id`는 stem·slug·파일명·폴더명 원형(대소문자 유지). `pathSalt`는 무작위 16바이트 16진, private 레포 `site/crypto/paths.json`에 커밋한다. 12자 충돌이 나면 빌드 실패(03 빌드 점검).
 - 사이트 안 링크·데이터는 모두 `h`로 가리킨다(03 데이터의 각 항목에 `h`). 사람이 stem으로 찾을 때는 검색 대화상자(stem도 색인됨, 7-10)와 게시물 머리의 "stem 복사"를 쓴다.
 - 주소창·쿼리·해시에 stem과 인플루언서 slug를 쓰지 않는다. 필터 값처럼 인플루언서·게시물을 가리켜야 하면 `h`를 쓴다(02 6절). 제품 slug, 태그, 포맷·유형 값은 그대로 쓴다.

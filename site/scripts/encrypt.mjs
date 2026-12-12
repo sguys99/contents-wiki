@@ -17,12 +17,13 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { gateScript } from "../src/lib/boot.ts";
 import { SITE_NAME } from "../src/lib/names.ts";
+import { siteBase } from "../src/lib/site-base.ts";
 import { b64encode } from "../src/lib/vpe.ts";
 import { ENV_NAME, buildKeys, makeVerifier, readKdf, readPassword, sealData, sealPage } from "../src/lib/vpe-build.ts";
 
 const site = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const dist = path.join(site, process.env.VP_DIST ?? "dist");
-const base = (process.env.VP_BASE ?? "/contents-wiki-site").replace(/\/?$/, "/");
+const base = siteBase();
 export const DATA_NAMES = ["posts", "board", "search", "graph"];
 
 /** 05 8절 CSP. script-src에 인라인 스크립트 해시를 더한다 */

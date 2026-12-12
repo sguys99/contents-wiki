@@ -9,7 +9,7 @@ import { createVpRenderer } from "./markdown.ts";
 import { postMediaData, sceneOcr, jsonIsland } from "./post-media.ts";
 import { type IndexEntry, indexFromEntries } from "./wiki-index.ts";
 
-const BASE = "/contents-wiki-site/";
+const BASE = "/contents-wiki/";
 const STEM = "20260306-insta-lalajipbop-DVi-5NAEtK2";
 const BLOG = "20251026-blog-flysteady_0127-224054431966";
 const RAW = `raw/insta/${STEM}`;
@@ -226,7 +226,7 @@ describe("게시물 상세 데이터 (03 6.5)", () => {
 
 describe("주소", () => {
   it("/m/{id}-{변형}.{확장자}, base 끝 / 유무와 관계없이", () => {
-    expect(mediaUrl("/contents-wiki-site", ID(1), "960", "avif")).toBe(`/contents-wiki-site/m/${ID(1)}-960.avif`);
+    expect(mediaUrl("/contents-wiki", ID(1), "960", "avif")).toBe(`/contents-wiki/m/${ID(1)}-960.avif`);
     expect(mediaUrl(BASE, ID(1), "t01", "webp")).toBe(`${BASE}m/${ID(1)}-t01.webp`);
   });
 });

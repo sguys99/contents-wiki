@@ -8,11 +8,12 @@
 // TypeScript 모듈은 Node 24 타입 제거로 그대로 읽는다.
 import { createHash } from "node:crypto";
 import { siteData } from "../src/lib/site-data.ts";
+import { siteBase } from "../src/lib/site-base.ts";
 import { loadSiteIndex } from "../src/lib/wiki-index.ts";
 import { buildGraph, keyedLayoutJson } from "../src/lib/graph/build.ts";
 
 const args = new Set(process.argv.slice(2));
-const base = (process.env.VP_BASE ?? "/contents-wiki-site").replace(/\/?$/, "/");
+const base = siteBase();
 const t0 = performance.now();
 let r1;
 try {

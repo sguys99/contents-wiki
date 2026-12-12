@@ -1,12 +1,12 @@
 # 06 빌드·미디어·배포·성능 예산
 
-> Phase 7-5 상세 명세. 구현 작업: 7-6(Astro 프로젝트·버전 고정·빌드 순서), 7-7(미디어 파이프라인·캐시·글꼴 서브셋·용량 실측), 7-13(Actions·public 레포 워크플로·Pages), 7-14(Obsidian 제외·운영 문서). 검증: 8-7(성능), 8-8(운영 리허설).
+> Phase 7-5 상세 명세. 구현 작업: 7-6(Astro 프로젝트·버전 고정·빌드 순서), 7-7(미디어 파이프라인·캐시·글꼴 서브셋·용량 실측), 7-13(Actions 워크플로·LFS·미디어 캐시·Pages, 5절은 W16 변경으로 다시 씀), 7-14(Obsidian 제외·운영 문서). 검증: 8-7(성능), 8-8(운영 리허설).
 > 기준: `docs/web/decisions.md` W1·W2·W3·W7·W8·W16·W17·S7·D3, `docs/web/design.md` 7.6, `DESIGN.md` Typography·Assets, CLAUDE.md 운영 규칙 1·8·12.
-> 버전·한도 근거: npm 레지스트리(`npm view`, 2026-12-12), Context7 `/withastro/docs`·`/withastro/astro`(CHANGELOG), `/lovell/sharp`·`/websites/sharp_pixelplumbing`, `/github/docs`·`/websites/github_en_pages`(Pages 한도·사용자 워크플로), `/websites/github_en_actions`(캐시·러너·아티팩트 한도), `/websites/github_en_rest`(디스패치·아티팩트 API), `/actions/upload-artifact`, `/actions/download-artifact`, `gh api`로 읽은 `actions/upload-pages-artifact`·`actions/deploy-pages` `action.yml`(5.4).
+> 버전·한도 근거: npm 레지스트리(`npm view`, 2026-12-12), Context7 `/withastro/docs`·`/withastro/astro`(CHANGELOG), `/lovell/sharp`·`/websites/sharp_pixelplumbing`, `/github/docs`·`/websites/github_en_pages`(Pages 한도·사용자 워크플로), `/websites/github_en_actions`(캐시·러너·아티팩트 한도), `gh api`로 읽은 각 액션의 `action.yml`(5.1 표, 2026-12-12).
 
 ## 1. 목적과 범위
 
-Astro 정적 빌드, 원본 미디어를 웹용 파생본으로 바꾸는 파이프라인, CI 캐시, 페이지 주소 생성(W17), public 레포 워크플로를 거친 Pages 배포(W16), 페이지별 성능 예산을 정한다. 데이터 형식은 03, 암호화는 05가 정한다. 사이트 빌드는 `wiki/`·`raw/`·`outputs/`를 읽기만 한다(운영 규칙 1).
+Astro 정적 빌드, 원본 미디어를 웹용 파생본으로 바꾸는 파이프라인, CI 캐시, 페이지 주소 생성(W17), 소스 레포 Actions에서 바로 하는 Pages 배포(W16 변경), 페이지별 성능 예산을 정한다. 데이터 형식은 03, 암호화는 05가 정한다. 사이트 빌드는 `wiki/`·`raw/`·`outputs/`를 읽기만 한다(운영 규칙 1).
 
 ## 2. 실측 (2026-12-12, 이 레포, Apple M5 10코어)
 
@@ -40,14 +40,14 @@ Astro 정적 빌드, 원본 미디어를 웹용 파생본으로 바꾸는 파이
 // site/astro.config.mjs (요지)
 export default defineConfig({
   site: process.env.VP_SITE ?? "https://sguys99.github.io",
-  base: process.env.VP_BASE ?? "/contents-wiki-site",       // public 레포 이름(W16, 7-13 확정)
+  base: process.env.VP_BASE ?? DEFAULT_BASE,                // "/contents-wiki" = 레포 이름(W16 변경, src/lib/site-base.ts)
   output: "static", trailingSlash: "always",
   build: { format: "directory", assets: "_astro" },
   markdown: { processor: unified({ smartypants: false, remarkPlugins: [vpWiki] }) }, // 03 4절
 });
 ```
 
-- 사이트 안 모든 주소는 `import.meta.env.BASE_URL`로 만든다(페이지, `/_data/`, `/m/`). 주소: `https://sguys99.github.io/contents-wiki-site/`.
+- 사이트 안 모든 주소는 `import.meta.env.BASE_URL`로 만든다(페이지, `/_data/`, `/m/`). 주소: `https://sguys99.github.io/contents-wiki/`. 기본값은 `site/src/lib/site-base.ts` 한 곳(`astro.config.mjs`·`check.mjs`·`encrypt.mjs`·`graph-layout.mjs`가 같이 씀), `VP_BASE`로 바꿀 수 있다.
 - `.gitignore`에 더할 것: `site/node_modules/`, `site/dist/`, `site/.astro/`, `site/.cache/`, `site/src/data/media-manifest.json`(생성 파일).
 - `site/`는 LFS 대상이 아니다(`.gitattributes`는 `raw/**`만, `git check-attr filter`로 확인). W8 제품 사진 축소본도 일반 git으로 커밋한다. CI는 LFS 없이 체크아웃하므로 LFS로 두면 포인터만 받는다.
 
@@ -55,7 +55,7 @@ export default defineConfig({
 
 | 단계 | 명령 | 하는 일 | 실패 조건 |
 |---|---|---|---|
-| 1 | `uv run python scripts/lint_wiki.py` | 위키 완료 게이트 | 오류 1개 이상 |
+| 1 | `uv run --no-project --with pyyaml==6.0.4 python scripts/lint_wiki.py` | 위키 완료 게이트(프로젝트 환경의 macOS 전용 수집 의존성을 맞추지 않음, 7-13) | 오류 1개 이상 |
 | 2 | `node scripts/check.mjs --pre` | 03 9절 E1~E5, 경로 표 만들기와 E8(해시 충돌·`pathSalt`) | 오류 |
 | 3 | `node scripts/media.mjs` | 4절 파생본, `media-manifest.json` | 원본 없음, 예산 초과(4.4) |
 | 4 | `node scripts/fonts.mjs` | 8절 글꼴 서브셋 | |
@@ -64,9 +64,8 @@ export default defineConfig({
 | 7 | `node scripts/check.mjs --post` | E6·E7, 페이지 수, E8 출력 경로 | 오류 |
 | 8 | `node scripts/encrypt.mjs` | 05: `<main>`·데이터 암호화, `dist/m/`에 쓰인 파생본만 복사 | 비밀번호 없음 |
 | 9 | `node scripts/audit-dist.mjs` | 05 9절 금지 목록 | 1건 이상 |
-| 10 | `node scripts/bundle.mjs` | `site-bundle.tar` + SHA-256(5.4 흐름 1) | 링크 있음 |
 
-페이지 주소(W17, 03 2.1): 개별 페이지는 `site/src/pages/p/[h].astro` 하나가 만들고, `h`는 `site/src/lib/routes.ts`가 `site/crypto/paths.json`의 `pathSalt`로 계산한다. 고정 페이지 11개(`/`, `/login/`, `/posts/`, `/influencers/`, `/products/`, `/overviews/`, `/drafts/`, `/board/`, `/graph/`, `/guide/`, `/404.html`)만 `src/pages/`에 이름 있는 파일로 둔다. `paths.json`은 private 레포에 커밋하고(비밀번호와 달리 CI secret이 아님, private 레포가 보호), `dist/`에는 들어가지 않는다(05 9절 A4).
+페이지 주소(W17, 03 2.1): 개별 페이지는 `site/src/pages/p/[h].astro` 하나가 만들고, `h`는 `site/src/lib/routes.ts`가 `site/crypto/paths.json`의 `pathSalt`로 계산한다. 고정 페이지 11개(`/`, `/login/`, `/posts/`, `/influencers/`, `/products/`, `/overviews/`, `/drafts/`, `/board/`, `/graph/`, `/guide/`, `/404.html`)만 `src/pages/`에 이름 있는 파일로 둔다. `paths.json`은 레포에 커밋하고(비밀번호와 달리 CI secret이 아님), `dist/`에는 들어가지 않는다(05 9절 A4). 레포가 public이 된 뒤(W16 변경)에는 누구나 `pathSalt`로 stem의 주소를 계산할 수 있다(W6처럼 보호 효과가 사라짐, 레포를 다시 private으로 돌릴 때를 대비해 검사는 유지).
 
 ## 4. 미디어 파이프라인 `site/scripts/media.mjs` (7-7)
 
@@ -114,140 +113,114 @@ export default defineConfig({
 | **합계** | | | **약 366MB (예산의 73%)** |
 
 - 예산을 넘으면 이 순서로 줄인다: (1) 키프레임 960 변형 생략(약 17MB), (2) 영상 `-crf 30`, (3) 게시물 사진 1600 생략(약 23MB). 바꾸면 레시피 버전을 올리고 이 표를 고친다.
-- 사이트 전체: 미디어 + HTML·JS·CSS·데이터(약 10MB 추정) + 글꼴(0.65MB) ≈ 380MB. 상한 600MB(Pages 1GB 한도, GitHub 문서 "Published GitHub Pages sites may be no larger than 1 GB"). 다만 지금 넘겨주기 방식(5.4)은 private 아티팩트 저장 500MB(GitHub Free) 안에 번들이 들어가야 하므로 **450MB를 넘기 전에** 5.4 "한도와 크기"의 미디어 분리 방식으로 바꾼다.
+- 사이트 전체: 미디어 + HTML·JS·CSS·데이터(약 10MB 추정) + 글꼴(0.65MB) ≈ 380MB. 상한 600MB(Pages 1GB 한도, GitHub 문서 "Published GitHub Pages sites may be no larger than 1 GB"). 이전 설계의 "번들 450MB" 제한(private 아티팩트 저장 500MB)은 W16 변경으로 없어졌다(public 레포 아티팩트는 과금 대상이 아님, 5.4).
 
-## 5. CI (GitHub Actions, W7) (7-13)
+## 5. CI와 배포 (GitHub Actions, W7·W16) (7-13)
+
+> 2026-12-12 W16 변경으로 다시 썼다. 소스 레포 `sguys99/contents-wiki`를 public으로 바꾸고, 그 레포의 Actions가 빌드해서 같은 레포의 Pages로 바로 배포한다. 별도 배포 레포와 PAT는 없다. (이력: 7-5 판은 private 소스 레포 CI가 암호화 번들을 아티팩트로 올리고, 별도 public 레포 `contents-wiki-site`의 워크플로를 PAT 두 개로 디스패치해 배포하는 설계였다. decisions.md "Phase 7 후반 결정"에서 버렸다.)
+> 근거(2026-12-12): 액션 버전·SHA는 `gh api repos/{액션}/releases/latest`와 `gh api repos/{액션}/git/ref/tags/{태그}`, 입력은 그 태그의 `action.yml`. 러너·캐시·과금 한도는 Context7 `/websites/github_en_actions`. 워크플로 문법은 actionlint 1.7.12로 검사(오류 0).
 
 ### 5.1 트리거와 실행 환경
 
-- 워크플로 `.github/workflows/site.yml`(소스 레포 `contents-wiki`): `push`(브랜치 `main`, 경로 `wiki/**`, `outputs/**`, `site/**`, `.github/workflows/site.yml`) + `workflow_dispatch`(입력 `bundle_release`, 5.5). `concurrency: { group: site-deploy, cancel-in-progress: false }`(번들 아티팩트가 동시에 둘 생기지 않게, 5.4). 최상위 `permissions: contents: read`, 디스패치 잡만 `actions: write`.
-- public 레포 `contents-wiki-site`의 `deploy.yml`은 5.4. public 레포 실행은 과금되지 않는다(Actions 문서: public 레포는 청구 시간 없음).
-- 러너 `ubuntu-24.04`: private 레포 표준 러너는 2 CPU, 8GB RAM, SSD 14GB, 작업당 6시간(GitHub Actions 문서). `timeout-minutes: 240`.
-- 외부 액션은 7-13에서 커밋 SHA로 고정한다(태그가 아니라 SHA).
-- 비밀값: private에 `VP_SITE_PASSWORD`(05 3절)·`SITE_DISPATCH_TOKEN`, public에 `SOURCE_ARTIFACT_TOKEN`(5.4 표). 로그에 출력하지 않는다.
+- 워크플로 `.github/workflows/site.yml`.
+- 트리거: `push`(브랜치 `main`, 경로 `wiki/**`, `raw/**`, `outputs/**`, `site/**`, lint가 읽는 `scripts/lint_wiki.py`·`wiki_common.py`·`build_index.py`·`new_post.py`, 워크플로 파일 자신) + `workflow_dispatch`(입력 `media_release`, 5.5). 제품 사진 축소본(`site/src/assets/products/`)은 `site/**` 안이라 따로 적지 않는다. `references/`는 git 밖이라 트리거가 될 수 없다(W8: 축소본을 커밋하면 그 커밋이 트리거). `pull_request` 트리거는 두지 않는다(포크 PR이 secret·캐시에 닿지 않게).
+- `concurrency: { group: pages, cancel-in-progress: false }`: 배포는 한 번에 하나. 돌고 있는 실행은 끊지 않고, 기다리는 실행은 가장 최근 것 하나만 남는다(첫 빌드가 오래 걸려도 그사이 push는 마지막 것만 이어서 돈다).
+- 러너 `ubuntu-24.04`: public 레포 표준 러너는 4 CPU, 16GB RAM, SSD 14GB이고 사용 시간·아티팩트 저장이 과금되지 않는다(Actions 문서). 작업 한도 6시간. `build` 잡 `timeout-minutes: 300`(첫 빌드), `deploy` 잡 30.
+- 권한: 최상위 `permissions: {}`. `build` 잡 `contents: read`만. `deploy` 잡 `pages: write`, `id-token: write`(deploy-pages가 OIDC 토큰으로 배포), 환경 `github-pages`. 그 밖의 권한은 주지 않는다.
+- 환경 변수: `VP_SITE=https://sguys99.github.io`, `VP_BASE=/contents-wiki`(코드 기본값과 같음, `site/src/lib/site-base.ts`).
+- 비밀값: `VP_SITE_PASSWORD` 하나(레포 Actions secret, 05 3절). 빌드 단계와 "비밀번호 secret 확인" 단계에만 환경 변수로 넘기고 출력하지 않는다(확인 단계는 비었는지만 본다). 05 7절대로 바꾸면 secret만 고치고 다시 실행한다.
+- 외부 액션은 커밋 SHA로 고정하고 주석에 태그를 단다:
+
+| 액션 | 태그 | 커밋 SHA | 쓰는 곳 |
+|---|---|---|---|
+| `actions/checkout` | v7.0.1 | `3d3c42e5aac5ba805825da76410c181273ba90b1` | `lfs: false`, `fetch-depth: 1` |
+| `actions/setup-node` | v7.2.0 | `8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce` | `node-version-file: site/.nvmrc`(24.18.0), npm 캐시(`site/package-lock.json`) |
+| `astral-sh/setup-uv` | v10.4.2 | `36300bab3f61b84e19f32b6bd26b7897f3c7e951` | uv 0.11.32(로컬과 같음), 캐시 끔 |
+| `actions/cache/restore`, `actions/cache/save` | v6.1.0 | `55cc8345863c7cc4c66a329aec7e433d2d1c52a9` | 5.3 |
+| `actions/upload-pages-artifact` | v5.0.0 | `fc324d3547104276b827a68afc52ff2a11cc49c9` | `path: site/dist/`, `retention-days: 1` |
+| `actions/deploy-pages` | v5.0.1 | `368f82528645a54fb793d4d04e342629a3f51346` | `timeout: 1200000`(20분, 기본 10분) |
+
+- 올리는 절차: 버전은 사용자 승인으로만 올린다(3절). 새 태그의 SHA를 위 명령으로 확인하고 `action.yml` 입력이 그대로인지 본 뒤 이 표와 워크플로를 함께 고친다.
 
 ### 5.2 단계
 
-1. `actions/checkout`: `lfs: false`, `fetch-depth: 1`. LFS 파일은 포인터만 받는다.
-2. Node(`site/.nvmrc`)와 npm 캐시, `npm ci`. `ffmpeg -version`이 없으면 `apt-get install ffmpeg`. uv로 `lint_wiki.py`(LFS 없이 돈다, 03 9절).
-3. `node scripts/media.mjs --plan` → `media-plan.txt`, 다시 만들 원본 목록 `lfs-need.txt`.
-4. 캐시 복원(5.3).
-5. `lfs-need.txt`가 비어 있지 않으면 `git lfs pull --include="<목록>"`으로 그 원본만 받는다. 새 게시물 1건이면 수십 MB다.
-6. 3절 빌드 순서 3~10단계.
-7. 번들 아티팩트 올리기와 public 워크플로 디스패치, 배포 결과 기다리기(5.4).
+`build` 잡(작업 폴더 `site/`, 셸 `bash -eo pipefail`):
+
+1. 체크아웃: `lfs: false`면 checkout이 `GIT_LFS_SKIP_SMUDGE=1`로 받아 raw 미디어는 포인터만 있다(checkout v7.0.1 `git-command-manager.ts`).
+2. 비밀번호 secret 확인: 비었으면 바로 실패.
+3. Node 24.18.0 + npm 캐시, uv, `apt-get install ffmpeg`(Ubuntu 24.04 패키지, libx264 포함. 실제 버전은 `index.json`의 `tools.ffmpeg`에 남고 파일명에는 영향 없음, 3절), `npm ci`. sharp·rolldown·Astro 컴파일러의 linux-x64 바이너리는 `package-lock.json`에 있다.
+4. 빠른 점검: `uv run --no-project --with pyyaml==6.0.4 python scripts/lint_wiki.py`, `node scripts/check.mjs --pre`. 오래 걸리는 미디어 단계 전에 위키 오류로 멈추게 한다(빌드 안에서 한 번 더 돈다, 몇 초).
+5. `node scripts/media.mjs --plan` → `media-plan.txt`. 파생본 캐시 키 = `media-v1-` + 그 파일의 SHA-256.
+6. 파생본 캐시 복원(5.3). 수동 실행에 `media_release`가 있으면 그 릴리스의 `media-cache.tar`를 캐시 위에 푼다(5.5).
+7. 다시 `--plan`: 복원된 캐시 기준으로 `lfs-need.txt`(파생본이나 원형 썸네일이 없는 raw 원본), `lfs-oids.txt`(사이트가 쓰는 raw 원본 oid 전체, LFS 캐시 키). 7-7 구현 메모가 말한 "복원 뒤 다시 `--plan`" 순서다.
+8. `lfs-need.txt`가 비어 있지 않을 때만: LFS 객체 캐시 복원 → `git lfs pull --include=<경로>`를 200개씩(명령줄 인자 한도) → `lfs-oids.txt`의 객체가 모두 `.git/lfs/objects`에 있으면 LFS 캐시 저장(일부만 있는 캐시를 정확한 키로 남기지 않는다). 이미 있는 객체는 git lfs가 다시 받지 않는다.
+9. `node scripts/media.mjs`: 없는 파생본만 만든다. 이어서 파생본 캐시 저장(5.3).
+10. `npm run build`(3절 1~9단계, `VP_SITE_PASSWORD` secret). 미디어 단계는 캐시 적중으로 1초 안팎.
+11. 결과 크기 한 줄(`dist`, 파일 수, `dist/m`).
+12. `actions/upload-pages-artifact`: `site/dist/`를 tar로 묶어 `github-pages` 아티팩트(보관 1일)로 올린다. 이 액션은 `tar -cv`로 파일 이름을 로그에 쓰지만, 이름은 해시라(`/p/{h}/`, `/m/{id}`) 소스가 공개된 지금 새로 드러나는 것이 없다.
+
+`deploy` 잡(`needs: build`): `actions/deploy-pages`가 그 아티팩트를 Pages에 배포하고 `page_url`을 환경 URL로 남긴다.
 
 ### 5.3 캐시
 
-| 캐시 | 경로 | 키 | 복원 키 |
-|---|---|---|---|
-| 미디어 파생본 | `site/.cache/media/` | `media-v1-${{ hashFiles('site/.cache/media-plan.txt') }}` | `media-v1-` |
-| LFS 객체 | `.git/lfs/objects/` | `lfs-v1-${{ hashFiles('site/.cache/lfs-oids.txt') }}`(받은 객체 oid 목록) | `lfs-v1-` |
+| 캐시 | 경로 | 저장 키 | 복원 키 | 크기(2026-12-12) |
+|---|---|---|---|---|
+| 미디어 파생본 | `site/.cache/media` | 성공: `media-v1-{sha256(media-plan.txt)}`. 미디어 단계가 실패·취소: `media-v1-partial-{run_id}-{attempt}` | `media-v1-` | 336MB, 파일 5,702개(+ `index.json`) |
+| LFS 객체 | `.git/lfs/objects` | `lfs-v1-{sha256(lfs-oids.txt)}`, 사이트가 쓰는 원본이 모두 있을 때만 | `lfs-v1-` | 1,432객체 1,852.7MB |
+| npm | setup-node 기본(`~/.npm`) | `package-lock.json` 해시(액션이 정함) | | 수십 MB |
 
-- 원본이 그대로면 미디어 캐시 키가 정확히 맞아 저장도 하지 않는다. 원본이 바뀌면 이전 캐시를 복원해 빠진 것만 만들고 새 키로 저장한다.
-- LFS 객체 캐시는 미디어 캐시가 사라졌거나 레시피 버전을 올려 전부 다시 만들 때 1.96GB를 다시 받지 않게 한다.
-- 한도: 레포당 캐시 10GB, 7일 동안 접근이 없는 항목은 지워진다(GitHub Actions 문서). 예상 크기 미디어 약 370MB + LFS 최대 1.96GB.
-- 7일 규칙 대응: `.github/workflows/site-cache-keepalive.yml`이 `schedule`(5일마다)로 두 캐시를 복원만 한다. 복원은 Actions 캐시 전송이라 LFS 대역폭을 쓰지 않는다.
-- LFS 대역폭(W7, GitHub Free 월 10GB): 평소 빌드는 새 원본만 받는다. 캐시를 모두 잃은 경우의 최악 1.96GB/회. 한 달 사용량이 8GB를 넘으면 그달 남은 배포는 5.5 로컬 빌드로 한다.
+- 파생본 id는 원본 oid + 레시피 버전으로 정해지므로(4.1) 원본·레시피가 같으면 `media-plan.txt`도 같아 키가 정확히 맞고, 저장 단계를 건너뛴다. 원본이 바뀌면 이전 캐시를 복원 키로 받아 빠진 것만 만들고 새 키로 저장한다. `media.mjs`는 성공한 실행 끝에서만 목록 밖 파일을 지우므로, 실패한 실행의 partial 캐시는 이전 캐시 + 그때까지 만든 것이다. 복원 키는 가장 최근에 만든 항목을 고르므로 다음 실행이 이어서 만든다.
+- LFS 객체 캐시는 파생본 캐시가 사라졌거나 레시피 버전을 올려 다시 만들어야 할 때 원본 1.85GB를 다시 받지 않게 하는 보험이다. 받을 원본이 없는 실행(평소)에는 복원도 저장도 하지 않는다.
+- 한도: 레포당 10GB, 7일 동안 접근이 없으면 지워지고, 넘으면 오래 쓰지 않은 것부터 지운다(Actions 문서). 첫 빌드 뒤 약 2.2GB. 새 게시물 빌드마다 새 키로 약 2.2GB가 더해지고 옛 항목은 LRU로 밀려난다.
+- 7일 규칙 대응: `.github/workflows/site-cache-keepalive.yml`이 5일마다(`cron: "23 18 */5 * *"`, 매월 1·6·…·31일 03:23 KST)와 수동 실행으로 두 캐시를 복원 키로 복원만 한다. 경로 글자가 `site.yml`과 같아야 같은 캐시다. 복원은 Actions 캐시 전송이라 LFS 대역폭을 쓰지 않고, public 레포라 실행 시간도 과금되지 않는다. public 레포의 schedule 실행은 레포 활동이 60일 없으면 GitHub가 끈다.
 
-### 5.4 배포 (W16: 커밋 없이 아티팩트로 넘겨주기)
+**LFS 대역폭(W7, GitHub Free 월 10GB)**: 객체 크기는 `git lfs ls-files -l -s`, 2026-12-12.
 
-빌드 결과물을 어느 레포에도 커밋하지 않는다. private 레포 CI가 만든 암호화 번들을 public 레포 워크플로가 받아 Pages 아티팩트로 배포한다. public 레포 `sguys99/contents-wiki-site`(가칭, 7-13에서 만듦)에는 `.github/workflows/deploy.yml` 하나만 둔다. 액션 이름·버전·입력·권한은 2026-12-12 확인: Context7 `/actions/upload-artifact`(v7.0.2), `/actions/download-artifact`(v8.0.2, `github-token`·`repository`·`run-id`·`artifact-ids`), `/websites/github_en_pages`(사용자 워크플로, 권한), `/websites/github_en_rest`(workflow dispatch, 아티팩트 삭제, fine-grained PAT 권한), `/websites/github_en_actions`(한도), 그리고 `gh api`로 읽은 `actions/upload-pages-artifact` v5.0.0 `action.yml`, `actions/deploy-pages` v5.0.1 `action.yml`.
+| 경우 | 이 워크플로가 받는 LFS |
+|---|---|
+| 첫 빌드(캐시 없음) | 사이트가 쓰는 raw 원본 전부 1,432객체 **1,852.7MB(1.73GiB)**. 레포 LFS 전체 1,542객체 1,904.5MB 중 `audio.m4a`·`contact-sheet.jpg`·`source/`·위키 없는 stem은 받지 않는다 |
+| 위키·화면만 바뀐 빌드(파생본 캐시 적중) | 0 |
+| 새 게시물 1건 | 그 게시물에서 새로 쓰는 원본만. 사진 40장 + 영상 1개면 수십~100MB |
+| 파생본 캐시만 잃음(LFS 캐시 있음), 레시피 버전 올림 | 0 |
+| 두 캐시를 모두 잃음 | 다시 1.85GB |
 
-#### 고른 방식과 이유
+- 레포가 public이므로 **다른 사람이 클론하거나 `git lfs pull`해도 소유자 대역폭이 쓰인다**(1회 최대 1.9GB). 이 워크플로가 아무리 아껴도 남이 월 5번 받으면 한도가 찬다. GitHub 결제 화면(Settings → Billing → Git LFS)의 월 사용량을 8-8에서 기록하고, 8GB를 넘으면 그달은 5.5 방식으로 배포한다. 한도를 넘으면 그달 남은 기간 LFS 다운로드가 막힌다(예산 $0).
 
-| 안 | 내용 | 판단 |
-|---|---|---|
-| **(a) 아티팩트 + 디스패치** | private이 번들을 private 아티팩트로 올리고 public 워크플로를 `workflow_dispatch`로 부른다. public은 읽기 전용 토큰으로 그 아티팩트를 받아 Pages 아티팩트로 다시 올리고 배포한 뒤 지운다 | **채택.** public 쪽 토큰이 private 레포의 Actions 읽기만 갖고 소스 코드(Contents)는 못 읽는다. 번들이 public에 머무는 시간이 배포 몇 분 |
-| (b) public 레포 릴리스·브랜치에 올림 | private이 public 레포에 릴리스 자산이나 브랜치로 push | 탈락. 지울 때까지 누구나 파일 목록과 번들을 받을 수 있고, private 토큰에 public Contents 쓰기가 필요 |
-| (c) private 릴리스 자산을 public이 받음 | public이 private 레포 Contents 읽기 토큰으로 자산을 받음 | 탈락. 토큰이 새면 private 레포 소스(raw·실명)까지 읽힌다 |
-| `upload-pages-artifact`를 public에서 그대로 사용 | | 쓰지 않는다. 이 액션은 `tar ... -cvf`로 묶어 **모든 파일 이름을 로그에 출력**한다(v5.0.0 `action.yml`). public 레포 로그는 누구나 본다 |
+### 5.4 Pages 배포와 레포 설정 (7-13)
 
-#### 흐름
+- Pages: Build and deployment → Source **GitHub Actions**(API `build_type: workflow`). 브랜치에서 게시하지 않으므로 Jekyll을 돌리지 않고 `.nojekyll`이 필요 없다(GitHub Pages 문서). 주소 `https://sguys99.github.io/contents-wiki/`.
+- 환경 `github-pages`: Pages를 켜면 GitHub가 만든다. 배포 브랜치는 `main`만(사용자 정의 브랜치 정책).
+- Actions → General: 허용 액션은 GitHub가 만든 것 + `astral-sh/setup-uv@*`. 기본 워크플로 권한 읽기 전용, 워크플로가 PR을 승인하지 못함. 아티팩트·로그 보관은 기본 90일 대신 7일을 권한다(디버깅용, public 레포 범위 1~90일. Pages 아티팩트는 워크플로가 1일로 정함).
+- 한도: 게시 사이트 1GB 이하(지금 `dist` 339.2MB, 4.4 상한 600MB), Pages 아티팩트 10GB 미만·링크 없음(액션이 `--dereference --hard-dereference`로 묶음), 배포 20분(`timeout`), 월 대역폭 100GB 권장 한도. 시간당 10회 빌드 한도는 사용자 워크플로로 배포하면 적용되지 않는다(GitHub Pages 문서). 아티팩트 저장 한도(Free 500MB)는 public 레포 사용분이 과금 대상이 아니고, 아티팩트 하나(약 340MB)가 보관 1일 뒤 사라진다.
+- 결정적 출력(05 결정적 IV): 같은 소스면 봉투·데이터 바이트가 같아 바뀌지 않은 파일은 브라우저·CDN 캐시가 그대로 맞는다. CI·로컬 결과 비교는 5.5.
 
-1. private `site.yml` 빌드 잡(3절 1~10단계) 끝, `bundle.mjs`가 GNU tar(macOS 로컬은 `gtar`)로 묶는다: `tar --create --file site-bundle.tar --directory site/dist --sort=name --mtime=@0 --owner=0 --group=0 --numeric-owner .`(`-v` 없음). 링크(심볼릭·하드)가 있으면 실패(Pages 요구), 점으로 시작하는 파일은 05 9절 A1에서 이미 0. `sha256sum`을 출력값으로.
-2. `actions/upload-artifact@v7`: `name: site-bundle`, `path: site-bundle.tar`, `retention-days: 1`, `compression-level: 0`(암호문·미디어라 압축 이득 없음), `if-no-files-found: error`. 출력 `artifact-id`.
-3. 디스패치 잡(`needs: build`): `gh api -X POST repos/sguys99/contents-wiki-site/actions/workflows/deploy.yml/dispatches -f ref=main -f inputs[run_id]=… -f inputs[artifact_id]=… -f inputs[sha256]=…`(토큰 `SITE_DISPATCH_TOKEN`). 응답의 `workflow_run_id`로 `gh run watch --exit-status`를 걸어 public 배포가 실패하면 private 실행도 실패로 끝낸다. 응답에 run id가 없으면(구 API 동작) `event=workflow_dispatch`·시작 시각으로 찾는다(7-13 확인).
-4. 성공하면 private 아티팩트를 바로 지운다(`DELETE /repos/{owner}/{repo}/actions/artifacts/{id}`, `GITHUB_TOKEN` `actions: write`). 실패하면 재시도용으로 남기고 보관 1일 뒤 사라진다.
-5. public `deploy.yml`(아래 뼈대): 원본 실행 확인 → 받기 → 지문 확인 → `github-pages` 아티팩트로 올리기 → `actions/deploy-pages@v5` → 정리 잡이 `github-pages` 아티팩트를 지운다(`if: always()`).
+### 5.5 CI가 원본을 받을 수 없을 때 (LFS 한도·장애)
 
-```yaml
-# contents-wiki-site/.github/workflows/deploy.yml (뼈대, 7-13에서 액션을 커밋 SHA로 고정)
-name: deploy
-run-name: deploy                      # 커밋 메시지 등 다른 정보를 실행 이름에 남기지 않음
-on:
-  workflow_dispatch:
-    inputs: { run_id: { required: true }, artifact_id: { required: true }, sha256: { required: true } }
-permissions: {}
-concurrency: { group: pages, cancel-in-progress: false }
-jobs:
-  stage:
-    runs-on: ubuntu-24.04
-    outputs: { pages_artifact: "${{ steps.up.outputs.artifact-id }}" }
-    steps:
-      - run: ./verify-source-run      # gh api로 run_id가 contents-wiki의 site.yml, main, 실패 아님인지. "ok"만 출력
-        env: { GH_TOKEN: "${{ secrets.SOURCE_ARTIFACT_TOKEN }}" }
-      - uses: actions/download-artifact@v8
-        with: { artifact-ids: "${{ inputs.artifact_id }}", path: in, run-id: "${{ inputs.run_id }}",
-                repository: sguys99/contents-wiki, github-token: "${{ secrets.SOURCE_ARTIFACT_TOKEN }}" }
-      - run: ./check-bundle           # sha256 일치, 링크 0, 항목 수만 출력(파일 이름 출력 금지), artifact.tar로 이름 바꿈
-      - id: up
-        uses: actions/upload-artifact@v7   # upload-pages-artifact v5 안의 업로드 단계와 같은 설정
-        with: { name: github-pages, path: artifact.tar, retention-days: 1, if-no-files-found: error }
-  deploy:
-    needs: stage
-    runs-on: ubuntu-24.04
-    permissions: { pages: write, id-token: write }
-    environment: { name: github-pages, url: "${{ steps.d.outputs.page_url }}" }
-    steps: [ { id: d, uses: actions/deploy-pages@v5 } ]
-  cleanup:
-    needs: [stage, deploy]
-    if: always()
-    runs-on: ubuntu-24.04
-    permissions: { actions: write }
-    steps: [ { run: "gh api -X DELETE repos/${{ github.repository }}/actions/artifacts/${{ needs.stage.outputs.pages_artifact }}", env: { GH_TOKEN: "${{ github.token }}" } } ]
+- 조건: LFS 월 사용량 8GB 초과, LFS 장애, 파생본 캐시를 잃었는데 원본을 다시 받기 어려울 때.
+- 왜 로컬 배포가 아닌가: Source가 GitHub Actions인 Pages는 워크플로 실행 안에서 올린 아티팩트만 배포한다. 로컬 PC에는 배포 자격이 없고, 브랜치 게시로 바꾸면 빌드 결과물을 커밋해야 한다(W16에서 버린 방식).
+- 방법: 로컬의 파생본 캐시를 CI 캐시의 씨앗으로 넘긴다. 원본은 로컬 raw에 이미 있어 LFS를 받지 않는다.
+
+```sh
+cd site && npm run build                          # 로컬 확인(site/.env의 VP_SITE_PASSWORD). site/.cache/media가 채워진다
+tag=media-seed-$(git rev-parse --short HEAD)
+tar -cf "$TMPDIR/media-cache.tar" -C .cache media  # 약 340MB
+gh release create "$tag" --prerelease --title "$tag" --notes "06 5.5 파생본 캐시 씨앗, 배포 뒤 지움" "$TMPDIR/media-cache.tar"
+gh workflow run site.yml -f media_release="$tag"
+gh run watch "$(gh run list --workflow site.yml --limit 1 --json databaseId -q '.[0].databaseId')" --exit-status
+gh release delete "$tag" --yes --cleanup-tag
 ```
 
-(`./verify-source-run`, `./check-bundle`은 실제 파일이 아니라 `run:` 안의 짧은 셸이다. public 레포에 스크립트 파일을 두지 않는다.)
-
-#### 비밀값과 권한
-
-| 이름 | 어느 레포의 secret | 무엇 | 범위·권한 | 새면 |
-|---|---|---|---|---|
-| `VP_SITE_PASSWORD` | private `contents-wiki` | 사이트 비밀번호(05 3절) | | 전체 복호화 |
-| `SITE_DISPATCH_TOKEN` | private `contents-wiki` | fine-grained PAT, 소유자 sguys99 | 저장소: `contents-wiki-site` 하나만. 권한: Actions 읽기·쓰기(Metadata 읽기 자동). 만료 1년 이내 | public 레포 실행을 부르거나 취소·삭제할 수 있다. 배포는 흐름 5의 원본 실행 확인 때문에 private `site.yml`의 진짜 번들만 가능 |
-| `SOURCE_ARTIFACT_TOKEN` | public `contents-wiki-site` | fine-grained PAT, 소유자 sguys99 | 저장소: `contents-wiki` 하나만. 권한: Actions 읽기 전용(Metadata 읽기 자동). 만료 1년 이내 | private 레포의 Actions 아티팩트(보관 1일 암호화 번들)와 실행 로그·실행 정보(커밋 메시지 포함)를 읽을 수 있다. 소스 파일은 못 읽는다 |
-| `GITHUB_TOKEN` | 양쪽 자동 | | private: 빌드 잡 `contents: read`, 디스패치 잡 `actions: write`(자기 아티팩트 삭제). public: 최상위 `permissions: {}`, 잡별로 위 뼈대만 | |
-
-- 없앤 것: 이전 설계의 `SITE_DEPLOY_KEY`(배포 레포 쓰기 deploy key)는 쓰지 않는다. public 레포에 push하는 자격이 어디에도 없다.
-- `SOURCE_ARTIFACT_TOKEN` 노출 줄이기: public 워크플로 트리거는 `workflow_dispatch` 하나라 레포 쓰기 권한이 있는 사람(소유자)만 실행할 수 있고, Actions secret은 포크 PR 실행에 전달되지 않는다. private CI 로그에 비밀값을 찍지 않는다(가려지지만 쓰지도 않음).
-- 만료 관리: 두 토큰 만료일을 같은 날로 맞추고 30일 전에 바꾼다. 바꾸는 절차는 7-14 README에 적는다.
-
-#### public 레포 설정 (7-13)
-
-- Pages: Build and deployment → Source **GitHub Actions**. 이 방식은 Jekyll을 돌리지 않으므로 `.nojekyll`이 필요 없다(GitHub Pages 문서: 브랜치에서 게시할 때만 Jekyll). 환경 `github-pages`의 배포 브랜치는 `main`만.
-- Actions → General: GitHub가 만든 액션만 허용(`actions/*`), 기본 워크플로 권한 읽기 전용, **아티팩트와 로그 보관 1일**(public 레포 설정 범위 1~90일).
-- 레포 내용: `.github/workflows/deploy.yml` 하나. README·`dist` 파일·스크립트를 두지 않는다.
-
-#### 한도와 크기
-
-- Pages 아티팩트: gzip tar, 10GB 미만, 링크 없음. 사이트 1GB 이하, 배포 10분 안(`deploy-pages` `timeout` 기본 600000ms). 사이트는 약 380MB(4.4)라 매번 전체를 올린다.
-- **private 아티팩트 저장**: GitHub Free 계정 500MB(Actions limits 문서). 번들 약 380MB 하나는 들어가지만 둘이 겹치면 넘는다. 그래서 `concurrency`(5.1)로 한 번에 하나만 돌리고, 배포가 끝나면 바로 지운다(흐름 4). 번들이 **450MB**를 넘으면 이 방식으로는 위험하므로 그 전에 미디어를 public 레포 Actions 캐시(레포당 10GB)에 두고 private은 페이지·데이터와 새 미디어만 넘기는 방식으로 바꾼다(8-7에서 크기를 재고 결정). public 레포의 아티팩트·실행 시간은 과금되지 않는다.
-- 05의 결정적 IV 덕분에 같은 소스면 번들 바이트가 같다. 커밋 증가량은 이제 없지만, 바뀌지 않은 파일은 브라우저·CDN 캐시가 그대로 맞고, CI·로컬 결과를 바이트로 비교할 수 있다(5.5).
-
-### 5.5 로컬 빌드로 바꾸는 경우
-
-- 조건: LFS 월 사용량 8GB 초과, Actions 사용 시간 부족, CI 장애.
-- 방법: `site/.env`(gitignore)에 `VP_SITE_PASSWORD`, `cd site && npm ci && npm run build`(3절 1~10단계, `site-bundle.tar` 생성). 넘겨주기는 CI와 같은 길을 쓴다: `gh release create bundle-<소스 커밋 7자리> --draft --repo sguys99/contents-wiki site-bundle.tar`(private 레포의 초안 릴리스, 공개되지 않음) → `gh workflow run site.yml --repo sguys99/contents-wiki -f bundle_release=bundle-<7자리>`. 이 입력이 있으면 `site.yml`은 빌드를 건너뛰고 릴리스 자산을 받아(`GITHUB_TOKEN` `contents: read`) 흐름 1의 지문 계산부터 이어 간 뒤 초안 릴리스를 지운다(`contents: write`, 그 잡에만). 로컬 PC에는 배포 자격이 없다.
-- 로컬은 raw가 이미 있어 LFS를 받지 않고, 캐시 `site/.cache/`가 PC에 남는다.
-- 같은 결과 확인: 같은 소스 커밋을 CI와 로컬에서 빌드했을 때 HTML·`.vpe`가 바이트 단위로 같아야 한다(미디어는 인코더 버전 차이로 다를 수 있으나 이름은 같다).
+- CI는 캐시를 복원한 뒤 씨앗을 그 위에 풀고, 다시 `--plan`해서 그래도 빠진 원본만 LFS로 받는다(보통 0). 빌드가 끝나면 파생본 캐시를 저장하므로 다음 실행부터는 평소대로 돈다.
+- 릴리스 자산 전송은 LFS 대역폭이 아니다(자산 하나 2GB 한도). prerelease는 public 레포에서 누구나 받을 수 있지만, 내용은 사이트에 이미 공개된 파생본(+ 사이트가 쓰지 않는 id 2개, 2026-12-12 `dist/m` 1,456/1,458)이고 원본 raw도 레포에 공개돼 있어 새로 드러나는 것이 없다. 초안(draft) 릴리스는 `GITHUB_TOKEN` `contents: read`로 받을 수 없어 쓰지 않는다.
+- 같은 결과 확인: 같은 소스 커밋을 CI와 로컬에서 빌드하면 HTML·`.vpe`가 바이트 단위로 같아야 한다(05 결정적 IV, 7-12 메모의 gzip OS 바이트 고정). 미디어는 인코더 버전(Ubuntu ffmpeg 6.1 계열과 Homebrew 9.0) 차이로 바이트가 다를 수 있으나 이름은 같다. `audit-dist`의 dist 지문은 바닥글 빌드 시각 때문에 빌드마다 다르므로 비교에 쓰지 않는다.
 
 ## 6. 빌드 시간 목표
 
 | 경우 | 목표 | 근거 |
 |---|---|---|
-| CI 첫 빌드(캐시 없음) | 150분 이하 | 추정. M5에서 영상 54개 275초, 사진 표본 221장 순차 297초(장당 약 1.3초) → 전체 약 25분. 2 CPU 러너는 5배 이상 느리다고 보고 2시간 안팎. 첫 빌드는 수동 실행으로 한가한 시간에 |
-| CI 캐시 적중, 미디어 변화 없음 | 빌드 6분 + 넘겨주기·배포 6분 = 12분 이하 | 체크아웃·`npm ci`·lint·캐시 복원(약 370MB)·Astro 113페이지·암호화·검사. 이어서 번들(약 380MB) 올리기, public 받기·다시 올리기, Pages 배포(추정, 7-13 실측) |
-| CI 새 게시물 1건(사진 40장 + 영상 1개) | 16분 이하 | 위 + 파생본 41개 |
+| CI 첫 빌드(캐시 없음) | 150분 이하 | 추정. 7-7 실측 미디어 CPU 사용자 시간 5,630초(M5). public 레포 러너는 4 CPU라, 코어당 M5의 절반 속도로 보면 약 47분 + LFS 1.85GB 받기·캐시 저장(약 2.2GB) 수 분 → 1시간 안팎, 넉넉히 2시간. `timeout-minutes: 300` |
+| CI 캐시 적중, 미디어 변화 없음 | 10분 이하 | 체크아웃·ffmpeg 설치·`npm ci`(약 2분)·파생본 캐시 복원(336MB)·빌드(로컬 10초)·Pages 아티팩트(약 340MB) 올리기·배포(추정, 7-13 실측) |
+| CI 새 게시물 1건(사진 40장 + 영상 1개) | 15분 이하 | 위 + 그 원본 LFS 받기·LFS 캐시 저장(약 1.85GB 올림)·파생본 41개·파생본 캐시 저장 |
 | 로컬 첫 빌드(M5) | 30분 이하 | 위 실측의 합 + 여유 |
 
 8-7에서 실제 시간을 재서 이 표 옆에 적는다.
@@ -286,7 +259,7 @@ jobs:
 
 ## 9. Obsidian 제외 (7-14)
 
-`.obsidian/app.json`의 `userIgnoreFilters`에 이미 `site/`가 있다(2026-12-12 확인: `scripts/`, `.venv/`, `docs/`, `.claude/`, `site/`). `site/node_modules`, `site/dist`, `site/.cache`, `site/.astro`가 모두 이 안이라 더할 것은 없다. 7-14에서 이 상태를 확인하고, `.github/`처럼 새 폴더를 루트에 만들면 그때 더한다.
+`.obsidian/app.json`의 `userIgnoreFilters`에 이미 `site/`가 있다(2026-12-12 확인: `scripts/`, `.venv/`, `docs/`, `.claude/`, `site/`). `site/node_modules`, `site/dist`, `site/.cache`, `site/.astro`가 모두 이 안이라 더할 것은 없다. 7-14에서 이 상태를 확인한다. 7-13에서 만든 `.github/`는 점으로 시작하는 폴더라 Obsidian이 원래 색인하지 않으므로 더하지 않는다. 루트에 다른 새 폴더를 만들면 그때 더한다.
 
 ## 10. 확정된 결정
 
@@ -295,10 +268,10 @@ jobs:
 | W1 | GitHub Pages, 1GB 사이트 한도 → 미디어 500MB·사이트 600MB 예산 |
 | W2 | 원본은 그대로, 파생본만 사이트에(4절) |
 | W3 | Astro 정적 출력, `glob()` 로더(03) |
-| W7 | Actions, 원본 해시 키 캐시(파생본·LFS), 바뀐 것만 받기, 한도 부족 시 로컬 빌드 |
+| W7 | Actions, 원본 해시 키 캐시(파생본·LFS), 파생본이 없는 원본만 LFS로 받기, 5일마다 캐시 유지, 한도 부족 시 로컬 파생본 캐시를 씨앗으로(5.5) |
 | W8 | 제품 사진은 로컬에서 축소본을 만들어 `site/`에 커밋 |
-| W16 | 빌드 결과물을 커밋하지 않음. private CI가 암호화 번들을 아티팩트(보관 1일)로 올리고 public 레포 `deploy.yml`을 디스패치, public은 Actions 읽기 전용 토큰으로 받아 `github-pages` 아티팩트(보관 1일)로 다시 올려 `deploy-pages`로 배포한 뒤 두 아티팩트를 지움. public 레포에는 워크플로 파일 하나. `site`·`base`는 public 레포 이름 |
-| W17 | 개별 페이지 `/p/{h}/`(03 2.1), `pathSalt`는 private 레포 `site/crypto/paths.json`, 빌드 2·7단계에서 E8 |
+| W16 | (2026-12-12 변경) 소스 레포 `contents-wiki`를 public으로 바꾸고 그 레포의 Actions가 빌드해 같은 레포 Pages(Source = GitHub Actions)로 배포. 빌드 결과물은 커밋하지 않고 `github-pages` 아티팩트(보관 1일)로만 넘김. 별도 배포 레포·PAT 없음, secret은 `VP_SITE_PASSWORD` 하나. `base` = `/contents-wiki` |
+| W17 | 개별 페이지 `/p/{h}/`(03 2.1), `pathSalt`는 `site/crypto/paths.json`(레포 공개 뒤로는 누구나 읽음, 3절), 빌드 2·7단계에서 E8 |
 | S7 | 본문 글꼴 Pretendard(서브셋 이름 `VP Sans`) |
 | D3 | 한글 제목 Noto Serif KR |
 | design.md 7.6 | 3단 폭 480·960·1600, 720p H.264 faststart + 포스터, `page-full` 타일, 내용 해시 이름, 바뀐 원본만 재생성, Obsidian 제외 |
@@ -308,31 +281,31 @@ jobs:
 | 항목 | 확인 방법 | 작업 |
 |---|---|---|
 | 버전 고정 | `site/package.json`에 `^`·`~` 없음, `npm ls astro` = 7.5.1, `node -v` = v24.18.0(CI 로그) | 7-6 |
-| `site`·`base` | `dist` HTML의 모든 내부 주소가 `/contents-wiki-site/`로 시작(`grep -rhoE '(href\|src)="/[^"]*' dist \| grep -vc '="/contents-wiki-site/'` = 0) | 7-6, 8-1 |
+| `site`·`base` | `dist` HTML의 모든 내부 주소가 `/contents-wiki/`로 시작(`grep -rhoE '(href\|src)="/[^"]*' dist \| grep -vc '="/contents-wiki/'` = 0). 본문은 암호문이라 평문 단계의 전체 주소는 `check.mjs --post`가 본다 | 7-6, 7-13, 8-1 |
 | 파생본 규칙 | 표본 원본마다 변형 수·폭이 4.2절과 같음, 원본보다 큰 폭 없음, 영상 짧은 변 ≤ 720·`moov`가 앞(`ffprobe`) | 7-7 |
 | 바뀐 원본만 재생성 | 캐시가 찬 상태에서 사진 1장만 바꾼 커밋 → `media.mjs` 로그 "새로 1" | 7-7, 8-7 |
 | 미디어 예산 | `du -sh dist/m` ≤ 500MB, `find dist -size +50M` 0건, 4.4 표 옆에 실측 기록 | 7-7, 8-7 |
-| 사이트 총용량 | `du -sh dist` ≤ 600MB, `site-bundle.tar` ≤ 450MB(5.4) | 8-7 |
-| LFS 대역폭 | 캐시 적중 빌드 로그에 `git lfs pull` 없음, 새 게시물 빌드는 그 게시물 파일만 받음. GitHub 결제 화면의 월 LFS 사용량 기록 | 7-13, 8-8 |
-| 캐시 유지 | 7일 넘게 push가 없어도 keepalive 뒤 빌드가 캐시 적중 | 7-13 |
-| Pages 설정 | public 레포 Pages 소스 = GitHub Actions, `_astro/`·`_data/` 파일이 사이트에서 열림(`.nojekyll` 없이), 환경 `github-pages` 배포 브랜치 `main`만, 아티팩트·로그 보관 1일 | 7-13 |
-| 넘겨주기 | private 실행 → public `deploy` 실행이 1회 생기고 성공하면 private도 성공. 틀린 `run_id`(다른 워크플로·다른 브랜치)로 디스패치하면 public이 원본 확인에서 실패. `sha256`을 바꾸면 실패 | 7-13 |
-| 아티팩트 정리 | 배포 뒤 `gh api repos/sguys99/contents-wiki-site/actions/artifacts`의 `total_count` 0, private 쪽 `site-bundle`도 0. 결제 화면 artifact 저장 사용량 기록(500MB 한도) | 7-13, 8-8 |
-| public 로그 | public 실행 로그 전체(`gh run view --log`)에 `/p/`·`/m/`·`.vpe`·`.html` 경로, stem·핸들 0건. 실행 이름이 `deploy`, 입력은 run id·artifact id·sha256뿐 | 7-13, 8-2 |
-| public 레포 내용 | `git ls-tree -r HEAD` 결과가 `.github/workflows/deploy.yml` 한 줄 | 7-13, 8-2 |
+| 사이트 총용량 | `du -sh dist` ≤ 600MB(Pages 1GB) | 8-7 |
+| LFS 대역폭 | 첫 빌드 로그 "LFS 객체 1432/1432"(약 1.85GB). 캐시 적중 빌드는 "받을 원본 계산" 뒤 LFS 단계가 건너뜀, 새 게시물 빌드는 그 게시물 원본만 받음. GitHub 결제 화면의 월 LFS 사용량 기록 | 7-13, 8-8 |
+| 캐시 유지 | `gh cache list`에 `media-v1-…`·`lfs-v1-…`. 7일 넘게 push가 없어도 keepalive 뒤 빌드가 캐시 적중. 미디어 단계를 일부러 실패시킨 실행 뒤 `media-v1-partial-…`가 생기고 다음 실행이 그것을 복원 | 7-13, 8-8 |
+| Pages 설정 | `gh api repos/sguys99/contents-wiki/pages`의 `build_type` = `workflow`, `_astro/`·`_data/` 파일이 사이트에서 열림(`.nojekyll` 없이), 환경 `github-pages` 배포 브랜치 `main`만 | 7-13 |
+| 배포 | `main` push → `site` 실행 1회, `build`·`deploy` 성공, 환경 URL = `https://sguys99.github.io/contents-wiki/`. 로그인·전 페이지 순회(`auth-check.mjs https://sguys99.github.io/contents-wiki/ --crawl`) | 7-13 |
+| 권한·액션 고정 | 워크플로 최상위 `permissions: {}`, `build` 잡 `contents: read`만, `deploy` 잡 `pages: write`·`id-token: write`만. 모든 `uses:`가 40자 SHA + 태그 주석(`grep -E 'uses: [^ ]+@[0-9a-f]{40} # v' .github/workflows/*.yml`). actionlint 오류 0 | 7-13 |
+| 비밀값 | 실행 로그 전체(`gh run view --log`)에 비밀번호 문자열 0건(가려진 `***`만), secret이 빠지면 "비밀번호 secret 확인" 단계에서 실패 | 7-13, 8-2 |
 | 주소 생성 | `dist/p/` 폴더 101개, 고정 페이지 11개, E8 0(03 11절) | 7-6 |
 | 로컬 빌드 같은 결과 | 같은 커밋의 CI·로컬 `dist` HTML·`.vpe` `diff` 0 | 7-13 |
 | 성능 예산 | Lighthouse(홈·게시물·보드·그래프) 7절 표 이하, LCP·CLS 기록 | 8-7 |
 | 빌드 시간 | 6절 네 경우 실측 | 8-7 |
 | 글꼴 | `dist`의 woff2 3개 합 ≤ 650KB, SUITE 파일 없음, 서브셋 누락 글자 중 한글·라틴 0(그 밖의 드문 문자 ෆ 無 秋 𓇼 등은 시스템 글꼴로 대체, 오케스트레이터 결정 2026-12-12). 650KB까지 5KB 남음: 새 글자로 넘으면 예산을 다시 정한다 | 7-7 |
 | Obsidian | Obsidian 검색에 `site/` 파일이 나오지 않음 | 7-14 |
-| 운영 리허설 | 새 게시물 수집 → 위키 → push → private 빌드 → public 배포 → 사이트 반영, 두 레포 아티팩트 0, 로컬 빌드 경로(5.5)도 한 번 | 8-8 |
-| 토큰 범위 | `SITE_DISPATCH_TOKEN`으로 private 레포 API 호출이 403, `SOURCE_ARTIFACT_TOKEN`으로 private `contents` 읽기가 403(Actions만 됨) | 7-13, 8-2 |
+| 운영 리허설 | 새 게시물 수집 → 위키 → push → `site` 실행 → 사이트 반영, 그 게시물 원본만 LFS로 받음, 씨앗 경로(5.5)도 한 번 | 8-8 |
 
 ## 12. 열린 질문
 
-1. 두 fine-grained PAT(5.4 표)의 만료를 1년으로 할지 더 짧게 할지. 짧을수록 새어도 피해 기간이 짧지만 갱신을 잊으면 배포가 멈춘다. 두 토큰은 사용자가 GitHub 설정에서 직접 만들어 secret으로 넣어야 한다(7-13).
-2. 첫 CI 빌드에 2시간 안팎(추정)이 걸리고 GitHub Free 계정의 Actions 사용 시간을 쓴다. 첫 빌드만 로컬(5.5)에서 하고 CI는 캐시가 찬 뒤부터 쓸 수도 있지만, CI 캐시는 CI 안에서만 채워지므로 CI 첫 빌드는 언젠가 한 번 필요하다. 첫 빌드를 언제 돌릴지 정해야 한다.
+1. 아티팩트·로그 보관 기간. 5.4는 디버깅용으로 7일을 권한다(Pages 아티팩트는 워크플로가 1일로 정함). 이전 설계의 "1일"은 public 레포 로그 노출을 줄이려던 값이라 지금은 이유가 약하다.
+2. 다른 사람의 클론이 소유자 LFS 대역폭을 쓰는 문제(5.3). 사용량이 늘면 raw를 LFS에서 빼거나 레포를 다시 private으로 돌리는 방안(그러면 GitHub Free에서 Pages가 안 됨)을 정해야 한다. 8-8에서 월 사용량을 보고 판단한다.
+
+- 닫은 질문(2026-12-12): PAT 만료 기간은 PAT가 없어져 닫았다(W16 변경). 첫 CI 빌드는 7-13에서 바로 CI로 돌리기로 했다(decisions.md "Phase 7 후반 결정"). 로컬 파생본을 씨앗으로 쓰면(5.5) 첫 빌드의 LFS 1.85GB와 약 1시간을 아낄 수 있지만 결정대로 CI에서 만든다.
 
 ## 실측 (7-7)
 
@@ -429,3 +402,17 @@ jobs:
 - **결정성(5.4·5.5)**: gzip 머리 OS 바이트를 3으로 고정해 macOS·Linux가 같은 바이트를 만든다. 같은 입력 두 번 빌드에서 봉투·데이터 파일 115개가 같았다. `audit-dist`가 마지막 줄에 dist 지문(파일 경로·내용 해시의 해시 앞 16자)을 쓴다. 바닥글의 빌드 시각은 봉투 밖이라 지문은 빌드마다 바뀐다.
 - **글꼴**: 7-12 문구(복호화 실패 보조 문장, 저장소 막힘 안내, "수집 메타데이터"·"회사 자료 폴더")로 652KB / 650KB(7-11은 651KB). 8-7에서 함께 줄인다.
 - **개발 서버 아이콘 주소**: 개발 서버의 `BASE_URL`에 끝 `/`가 없어 `favicon.svg`가 404였다. `Base.astro`가 끝 `/`를 붙인다(빌드 결과는 그대로).
+
+## 구현 메모 (7-13)
+
+2026-12-12 기준. 5절은 W16 변경에 맞춰 다시 썼다.
+
+- **워크플로**: `.github/workflows/site.yml`(빌드·배포), `.github/workflows/site-cache-keepalive.yml`(5일마다 캐시 복원). actionlint 1.7.12(shellcheck 포함, `rhysd/actionlint` 도커 이미지) 오류 0.
+- **10단계 `bundle.mjs` 없앰**: 묶기는 `actions/upload-pages-artifact`가 한다. `build.mjs`는 9단계(`[n/9]`).
+- **lint 명령**: `uv run python …`은 프로젝트 환경 전체(mlx-whisper·ocrmac 등 macOS 전용)를 맞추려 해서 ubuntu에서 실패한다. lint는 pyyaml만 쓰므로 `uv run --no-project --with pyyaml==6.0.4`로 바꿨다(로컬도 같음, uv.lock과 같은 버전).
+- **기준 경로 한 곳**: `site/src/lib/site-base.ts`(`DEFAULT_BASE = "/contents-wiki"`). 시험의 주소 글자도 `/contents-wiki/`로 바꿨다(vitest 302개 통과).
+- **`media.mjs --plan`**: 원형 썸네일(`d160.webp`)도 원본에서 만들므로, 그 변형이 캐시에 없는 카드 사진 원본을 `lfs-need.txt`에 더했다. LFS 캐시 키용 `lfs-oids.txt`(사이트가 쓰는 raw 원본 oid 1,432개)를 새로 쓴다.
+- **CI 흐름 모의 실험**(로컬, 포인터만 있는 클론 `GIT_LFS_SKIP_SMUDGE=1 git clone --depth 1`): 캐시 없이 `--plan` → 받을 원본 1,432개(로컬 계획과 `media-plan.txt` 같음). 파생본 캐시를 넣고 영상·사진·GIF id 3개의 파생본을 지운 뒤 `--plan` → 3개(원형 썸네일 2 포함), 워크플로의 받기 단계 그대로 → 3객체 5.6MB만 받음, `git status`에 raw 변경 없음, `media.mjs` "새로 3", "LFS 객체 3/1432"라 LFS 캐시는 저장하지 않는 쪽으로 판단.
+- **로컬 빌드(기본 base `/contents-wiki/`)**: 112쪽, 내부 주소 18,537개 확인, 배포물 검사 통과(A2·A3·A4·B1·B2·C1·C2 0), 사이트 342.5MB(`dist/m` 335.9MB), 10.1초. `dist` HTML의 `/`로 시작하는 주소 중 `/contents-wiki/` 밖 0건.
+- **Pages 흉내 서버**(`/contents-wiki/` 아래에만 `dist`, 폴더 → `index.html`, 끝 `/` 없는 폴더 → 301, 없는 주소 → `404.html` 상태 404): 봉투 밖 HTML·CSS의 내부 주소 42개 모두 200. `auth-check.mjs --crawl` 40항목 중 39 통과, 전 페이지 110쪽 콘솔 오류 0. 실패 1건 "만료 뒤 다시 로그인 → 보던 페이지(해시 포함)"는 시험의 경쟁 조건이다: 로그인은 `#node=x`까지 붙여 돌려보내지만, 응답이 빠른 서버에서는 그래프 화면이 먼저 그려져 없는 노드 `x`를 해시에서 지운다(`scripts/graph/main.ts` `writeHash`). `astro preview`(같은 dist)에서는 34항목 모두 통과.
+

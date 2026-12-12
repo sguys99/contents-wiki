@@ -45,7 +45,7 @@ Notion DB(큐) / 사용자 URL
 5. **index.md는 스크립트로만 갱신한다.**
 6. **커밋/푸시는 사용자 지시가 있을 때만.**
 7. **언어**: 본문은 한글, 식별자(파일명, YAML key, slug)는 영문 소문자. 예외: 인스타 shortcode는 원형 유지 (명명 규칙 참고).
-8. **레포는 private 유지** (인플루언서 실명, 로그인 쿠키 경로를 다룸).
+8. **레포는 public** (2026-12-12 W16 변경, `docs/web/decisions.md` "Phase 7 후반 결정"). 쿠키·토큰·`.env`·`references/`를 커밋하지 않고, 바꾼 사이트 비밀번호는 레포·문서 어디에도 쓰지 않는다.
 9. **링크는 Vault 루트 기준 전체 경로 wikilink.** `[[wiki/influencers/spspxm123]]`, `[[wiki/products/trofico-4drops]]`, 이미지 임베드 `![[raw/blog/{stem}/images/007.jpg]]`. 표 안에서는 짧은 별칭을 붙인다(`[[전체/경로\|짧은 이름]]`, templates.md 0절). Markdown 링크 대신 wikilink (`.obsidian/app.json`: `newLinkFormat: absolute`, `useMarkdownLinks: false`).
 10. **허브의 auto 구역은 스크립트 전용.** `<!-- auto:start -->` ~ `<!-- auto:end -->` 사이는 `build_index.py`만 갱신한다. 손으로 고치지 않는다. 구역 밖 서술은 사람/Claude가 편집한다.
 11. **인용은 원문 그대로** (`> "..."`). 오탈자도 고치지 않는다. 출처 위치(문단·슬라이드 번호·영상 시각)를 함께 적는다. OCR(`ocr.json`)은 검색 보조용이므로 인용 전에 이미지를 직접 보고 확인한다.

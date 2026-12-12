@@ -4,8 +4,9 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { defineConfig } from "astro/config";
 import { vpMarkdownProcessor } from "./src/lib/markdown.ts";
+import { DEFAULT_BASE } from "./src/lib/site-base.ts";
 
-const base = process.env.VP_BASE ?? "/contents-wiki-site"; // public 레포 이름(W16, 7-13 확정)
+const base = process.env.VP_BASE ?? DEFAULT_BASE; // 레포 이름 contents-wiki(W16 변경, 7-13). src/lib/site-base.ts
 const here = path.dirname(fileURLToPath(import.meta.url));
 // VP_DIST: 출력 폴더 이름(기본 dist). check.mjs·media.mjs --publish와 같은 값. 여러 빌드를 나란히 돌릴 때 캐시도 따로 둔다
 const dist = process.env.VP_DIST;

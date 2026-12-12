@@ -20,7 +20,7 @@ const X = Number(arg("x", 5));
 const site = path.resolve(import.meta.dirname, "..");
 const out = path.resolve(site, arg("out", `.cache/graph-fixture-x${X}.vpe`));
 const t0 = performance.now();
-const { build } = buildGraph(siteData("/contents-wiki-site/"));
+const { build } = buildGraph(siteData("/contents-wiki/"));
 const d = build.data;
 const hx = (s) => createHash("sha256").update(s).digest("hex").slice(0, 12);
 const copyId = (id, k) => (k === 0 ? id : hx(`${id}#${k}`));

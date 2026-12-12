@@ -1,0 +1,32 @@
+# 빌드 캐시 유지 (06 5.3). Actions 캐시는 7일 동안 접근이 없으면 지워진다.
+# 5일마다 파생본·LFS 객체 캐시를 복원만 해서 접근 시각을 새로 한다. 복원은 Actions 캐시 전송이라 LFS 대역폭을 쓰지 않는다.
+# 경로(path) 글자는 site.yml과 똑같아야 같은 캐시로 본다.
+# 주의: public 레포의 schedule 워크플로는 레포 활동이 60일 없으면 GitHub가 끈다(그때는 Actions 화면에서 다시 켠다).
+name: site-cache-keepalive
+run-name: site-cache-keepalive
+
+on:
+  schedule:
+    - cron: "23 18 */5 * *"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  touch:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: 파생본 캐시 복원
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: site/.cache/media
+          key: media-v1-keepalive
+          restore-keys: media-v1-
+
+      - name: LFS 객체 캐시 복원
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .git/lfs/objects
+          key: lfs-v1-keepalive
+          restore-keys: lfs-v1-

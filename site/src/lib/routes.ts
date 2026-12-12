@@ -104,7 +104,7 @@ export function buildRouteTable(
   return { byKey, byHash, salt };
 }
 
-/** BASE_URL과 경로를 잇는다. base는 "/contents-wiki-site" 또는 "/contents-wiki-site/" 모두 받는다 */
+/** BASE_URL과 경로를 잇는다. base는 "/contents-wiki" 또는 "/contents-wiki/" 모두 받는다 */
 export function withBase(base: string, rel: string): string {
   const b = base.endsWith("/") ? base : `${base}/`;
   return b + rel.replace(/^\//, "");

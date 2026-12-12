@@ -21,7 +21,7 @@ import { relaxTags, ringRadius, spring, treeLayout } from "./tool-geom.ts";
 import { DEFAULT_STATE, initialView, parseHash, stateHash } from "./url.ts";
 import type { InfluencerNode, PostNode } from "./types.ts";
 
-const BASE = "/contents-wiki-site/";
+const BASE = "/contents-wiki/";
 const r1 = buildGraph(siteData(BASE));
 const g = r1.graph;
 const m = buildModel(g);

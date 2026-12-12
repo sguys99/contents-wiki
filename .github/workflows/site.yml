@@ -1,0 +1,214 @@
+# 웹 위키 빌드·배포 (docs/web/spec/06-build-media-deploy.md 5절, W7·W16 변경 7-13).
+# 이 레포(sguys99/contents-wiki, public)가 스스로 빌드해 GitHub Pages(Source = GitHub Actions)로 배포한다.
+# 주소: https://sguys99.github.io/contents-wiki/
+#
+# LFS 대역폭(GitHub Free 월 10GB)을 아끼는 순서(06 5.2·5.3):
+#   체크아웃은 LFS 포인터만 → media.mjs --plan으로 필요한 파생본 id 목록 → 파생본 캐시 복원
+#   → 다시 --plan으로 "파생본이 없는 원본"만 골라(lfs-need.txt) → 그 원본만 LFS 객체 캐시 또는 git lfs pull로 받는다.
+#   파생본 캐시가 맞으면 LFS를 한 바이트도 받지 않는다.
+# 외부 액션은 커밋 SHA로 고정한다(주석은 태그). 바꿀 때는 gh api repos/{owner}/{repo}/git/ref/tags/{tag}로 SHA를 확인한다.
+name: site
+run-name: site ${{ github.event_name == 'workflow_dispatch' && '(수동)' || '' }}
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "wiki/**"
+      - "raw/**"
+      - "outputs/**"
+      - "site/**"
+      - "scripts/lint_wiki.py"
+      - "scripts/wiki_common.py"
+      - "scripts/build_index.py"
+      - "scripts/new_post.py"
+      - ".github/workflows/site.yml"
+  workflow_dispatch:
+    inputs:
+      media_release:
+        description: "파생본 캐시 씨앗 릴리스 태그(06 5.5, 로컬 site/.cache/media를 올린 prerelease). 비우면 평소대로"
+        required: false
+        default: ""
+        type: string
+
+permissions: {}
+
+# Pages 배포는 한 번에 하나. 진행 중인 실행은 끊지 않고, 기다리는 실행은 가장 최근 것 하나만 남는다
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+env:
+  VP_SITE: https://sguys99.github.io
+  VP_BASE: /contents-wiki
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    # 첫 빌드(캐시 없음)는 파생본 1,458개를 모두 만든다. 표준 러너 작업 한도 6시간 안에서 넉넉히
+    timeout-minutes: 300
+    permissions:
+      contents: read
+    defaults:
+      run:
+        shell: bash
+        working-directory: site
+    steps:
+      - name: 체크아웃(LFS 포인터만)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          lfs: false
+          fetch-depth: 1
+
+      - name: 비밀번호 secret 확인
+        env:
+          VP_SITE_PASSWORD: ${{ secrets.VP_SITE_PASSWORD }}
+        run: |
+          if [ -z "${VP_SITE_PASSWORD}" ]; then
+            echo "::error::VP_SITE_PASSWORD secret이 없습니다(06 5.4, 05 3절)"
+            exit 1
+          fi
+
+      - name: Node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: site/.nvmrc
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+
+      - name: uv(lint, 글꼴 서브셋)
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: "0.11.32"
+          enable-cache: false
+
+      - name: ffmpeg(영상·GIF 파생본, ffprobe)
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends ffmpeg > /dev/null
+          ffmpeg -hide_banner -version | head -n 1
+
+      - name: npm ci
+        run: npm ci --no-audit --no-fund
+
+      - name: 빠른 점검(lint, 빌드 전 점검)
+        run: |
+          (cd .. && uv run --no-project --with pyyaml==6.0.4 python scripts/lint_wiki.py)
+          node scripts/check.mjs --pre
+
+      - name: 미디어 계획(캐시 키)
+        id: plan
+        run: |
+          node scripts/media.mjs --plan > "$RUNNER_TEMP/plan-1.log"
+          grep -m1 '^필요' "$RUNNER_TEMP/plan-1.log"
+          # 키: 필요한 파생본 id 목록의 해시(원본 oid + 레시피 버전으로 정해지므로 원본·레시피가 같으면 같은 키)
+          echo "media-key=media-v1-$(sha256sum .cache/media-plan.txt | cut -c1-64)" >> "$GITHUB_OUTPUT"
+
+      - name: 파생본 캐시 복원
+        id: media-cache
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: site/.cache/media
+          key: ${{ steps.plan.outputs.media-key }}
+          restore-keys: media-v1-
+
+      - name: 파생본 캐시 씨앗(수동 입력 media_release)
+        if: github.event_name == 'workflow_dispatch' && inputs.media_release != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.media_release }}
+        run: |
+          gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --pattern media-cache.tar --dir "$RUNNER_TEMP"
+          mkdir -p .cache
+          tar -xf "$RUNNER_TEMP/media-cache.tar" -C .cache --no-same-owner
+          rm -f "$RUNNER_TEMP/media-cache.tar"
+          echo "씨앗 파생본 $(find .cache/media -type f | wc -l)개"
+
+      - name: 받을 원본 계산(캐시 복원 뒤)
+        id: need
+        run: |
+          node scripts/media.mjs --plan > "$RUNNER_TEMP/plan-2.log"
+          grep -m1 '^필요' "$RUNNER_TEMP/plan-2.log"
+          echo "count=$(wc -l < .cache/lfs-need.txt | tr -d ' ')" >> "$GITHUB_OUTPUT"
+          echo "lfs-key=lfs-v1-$(sha256sum .cache/lfs-oids.txt | cut -c1-64)" >> "$GITHUB_OUTPUT"
+
+      - name: LFS 객체 캐시 복원
+        id: lfs-cache
+        if: steps.need.outputs.count != '0'
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .git/lfs/objects
+          key: ${{ steps.need.outputs.lfs-key }}
+          restore-keys: lfs-v1-
+
+      - name: 파생본이 없는 원본만 LFS로 받기
+        id: lfs
+        if: steps.need.outputs.count != '0'
+        working-directory: .
+        run: |
+          # 이미 캐시로 복원된 객체는 git lfs가 다시 받지 않는다. 인자 길이 한도 때문에 200개씩 나눈다
+          split -l 200 site/.cache/lfs-need.txt "$RUNNER_TEMP/lfs-need-"
+          for f in "$RUNNER_TEMP"/lfs-need-*; do
+            git lfs pull --include="$(paste -sd, "$f")" --exclude=""
+          done
+          # 사이트가 쓰는 raw 원본 oid가 모두 있어야 LFS 캐시를 저장한다(일부만 있는 캐시를 정확한 키로 남기지 않게)
+          have=0; total=0
+          while read -r oid; do
+            total=$((total + 1))
+            if [ -f ".git/lfs/objects/${oid:0:2}/${oid:2:2}/${oid}" ]; then have=$((have + 1)); fi
+          done < site/.cache/lfs-oids.txt
+          echo "LFS 객체 ${have}/${total}, $(du -sh .git/lfs/objects | cut -f1)"
+          echo "complete=$([ "$have" = "$total" ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
+
+      - name: LFS 객체 캐시 저장
+        if: steps.lfs.outputs.complete == 'true' && steps.lfs-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .git/lfs/objects
+          key: ${{ steps.need.outputs.lfs-key }}
+
+      - name: 미디어 파생본
+        id: media
+        run: node scripts/media.mjs
+
+      # 실패·취소돼도 만든 만큼은 남긴다(partial 키). 다음 실행이 restore-keys로 가장 최근 것을 받는다
+      - name: 파생본 캐시 저장
+        if: >-
+          always() && steps.media-cache.outputs.cache-hit != 'true' &&
+          (steps.media.outcome == 'success' || steps.media.outcome == 'failure' || steps.media.outcome == 'cancelled')
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: site/.cache/media
+          key: ${{ steps.media.outcome == 'success' && steps.plan.outputs.media-key || format('media-v1-partial-{0}-{1}', github.run_id, github.run_attempt) }}
+
+      - name: 빌드(npm run build, 06 3절 1~9단계)
+        env:
+          VP_SITE_PASSWORD: ${{ secrets.VP_SITE_PASSWORD }}
+        run: npm run build
+
+      - name: 결과 크기
+        run: |
+          echo "dist $(du -sh dist | cut -f1), 파일 $(find dist -type f | wc -l)개, dist/m $(du -sh dist/m | cut -f1)"
+
+      - name: Pages 아티팩트 올리기
+        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: site/dist/
+          retention-days: 1
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Pages 배포
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+        with:
+          timeout: "1200000"

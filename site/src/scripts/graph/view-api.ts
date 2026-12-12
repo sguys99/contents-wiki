@@ -38,7 +38,7 @@ export interface ViewContext {
   motion: Motion;
   /** 사이트 기준 경로(끝 /). 링크는 노드 href를 그대로 쓴다 */
   base: string;
-  /** 파생본 주소: media("abc…", "d160.webp") → /contents-wiki-site/m/abc…-d160.webp */
+  /** 파생본 주소: media("abc…", "d160.webp") → /contents-wiki/m/abc…-d160.webp */
   media(id: string, variant: string): string;
   getState(): Readonly<GraphState>;
   /**

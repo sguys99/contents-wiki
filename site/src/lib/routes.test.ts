@@ -108,8 +108,8 @@ describe("실제 위키 경로 표", () => {
 
 describe("주소 잇기", () => {
   it("base 끝 슬래시 유무와 관계없이 같다", () => {
-    expect(withBase("/contents-wiki-site", "posts/")).toBe("/contents-wiki-site/posts/");
-    expect(withBase("/contents-wiki-site/", "/posts/")).toBe("/contents-wiki-site/posts/");
+    expect(withBase("/contents-wiki", "posts/")).toBe("/contents-wiki/posts/");
+    expect(withBase("/contents-wiki/", "/posts/")).toBe("/contents-wiki/posts/");
     expect(pageHref("/b/", "3dbcf10cd361")).toBe("/b/p/3dbcf10cd361/");
   });
 });

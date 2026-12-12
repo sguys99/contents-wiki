@@ -1,5 +1,5 @@
 // 7-12 로그인·암호화 점검(헤드리스 Chrome). 암호화된 빌드(npm run build)를 astro preview로 띄운 뒤:
-//   node auth-check.mjs http://127.0.0.1:4329/contents-wiki-site/ --dist ../../../../site/dist [--shots out] [--crawl] [--pw 값]
+//   node auth-check.mjs http://127.0.0.1:4329/contents-wiki/ --dist ../../../../site/dist [--shots out] [--crawl] [--pw 값]
 // 비밀번호는 --pw 또는 환경 변수 VP_SITE_PASSWORD(없으면 site/.env). 출력에 비밀번호를 쓰지 않는다.
 // 점검: 로그인 전 직접 주소 → 로그인(next·reason), 틀린 id·pw 문구와 키 미저장, 5번 실패 잠금·다시 열기·풀림, 맞는 로그인 → next(해시 포함),
 //       7일 기억(exp-iat), 기억하지 않기(sessionStorage, 새 탭 로그인), 이미 로그인, next 검사, 로그아웃(두 저장소·담기 목록, 다른 탭 잠김),
@@ -13,7 +13,7 @@ import path from 'node:path';
 const argv = process.argv.slice(2);
 const flag = (k, d) => { const i = argv.indexOf(`--${k}`); return i >= 0 && argv[i + 1] && !argv[i + 1].startsWith('--') ? argv[i + 1] : d; };
 const has = (k) => argv.includes(`--${k}`);
-const BASE = argv.find((a) => /^https?:/.test(a)) ?? 'http://127.0.0.1:4329/contents-wiki-site/';
+const BASE = argv.find((a) => /^https?:/.test(a)) ?? 'http://127.0.0.1:4329/contents-wiki/';
 const basePath = new URL(BASE).pathname;
 const dist = path.resolve(flag('dist', path.join(import.meta.dirname, '../../../../site/dist')));
 const shots = flag('shots', null);

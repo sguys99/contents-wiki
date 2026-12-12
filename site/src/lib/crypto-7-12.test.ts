@@ -72,10 +72,10 @@ describe("바이트 도우미", () => {
     expect(await kidOf(new Uint8Array(16))).not.toBe(k);
   });
   it("논리 경로", () => {
-    expect(logicalPathOf("/contents-wiki-site/p/abc123abc123/", "/contents-wiki-site/")).toBe("/p/abc123abc123/");
-    expect(logicalPathOf("/contents-wiki-site/posts", "/contents-wiki-site")).toBe("/posts/");
-    expect(logicalPathOf("/contents-wiki-site/", "/contents-wiki-site/")).toBe("/");
-    expect(logicalPathOf("/contents-wiki-site/guide/index.html", "/contents-wiki-site/")).toBe("/guide/");
+    expect(logicalPathOf("/contents-wiki/p/abc123abc123/", "/contents-wiki/")).toBe("/p/abc123abc123/");
+    expect(logicalPathOf("/contents-wiki/posts", "/contents-wiki")).toBe("/posts/");
+    expect(logicalPathOf("/contents-wiki/", "/contents-wiki/")).toBe("/");
+    expect(logicalPathOf("/contents-wiki/guide/index.html", "/contents-wiki/")).toBe("/guide/");
     expect(logicalOf("index.html")).toBe("/");
     expect(logicalOf(path.join("p", "0123456789ab", "index.html"))).toBe("/p/0123456789ab/");
   });
@@ -272,22 +272,22 @@ describe("실패 대기", () => {
 });
 
 describe("next 검사와 로그인 주소", () => {
-  const B = "/contents-wiki-site/";
+  const B = "/contents-wiki/";
   it.each([
-    ["/contents-wiki-site/p/0123456789ab/#img-3", "/contents-wiki-site/p/0123456789ab/#img-3"],
-    ["/contents-wiki-site/posts/?product=x", "/contents-wiki-site/posts/?product=x"],
+    ["/contents-wiki/p/0123456789ab/#img-3", "/contents-wiki/p/0123456789ab/#img-3"],
+    ["/contents-wiki/posts/?product=x", "/contents-wiki/posts/?product=x"],
     [null, B],
     ["https://evil.example/", B],
     ["//evil.example/", B],
-    ["/contents-wiki-site/\\evil", B],
+    ["/contents-wiki/\\evil", B],
     ["/other/", B],
-    ["/contents-wiki-site/login/?next=x", B],
-    ["/contents-wiki-site//evil.example", B],
+    ["/contents-wiki/login/?next=x", B],
+    ["/contents-wiki//evil.example", B],
     ["javascript:alert(1)", B],
   ])("%s → %s", (n, want) => expect(safeNext(n, B)).toBe(want));
   it("loginUrl", () => {
-    expect(loginUrl(B, "/contents-wiki-site/graph/#node=a", "expired")).toBe("/contents-wiki-site/login/?next=%2Fcontents-wiki-site%2Fgraph%2F%23node%3Da&reason=expired");
-    expect(loginUrl("/contents-wiki-site", null, "logout")).toBe("/contents-wiki-site/login/?reason=logout");
+    expect(loginUrl(B, "/contents-wiki/graph/#node=a", "expired")).toBe("/contents-wiki/login/?next=%2Fcontents-wiki%2Fgraph%2F%23node%3Da&reason=expired");
+    expect(loginUrl("/contents-wiki", null, "logout")).toBe("/contents-wiki/login/?reason=logout");
   });
 });
 
@@ -298,9 +298,9 @@ function runGate(mode: "page" | "login", opts: { local?: string | null; session?
   if (opts.session) s.session.setItem(KEY_NAME, opts.session);
   const replaced: string[] = [];
   const style: Record<string, string> = {};
-  const location = { pathname: "/contents-wiki-site/p/0123456789ab/", search: opts.search ?? "", hash: "#img-2", replace: (u: string) => replaced.push(u) };
+  const location = { pathname: "/contents-wiki/p/0123456789ab/", search: opts.search ?? "", hash: "#img-2", replace: (u: string) => replaced.push(u) };
   const win = { crypto: opts.crypto === false ? {} : { subtle: {} } };
-  const src = gateScript("/contents-wiki-site/", "a1b2c3d4", mode);
+  const src = gateScript("/contents-wiki/", "a1b2c3d4", mode);
   const DateNow = { now: () => opts.now ?? 1000 };
   new Function("location", "localStorage", "sessionStorage", "window", "crypto", "document", "Date", src)(
     location,
@@ -328,7 +328,7 @@ describe("부트 스크립트(boot.ts)", () => {
   ])("%j → reason=%s, next = 경로+검색+해시, 화면 가림", (o, reason) => {
     const r = runGate("page", { ...o, search: "?a=1" });
     expect(r.hidden).toBe(true);
-    expect(r.replaced).toEqual([`/contents-wiki-site/login/?next=${encodeURIComponent("/contents-wiki-site/p/0123456789ab/?a=1#img-2")}&reason=${reason}`]);
+    expect(r.replaced).toEqual([`/contents-wiki/login/?next=${encodeURIComponent("/contents-wiki/p/0123456789ab/?a=1#img-2")}&reason=${reason}`]);
     expect(r.s.local.getItem(KEY_NAME)).toBeNull();
   });
   it("WebCrypto가 없으면 reason 없이 로그인으로(로그인 화면이 안내)", () => {
@@ -345,21 +345,21 @@ describe("부트 스크립트(boot.ts)", () => {
     }
   });
   it("로그인 화면: 이미 로그인이면 next로, reason이 있거나 next가 바깥이면 그대로·홈", () => {
-    expect(runGate("login", { local: rec(), search: `?next=${encodeURIComponent("/contents-wiki-site/graph/#node=a")}` }).replaced).toEqual(["/contents-wiki-site/graph/#node=a"]);
-    expect(runGate("login", { local: rec(), search: "?next=%2F%2Fevil.example" }).replaced).toEqual(["/contents-wiki-site/"]);
-    expect(runGate("login", { local: rec(), search: "?next=https%3A%2F%2Fevil.example" }).replaced).toEqual(["/contents-wiki-site/"]);
-    expect(runGate("login", { local: rec(), search: "?next=%2Fcontents-wiki-site%2F%2Fevil.example" }).replaced).toEqual(["/contents-wiki-site/"]);
+    expect(runGate("login", { local: rec(), search: `?next=${encodeURIComponent("/contents-wiki/graph/#node=a")}` }).replaced).toEqual(["/contents-wiki/graph/#node=a"]);
+    expect(runGate("login", { local: rec(), search: "?next=%2F%2Fevil.example" }).replaced).toEqual(["/contents-wiki/"]);
+    expect(runGate("login", { local: rec(), search: "?next=https%3A%2F%2Fevil.example" }).replaced).toEqual(["/contents-wiki/"]);
+    expect(runGate("login", { local: rec(), search: "?next=%2Fcontents-wiki%2F%2Fevil.example" }).replaced).toEqual(["/contents-wiki/"]);
     expect(runGate("login", { local: rec(), search: "?reason=logout" }).replaced).toEqual([]);
-    expect(runGate("login", { search: "?next=%2Fcontents-wiki-site%2F" }).replaced).toEqual([]);
+    expect(runGate("login", { search: "?next=%2Fcontents-wiki%2F" }).replaced).toEqual([]);
   });
   it("모든 보호 페이지에서 같은 글자(CSP 해시 하나)", () => {
-    expect(gateScript("/contents-wiki-site", "a1b2c3d4", "page")).toBe(gateScript("/contents-wiki-site/", "a1b2c3d4", "page"));
+    expect(gateScript("/contents-wiki", "a1b2c3d4", "page")).toBe(gateScript("/contents-wiki/", "a1b2c3d4", "page"));
     expect(gateScript("/x/", "a1b2c3d4", "page")).not.toContain("\n");
   });
 });
 
 // ---------- encrypt.mjs 변환 ----------
-const PAGE = `<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><script>theme()</script><meta name="description" content="설명"><title>파스타 &amp; 샐러드, VANAPLACE 위키</title></head><body data-base="/contents-wiki-site/"><header>머리</header><main id="main" tabindex="-1"><h1>파스타 샐러드</h1><script type="module">import "./toc.js";</script><script type="application/json" id="vp-ui">{"stem":"x"}</script><p>본문</p><script type="module" src="/contents-wiki-site/_astro/Post.js"></script></main><footer>바닥</footer></body></html>`;
+const PAGE = `<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><script>theme()</script><meta name="description" content="설명"><title>파스타 &amp; 샐러드, VANAPLACE 위키</title></head><body data-base="/contents-wiki/"><header>머리</header><main id="main" tabindex="-1"><h1>파스타 샐러드</h1><script type="module">import "./toc.js";</script><script type="application/json" id="vp-ui">{"stem":"x"}</script><p>본문</p><script type="module" src="/contents-wiki/_astro/Post.js"></script></main><footer>바닥</footer></body></html>`;
 
 describe("encrypt.mjs", () => {
   it("<main>을 봉투로, 실행 스크립트는 밖으로, JSON 섬은 안에, 제목은 일반 문구", async () => {

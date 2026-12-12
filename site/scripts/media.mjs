@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // 미디어 파이프라인 (06 4절, 7-7). 빌드 3단계.
 //   node scripts/media.mjs            원본 → 파생본(site/.cache/media/), site/src/data/media-manifest.json
-//   node scripts/media.mjs --plan     필요한 id 목록(site/.cache/media-plan.txt)과 캐시에 없는 raw 원본 경로(site/.cache/lfs-need.txt)만 쓴다(LFS 내려받기 없이)
+//   node scripts/media.mjs --plan     필요한 id 목록(site/.cache/media-plan.txt), 캐시에 없는 raw 원본 경로(site/.cache/lfs-need.txt, 원형 썸네일 포함),
+//                                     raw 원본 oid 목록(site/.cache/lfs-oids.txt, CI LFS 캐시 키)만 쓴다(LFS 내려받기 없이)
 //   node scripts/media.mjs --publish  dist 안 페이지·데이터가 가리키는 id의 파생본을 dist/m/로 복사(7-12 encrypt.mjs 전까지 임시)
 // 원본: 위키가 있는 stem의 raw 폴더(images, cover, keyframes, thumbnail, video.mp4, page-full.png),
 //       제품 사진 축소본(site/src/data/product-photos.json), 사이트 사진(site/src/assets/photos/).
@@ -81,10 +82,18 @@ const missing = [...needed.values()].filter((n) => !isCached(n.id));
 if (args.has("--plan")) {
   const ids = [...needed.keys()].sort();
   writeFileSync(path.join(site, ".cache", "media-plan.txt"), ids.join("\n") + "\n");
-  // CI 5.2: 캐시에 없는 id의 raw 원본만 git lfs pull --include로 받는다(커밋된 제품·사이트 사진은 LFS가 아님)
-  const need = [...new Set(missing.map((n) => n.paths[0]).filter((p) => p.startsWith("raw/")))].sort();
+  // CI 5.2: 캐시에 없는 id의 raw 원본만 git lfs pull --include로 받는다(커밋된 제품·사이트 사진은 LFS가 아님).
+  // 원형 썸네일(d160)도 원본에서 만드므로, 그 변형이 캐시에 없는 카드 사진의 원본을 더한다
+  const discMissing = [...discSources()].filter(([id]) => {
+    const e = index[id];
+    return !(e && e.disc === DISC_TAG && e.variants?.[DISC.variant] && existsSync(path.join(cacheDir, `${id}-${DISC.variant}`)));
+  });
+  const need = [...new Set([...missing.map((n) => n.paths[0]), ...discMissing.map(([, p]) => p)].filter((p) => p.startsWith("raw/")))].sort();
   writeFileSync(path.join(site, ".cache", "lfs-need.txt"), need.length ? need.join("\n") + "\n" : "");
-  log(`필요 ${ids.length}개, 캐시에 없음 ${missing.length}개 → site/.cache/media-plan.txt, 받을 LFS 원본 ${need.length}개 → site/.cache/lfs-need.txt`);
+  // LFS 객체 캐시 키(5.3): 사이트가 쓰는 raw 원본 전체의 oid(내용이 같은 파일은 한 번)
+  const lfsOids = [...new Set(sources.filter((s) => s.path.startsWith("raw/")).map((s) => oids.get(s.path)))].sort();
+  writeFileSync(path.join(site, ".cache", "lfs-oids.txt"), lfsOids.join("\n") + "\n");
+  log(`필요 ${ids.length}개, 캐시에 없음 ${missing.length}개(원형 썸네일 ${discMissing.length}) → site/.cache/media-plan.txt, 받을 LFS 원본 ${need.length}개 → site/.cache/lfs-need.txt, raw oid ${lfsOids.length}개 → site/.cache/lfs-oids.txt`);
   for (const n of missing.sort((a, b) => a.id.localeCompare(b.id))) log(`${n.id}\t${n.paths[0]}`);
   process.exit(0);
 }

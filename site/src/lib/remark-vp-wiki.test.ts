@@ -11,7 +11,7 @@ import { pathHash } from "./routes.ts";
 import { type IndexEntry, type SiteIndex, indexFromEntries } from "./wiki-index.ts";
 
 const SALT = "00112233445566778899aabbccddeeff";
-const BASE = "/contents-wiki-site/";
+const BASE = "/contents-wiki/";
 const REEL = "20260306-insta-lalajipbop-DVi-5NAEtK2";
 const BLOG = "20251226-blog-byobyoblog-224122689518";
 const H = (key: string) => {

@@ -320,7 +320,7 @@ describe("실제 데이터 묶음(03 6.1·6.2)", async () => {
   const { siteData, boardCount } = await import("./site-data.ts");
   const { defaultMediaResolver, ManifestMediaResolver } = await import("./media.ts");
   const { loadSiteIndex } = await import("./wiki-index.ts");
-  const b = await dataBundle("/contents-wiki-site/");
+  const b = await dataBundle("/contents-wiki/");
   it("게시물 57건, 인플루언서 32명, 제품 7개, 기간 4개", () => {
     const p = b.json.posts;
     expect([p.posts.length, p.influencers.length, p.products.length, p.periods.length]).toEqual([57, 32, 7, 4]);
@@ -334,7 +334,7 @@ describe("실제 데이터 묶음(03 6.1·6.2)", async () => {
     const index = loadSiteIndex();
     const r = defaultMediaResolver(index.root);
     if (r instanceof ManifestMediaResolver) expect(boardCount(r.manifest.sources, (id) => r.manifest.media[id]?.recipe)).toBe(board.count);
-    expect(siteData("/contents-wiki-site/").posts.length).toBe(57);
+    expect(siteData("/contents-wiki/").posts.length).toBe(57);
   });
   it("파일: gzip을 풀면 같은 JSON, versions는 sha256 앞 8자", () => {
     const posts = b.files.get("posts.vpe")!;

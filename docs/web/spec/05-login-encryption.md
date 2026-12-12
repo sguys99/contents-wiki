@@ -1,12 +1,12 @@
 # 05 로그인과 암호화
 
 > Phase 7-5 상세 명세. 구현 작업: 7-12(로그인 화면·암호화 후처리·상태 화면), 7-13(비밀값을 CI secret으로), 7-6(경로·`noindex` 레이아웃). 검증: 8-2(보안), 8-8(비밀번호 변경 리허설).
-> 기준: `docs/web/decisions.md` W1·W5·W6·W10·W14·W16·W17, `docs/web/design.md` 7.3(로그인·상태 화면)·7.5, CLAUDE.md 운영 규칙 8(레포 private)·12(비밀정보 미저장).
+> 기준: `docs/web/decisions.md` W1·W5·W6·W10·W14·W16·W17, `docs/web/design.md` 7.3(로그인·상태 화면)·7.5, CLAUDE.md 운영 규칙 8(레포 private, W16 변경으로 7-13 공개 전환 때 고침)·12(비밀정보 미저장).
 > API 근거: MDN(`/mdn/content`) SubtleCrypto `deriveKey`·`deriveBits`·`Pbkdf2Params`·`HkdfParams`·`AesGcmParams`·`exportKey`, `DecompressionStream`. 반복 횟수 근거: OWASP Password Storage Cheat Sheet(`/owasp/cheatsheetseries`). 모두 2026-12-12 Context7로 확인.
 
 ## 1. 목적과 범위
 
-GitHub Pages(공개 호스팅)와 public 레포의 배포 워크플로(W16)를 거치는 동안, 비밀번호를 모르는 사람이 위키 본문과 데이터를 읽지 못하고 주소만으로 무엇이 있는지 알지 못하게 한다(W17). 서버가 없으므로 "로그인"은 비밀번호로 복호화 키를 만드는 일이다. 이 문서는 키 유도, 암호문 봉투 형식, 키 보관, 화면 흐름, 비밀번호 변경, 노출 줄이기, 공개되는 것의 목록, 배포 결과물 금지 목록과 그 검사, 한계를 정한다. 무엇을 암호화할지(데이터 형식)는 03, 배포 파이프라인 위치는 06.
+GitHub Pages(공개 호스팅)와 배포 워크플로(W16)를 거치는 동안, 비밀번호를 모르는 사람이 위키 본문과 데이터를 읽지 못하고 주소만으로 무엇이 있는지 알지 못하게 한다(W17). 서버가 없으므로 "로그인"은 비밀번호로 복호화 키를 만드는 일이다. 이 문서는 키 유도, 암호문 봉투 형식, 키 보관, 화면 흐름, 비밀번호 변경, 노출 줄이기, 공개되는 것의 목록, 배포 결과물 금지 목록과 그 검사, 한계를 정한다. 무엇을 암호화할지(데이터 형식)는 03, 배포 파이프라인 위치는 06.
 
 ## 2. 보호 범위 (W6 S2)
 
@@ -100,20 +100,20 @@ AES-256-GCM, 태그 128비트(MDN `AesGcmParams` 기본값).
 1. 새 비밀번호를 정한다. 권장: 무작위 단어 5개 이상 패스프레이즈 또는 무작위 16자 이상. 회사명·제품명·연도는 쓰지 않는다.
 2. 새 salt·kid: `node site/scripts/new-salt.mjs --yes`. `site/crypto/kdf.json`의 `salt`·`kid`만 바뀐다(`git diff site/crypto/kdf.json`). **반드시 한다**: kid는 salt에서만 나오므로(3절) salt를 그대로 두고 비밀번호만 바꾸면 옛 키를 가진 브라우저가 "비밀번호가 바뀌었습니다" 대신 "이 페이지를 열 수 없습니다"를 본다.
 3. 로컬 값: `site/.env`의 비밀번호 줄 값을 바꾼다(편집기로 열어 고친다. `git check-ignore site/.env`가 경로를 출력해야 한다).
-4. 로컬 확인: `cd site && npm run build`. 8단계 로그의 `kid`가 2단계 값이고 9단계 `배포물 검사: 통과`. 이어서 `node node_modules/astro/bin/astro.mjs preview --port 4329 --host 127.0.0.1`, `node docs/web/mockups/tools/auth-check.mjs http://127.0.0.1:4329/contents-wiki-site/ --crawl`(비밀번호는 `site/.env`에서 읽는다)이 모두 통과. 옛 키 확인: 2단계 전에 로그인해 둔 브라우저 탭을 새 빌드에서 새로 고치면 로그인 화면에 "비밀번호가 바뀌었습니다. 새 비밀번호로 로그인해 주세요."
+4. 로컬 확인: `cd site && npm run build`. 8단계 로그의 `kid`가 2단계 값이고 9단계 `배포물 검사: 통과`. 이어서 `node node_modules/astro/bin/astro.mjs preview --port 4329 --host 127.0.0.1`, `node docs/web/mockups/tools/auth-check.mjs http://127.0.0.1:4329/contents-wiki/ --crawl`(비밀번호는 `site/.env`에서 읽는다)이 모두 통과. 옛 키 확인: 2단계 전에 로그인해 둔 브라우저 탭을 새 빌드에서 새로 고치면 로그인 화면에 "비밀번호가 바뀌었습니다. 새 비밀번호로 로그인해 주세요."
 5. 새 값이 레포에 없는지: `read -s P; git grep -nF -e "$P" | wc -l; unset P` → 0. `git grep -n 'VP_SITE_PASSWORD=' -- ':!docs'` → 0(12절. 문서는 검사 명령 자체를 글로 담고 있어 뺀다).
 6. CI 값: `gh secret set VP_SITE_PASSWORD -R sguys99/contents-wiki`(인자 없이 실행하면 값을 화면에서 묻는다).
-7. `site/crypto/kdf.json`만 커밋·푸시한다. 배포 워크플로가 돌거나(7-13) 수동 실행(`gh workflow run deploy -R sguys99/contents-wiki`, 06 5.1). 끝나면 배포된 로그인 화면의 kid가 2단계 값인지: `curl -s https://sguys99.github.io/<사이트 경로>/login/ | grep -o '"kid":"[0-9a-f]*"'`. 아티팩트 0(`gh api repos/sguys99/contents-wiki/actions/artifacts --jq .total_count`).
+7. `site/crypto/kdf.json`만 커밋·푸시한다. `site/**` 경로라 배포 워크플로 `site.yml`이 돈다(06 5.1. secret만 바꿨을 때는 수동 실행 `gh workflow run site.yml -R sguys99/contents-wiki`). 끝나면(`gh run watch`) 배포된 로그인 화면의 kid가 2단계 값인지: `curl -s https://sguys99.github.io/contents-wiki/login/ | grep -o '"kid":"[0-9a-f]*"'`.
 8. 팀원 5명에게 새 비밀번호를 직접 전한다. 레포·Notion·이 문서에 적지 않는다. 기억된 옛 키는 `kid` 불일치로 다음 접속 때 로그인 화면으로 간다.
 9. `docs/web/decisions.md` W5에 값 대신 "05 7절 절차로 변경(YYYY-MM-DD)"만 남긴다.
-10. 옛 빌드는 서버에 없다(Pages는 마지막 배포만, 아티팩트 삭제). 다만 누군가 전에 받아 둔 페이지·데이터 사본은 옛 비밀번호로 계속 풀린다. 이것은 막을 수 없다(10절).
+10. 옛 빌드는 서버에 없다(Pages는 마지막 배포만, Pages 아티팩트 보관 1일). 다만 누군가 전에 받아 둔 페이지·데이터 사본은 옛 비밀번호로 계속 풀린다. 이것은 막을 수 없다(10절).
 
 - W5의 현재 비밀번호는 `docs/web/decisions.md`에 적혀 있다. W16 변경으로 레포가 public이 되면 그 값은 git 기록에 남으므로, 바꾼 뒤의 새 값은 어디에도 쓰지 않는다.
 
 ## 8. 노출 줄이기
 
 - 모든 페이지(로그인 포함) `<meta name="robots" content="noindex, nofollow, noarchive">`.
-- `robots.txt`(`User-agent: *` / `Disallow: /`)를 결과물에 두지만 효과는 없다고 본다. 프로젝트 사이트는 `https://sguys99.github.io/contents-wiki-site/` 아래에 있고, 크롤러는 호스트 루트의 `robots.txt`(사용자 사이트 레포 `sguys99.github.io`, 2026-12-12 public으로 존재 확인)만 읽는다. 그 레포는 건드리지 않고 `noindex`에 기댄다.
+- `robots.txt`(`User-agent: *` / `Disallow: /`)를 결과물에 두지만 효과는 없다고 본다. 프로젝트 사이트는 `https://sguys99.github.io/contents-wiki/` 아래에 있고, 크롤러는 호스트 루트의 `robots.txt`(사용자 사이트 레포 `sguys99.github.io`, 2026-12-12 public으로 존재 확인)만 읽는다. 그 레포는 건드리지 않고 `noindex`에 기댄다.
 - sitemap을 만들지 않는다(`@astrojs/sitemap` 미설치, `dist/sitemap*.xml` 0).
 - `<meta name="referrer" content="no-referrer">`: 게시물 원문(네이버·인스타)으로 나가는 링크가 사이트 주소를 넘기지 않게. 주소에는 stem이 없지만(W17) "이 해시 주소의 사이트에서 이 게시물로 왔다"는 연결도 남기지 않는다. 외부 링크는 `rel="noopener noreferrer"`.
 - 외부 요청 0: 글꼴·아이콘·스크립트 모두 자체 호스팅, 분석 도구 없음.
@@ -127,13 +127,11 @@ AES-256-GCM, 태그 128비트(MDN `AesGcmParams` 기본값).
 | 어디 | 누구나 보는 것 | 보이지 않는 것 |
 |---|---|---|
 | Pages 사이트 | 고정 주소 11개(03 2.1)의 껍데기, 로그인 화면, 요청한 주소의 암호문·미디어. 파일 목록(디렉터리 열람)은 없다 | 본문·데이터(암호문), 어떤 `/p/{h}/`·`/m/{id}`가 있는지(해시를 추측해야 함: 페이지 48비트, 미디어 80비트) |
-| public 레포 `contents-wiki-site` 코드 | `.github/workflows/deploy.yml` 하나. 그 안의 private 레포 이름 `sguys99/contents-wiki`(이미 계정에서 존재만 보이는 값) | 빌드 결과물, 미디어 파일 목록(이전 설계의 "레포 화면에서 파일 목록이 보임"은 사라짐) |
-| public 레포 Actions 탭 | 배포 시각과 횟수, 실행 이름 `deploy`, 입력(private run id·artifact id·번들 SHA-256), 단계 이름과 성공 여부, 로그(파일 이름 없이 항목 수·바이트 수만, 06 5.4) | 비밀값(`***`로 가려짐) |
-| public 레포 아티팩트 `github-pages` | 업로드부터 정리 잡까지 몇 분 동안, 정리가 실패하면 최대 1일(보관 1일) 동안 GitHub에 로그인한 누구나 내려받을 수 있다고 본다(Actions 문서: 레포 읽기 권한이면 다운로드). 내용은 배포되는 사이트와 같은 번들이고, 그 안에 전체 파일 목록(페이지 해시·미디어 id·크기)이 있다 | 본문(암호문), stem·핸들(주소에 없음, W17) |
-| private 레포 | 소유자만 | |
+| 소스 레포 `sguys99/contents-wiki`(2026-12-12 W16 변경으로 public) | 모든 소스와 git 이력: `raw/` 원문·사진·영상(LFS), 위키·초안, `site/crypto/kdf.json`(salt·kid)·`paths.json`(`pathSalt`), 워크플로 | 비밀번호(`VP_SITE_PASSWORD`는 Actions secret, 로컬은 gitignore된 `site/.env`) |
+| 소스 레포 Actions 탭 | 실행 기록·로그(Pages 아티팩트 묶기 로그의 해시 파일 이름 포함), 보관 기간 동안의 `github-pages` 아티팩트(보관 1일), 캐시 키 이름 | 비밀값(`***`로 가려짐) |
 
-- 정리: 페이지 수·미디어 수·크기·배포 시각은 드러날 수 있다. 협찬 인플루언서·게시물이 누구·무엇인지는 주소·파일 이름·로그 어디에도 나오지 않는다.
-- 토큰이 샐 때: `SOURCE_ARTIFACT_TOKEN`(public secret)은 private 레포 Actions의 아티팩트(보관 1일 암호화 번들)·실행 로그·실행 정보(커밋 메시지 포함)를 읽을 수 있다. 그래서 private CI 로그와 커밋 메시지에 비밀번호·쿠키 경로를 쓰지 않는다(지금도 운영 규칙 12). 소스 파일은 읽지 못한다. `SITE_DISPATCH_TOKEN`은 public 레포 실행을 부를 수 있지만 public 워크플로가 원본 실행을 확인하므로 진짜 번들만 배포된다(06 5.4).
+- 정리(W16 변경 뒤): 소스가 공개라 위키 본문·raw·인플루언서 실명은 레포에서 그대로 읽히고, `pathSalt`로 어느 `/p/{h}/`가 어느 게시물인지도 계산할 수 있다. 그래서 지금 W6 암호화·W17 해시 주소는 "사이트만 보는 사람"에게서만 내용을 숨긴다. 레포를 다시 private으로 돌리면(그리고 Pages를 쓸 수 있는 요금제면) 이 절의 이전 판 보호 수준으로 돌아간다(decisions.md "Phase 7 후반 결정" W6 유지).
+- 토큰: PAT가 없다(W16 변경). 워크플로는 `GITHUB_TOKEN`만 쓰고, 빌드 잡은 `contents: read`, 배포 잡은 `pages: write`·`id-token: write`뿐이다(06 5.1). 그래도 CI 로그와 커밋 메시지에 비밀번호·쿠키 경로를 쓰지 않는다(운영 규칙 12).
 
 ### 9.2 금지 목록
 
@@ -157,7 +155,7 @@ AES-256-GCM, 태그 128비트(MDN `AesGcmParams` 기본값).
 | B2 경로 누출 | 같은 낱말 목록과 slug·인플루언서 slug를 `find dist` 출력(모든 파일·폴더 경로)에서 찾기. 페이지 폴더는 고정 11개와 `p/[0-9a-f]{12}/`뿐(03 E8) | 0건 |
 | C1 미디어 메타데이터 | 표본 이미지 `sharp().metadata()`에 `exif`·`xmp` 없음, 표본 영상 `ffprobe -show_format`에 `title`·`comment` 없음 | 없음 |
 | C2 색인·지도 | `dist`에 `sitemap*.xml` 없음, 모든 HTML에 `noindex` | 통과 |
-| C3 public 레포 | `git ls-tree -r HEAD`가 워크플로 파일 1개, 실행 로그(`gh run view --log`)에서 A2 패턴·B1 낱말·`/p/`·`/m/`·`.vpe` 경로 0, 배포 뒤 아티팩트 `total_count` 0, 레포 설정 아티팩트·로그 보관 1일 | 통과 |
+| C3 레포·Actions | 실행 로그(`gh run view --log`)에 비밀번호 문자열 0(가려진 `***`만), 워크플로가 secret을 출력하지 않음, 모든 외부 액션이 SHA 고정(06 5.1·11절) | 통과 |
 
 ## 10. 한계 (정적 사이트의 보호 수준)
 
@@ -165,10 +163,9 @@ AES-256-GCM, 태그 128비트(MDN `AesGcmParams` 기본값).
 |---|---|---|
 | 오프라인 무차별 대입 | Pages가 공개라 누구나 로그인 페이지의 verifier와 주소를 아는 암호문을 내려받아 횟수 제한 없이 추측할 수 있다. 화면의 5회·30초 제한은 이 경우 효과가 없다 | 강도는 비밀번호가 정한다. 600,000회 PBKDF2는 추측 1회 비용만 올린다 |
 | 현재 비밀번호(W5) | `vanaplace`는 회사명 소문자라 표적 공격자의 첫 추측 목록에 들어간다. 지금 상태의 실제 보호 수준은 "로그인 화면이 있음"에 가깝다 | 첫 배포(7-13) 전에 7절로 바꾸기를 권함(13절 열린 질문 1) |
-| 미디어 공개 | 미디어는 암호화하지 않았다(W6). public 레포에 파일이 없어 목록은 보이지 않지만, 배포 중 몇 분(최대 1일) 동안 `github-pages` 아티팩트를 받은 사람은 전체 미디어를 갖게 된다. 해시 이름은 "어느 게시물의 사진인지"만 숨긴다 | 아티팩트를 배포 직후 지우고 보관 1일. 원본은 이미 공개된 협찬 게시물의 사진·영상이다. 받아들일 수 없으면 S3(미디어 암호화)로 다시 결정 |
-| 공개 Actions 기록 | public 레포 실행 기록으로 배포 시각·횟수가 보인다 | 실행 이름·로그에 내용 정보 없음(9.3 C3) |
-| 옛 빌드 | 비밀번호를 바꾸면 서버에서는 옛 암호문이 사라진다(Pages는 마지막 배포만, 아티팩트 삭제). 미리 받아 둔 사본은 옛 비밀번호로 계속 풀린다 | 7절 6, 받아들임 |
-| 토큰 | 9.1 "토큰이 샐 때" | fine-grained PAT 레포 하나·권한 하나, 만료 1년 이내(06 5.4) |
+| 미디어 공개 | 미디어는 암호화하지 않았다(W6). 원본 raw가 레포에 공개돼 있으므로(W16 변경) 파생본 공개는 새로 드러내는 것이 없다. 해시 이름은 사이트만 보는 사람에게 "어느 게시물의 사진인지"를 숨긴다 | 받아들임. 레포를 다시 private으로 돌릴 때 S3(미디어 암호화)를 다시 본다 |
+| 공개 Actions 기록 | public 레포 실행 기록으로 배포 시각·횟수·로그가 보인다 | 로그에 비밀값 없음(9.3 C3) |
+| 옛 빌드 | 비밀번호를 바꾸면 서버에서는 옛 암호문이 사라진다(Pages는 마지막 배포만, Pages 아티팩트 보관 1일). 미리 받아 둔 사본은 옛 비밀번호로 계속 풀린다 | 7절 6, 받아들임 |
 | 공용 PC | 7일 기억 키는 브라우저 프로필을 쓰는 누구나 쓸 수 있다 | 공용 PC에서는 "기억하지 않기", 로그아웃 |
 | 부수 정보 | 암호문 길이로 페이지 크기, 결정적 IV로 빌드 사이 변경 여부, 글꼴 서브셋(06 8절)으로 위키에 쓰인 글자 집합(1,158자, 한글 976자)이 드러난다 | 받아들임 |
 | 내부자 | 로그인한 팀원이 내용을 복사·공유하는 것은 막지 못한다 | 범위 밖 |
@@ -184,7 +181,7 @@ AES-256-GCM, 태그 128비트(MDN `AesGcmParams` 기본값).
 | W10 | 내부 정보는 암호문 안에만(9.2 B) |
 | W14 | `localStorage` 7일 / `sessionStorage` "기억하지 않기", 로그아웃 |
 | W15 | 검색 색인도 `.vpe`로 암호화 |
-| W16 | 소스 레포 private. 빌드 결과물을 커밋하지 않고 아티팩트(보관 1일, 배포 뒤 삭제)로 public 레포 워크플로에 넘겨 Pages로 배포. public 레포에는 워크플로 파일만 있어 미디어 목록이 레포 화면에 없다. 남는 노출은 9.1 |
+| W16 | (2026-12-12 변경) 소스 레포 `contents-wiki`를 public으로 바꿔 그 레포 Actions가 빌드하고 같은 레포 Pages로 배포. 빌드 결과물은 커밋하지 않고 `github-pages` 아티팩트(보관 1일)로만 넘김. 남는 노출은 9.1 |
 | W17 | 개별 페이지 주소 `/p/{h}/`, `pathSalt`는 A 등급(어디에도 없음), 경로 누출 검사 B2 |
 | design.md 7.3 | 로그인 실패 5회 → 30초 대기, `?next=` 복귀, 세션 만료·복호화 실패 화면 |
 
@@ -205,14 +202,14 @@ AES-256-GCM, 태그 128비트(MDN `AesGcmParams` 기본값).
 | KDF 지연 | Chrome·Safari·Firefox에서 600,000회 유도 시간 기록, 1초 이하 | 7-12 |
 | noindex·robots·sitemap | 9.3 C2 | 8-2 |
 | 금지 목록 | 9.3 A1~A4, B1·B2, C1 모두 0 | 7-12(CI), 8-2 |
-| public 레포·Actions | 9.3 C3: 워크플로 파일 1개, 로그에 경로·낱말 0, 아티팩트 0, 보관 1일. 다른 GitHub 계정(로그인)으로 public Actions 탭을 열어 배포 뒤 내려받을 아티팩트가 없음 | 7-13, 8-2 |
-| 비밀값 미저장 | 소스 레포 추적 파일에 `VP_SITE_PASSWORD=` 대입 0건(`git grep -n 'VP_SITE_PASSWORD='`), `.env`가 gitignore 대상(`git check-ignore .env`), Actions 로그에서 비밀값이 `***`로 가려짐. 두 PAT 값이 어느 레포 파일에도 없음(`git grep -n 'github_pat_'` 0). 현재 값 `vanaplace`는 브랜드명이라 문자열 검색으로는 가릴 수 없으므로 7절 변경 뒤 새 값으로 `git grep -F` 0건 확인 | 7-13, 8-2 |
+| 레포·Actions | 9.3 C3: 로그에 비밀값 0, 워크플로 권한 최소, 액션 SHA 고정 | 7-13, 8-2 |
+| 비밀값 미저장 | 소스 레포 추적 파일에 `VP_SITE_PASSWORD=` 대입 0건(`git grep -n 'VP_SITE_PASSWORD='`), `.env`가 gitignore 대상(`git check-ignore .env`), Actions 로그에서 비밀값이 `***`로 가려짐. 토큰 값이 어느 레포 파일·이력에도 없음(`git grep -n 'github_pat_'` 0, 7-13 공개 전 이력 검사). 현재 값 `vanaplace`는 브랜드명이라 문자열 검색으로는 가릴 수 없으므로 7절 변경 뒤 새 값으로 `git grep -F` 0건 확인 | 7-13, 8-2 |
 
 ## 13. 열린 질문
 
 없음. 비밀번호는 사용자가 10절의 한계를 듣고 W5 값 유지로 답했다(2026-12-12, decisions.md W5). 나중에 바꾸면 7절 절차를 따른다.
 
-- 지난 판의 열린 질문 "페이지 경로에 stem·slug를 쓸까"는 W17(해시 주소)로, "공개 배포 레포에서 미디어 파일 목록이 보이는 것"은 W16 변경(커밋하지 않음)으로 닫았다(2026-12-12). 남는 노출은 9.1·10절.
+- 지난 판의 열린 질문 "페이지 경로에 stem·slug를 쓸까"는 W17(해시 주소)로, "공개 배포 레포에서 미디어 파일 목록이 보이는 것"은 빌드 결과물을 커밋하지 않는 방식으로 닫았다(2026-12-12). 같은 날 W16을 다시 바꿔 소스 레포 자체를 공개했다(9.1). 남는 노출은 9.1·10절.
 
 ## 구현 메모 (7-8)
 

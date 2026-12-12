@@ -15,6 +15,7 @@ import { gunzipSync } from "node:zlib";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { repoRoot } from "../src/lib/repo.ts";
+import { siteBase } from "../src/lib/site-base.ts";
 import { COLLECTIONS, FIXED_PAGES, HASH_RE, RouteError, loadPathSalt, routeKey } from "../src/lib/routes.ts";
 import { listSources, readEntry, indexFromEntries, splitFrontmatter } from "../src/lib/wiki-index.ts";
 import { SCHEMAS, STEM } from "../src/lib/schemas.ts";
@@ -26,7 +27,7 @@ const mode = args.has("--post") ? "post" : "pre";
 const root = repoRoot();
 const site = path.join(root, "site");
 const dist = path.join(site, process.env.VP_DIST ?? "dist");
-const base = (process.env.VP_BASE ?? "/contents-wiki-site").replace(/\/?$/, "/");
+const base = siteBase();
 
 const ENT = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: "\u00a0" };
 const errors = [];

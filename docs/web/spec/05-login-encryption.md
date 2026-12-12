@@ -213,4 +213,4 @@ AES-256-GCM, 태그 128비트(MDN `AesGcmParams` 기본값).
 
 - **로그인 화면**: `site/src/pages/login.astro` + `site/src/scripts/login-ui.ts`. 화면 상태만 있고 키 유도·복호화는 없다. `window.loginUi`가 `next`(돌아갈 주소), `setBusy(bool)`, `wrong()`, `lock(초)`, `noCrypto()`, `onSubmit(fn)`(지금은 빈 처리기)를 내놓는다. 이유 문구(`#login-reason`)는 `?reason=expired|rotated|logout` 값으로 고른다.
 - **상태 화면**: `Base.astro`의 `<main>` 밖 템플릿 `#vp-state-decrypt`(복호화 실패), `#vp-state-loading`, `#vp-state-fail`. `window.vpStates.showDecryptFail()`, `showLoading()`, `failBox()`로 띄운다. 세션 만료는 로그인 화면 이유 문구로 처리한다.
-- **A3와 경로 복사의 충돌**: 02 7.2는 제품 사진 경로 복사를 `references/img/…`로 정했고 제품 페이지 본문에도 `references/…pdf#page=N` 출처가 있다. A3(복호화 후 `references/`·`.pdf` 0건)와 맞지 않으므로 7-12에서 A3 예외(경로 복사 표, 출처 표기)를 정하거나 경로 복사 글자를 바꿔야 한다.
+- **A3와 경로 복사의 충돌 → 결정(2026-12-12, decisions.md "7-8 뒤 정리")**: A3 예외를 두지 않고 표기를 바꾼다. 본문 출처는 03 4절대로 `{자료} p.N`(링크 없음). 인용 복사는 위치 괄호의 `[[references/{자료}.pdf#page=N]]`을 `{자료} p.N`으로 바꿔 복사한다. 제품 사진 경로 복사는 폴더 없이 파일 이름만(`{파일}.jpg`). 7-12는 이 표기를 구현한 뒤 A3를 예외 없이 0건으로 통과시킨다.

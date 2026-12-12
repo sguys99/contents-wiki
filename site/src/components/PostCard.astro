@@ -1,0 +1,17 @@
+---
+// 게시물 카드 (시안 postCard). 사진 → short_title → 인플루언서 이름 → 칸(게시일, 형식 / 제품, 좋아요)
+import PostCover from "./PostCover.astro";
+import { FORMAT_SHORT, nf, type PostInfo, type SiteData } from "../lib/site-data.ts";
+interface Props { post: PostInfo; sd: SiteData; facts?: boolean; title?: string; sizes?: string; who?: boolean }
+const { post, sd, facts = false, title, sizes, who = true } = Astro.props;
+const name = sd.influencer.get(post.influencer)?.name ?? post.influencer;
+const products = post.products.map((s) => sd.product.get(s)?.shortName ?? s).join(", ");
+---
+<li class="card">
+  <a class="card-link" href={post.href}><PostCover post={post} sizes={sizes} /><h3 class="card-title">{title ?? post.title}</h3></a>
+  <div class="card-meta">
+    {who && <p class="who">{name}</p>}
+    <dl class="facts"><div class="bare"><dt>게시일</dt><dd>{post.date}</dd></div><div class="bare"><dt>형식</dt><dd>{FORMAT_SHORT[post.format] ?? post.format}</dd></div></dl>
+    {facts && <dl class="facts"><div class="bare"><dt>제품</dt><dd>{products}</dd></div><div><dt>좋아요</dt><dd>{nf(post.likes)}</dd></div></dl>}
+  </div>
+</li>

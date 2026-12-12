@@ -1,19 +1,133 @@
 ---
-// 홈 / (01 5.2). 7-8에서 첫 사진, 최근 게시물, 제품 표, 제품별 빈칸, 보드 미리보기를 만든다. 지금은 제목과 건수 문장만.
+// 홈 / (01 5.2, 시안 home.html·pageHome). 첫 사진 21:9 → 소개 → 최근 게시물 → 제품 표 → 제품별 빈칸 → 소재 보드 미리보기.
+// G2 고리(정적 SVG)는 7-11 그래프 설계가 끝나면 빈칸 행 첫 칸(data-graph-slot="ring")에 들어간다. 지금은 그 칸 없이 두 칸으로 그린다.
 import Base from "../layouts/Base.astro";
-import { loadSiteIndex } from "../lib/wiki-index.ts";
+import PostCard from "../components/PostCard.astro";
+import { siteData, recentPosts, distinctTitles, boldLead, boardCount, dLong, nf, type ProductInfo } from "../lib/site-data.ts";
+import { renderInline } from "../lib/render.ts";
+import { defaultMediaResolver, ManifestMediaResolver } from "../lib/media.ts";
+import { pictureHtml } from "../lib/html.ts";
 import { withBase } from "../lib/routes.ts";
 
 const base = import.meta.env.BASE_URL;
-const index = loadSiteIndex();
-const n = (c: string) => index.entries.filter((e) => e.collection === c).length.toLocaleString("ko-KR");
+const sd = siteData(base);
+const resolver = defaultMediaResolver();
+const lead = resolver.resolveAsset?.("site/src/assets/photos/vassilakis-pair-landscape.webp") ?? null;
+const leadHtml = lead ? pictureHtml(base, lead, "크림색 돌 받침 위에 놓인 Vassilakis EG200과 MG200 두 병, 올리브 가지와 열매", { eager: true, sizes: "(min-width: 90rem) 84rem, 100vw" }) : null;
+
+const recent = recentPosts(sd, 6);
+const recentTitles = distinctTitles(recent);
+const prods = [...sd.products].sort((a, b) => b.posts.length - a.posts.length || a.fullName.localeCompare(b.fullName));
+const withPosts = prods.filter((p) => p.posts.length);
+const without = prods.filter((p) => !p.posts.length);
+const lastOf = (p: ProductInfo) => p.posts.map((x) => x.date).sort().at(-1) ?? null;
+const firstOf = (p: ProductInfo) => p.posts.map((x) => x.date).sort()[0] ?? null;
+const productFile = (p: ProductInfo) => `wiki/products/${p.id}.md`;
+const gapHtml = new Map<string, string[]>();
+for (const p of withPosts) gapHtml.set(p.id, await Promise.all((p.gaps ?? []).map((g) => renderInline(base, boldLead(g), productFile(p)))));
+const pointHtml = new Map<string, string[]>();
+for (const p of without) {
+  const labeled = p.points.some((x) => x.label);
+  pointHtml.set(p.id, labeled ? p.points.map((x) => (x.label ?? "")).filter(Boolean).map((l) => l.replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" })[c]!)) : await Promise.all(p.points.map((x) => renderInline(base, x.md, productFile(p)))));
+}
+const photo = (p: ProductInfo, sizes: string) => (p.photo ? pictureHtml(base, p.photo, "", { sizes }) : null);
+
+// 소재 보드 미리보기: 글자 없는 대표 컷 가운데 인플루언서마다 한 장, 최근 순 8장
+const cleanReps = sd.posts.flatMap((p) => p.reps.filter((r) => !r.text).map((r) => ({ post: p, shot: r })));
+const seen = new Set<string>();
+const strip = [...cleanReps]
+  .sort((a, b) => b.post.date.localeCompare(a.post.date) || b.post.id.localeCompare(a.post.id))
+  .filter((x) => (seen.has(x.post.influencer) ? false : (seen.add(x.post.influencer), true)))
+  .slice(0, 8);
+const boardItems = resolver instanceof ManifestMediaResolver ? boardCount(resolver.manifest.sources, (id) => resolver.manifest.media[id]?.recipe) : 0;
+const infName = (s: string) => sd.influencer.get(s)?.name ?? s;
 ---
 <Base home description="협찬 게시물 위키 홈">
   <div class="wrap">
-    <header class="page-head">
+    <figure class="lead-photo frame">{leadHtml && <Fragment set:html={leadHtml} />}</figure>
+    <div class="intro">
       <h1>협찬 게시물 위키</h1>
-      <p>인플루언서 {n("influencers")}명이 쓴 협찬 게시물 {n("posts")}건과 제품 {n("products")}종을 원문 인용과 함께 정리했습니다.</p>
-      <p><a href={withBase(base, "posts/")}>게시물 목록</a></p>
-    </header>
+      <div class="intro-text">
+        <p>인플루언서 {nf(sd.influencers.length)}명이 올린 협찬 게시물 {nf(sd.posts.length)}건의 원문 인용과 사진을 모았습니다. 고치는 일은 Obsidian에서 하고, 여기서는 읽고 고릅니다.</p>
+        <ul class="jump">
+          <li><a href={withBase(base, "posts/")}>게시물 {nf(sd.posts.length)}건</a></li>
+          <li><a href={withBase(base, "board/")}>소재 {nf(boardItems)}장</a></li>
+          <li><a href="#gaps">제품별 빈칸</a></li>
+        </ul>
+      </div>
+    </div>
   </div>
+
+  {sd.posts.length === 0 ? (
+    <p class="wrap block status">아직 위키에 게시물이 없습니다.</p>
+  ) : (
+    <section class="block wrap" aria-labelledby="h-recent">
+      <div class="block-head">
+        <h2 id="h-recent">최근 게시물</h2>
+        <p class="aside"><span class="status">{dLong(recent[0].date)}까지, 블로그와 인스타 짝은 한 건만</span> <a href={withBase(base, "posts/")}>모두 보기</a></p>
+      </div>
+      <ul class="recent">{recent.map((p) => <PostCard post={p} sd={sd} title={recentTitles.get(p.id)} sizes="(min-width: 80rem) 13rem, (min-width: 40rem) 30vw, 45vw" />)}</ul>
+    </section>
+  )}
+
+  <section class="block wrap" aria-labelledby="h-prod">
+    <div class="block-head"><h2 id="h-prod">제품</h2><p>게시물 건수와 마지막 게시일입니다. 빈칸은 회사 셀링포인트 가운데 인플루언서가 거의 말하지 않은 것입니다.</p></div>
+    <div class="table-wrap" tabindex="0" role="region" aria-label="제품 표">
+      <table class="ptable">
+        <caption class="sr">제품 {prods.length}개</caption>
+        <thead><tr><th scope="col">제품</th><th scope="col" class="hide-s">분류</th><th scope="col" class="hide-s">규격</th><th scope="col" class="num">게시물</th><th scope="col" class="hide-s num">최근 게시일</th><th scope="col" class="num">빈칸</th></tr></thead>
+        <tbody>
+          {prods.map((p) => (
+            <tr>
+              <td class="name"><a class="pname" href={p.href}><span class="frame">{photo(p, "3rem") && <Fragment set:html={photo(p, "3rem")} />}</span><b>{p.fullName}</b></a></td>
+              <td class="hide-s">{p.category}</td>
+              <td class="hide-s">{p.sizes.join(", ")}</td>
+              <td class="num">{p.posts.length ? <a href={`${withBase(base, "posts/")}?product=${p.id}`}>{p.posts.length}건</a> : <span class="none">0건</span>}</td>
+              <td class="hide-s num">{lastOf(p) ?? <span class="none">없음</span>}</td>
+              <td class="num">{p.posts.length ? (p.gaps?.length ? <a href={`#gap-${p.id}`}>{p.gaps.length}개</a> : <span class="none">비교 없음</span>) : <a href="#gap-none">협찬 전</a>}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="block wrap" id="gaps" aria-labelledby="h-gaps">
+    <div class="block-head"><h2 id="h-gaps">제품별 빈칸</h2><p>자사 컨텐츠에서 채울 거리입니다. 목록은 제품 위키 "회사 자료와 비교" 절에서 옮겼습니다.</p></div>
+    <ul class="gaps-list">
+      {withPosts.map((p) => (
+        <li class="gap-row no-ring" id={`gap-${p.id}`}>
+          <div class="ring-slot" data-graph-slot="ring" data-product={p.id} hidden></div>
+          <div><h3><a href={p.href}>{p.fullName}</a></h3><p class="status">게시물 {p.posts.length}건, {firstOf(p)}부터 {lastOf(p)}까지</p></div>
+          {p.gaps ? (
+            <div class="gp"><ul>{gapHtml.get(p.id)!.map((g) => <li set:html={g} />)}</ul></div>
+          ) : <p class="status gp">빈칸 비교가 아직 위키에 없습니다.</p>}
+        </li>
+      ))}
+      {without.length > 0 && (
+        <li class="gap-none" id="gap-none">
+          <div class="gap-none-head"><h3>협찬 전인 제품 {without.length}개</h3><p>게시물이 없어 빈칸을 판단하지 않았습니다. 첫 협찬 브리핑에 쓸 회사 자료 셀링포인트입니다.</p></div>
+          <ul class="none-grid">
+            {without.map((p) => (
+              <li id={`gap-${p.id}`}>
+                <span class="frame r45">{photo(p, "3.5rem") && <Fragment set:html={photo(p, "3.5rem")} />}</span>
+                <div><h4><a href={p.href}>{p.fullName}</a></h4><p class="status">{p.sizes.join(", ")}</p><ul>{pointHtml.get(p.id)!.map((x) => <li set:html={x} />)}</ul></div>
+              </li>
+            ))}
+          </ul>
+        </li>
+      )}
+    </ul>
+  </section>
+
+  <section class="block wrap" aria-labelledby="h-board">
+    <div class="block-head"><h2 id="h-board">소재 보드</h2><p class="aside"><span class="status">글자 없는 대표 컷 {nf(cleanReps.length)}장 가운데 인플루언서마다 한 장, 최근 순</span> <a href={withBase(base, "board/")}>보드 열기</a></p></div>
+    <ul class="strip">
+      {strip.map((x) => (
+        <li><a href={`${withBase(base, "board/")}?rep=1&notext=1&inf=${encodeURIComponent(x.post.influencer)}`} aria-label={`${x.post.title}, ${infName(x.post.influencer)}, 보드에서 보기`}>
+          <span class="frame r11"><Fragment set:html={pictureHtml(base, x.shot.media, "", { sizes: "(min-width: 60rem) 10rem, 25vw" })} /></span>
+        </a></li>
+      ))}
+    </ul>
+  </section>
 </Base>

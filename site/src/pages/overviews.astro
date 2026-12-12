@@ -1,11 +1,55 @@
 ---
-// 종합 목록 /overviews/ (01 5.9). 회사 페이지도 이 목록에 둔다
+// 종합 목록 /overviews/ (01 5.9). 표 하나: 제목 / 근거 게시물 / 고친 날 / 한 줄 설명(`## 기준` 첫 문장). 구분선 뒤 회사 기준 행
 import Base from "../layouts/Base.astro";
-import EntryList from "../components/EntryList.astro";
+import { loadSiteIndex } from "../lib/wiki-index.ts";
+import { routeKey, pageHref } from "../lib/routes.ts";
+import { section } from "../lib/site-data.ts";
+import { overviewBlurb } from "../lib/page-text.ts";
+import { renderInline } from "../lib/render.ts";
+
+const base = import.meta.env.BASE_URL;
+const index = loadSiteIndex();
+const href = (c: "overviews" | "company", id: string) => pageHref(base, index.routes.byKey.get(routeKey(c, id))!);
+const ORDER = ["recipes", "hooks-and-copy", "performance"];
+const overviews = index.entries
+  .filter((e) => e.collection === "overviews")
+  .sort((a, b) => (ORDER.indexOf(a.id) + 1 || 99) - (ORDER.indexOf(b.id) + 1 || 99) || a.id.localeCompare(b.id));
+const rows = await Promise.all(
+  overviews.map(async (e) => {
+    const blurb = overviewBlurb(section(e.body, "기준") ?? section(e.body, "기준과 한계") ?? "");
+    return { e, blurb: blurb ? await renderInline(base, blurb, e.file) : null };
+  }),
+);
+const company = index.entries.filter((e) => e.collection === "company");
 ---
 <Base title="종합" current="overviews">
   <div class="wrap">
-    <header class="page-head"><h1>종합</h1></header>
-    <EntryList collections={["overviews", "company"]} sub={(e) => (e.data.updated_at ? `${e.data.updated_at} 고침` : null)} />
+    <header class="page-head"><h1>종합</h1><p>여러 게시물을 모아 본 페이지와 회사 기준입니다.</p></header>
+    <div class="table-wrap" tabindex="0" role="region" aria-label="종합 페이지 표">
+      <table class="dtable list-table">
+        <caption class="sr">종합 {overviews.length}개와 기준 문서</caption>
+        <thead><tr><th scope="col">제목</th><th scope="col" class="num">근거</th><th scope="col">고친 날</th><th scope="col" class="hide-s">설명</th></tr></thead>
+        <tbody>
+          {rows.map(({ e, blurb }) => (
+            <tr>
+              <td class="t"><a href={href("overviews", e.id)}>{String(e.data.title)}</a>{blurb && <p class="row-sub show-s" set:html={blurb} />}</td>
+              <td class="num nowrap">게시물 {Array.isArray(e.data.sources) ? e.data.sources.length : 0}건</td>
+              <td class="num nowrap">{String(e.data.updated_at)}</td>
+              <td class="hide-s blurb">{blurb && <Fragment set:html={blurb} />}</td>
+            </tr>
+          ))}
+        </tbody>
+        <tbody class="ruled">
+          {company.map((e) => (
+            <tr>
+              <td class="t"><span class="row-kind">기준 문서</span><a href={href("company", e.id)}>회사 기준</a><p class="row-sub show-s">{String(e.data.name)}</p></td>
+              <td class="num nowrap">자료 {Array.isArray(e.data.sources) ? e.data.sources.length : 0}개</td>
+              <td class="num nowrap">{String(e.data.updated_at)}</td>
+              <td class="hide-s blurb">{String(e.data.name)}의 개요, 브랜드 메시지, 톤앤매너</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
   </div>
 </Base>

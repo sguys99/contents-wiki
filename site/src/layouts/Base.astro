@@ -21,8 +21,10 @@ interface Props {
   skipLabel?: string;
   /** body data-page (그래프 페이지는 / 키가 찾기 칸으로 간다, 02 3.1) */
   page?: string;
+  /** <main> 클래스(로그인 두 칸 틀) */
+  mainClass?: string;
 }
-const { title = null, description, chrome = "full", current = null, currentMode = "page", home = false, skipLabel = "본문으로 건너뛰기", page } = Astro.props;
+const { title = null, description, chrome = "full", current = null, currentMode = "page", home = false, skipLabel = "본문으로 건너뛰기", page, mainClass } = Astro.props;
 const base = import.meta.env.BASE_URL;
 const docTitle = title ? `${title}, ${SITE_NAME}` : SITE_NAME;
 ---
@@ -47,12 +49,25 @@ const docTitle = title ? `${title}, ${SITE_NAME}` : SITE_NAME;
 {chrome === "bare" && (
   <header class="bare-head"><div class="head-in wrap"><a class="brand" href={base} aria-label="VANAPLACE 위키 홈"><span class="wm" aria-hidden="true"></span><span class="brand-sub">위키</span></a></div></header>
 )}
-<main id="main" tabindex="-1">
+<main id="main" tabindex="-1" class={mainClass}>
   <slot />
 </main>
 {chrome === "full" && <Footer />}
+{chrome === "full" && (
+  <>
+    {/* 상태 화면 틀(01 6.3). <main> 밖이라 암호화되지 않는다. 7-12가 states.ts의 함수로 <main> 자리에 꽂는다 */}
+    <template id="vp-state-decrypt"><div class="wrap state" role="alert"><h1>이 페이지를 열 수 없습니다.</h1><p>로그인이 끝났거나 위키가 새로 바뀌었을 수 있습니다.</p><div class="state-actions"><button class="btn" type="button" data-state-reload>새로 고침</button><a class="btn-line" data-state-login href={`${base}login/`}>다시 로그인</a></div></div></template>
+    <template id="vp-state-loading"><p class="wrap loading state-loading">불러오는 중입니다.</p></template>
+    <template id="vp-state-fail"><div class="empty" role="alert"><p data-state-what></p><button class="tbtn" type="button" data-state-reload>다시 불러오기</button></div></template>
+  </>
+)}
 <p id="vp-live" class="sr" aria-live="polite"></p>
 <noscript><p class="noscript">이 위키는 자바스크립트를 켜야 보입니다.</p></noscript>
-{chrome === "full" && <script>import "../scripts/chrome.ts";</script>}
+{chrome === "full" && <script>import "../scripts/chrome.ts"; import "../scripts/page.ts"; import "../scripts/states.ts";</script>}
 </body>
 </html>
+<style is:global>
+  /* 가로 넘침은 문서 바깥에서 자른다. clip은 스크롤 영역을 만들지 않아 sticky 미디어 칸이 그대로 붙는다 */
+  html { overflow-x: clip; }
+  body { overflow-x: clip; }
+</style>

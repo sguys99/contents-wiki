@@ -362,3 +362,12 @@ CI에서는 이 점검 앞에 `uv run python scripts/lint_wiki.py`를 돌려 오
 - **움직이는 GIF**: `<video class="frame gif" muted loop playsinline preload="none" poster="{정지 화면 480 WebP}" data-gif>`. `autoplay` 속성 대신 `site/src/scripts/media.ts`가 움직임 줄이기 설정이 아닐 때만 화면에 들어오면 재생한다(06 4.2 "움직임 줄이기 설정이면 자동 재생 안 함"을 속성만으로는 지킬 수 없어서).
 - **6.5 상세 JSON 섬**: `site/src/lib/post-media.ts`가 만들고 게시물 페이지 `<main>` 안 `<script type="application/json" id="vp-post">`로 싣는다. 명세가 비워 둔 값: 슬라이드의 `video`는 그 슬라이드 영상 폴더 이름(`"slide-18"`, `videos[].dir`과 같은 값), 영상 `label`은 "영상"(릴스)·"동영상 01"(블로그)·"슬라이드 18 영상", 장면 `ocr`은 키프레임과 자막 프레임의 OCR 글자를 줄 단위로 중복 제거해 합친 것. 파생본이 없는 원본은 넣지 않는다. 원본 경로·원본 URL·OCR 좌표는 넣지 않는다(단위 테스트로 확인).
 - **영상 자리(임시)**: 7-8 미디어 칸 전까지 게시물 페이지 머리 아래에 영상을 차례로 둔다(`section.post-media > figure.pv-frame > video[controls][preload=none][poster]`, `data-video="{dir}"`). 7-8이 이 자리를 미디어 칸으로 바꾼다.
+
+## 구현 메모 (7-8)
+
+2026-12-12 기준.
+
+- **`#vp-ui` 섬**: 게시물 페이지 `<main>` 안 두 번째 JSON 섬. 미디어 칸 항목(라벨, 번호, 미디어 id), 영상별 장면 정리본(위키 구성 분석 표의 화면·자막, `sceneNotes`), 경로 복사용 미디어 id → 레포 경로(`raw/...`) 표를 담는다. 레포 경로가 들어 있으므로 반드시 암호화 범위 안에 있어야 한다(05 A3에서 `raw/` 경로는 검사 패턴이 아님).
+- **인라인 렌더 경로**: 홈 빈칸 항목 같은 조각은 가짜 파일 경로 `site/inline/{원본 경로}`로 렌더한다(`renderInline`, `site/src/lib/render.ts`). 원래 경로로 렌더하면 허브 auto 마커 검사(E3)와 게시물 위치 감싸기가 조각에 걸린다.
+- **빈칸 파싱**: `parseGaps`는 "드물게 나온"·"거의 말하지 않은"이 들어간 굵은 항목 아래 목록을 읽는다(제품마다 항목 이름이 달라 MG200·Trofico가 "비교 없음"으로 나오던 것을 고침).
+- **인용 구조**: 따옴표로 시작하는 인용 블록은 `figure.quote > blockquote + figcaption(위치 + 복사 단추)`. 복사 글자는 마크다운 원문 그대로(E6 693건 일치).

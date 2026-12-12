@@ -1,12 +1,44 @@
 ---
-// 로그인 /login/ (01 5.1, 05, 7-12). 평문 페이지. 지금은 암호화가 없어 자리만 둔다
+// 로그인 /login/ (01 5.1, 6.2, 시안 login.html). 평문 페이지, 머리글·바닥글 없음.
+// 7-8은 화면과 상태(빈 칸, 확인 중, 틀림, 잠금, WebCrypto 없음, reason 안내 줄)까지. 비밀번호 확인과 키 저장은 7-12가
+// scripts/login-ui.ts의 loginUi 함수에 붙인다. 지금은 빈 칸만 막고 next(같은 사이트 경로) 또는 홈으로 보낸다.
 import Base from "../layouts/Base.astro";
+import { defaultMediaResolver } from "../lib/media.ts";
+import { pictureHtml } from "../lib/html.ts";
+
 const base = import.meta.env.BASE_URL;
+const r = defaultMediaResolver();
+const light = r.resolveAsset?.("site/src/assets/photos/vassilakis-pair-branch-portrait.webp");
+const dark = r.resolveAsset?.("site/src/assets/photos/trofico-100ml-dark-portrait.webp");
+const sizes = "(min-width: 60rem) 58vw, 100vw";
+const THEMES = [["light", "밝게", "sun"], ["dark", "어둡게", "moon"], ["system", "시스템 설정", "monitor"]] as const;
 ---
-<Base title="로그인" chrome="bare">
-  <div class="wrap state">
-    <h1>협찬 게시물 위키</h1>
-    <p>로그인은 준비 중입니다. 지금은 바로 열립니다.</p>
-    <a class="btn" href={base}>홈으로</a>
+<Base title="로그인" chrome="none" mainClass="login" page="login">
+  <figure class="login-photo frame">
+    {light && <Fragment set:html={pictureHtml(base, light, "올리브 가지가 걸친 Vassilakis 두 병, 회사 연출컷", { eager: true, sizes, className: ["photo-light"] })} />}
+    {dark && <Fragment set:html={pictureHtml(base, dark, "화산석과 고목 위에 선 Trofico 4DROPS 100ml 병, 회사 연출컷", { sizes, className: ["photo-dark"] })} />}
+  </figure>
+  <div class="login-side">
+    <span class="wm" role="img" aria-label="VANAPLACE"></span>
+    <div class="login-main">
+      <div><h1>협찬 게시물 위키</h1><p class="lede">바나플레이스 마케팅과 디자인 팀이 쓰는 내부 사이트입니다.</p></div>
+      <p class="login-reason" id="login-reason" hidden></p>
+      <form class="login-form" id="login-form" novalidate>
+        <div class="field"><label class="label" for="login-id">아이디</label><input class="input" id="login-id" name="username" autocomplete="username" required aria-describedby="login-alert"></div>
+        <div class="field"><label class="label" for="login-pw">비밀번호</label><input class="input" id="login-pw" name="password" type="password" autocomplete="current-password" required aria-describedby="login-alert"></div>
+        <label class="check"><input type="checkbox" id="login-remember" checked><span>이 브라우저에서 7일 동안 기억</span></label>
+        <p class="login-alert" id="login-alert" role="alert"></p>
+        <button class="btn" type="submit">로그인</button>
+      </form>
+      <p class="login-note">기억을 끄면 이 탭을 닫을 때 로그아웃됩니다.</p>
+    </div>
+    <div class="login-tools theme">
+      <button class="tool" type="button" data-theme-btn aria-expanded="false" aria-controls="theme-pop"><span class="ic i-monitor" aria-hidden="true"></span><span>테마</span></button>
+      <div class="pop" id="theme-pop" role="group" aria-label="테마" hidden>
+        {THEMES.map(([v, label, icon]) => <button class="opt" type="button" data-set-theme={v} aria-pressed="false"><span class={`ic i-${icon}`} aria-hidden="true"></span>{label}</button>)}
+      </div>
+    </div>
   </div>
+  <noscript><p class="noscript">로그인하려면 자바스크립트를 켜야 합니다.</p></noscript>
 </Base>
+<script>import "../scripts/login-ui.ts";</script>

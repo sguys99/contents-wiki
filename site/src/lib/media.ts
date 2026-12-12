@@ -32,6 +32,8 @@ export interface MediaResolver {
   resolveProductPhoto(repoPath: string): ResolvedMedia | null;
   /** 미디어 id → 목록 항목(포스터 등 다른 id를 따라갈 때). 모르면 null */
   byId?(id: string): ManifestMedia | null;
+  /** 사이트 자산 사진 → 미디어(7-8). 파생본 목록이 없으면 없음 */
+  resolveAsset?(repoPath: string): ResolvedMedia | null;
 }
 
 const IMAGE_EXT = /\.(jpe?g|png|webp|gif)$/i;
@@ -111,6 +113,11 @@ export class ManifestMediaResolver implements MediaResolver {
   resolveRaw(repoPath: string): ResolvedMedia | null {
     if (!rawKind(repoPath)) return null;
     return this.resolveSource(repoPath, repoPath);
+  }
+
+  /** 사이트 자산 사진(site/src/assets/photos, 홈 첫 화면 등). 목록에 없으면 null */
+  resolveAsset(repoPath: string): ResolvedMedia | null {
+    return this.resolveSource(repoPath, repoPath, "image");
   }
 
   resolveProductPhoto(repoPath: string): ResolvedMedia | null {

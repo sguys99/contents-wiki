@@ -1,0 +1,107 @@
+---
+// 인플루언서 허브 (01 5.6). 머리(이름, 핸들, 요약, 메타 칸, 내부 정보) → 소개·스타일 메모 → 협찬 번호마다 블로그 | 인스타 카드 줄.
+// auto 구역 표는 렌더하지 않고(렌더러 dropAutoZone) 같은 값을 카드로 그린다.
+import { loadSiteIndex } from "../lib/wiki-index.ts";
+import { siteData, distinctTitles, type PostInfo } from "../lib/site-data.ts";
+import { liftLede, dropHeading } from "../lib/page-text.ts";
+import { renderWiki, renderInline } from "../lib/render.ts";
+import PostCard from "./PostCard.astro";
+
+interface Props { id: string }
+const { id } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const sd = siteData(base);
+const inf = sd.influencer.get(id)!;
+const entry = loadSiteIndex().byKey.get(`influencers/${id}`)!;
+const { lede, body } = liftLede(dropHeading(entry.body, "게시물"), "소개");
+const { html } = await renderWiki(base, body, entry.file);
+const ledeHtml = lede ? await renderInline(base, lede, entry.file) : null;
+
+const posts = inf.posts;
+const count = (f: string) => posts.filter((p) => p.format === f).length;
+const dates = posts.map((p) => p.date).sort();
+const meta: Array<[string, string]> = [
+  ["게시물", `${posts.length}건`],
+  ["블로그", `${count("blog-post")}건`],
+  ["캐러셀", `${count("carousel")}건`],
+  ["릴스", `${count("reel")}건`],
+  ["첫 게시일", dates[0] ?? "기록 없음"],
+  ["최근 게시일", dates.at(-1) ?? "기록 없음"],
+];
+const uniq = <T,>(xs: T[]) => [...new Set(xs)];
+const camps = uniq(posts.map((p) => p.campaign).filter((x): x is number => x != null)).sort((a, b) => a - b);
+const routes = uniq(posts.map((p) => p.route).filter((x): x is string => !!x));
+const checks = posts.reduce((n, p) => n + p.checkNeeded, 0);
+
+// 협찬 번호마다 한 줄(최근 번호 먼저): 블로그 칸 | 인스타 칸. 같은 번호에 같은 플랫폼이 여럿이면 다음 줄로
+interface Row { head: string; blog: PostInfo | null; insta: PostInfo | null }
+const rows: Row[] = [];
+const range = (ps: PostInfo[]) => {
+  const ds = ps.map((p) => p.date).sort();
+  return ds[0] === ds.at(-1) ? ds[0] : `${ds[0]}~${ds.at(-1)}`;
+};
+const groups = new Map<string, PostInfo[]>();
+for (const p of posts) {
+  const k = p.campaign == null ? "none" : String(p.campaign);
+  groups.set(k, [...(groups.get(k) ?? []), p]);
+}
+const order = [...groups.keys()].sort((a, b) => {
+  if (a === "none") return 1;
+  if (b === "none") return -1;
+  const la = groups.get(a)!.map((p) => p.date).sort().at(-1)!;
+  const lb = groups.get(b)!.map((p) => p.date).sort().at(-1)!;
+  return lb.localeCompare(la) || Number(b) - Number(a);
+});
+for (const k of order) {
+  const ps = groups.get(k)!.sort((a, b) => a.date.localeCompare(b.date));
+  const head =
+    k === "none"
+      ? "협찬 번호 기록 없음"
+      : [`협찬 번호 ${k}`, uniq(ps.map((p) => p.route).filter(Boolean)).join(", ") || null, range(ps)].filter(Boolean).join(", ");
+  const blogs = ps.filter((p) => p.platform === "blog");
+  const instas = ps.filter((p) => p.platform === "insta");
+  for (let i = 0; i < Math.max(blogs.length, instas.length); i++) rows.push({ head: i === 0 ? head : "", blog: blogs[i] ?? null, insta: instas[i] ?? null });
+}
+const titles = distinctTitles(posts);
+---
+<article class="hub wrap">
+  <header class="hub-head">
+    <h1>{inf.name}</h1>
+    {(inf.handles.blog || inf.handles.insta) && (
+      <p class="who"><span class="handles">{inf.handles.blog && <span>블로그 {inf.handles.blog}</span>}{inf.handles.insta && <span>인스타 {inf.handles.insta}</span>}</span></p>
+    )}
+    {ledeHtml && <p class="lede" set:html={ledeHtml} />}
+    <dl class="meta">{meta.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+    <div class="internal" role="group" aria-labelledby="h-internal">
+      <p id="h-internal">내부 정보</p>
+      <dl>
+        <div><dt>협찬 번호</dt><dd class="num">{camps.length ? camps.join(", ") : "기록 없음"}</dd></div>
+        <div><dt>경로</dt><dd>{routes.length ? routes.join(", ") : "기록 없음"}</dd></div>
+        <div><dt>확인 필요</dt><dd>{checks ? `${checks}곳` : "기록 없음"}</dd></div>
+      </dl>
+    </div>
+  </header>
+  <div class="prose" set:html={html} />
+
+  <section class="hub-posts" aria-labelledby="h-posts">
+    <div class="block-head">
+      <h2 id="h-posts">게시물 {posts.length}건</h2>
+      <p class="aside status">협찬 번호마다 한 줄, 블로그 왼쪽, 인스타 오른쪽</p>
+    </div>
+    {rows.length ? (
+      <ol class="camp-rows">
+        {rows.map((r) => (
+          <li class:list={["camp-row", { cont: !r.head }]}>
+            {r.head && <h3 class="camp-head">{r.head}</h3>}
+            <ul class="post-grid camp-grid">
+              {r.blog ? <PostCard post={r.blog} sd={sd} facts who={false} title={titles.get(r.blog.id)} /> : <li class="card-empty" aria-hidden="true"></li>}
+              {r.insta ? <PostCard post={r.insta} sd={sd} facts who={false} title={titles.get(r.insta.id)} /> : <li class="card-empty" aria-hidden="true"></li>}
+            </ul>
+          </li>
+        ))}
+      </ol>
+    ) : <p class="status">연결된 게시물이 없습니다.</p>}
+  </section>
+  {/* 7-11: 관계 미니 그래프(인플루언서 → 게시물 → 제품) 자리 */}
+  <section class="mini" data-graph-slot="mini" data-graph-node={`influencer:${id}`} aria-labelledby="h-mini" hidden><h2 class="after-h" id="h-mini">관계</h2></section>
+</article>

@@ -1,0 +1,42 @@
+---
+// 종합 페이지(01 5.10)와 회사 기준(5.11): 머리(제목 → 메타 칸) → 목차 + 본문.
+// - 8행 이상 표에는 "표에서 찾기"와 정렬(변환기가 data-tools를 달고 table-tools.ts가 붙인다)
+// - 원문·위치·게시물 열이 있는 표는 행 끝 복사 단추(변환기)
+// - performance: `## 기준과 한계`를 머리 바로 아래 "확인 필요" 메모 모양으로
+import { loadSiteIndex } from "../lib/wiki-index.ts";
+import { renderWiki } from "../lib/render.ts";
+import Toc from "./Toc.astro";
+
+interface Props { collection: "overviews" | "company"; id: string }
+const { collection, id } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const entry = loadSiteIndex().byKey.get(`${collection}/${id}`)!;
+const d = entry.data;
+const sources = Array.isArray(d.sources) ? d.sources.length : 0;
+let { html, headings } = await renderWiki(base, entry.body, entry.file);
+if (collection === "overviews") {
+  // 기준·한계 절을 메모 상자로 감싼다(절 머리부터 다음 h2 앞까지)
+  html = html.replace(/<h2 id="기준과-한계">[\s\S]*?(?=<h2 |$)/, (m) => `<section class="limits" aria-labelledby="기준과-한계">${m}</section>\n`);
+}
+const toc = headings.filter((x) => x.depth === 2);
+const title = collection === "company" ? "회사 기준" : String(d.title ?? id);
+---
+<article class="readp">
+  <div class="wrap">
+    <header class="page-head read-head">
+      <h1>{title}</h1>
+      {collection === "company" && <p class="sub-line">{String(d.name ?? "")}</p>}
+      <dl class="meta">
+        {collection === "overviews" ? <div><dt>근거 게시물</dt><dd>{sources}건</dd></div> : <div><dt>근거 자료</dt><dd>{sources}개</dd></div>}
+        <div><dt>고친 날</dt><dd class="num">{String(d.updated_at ?? "기록 없음")}</dd></div>
+      </dl>
+    </header>
+  </div>
+  <div class="read-layout wrap">
+    <Toc headings={toc} mode="side" />
+    <div class="prose-col">
+      <Toc headings={toc} mode="inline" />
+      <div class="prose" set:html={html} />
+    </div>
+  </div>
+</article>

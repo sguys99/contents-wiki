@@ -1,0 +1,94 @@
+---
+// 제품 페이지 (01 5.8). 머리(사진 4:5 + 이름·분류·메타 칸·내부 정보) → 목차 + 본문(제품 정보 … 제품별 빈칸) → 게시물 카드와 레시피.
+// - `### 회사 자료와 비교`는 `## 제품별 빈칸`(id gaps)으로 올려 목차에 나온다. 절 머리 아래 게시 기간 줄과 고리 자리(7-11)
+// - 협찬 전 제품은 같은 절에 셀링포인트 요지 목록(홈 "협찬 전" 묶음과 같은 값)
+// - 제품 이미지 표는 변환기가 사진 격자로 바꾼다(remark-vp-wiki productImageGrid)
+import { loadSiteIndex } from "../lib/wiki-index.ts";
+import { siteData, won, distinctTitles } from "../lib/site-data.ts";
+import { liftGaps, dropHeading } from "../lib/page-text.ts";
+import { renderWiki } from "../lib/render.ts";
+import { pictureHtml } from "../lib/html.ts";
+import Toc from "./Toc.astro";
+import PostCard from "./PostCard.astro";
+
+interface Props { id: string }
+const { id } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const sd = siteData(base);
+const pr = sd.product.get(id)!;
+const entry = loadSiteIndex().byKey.get(`products/${id}`)!;
+const d = entry.data;
+const posts = pr.posts;
+const dates = posts.map((p) => p.date).sort();
+const span = dates.length ? `게시물 ${posts.length}건, ${dates[0]}부터 ${dates.at(-1)}까지` : "";
+
+// 본문: 비교 절을 "제품별 빈칸"으로 올리고, 협찬 전 제품은 셀링포인트 요지로 같은 절을 만든다
+let body = dropHeading(liftGaps(entry.body), "게시물과 레시피");
+const hasCompare = /^## 제품별 빈칸\s*$/m.test(body);
+if (!hasCompare && !posts.length && pr.points.length) {
+  const labeled = pr.points.some((x) => x.label);
+  const items = pr.points.map((x) => `- ${labeled ? (x.label ?? "") : x.md}`).filter((l) => l.trim() !== "-").join("\n");
+  const block = `## 제품별 빈칸\n\n협찬 전인 제품이라 빈칸을 판단하지 않았습니다. 첫 협찬 브리핑에 쓸 회사 자료 셀링포인트입니다.\n\n${items}\n`;
+  const at = body.search(/^\[\^\d+\]:/m);
+  body = at < 0 ? `${body}\n\n${block}` : `${body.slice(0, at)}${block}\n${body.slice(at)}`;
+}
+let { html, headings } = await renderWiki(base, body, entry.file);
+// 절 id를 홈·목록이 쓰는 #gaps로, 절 머리 아래에 게시 기간 줄과 고리 자리
+html = html.replace(/<h2 id="제품별-빈칸">제품별 빈칸<\/h2>/, () =>
+  `<h2 id="gaps" class="gaps-h">제품별 빈칸</h2>` +
+  (span ? `<p class="status gaps-span">${span}. 회사 셀링포인트 가운데 게시물에 드물게 나온 것이 자사 컨텐츠에서 채울 빈칸입니다.</p>` : "") +
+  `<div class="ring-slot" data-graph-slot="ring" data-product="${id}" hidden></div>`,
+);
+headings = headings.map((x) => (x.slug === "제품별-빈칸" ? { ...x, slug: "gaps" } : x));
+const toc = headings.filter((x) => x.depth === 2);
+
+const photo = pr.photo ? pictureHtml(base, pr.photo, `${pr.fullName} 제품 사진`, { eager: true, sizes: "(min-width: 60rem) 22rem, 100vw" }) : null;
+const priceText = pr.sizes.map((s) => (pr.sizes.length > 1 ? `${s} ${won(pr.prices[s])}` : won(pr.prices[s]))).join(", ") || "기록 없음";
+const gapN = pr.gaps?.length ?? 0;
+const aliases = Array.isArray(d.aliases) ? (d.aliases as string[]).filter((a) => a !== pr.fullName && a !== pr.shortName) : [];
+const recipes = posts.filter((p) => typeof p.data.dish === "string" && p.data.dish).sort((a, b) => b.date.localeCompare(a.date));
+const titles = distinctTitles(posts);
+---
+<article class="product">
+  <div class="wrap">
+    <header class="prod-head">
+      <figure class="prod-photo frame r45">{photo ? <Fragment set:html={photo} /> : null}</figure>
+      <div class="prod-text">
+        <h1>{pr.fullName}</h1>
+        <p class="sub">{pr.category}</p>
+        <dl class="meta">
+          <div><dt>규격</dt><dd>{pr.sizes.join(", ") || "기록 없음"}</dd></div>
+          <div class:list={{ wide: pr.sizes.length > 1 }}><dt>정가</dt><dd class="num">{priceText}</dd></div>
+          <div><dt>게시물</dt><dd>{posts.length ? <a href="#posts">{posts.length}건</a> : "0건"}</dd></div>
+          <div><dt>빈칸</dt><dd>{pr.gaps ? <a href="#gaps">{gapN}개</a> : posts.length ? "비교 없음" : <a href="#gaps">협찬 전</a>}</dd></div>
+          {aliases.length > 0 && <div class="wide"><dt>다른 이름</dt><dd>{aliases.join(", ")}</dd></div>}
+        </dl>
+        <div class="internal" role="group" aria-labelledby="h-internal">
+          <p id="h-internal">내부 정보</p>
+          <dl><div><dt>Notion 협찬 제품 태그</dt><dd>{typeof d.notion_tag === "string" ? d.notion_tag : "기록 없음"}</dd></div></dl>
+        </div>
+      </div>
+    </header>
+  </div>
+  <div class="read-layout wrap">
+    <Toc headings={toc} mode="side" />
+    <div class="prose-col">
+      <Toc headings={toc} mode="inline" />
+      <div class="prose" set:html={html} />
+    </div>
+  </div>
+  <section class="wrap block prod-posts" id="posts" aria-labelledby="h-posts">
+    <div class="block-head"><h2 id="h-posts">게시물 {posts.length}건</h2>{posts.length > 0 && <p class="aside status">게시일 최근 순</p>}</div>
+    {posts.length ? (
+      <>
+        <ul class="post-grid">{posts.map((p) => <PostCard post={p} sd={sd} facts title={titles.get(p.id)} />)}</ul>
+        {recipes.length > 0 && (
+          <div class="recipes">
+            <h3>레시피 {recipes.length}건</h3>
+            <ul>{recipes.map((p) => <li><span>{String(p.data.dish)}</span> <a href={p.href}>{titles.get(p.id)}</a></li>)}</ul>
+          </div>
+        )}
+      </>
+    ) : <p class="status">이 제품의 협찬 게시물이 아직 없습니다.</p>}
+  </section>
+</article>

@@ -1,0 +1,257 @@
+---
+// 게시물 상세 (01 5.4, 시안 pagePost). 격자: 목차 10rem | 본문 40rem | 미디어 칸(sticky).
+// 머리 순서 S10: 제목 → 이름 줄 → 요약 → 행동 → 메타 칸 → 내부 정보 띠(W10).
+// 미디어 칸: 릴스 = 영상 + 현재 장면(S11 위키 자막 정리 → 화면 설명 → OCR 접힘) + 장면 칩,
+//           블로그 = 사진 탭 / 영상 탭, 캐러셀 = 슬라이드(영상 슬라이드는 칸 안에서 재생).
+// 동작은 src/scripts/post.ts. 03 6.5 JSON 섬 #vp-post는 7-7 형식 그대로, 화면용 값은 #vp-ui.
+import { loadSiteIndex } from "../lib/wiki-index.ts";
+import { siteData, FORMAT, TYPE, dLong, nf } from "../lib/site-data.ts";
+import { liftLede, instaTitle } from "../lib/page-text.ts";
+import { renderWiki, renderInline } from "../lib/render.ts";
+import { defaultMediaResolver } from "../lib/media.ts";
+import { postView, mmss, viewLabel } from "../lib/post-view.ts";
+import { jsonIsland } from "../lib/post-media.ts";
+import { pictureHtml } from "../lib/html.ts";
+import Toc from "./Toc.astro";
+import Icon from "./Icon.astro";
+import PostCover from "./PostCover.astro";
+
+interface Props { id: string }
+const { id } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const index = loadSiteIndex();
+const sd = siteData(base);
+const p = sd.post.get(id)!;
+const entry = index.byKey.get(`posts/${id}`)!;
+const d = entry.data;
+const resolver = defaultMediaResolver(index.root);
+const rawDir = String(d.raw).replace(/\/$/, "");
+
+const { lede, body } = liftLede(entry.body, "요약");
+const { html, headings } = await renderWiki(base, body, entry.file);
+const ledeHtml = lede ? await renderInline(base, lede, entry.file) : null;
+const toc = headings.filter((x) => x.depth === 2);
+const view = postView(index.root, rawDir, p.format, entry.body, resolver, base, p.reps.map((r) => r.path));
+const inf = sd.influencer.get(p.influencer);
+const blog = p.platform === "blog";
+const metrics = (d.metrics ?? {}) as Record<string, number | null>;
+const original = blog ? String(d.title ?? "") : instaTitle((d.title as string | null) ?? "");
+const mainVideo = view.videos[0] ?? null;
+const prodLinks = p.products.map((s) => sd.product.get(s)).filter(Boolean);
+
+const meta: Array<{ k: string; v: string; sub?: string; href?: string; html?: string; wide?: boolean }> = [];
+meta.push({ k: "인플루언서", v: inf?.name ?? p.influencer, href: inf?.href });
+meta.push({ k: "게시일", v: dLong(p.date) });
+meta.push({ k: "플랫폼", v: FORMAT[p.format] ?? p.format });
+if (p.format === "reel" && mainVideo?.duration) meta.push({ k: "길이", v: `${mainVideo.duration.toFixed(1)}초` });
+meta.push({ k: "제품", v: "", html: prodLinks.map((x) => `<a href="${x!.href}">${x!.shortName}</a>`).join(", ") || "기록 없음" });
+meta.push({ k: "유형", v: TYPE[String(d.content_type)] ?? String(d.content_type) });
+meta.push({ k: "좋아요", v: metrics.likes == null ? "기록 없음" : nf(metrics.likes), sub: `${d.collected_at} 수집` });
+meta.push({ k: "댓글", v: metrics.comments == null ? "기록 없음" : nf(metrics.comments) });
+meta.push({ k: "협찬 표기", v: p.disclosure == null ? "기록 없음" : p.disclosure ? "있음" : "없음" });
+if (original && original !== p.title) meta.push({ k: "원문 제목", v: original, wide: true });
+
+// 이전·다음(게시일 순), 같은 협찬 번호의 짝
+const at = sd.byDate.findIndex((x) => x.id === id);
+const prev = sd.byDate[at - 1] ?? null;
+const next = sd.byDate[at + 1] ?? null;
+const pairs = p.pair.map((x) => sd.post.get(x)!).filter(Boolean);
+
+// 미디어 칸
+const hasPane = view.items.length > 0 || view.videos.length > 0;
+const startItem = view.items[view.start] ?? null;
+const paneSizes = "(min-width: 80rem) 30rem, (min-width: 60rem) 24rem, 100vw";
+const paneLabel = view.kind === "reel" ? "영상과 장면" : view.kind === "blog" ? "사진과 영상" : "슬라이드";
+const unit = view.kind === "blog" ? "사진" : "슬라이드";
+const videoSummary = (v: (typeof view.videos)[number]) =>
+  [v.duration ? `${v.duration.toFixed(1)}초` : null, `장면 ${v.scenes.length}개`, v.speech === false ? "음성 없음" : null].filter(Boolean).join(", ");
+const firstScene = mainVideo?.scenes[0] ?? null;
+const note1 = firstScene ? view.notes[firstScene.id] : undefined;
+// 캐러셀 영상 슬라이드만 있는 경우 칸의 영상 자리는 그 슬라이드를 고를 때 보인다
+const pvHiddenAtStart = view.kind === "carousel" && !(startItem?.video);
+const pvStart = view.kind === "carousel" ? (view.videos.find((v) => v.dir === startItem?.video) ?? mainVideo) : mainVideo;
+
+// 본문 참조가 가리키지만 칸 목록에 없는 사진(표지, 자막 프레임 등): 크게 보기용 마크업
+const extra: Record<string, { label: string; html: string }> = {};
+const itemIds = new Set(view.items.map((it) => it.media.id));
+for (const mm of html.matchAll(/class="(?:imgref|emb)"[^>]*data-media="([0-9a-f]{20})"/g)) {
+  const mid = mm[1];
+  const pth = view.paths[mid];
+  if (itemIds.has(mid) || extra[mid] || !pth) continue;
+  const r = resolver.resolveRaw(pth);
+  if (r?.id) extra[mid] = { label: viewLabel(pth), html: pictureHtml(base, r, `${viewLabel(pth)}, ${p.title}`, { sizes: "(min-width: 60rem) 52rem, 100vw" }) };
+}
+
+const ui = {
+  stem: id,
+  kind: view.kind,
+  title: p.title,
+  start: view.start,
+  items: view.items.map((it) => ({ k: it.k, label: it.label, n: it.n, m: it.media.id, path: it.path, w: it.media.width, h: it.media.height, text: it.text, gif: it.gif, video: it.video })),
+  cover: view.cover ? { m: view.cover.media.id, path: view.cover.path, w: view.cover.media.width, h: view.cover.media.height } : null,
+  videos: view.videos.map((v) => ({ dir: v.dir, label: v.label, m: v.m, src: v.src, poster: v.poster, w: v.w, h: v.h, summary: videoSummary(v), scenes: v.scenes })),
+  notes: view.notes,
+  paths: view.paths,
+  pageFull: view.pageFull ? { m: view.pageFull.m, tiles: view.pageFull.tiles } : null,
+  extra,
+};
+const ownPicture = (it: (typeof view.items)[number], opts: { eager?: boolean; sizes?: string } = {}) =>
+  pictureHtml(base, it.media, `${it.label}, ${p.title}`, { sizes: opts.sizes ?? "(min-width: 48rem) 8rem, 30vw", eager: opts.eager });
+const stateText = (it: (typeof view.items)[number]) => (it.gif ? "GIF" : it.text == null ? "" : it.text ? "글자 있음" : "글자 없음");
+const backName = blog ? "네이버 블로그" : "인스타그램";
+---
+<article class="post" data-kind={view.kind}>
+  <div class:list={["post-layout", "wrap", { "no-pane": !hasPane }]}>
+    <header class="post-head">
+      <h1 class:list={{ long: p.title.length > 24 }}>{p.title}</h1>
+      <p class="who">{inf?.name ?? p.influencer}{inf && (inf.handles.blog || inf.handles.insta) && (
+        <span class="handles">{inf.handles.blog && <span>블로그 {inf.handles.blog}</span>}{inf.handles.insta && <span>인스타 {inf.handles.insta}</span>}</span>
+      )}</p>
+      {ledeHtml && <p class="lede" set:html={ledeHtml} />}
+      <div class="post-actions">
+        <a class="btn-line ext" href={String(d.url)} target="_blank" rel="noopener noreferrer">{backName}에서 열기<Icon name="ext" /><span class="sr">새 창</span></a>
+        <button class="btn-line copy" type="button" data-copy={id}><Icon name="copy" />stem 복사</button>
+        <span class="stem">{id}</span>
+      </div>
+      <dl class="meta">
+        {meta.map((c) => (
+          <div class:list={{ wide: c.wide }}>
+            <dt>{c.k}</dt>
+            <dd>{c.html ? <Fragment set:html={c.html} /> : c.href ? <a href={c.href}>{c.v}</a> : c.v}{c.sub && <span class="sub">{c.sub}</span>}</dd>
+          </div>
+        ))}
+      </dl>
+      <div class="internal" role="group" aria-labelledby="h-internal">
+        <p id="h-internal">내부 정보</p>
+        <dl>
+          <div><dt>협찬 번호</dt><dd class="num">{p.campaign ?? "기록 없음"}</dd></div>
+          <div><dt>경로</dt><dd>{p.route ?? "기록 없음"}</dd></div>
+          <div><dt>수량</dt><dd>{d.sponsored_qty ?? "기록 없음"}</dd></div>
+          <div><dt>확인 필요</dt><dd>{p.checkNeeded ? `${p.checkNeeded}곳` : "기록 없음"}</dd></div>
+          <div><dt>Notion</dt><dd>{d.notion_url ? <a class="ext" href={String(d.notion_url)} target="_blank" rel="noopener noreferrer">행 열기<Icon name="ext" /><span class="sr">새 창</span></a> : "기록 없음"}</dd></div>
+        </dl>
+      </div>
+    </header>
+
+    {hasPane && (
+      <aside class="pane" id="pane" aria-label={paneLabel}>
+        {view.kind === "blog" && view.videos.length > 0 && (
+          <div class="pane-tabs" role="tablist" aria-label="미디어">
+            <button type="button" role="tab" id="tab-ph" aria-controls="tp-ph" aria-selected="true">사진 {view.items.length}장</button>
+            <button type="button" role="tab" id="tab-pv" aria-controls="tp-pv" aria-selected="false" tabindex="-1">영상 {view.videos.length > 1 ? `${view.videos.length}개` : ""}</button>
+          </div>
+        )}
+        {view.items.length > 0 && (
+          <div class="pp" id="tp-ph" data-pp role={view.kind === "blog" && view.videos.length ? "tabpanel" : undefined} aria-labelledby={view.kind === "blog" && view.videos.length ? "tab-ph" : undefined}>
+            <button class="pp-frame" type="button" data-pp-open aria-label={`${startItem!.label} 크게 보기`} hidden={!!startItem?.video}>
+              <Fragment set:html={ownPicture(startItem!, { eager: true, sizes: paneSizes })} />
+            </button>
+            <p class="pp-bar">
+              <b data-pp-n aria-live="polite">{startItem!.label}</b>
+              <span class="s" data-pp-s>{stateText(startItem!)}</span>
+              <span class="num pp-of" data-pp-of>{view.start + 1} / {view.items.length}</span>
+              <button class="tool" type="button" data-pp-step="-1" aria-label={`이전 ${unit}`} disabled={view.start === 0}><Icon name="left" /></button>
+              <button class="tool" type="button" data-pp-step="1" aria-label={`다음 ${unit}`} disabled={view.start === view.items.length - 1}><Icon name="right" /></button>
+            </p>
+            <p class="pp-back" data-pp-back></p>
+            <ul class="pp-strip" aria-label={`${unit} ${view.items.length}장`}>
+              {view.items.map((it) => (
+                <li><button type="button" data-pp-go={it.k} aria-current={it.k === view.start ? "true" : "false"} aria-label={it.label}>
+                  <span class="frame"><Fragment set:html={ownPicture(it, { sizes: "3rem" })} /></span>{it.n}{it.video && <span class="ic i-play" aria-hidden="true"></span>}
+                </button></li>
+              ))}
+            </ul>
+          </div>
+        )}
+        {view.videos.length > 0 && (
+          <div class="pv" id="tp-pv" data-pv role={view.kind === "blog" ? "tabpanel" : undefined} aria-labelledby={view.kind === "blog" ? "tab-pv" : undefined} hidden={(view.kind === "blog" && view.items.length > 0) || pvHiddenAtStart}>
+            <p class="pane-title"><span data-pv-label>{pvStart!.label}</span> <span class="sub" data-pv-sum>{videoSummary(pvStart!)}</span></p>
+            {view.kind === "blog" && view.videos.length > 1 && (
+              <div class="vid-pick" role="group" aria-label="영상 고르기">
+                {view.videos.map((v, i) => <button type="button" class="tag" data-pv-pick={v.dir} aria-pressed={i === 0 ? "true" : "false"}>{v.label.replace("동영상 ", "")}</button>)}
+              </div>
+            )}
+            <div class="pv-frame">
+              <video controls preload="none" playsinline poster={pvStart!.poster ?? undefined} width={pvStart!.w} height={pvStart!.h} class:list={{ "is-wide": pvStart!.w > pvStart!.h }} data-media={pvStart!.m} data-dir={pvStart!.dir} aria-label={`${pvStart!.label}, ${p.title}`}>
+                <source src={pvStart!.src} type="video/mp4" />
+              </video>
+            </div>
+            <div class="scene-now">
+              <p class="k">
+                <b data-sc-label aria-live="polite">{firstScene ? `장면 ${firstScene.id}` : ""}</b>
+                <span class="t num" data-sc-time>{firstScene ? `${mmss(firstScene.start)}~${mmss(firstScene.end)}` : ""}</span>
+                <button class="tool" type="button" data-scene-step="-1" aria-label="이전 장면" disabled><Icon name="left" /></button>
+                <button class="tool" type="button" data-scene-step="1" aria-label="다음 장면" disabled={!pvStart || pvStart.scenes.length < 2}><Icon name="right" /></button>
+              </p>
+              {view.kind === "reel" ? (
+                <>
+                  <p class="sub-text" data-sc-sub>{note1?.sub ?? ""}</p>
+                  <p class="scr" data-sc-scr>{note1 ? note1.screen : "위키에 이 장면의 자막 정리가 없습니다."}</p>
+                </>
+              ) : (
+                <>
+                  <p class="sub-text" data-sc-sub hidden></p>
+                  <p class="scr" data-sc-scr hidden></p>
+                </>
+              )}
+              <details><summary>화면 글자 인식 원문<Icon name="down" /></summary><p data-sc-ocr>{firstScene?.ocr ?? "읽힌 글자가 없습니다."}</p></details>
+            </div>
+            {view.videos.map((v) => (
+              <ol class="scene-chips" data-chips={v.dir} aria-label={`${v.label} 장면으로 이동`} hidden={v.dir !== pvStart!.dir}>
+                {v.scenes.map((sc, i) => <li><button type="button" data-scene={sc.id} aria-current={v.dir === pvStart!.dir && i === 0 ? "true" : "false"} aria-label={`장면 ${sc.id}, ${mmss(sc.start)}`}><b>{sc.id}</b>{mmss(sc.start)}</button></li>)}
+              </ol>
+            ))}
+          </div>
+        )}
+      </aside>
+    )}
+
+    <Toc headings={toc} mode="side" />
+    <div class="prose-col">
+      <Toc headings={toc} mode="inline" />
+      <div class="prose" set:html={html} />
+    </div>
+  </div>
+
+  {view.items.length > 0 && view.kind !== "reel" && (
+    <section class="gallery-sec wrap" aria-labelledby="h-gal">
+      <div class="block-head">
+        <h2 id="h-gal">{view.kind === "blog" ? `원문 이미지 ${view.items.length}장` : `슬라이드 ${view.items.length}장`}</h2>
+        {view.pageFull && <button class="btn-line" type="button" data-page-full={view.pageFull.m}>원문 전체 캡처</button>}
+      </div>
+      <ul class="gallery">
+        {view.items.map((it) => (
+          <li class="gimg">
+            <button type="button" data-gal={it.k} aria-label={`${it.label} 크게 보기`}><span class="frame r45"><Fragment set:html={ownPicture(it)} /></span></button>
+            <div class="cap"><b>{it.n}</b><span>{it.video ? "영상" : stateText(it)}</span></div>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
+
+  <div class="wrap">
+    <div class="post-after">
+      {/* 7-11: 관계 미니 그래프(G1 이웃, 빌드 정적 SVG)가 이 자리에 들어온다. 그래프를 다시 설계하는 중이라 비워 둔다(04) */}
+      <section class="mini" data-graph-slot="mini" data-graph-node={`post:${id}`} aria-labelledby="h-mini" hidden><h2 class="after-h" id="h-mini">관계</h2></section>
+      <div class="side-after">
+        <section aria-labelledby="h-pair">
+          <h2 class="after-h" id="h-pair">같은 협찬 번호의 다른 게시물</h2>
+          {pairs.length ? pairs.map((q) => (
+            <div class="pair">
+              <PostCover post={q} sizes="5rem" />
+              <div><p class="pair-title"><a href={q.href}>{q.title}</a></p><p class="status">{FORMAT[q.format]}, <span class="num">{q.date}</span></p></div>
+            </div>
+          )) : <p class="status">짝지어진 다른 플랫폼 게시물이 없습니다.</p>}
+        </section>
+        <nav class="prevnext" aria-label="게시일 순서">
+          <div><h2 class="after-h">이전 게시물</h2>{prev ? <><p class="pn-title"><a href={prev.href} rel="prev">{prev.title}</a></p><p class="status num">{prev.date}</p></> : <p class="end">가장 오래된 게시물입니다.</p>}</div>
+          <div><h2 class="after-h">다음 게시물</h2>{next ? <><p class="pn-title"><a href={next.href} rel="next">{next.title}</a></p><p class="status num">{next.date}</p></> : <p class="end">가장 최근 게시물입니다.</p>}</div>
+        </nav>
+      </div>
+    </div>
+  </div>
+</article>
+<script type="application/json" id="vp-post" set:html={jsonIsland(view.media)} />
+<script type="application/json" id="vp-ui" set:html={jsonIsland(ui)} />
+<script>import "../scripts/post.ts";</script>

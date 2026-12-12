@@ -1,0 +1,6 @@
+---
+// Lucide 아이콘(마스크, 글자색을 따름). 장식이라 화면 낭독기에서 숨긴다
+interface Props { name: string }
+const { name } = Astro.props;
+---
+<span class={`ic i-${name}`} aria-hidden="true"></span>

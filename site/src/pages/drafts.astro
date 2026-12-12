@@ -1,11 +1,39 @@
 ---
-// 초안 목록 /drafts/ (01 5.12)
+// 초안 목록 /drafts/ (01 5.12). 표: 주제 / 산출물 / 제품 / 만든 날 / 상태. 만든 날 내림차순
 import Base from "../layouts/Base.astro";
-import EntryList from "../components/EntryList.astro";
+import { loadSiteIndex } from "../lib/wiki-index.ts";
+import { routeKey, pageHref } from "../lib/routes.ts";
+import { siteData, OUTPUT } from "../lib/site-data.ts";
+
+const base = import.meta.env.BASE_URL;
+const index = loadSiteIndex();
+const sd = siteData(base);
+const drafts = index.entries
+  .filter((e) => e.collection === "drafts")
+  .sort((a, b) => String(b.data.created_at).localeCompare(String(a.data.created_at)) || b.id.localeCompare(a.id));
+const prodNames = (d: Record<string, unknown>) => (Array.isArray(d.products) ? (d.products as string[]) : []).map((s) => sd.product.get(s)?.shortName ?? s).join(", ");
 ---
 <Base title="초안" current="drafts">
   <div class="wrap">
-    <header class="page-head"><h1>초안</h1></header>
-    <EntryList collections={["drafts"]} sub={(e) => (e.data.created_at ? `${e.data.created_at} 작성` : null)} />
+    <header class="page-head"><h1>초안</h1><p>위키를 근거로 만든 자사 컨텐츠 초안입니다. 근거 목록과 캡션을 함께 봅니다.</p></header>
+    {drafts.length ? (
+      <div class="table-wrap" tabindex="0" role="region" aria-label="초안 표">
+        <table class="dtable list-table">
+          <caption class="sr">초안 {drafts.length}개, 만든 날 최근 순</caption>
+          <thead><tr><th scope="col">주제</th><th scope="col">산출물</th><th scope="col" class="hide-s">제품</th><th scope="col">만든 날</th><th scope="col" class="hide-s">상태</th></tr></thead>
+          <tbody>
+            {drafts.map((e) => (
+              <tr>
+                <td class="t"><a href={pageHref(base, index.routes.byKey.get(routeKey("drafts", e.id))!)}>{String(e.data.topic)}</a></td>
+                <td class="nowrap">{OUTPUT[String(e.data.output)] ?? String(e.data.output)}</td>
+                <td class="hide-s">{prodNames(e.data)}</td>
+                <td class="num nowrap">{String(e.data.created_at)}</td>
+                <td class="hide-s">{e.data.status === "draft" ? "초안" : String(e.data.status)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    ) : <p class="status">아직 만든 초안이 없습니다.</p>}
   </div>
 </Base>

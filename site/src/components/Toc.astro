@@ -1,0 +1,14 @@
+---
+// 목차 (시안 .toc / .toc-m). side: 1280px 넘는 폭의 왼쪽 열(sticky), inline: 그 아래 폭에서 본문 위 접이식.
+// 현재 위치 표시는 src/scripts/toc.ts
+import Icon from "./Icon.astro";
+import type { Heading } from "../lib/render.ts";
+interface Props { headings: Heading[]; mode: "side" | "inline" }
+const { headings, mode } = Astro.props;
+---
+{headings.length > 1 && (mode === "side" ? (
+  <nav class="toc" aria-label="목차"><h2>목차</h2><ol>{headings.map((x) => <li><a href={`#${x.slug}`}>{x.text}</a></li>)}</ol></nav>
+) : (
+  <details class="toc-m"><summary>목차 {headings.length}개 절<Icon name="down" /></summary><ol>{headings.map((x) => <li><a href={`#${x.slug}`}>{x.text}</a></li>)}</ol></details>
+))}
+{mode === "side" && headings.length > 1 && <script>import "../scripts/toc.ts";</script>}

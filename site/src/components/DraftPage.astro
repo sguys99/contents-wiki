@@ -1,0 +1,74 @@
+---
+// 초안 (01 5.13, W11). 머리(topic → 메타 칸 → 폴더 이름 복사) → 왼쪽 draft.md 본문 + 오른쪽 sticky 칸(탭 "캡션" / "출처").
+// 960px 이하는 한 열에 탭 셋 "초안" / "캡션" / "출처"(같은 tablist). 동작은 scripts/tabs.ts
+import { existsSync, readFileSync } from "node:fs";
+import path from "node:path";
+import { loadSiteIndex, splitFrontmatter } from "../lib/wiki-index.ts";
+import { siteData, OUTPUT } from "../lib/site-data.ts";
+import { renderWiki } from "../lib/render.ts";
+import { draftFiles } from "../lib/page-text.ts";
+import Icon from "./Icon.astro";
+
+interface Props { id: string }
+const { id } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const index = loadSiteIndex();
+const sd = siteData(base);
+const entry = index.byKey.get(`drafts/${id}`)!;
+const d = entry.data;
+const { html } = await renderWiki(base, entry.body, entry.file);
+const files = draftFiles(path.join(index.root, "outputs", id), (f) => (existsSync(f) ? readFileSync(f, "utf8") : null));
+const sourcesHtml = files.sources != null ? (await renderWiki(base, splitFrontmatter(files.sources).body, `outputs/${id}/sources.md`)).html : null;
+const caption = files.caption;
+const products = (Array.isArray(d.products) ? (d.products as string[]) : []).map((s) => sd.product.get(s)).filter((x) => !!x);
+const tabs = [
+  { key: "draft", label: "초안", narrowOnly: true },
+  ...(caption != null ? [{ key: "cap", label: "캡션", narrowOnly: false }] : []),
+  ...(sourcesHtml != null ? [{ key: "src", label: "출처", narrowOnly: false }] : []),
+];
+const hasPane = tabs.length > 1;
+const firstPane = tabs.find((t) => !t.narrowOnly)?.key;
+---
+<article class="draft">
+  <div class:list={["draft-layout", "wrap", { "no-pane": !hasPane }]} data-tabs={hasPane ? "" : undefined}>
+    <header class="post-head">
+      <h1 class:list={{ long: String(d.topic).length > 24 }}>{String(d.topic)}</h1>
+      <dl class="meta">
+        <div><dt>산출물</dt><dd>{OUTPUT[String(d.output)] ?? String(d.output)}</dd></div>
+        <div><dt>제품</dt><dd>{products.length ? <Fragment set:html={products.map((p) => `<a href="${p!.href}">${p!.shortName}</a>`).join(", ")} /> : "기록 없음"}</dd></div>
+        <div><dt>만든 날</dt><dd class="num">{String(d.created_at)}</dd></div>
+        <div><dt>상태</dt><dd>{d.status === "draft" ? "초안" : String(d.status)}</dd></div>
+        {typeof d.handoff === "string" && <div class="wide"><dt>넘긴 곳</dt><dd>{d.handoff}</dd></div>}
+      </dl>
+      <div class="post-actions">
+        <button class="btn-line copy" type="button" data-copy={`outputs/${id}`}><Icon name="copy" />폴더 이름 복사</button>
+        <span class="stem">outputs/{id}</span>
+      </div>
+    </header>
+    {hasPane && (
+      <aside class="pane draft-pane" aria-label="캡션과 출처">
+      <div class="draft-tabs pane-tabs" role="tablist" aria-label="초안 파일">
+        {tabs.map((t) => (
+          <button type="button" role="tab" id={`tab-${t.key}`} aria-controls={`tp-${t.key}`} class:list={{ "narrow-only": t.narrowOnly }}
+            aria-selected={t.key === firstPane ? "true" : "false"} tabindex={t.key === firstPane ? 0 : -1} data-tab={t.key}>{t.label}</button>
+        ))}
+      </div>
+        {caption != null && (
+          <div id="tp-cap" role="tabpanel" aria-labelledby="tab-cap" data-panel="cap" tabindex="0" hidden={firstPane !== "cap"}>
+            <div class="cap-tools"><button class="tbtn copy" type="button" data-copy={caption}><Icon name="copy" />캡션 복사</button></div>
+            <p class="caption-text">{caption}</p>
+          </div>
+        )}
+        {sourcesHtml != null && (
+          <div id="tp-src" role="tabpanel" aria-labelledby="tab-src" data-panel="src" tabindex="0" hidden={firstPane !== "src"}>
+            <div class="prose sources" set:html={sourcesHtml} />
+          </div>
+        )}
+      </aside>
+    )}
+    <div class="prose-col" id="tp-draft" role={hasPane ? "tabpanel" : undefined} aria-labelledby={hasPane ? "tab-draft" : undefined} data-panel="draft">
+      <div class="prose" set:html={html} />
+    </div>
+  </div>
+</article>
+{hasPane && <script>import "../scripts/tabs.ts";</script>}

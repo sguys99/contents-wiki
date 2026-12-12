@@ -389,3 +389,10 @@ jobs:
 - **글꼴**: 4단계 `site/scripts/fonts.mjs`가 글자를 모아 `site/scripts/subset_fonts.py`(fonttools 4.69.1·brotli 1.2.1, `uv run --no-project --with`)를 부른다. 결과는 `site/src/assets/fonts/subset/`(git 미추적, `tokens.css`가 가리킴)이라 새로 받은 레포에서는 `npm run fonts`(또는 빌드)를 한 번 돌린 뒤 `astro dev`가 뜬다. 화면 문구는 `site/src/`의 `.astro`·`.ts`·`.mjs`·`.css`에서 주석을 뺀 글자(시험 파일 제외). `head.modified`를 원본 값으로 둬(`recalcTimestamp=False`) 같은 글자 집합이면 같은 파일이 나온다(7-13 CI·로컬 비교). 글자 집합이 같으면 건너뛴다. CI는 uv가 이미 있으므로(1단계 lint) 따로 설치할 것이 없고, 처음 한 번 PyPI에서 fonttools를 받는다.
 - **ffmpeg(CI)**: 5.2 2단계대로 Ubuntu 패키지(`apt-get install ffmpeg`, libx264 포함)를 쓴다. 버전은 목록 `tools.ffmpeg`에 남고 파일명에는 영향이 없다.
 - **게시물 영상 자리(임시)**: 7-8 미디어 칸 전까지 게시물 페이지 머리 아래에 `<video controls preload="none" playsinline poster>`를 차례로 둔다(`section.post-media`, 03 구현 메모 7-7). 포스터는 포스터 사진의 WebP 960.
+
+## 구현 메모 (7-8)
+
+2026-12-12 기준. `npm run build` 112쪽, Astro 단계 약 2.5초, 전체 약 7.5초. `dist/m` 335.7MB, 사이트 전체 341.3MB.
+
+- **글꼴 서브셋**: 7-8 화면 글자를 더해 647KB / 650KB 상한. 새 화면 글자가 늘면 상한을 넘을 수 있다(7-9·7-10 문구 추가 시 확인). 글리프 4개(ෆ 無 秋 𓇼)는 시스템 글꼴로 떨어진다(경고).
+- **가로 넘침**: `html`, `body` 모두 `overflow-x: clip`(`Base.astro` 전역 스타일). 미디어 칸의 sticky를 깨지 않는다. 표 래퍼는 `position: relative`로 화면 낭독기 글자가 스크롤 영역 밖으로 문서를 넓히지 않게 했다.

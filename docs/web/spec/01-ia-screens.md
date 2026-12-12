@@ -348,3 +348,16 @@ Read 화면, 목차 + 본문. 절: 위키가 만들어지는 흐름(Notion → �
 ## 10. 열린 질문
 
 없음. 초안 화면(5.13)은 draft 본문 + 오른쪽 칸의 캡션·출처 탭으로 사용자가 정했다(2026-12-12).
+
+## 구현 메모 (7-8)
+
+명세와 다르게 구현했거나 명세가 비워 둔 곳. 2026-12-12 기준. 페이지 틀은 `site/src/pages/p/[h].astro`가 컬렉션별 컴포넌트(`site/src/components/PostPage·InfluencerPage·ProductPage·ReadPage·DraftPage.astro`)로 나눈다.
+
+- **머리 요약**: 게시물 `## 요약`, 인플루언서 `## 소개`의 첫 문장을 머리 아래 한 줄로 올리고(`liftLede`, `site/src/lib/page-text.ts`) 본문 절에는 나머지만 남긴다. 남는 글이 없으면 절째 뺀다. 절 첫 줄이 목록이면 올리지 않는다.
+- **블로그 첫 이미지**: 미디어 칸은 frontmatter `representative_images`의 첫 장에서 시작한다(없으면 1번). 캐러셀은 1번 슬라이드, 릴스는 영상.
+- **제품별 빈칸**: 제품 페이지는 `### 회사 자료와 비교`를 `## 제품별 빈칸`(`id="gaps"`)으로 올리고 `## 게시물과 레시피` 머리는 지운 뒤 `#posts` 절(카드 + 레시피 목록)로 다시 그린다. 협찬 전 제품(게시물 0건)은 "협찬 전인 제품이라 빈칸을 판단하지 않았습니다" 안내와 셀링포인트 요지로 같은 절을 만든다. 홈 빈칸 목록은 `gap-row no-ring`(고리 칸 없이 두 칸)이고 고리 자리 `div.ring-slot[data-graph-slot="ring"][hidden]`만 둔다.
+- **제품 이미지 격자**: 표의 한 칸에 참조가 여럿이면 축소본이 있는 첫 참조를 쓴다(Castelli 격자 3장 + 나머지 10행은 표 그대로).
+- **관계 칸 자리(7-11)**: 게시물·인플루언서 페이지 본문 뒤에 `section.mini[data-graph-slot="mini"][data-graph-node="post:{id}|influencer:{id}"][hidden]`, 제품 페이지 빈칸 절 머리 아래와 홈 빈칸 행에 `div.ring-slot[data-graph-slot="ring"][data-product][hidden]`. 7-11이 채우고 `hidden`을 뗀다.
+- **협찬 구간(안내 페이지)**: 같은 인플루언서의 게시일 간격이 14일을 넘으면 새 구간으로 센다. 현재 4구간.
+- **소재 수(홈)**: 보드 항목 = 파생본 목록의 원본 가운데 영상·`page-full`·블로그 영상 `thumbnail.jpg`를 뺀 것. 1,351장(`boardCount`). 7-9 보드가 다른 규칙을 쓰면 이 수도 맞춘다.
+- **회사 페이지**: 종합 목록(`/overviews/`)의 마지막 줄(구분선 아래)로 두었다.

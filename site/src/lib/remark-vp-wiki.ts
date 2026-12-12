@@ -24,6 +24,8 @@ import { type MediaResolver, type ResolvedMedia, defaultMediaResolver, rawKind, 
 import { photoVariants, fallbackVariant } from "./media-core.ts";
 import { linkLabel, productShortName } from "./names.ts";
 import { repoRoot, toRepoPath } from "./repo.ts";
+import { postMediaData, type PostMedia } from "./post-media.ts";
+import { quoteFigures, checkNotes, wrapPostLocations, refIds, overviewTables } from "./remark-vp-blocks.ts";
 
 export type IssueRule = "E1" | "E2" | "E3";
 
@@ -65,6 +67,8 @@ export interface VpWikiOptions {
   onIssue?: (issue: WikiIssue) => void;
   /** 렌더하는 파일의 레포 경로. 없으면 vfile.path에서 계산 */
   file?: string;
+  /** 허브(인플루언서·제품)의 auto 구역을 렌더하지 않는다. 페이지가 같은 정보를 데이터로 그린다(01 5.6·5.8) */
+  dropAutoZone?: boolean;
 }
 
 declare module "vfile" {
@@ -168,7 +172,10 @@ export function remarkVpWiki(options: VpWikiOptions = {}) {
     };
 
     // 1. auto 구역: 최상위 html 노드의 마커 두 줄을 지우고 사이를 div로 묶는다
-    autoZones(tree, report, self?.collection ?? null);
+    autoZones(tree, report, self?.collection ?? null, !!options.dropAutoZone);
+
+    // 1b. 제품 페이지 "제품 이미지": 축소본이 있는 행은 사진 격자로, 표에는 축소본 없는 행만 남긴다(01 5.8 6번, W8)
+    if (self?.collection === "products") productImageGrid(tree, self);
 
     // 2. 위키링크 (텍스트 노드 안에서만 = 코드 밖)
     visit(tree, "text", (node: Text, idx, parent: Parent | undefined) => {
@@ -250,7 +257,95 @@ export function remarkVpWiki(options: VpWikiOptions = {}) {
       if (last?.type === "paragraph") wrapLocation(last);
     });
 
+    // 8. 인용 → figure.quote + 복사, "확인 필요:" 메모, 종합 표 행 복사·표 도구 (7-8)
+    const stem = self?.collection === "posts" ? self.id : null;
+    quoteFigures(tree, file, stem);
+    checkNotes(tree);
+    if (self?.collection === "overviews") overviewTables(tree, file);
+
+    // 9. 게시물: 본문의 위치 표기를 미디어 칸 단추로, 이미지·슬라이드 참조에 앵커 id (03 4절, 02 6.2)
+    if (self?.collection === "posts") {
+      const pm = postMediaOf(root, self, media);
+      if (pm) {
+        wrapPostLocations(tree, { media: pm });
+        refIds(tree, pm);
+      }
+    }
+
     // ---- 내부 함수 ----
+    function productImageGrid(t: Root, me: IndexEntry) {
+      const kids = t.children;
+      const start = kids.findIndex((n) => n.type === "heading" && n.depth === 2 && mdText(n) === "제품 이미지");
+      if (start < 0) return;
+      let end = kids.findIndex((n, i) => i > start && n.type === "heading" && n.depth === 2);
+      if (end < 0) end = kids.length;
+      const name = productShortName(me.data);
+      for (let i = start + 1; i < end; i++) {
+        const n = kids[i];
+        // 표 아래 임베드 줄은 격자와 겹치므로 뺀다
+        if (n.type === "paragraph" && n.children.every((c) => c.type === "text" && /^(\s*!\[\[references\/[^\]]+\]\]\s*)+$/.test(c.value))) {
+          kids.splice(i, 1);
+          i--;
+          end--;
+          continue;
+        }
+        if (n.type !== "table") continue;
+        const [head, ...rows] = n.children;
+        const photoRows: typeof rows = [];
+        const rest: typeof rows = [];
+        for (const r of rows) {
+          const first = r.children[0];
+          const raw = first ? mdText(first) : "";
+          // 한 칸에 같은 컷의 파일이 여럿이면 축소본이 있는 첫 파일
+          let target: string | undefined;
+          let m: ResolvedMedia | null = null;
+          for (const x of raw.matchAll(/\[\[(references\/[^\]|\\]+)/g)) {
+            const got = media.resolveProductPhoto(x[1]);
+            if (got?.id) {
+              target = x[1];
+              m = got;
+              break;
+            }
+          }
+          if (target && m?.id) {
+            (r as unknown as { vpTarget: string; vpMedia: ResolvedMedia }).vpTarget = target;
+            (r as unknown as { vpMedia: ResolvedMedia }).vpMedia = m;
+            photoRows.push(r);
+          } else rest.push(r);
+        }
+        if (!photoRows.length) continue;
+        const items = photoRows.map((r) => {
+          const target = (r as unknown as { vpTarget: string }).vpTarget;
+          const m = (r as unknown as { vpMedia: ResolvedMedia }).vpMedia;
+          const file = target.split("/").pop() ?? target;
+          links.push({ kind: "product-photo-ref", target, resolved: m.source });
+          const open = h("button", { type: "button", className: ["pimg-open"], dataMedia: m.id!, dataPath: target, dataLabel: file, ariaLabel: `${file} 크게 보기` }, [
+            picture(base, m, `${name} 제품 사진`, { sizes: "(min-width: 48rem) 12rem, 45vw" }),
+          ]);
+          const cell = (k: number) => (r.children[k]?.children ?? []) as unknown as RootContent[];
+          return {
+            type: "vpBlock",
+            data: { hName: "li", hProperties: { className: ["pimg"] } },
+            children: [
+              { type: "paragraph", children: [inline(open)] },
+              { type: "vpBlock", data: { hName: "p", hProperties: { className: ["pimg-name"] } }, children: [{ type: "text", value: file }] },
+              { type: "vpBlock", data: { hName: "p", hProperties: { className: ["pimg-what"] } }, children: cell(1) },
+              { type: "vpBlock", data: { hName: "p", hProperties: { className: ["pimg-use"] } }, children: cell(2) },
+            ],
+          };
+        });
+        const grid = { type: "vpBlock", data: { hName: "ul", hProperties: { className: ["pgrid"] } }, children: items } as unknown as RootContent;
+        const add: RootContent[] = [grid];
+        if (rest.length) {
+          n.children = [head, ...rest];
+          add.push({ type: "paragraph", children: [{ type: "text", value: `축소본이 없는 자료 ${rest.length}개는 파일 이름만 적습니다.` }] } as RootContent, n);
+        }
+        kids.splice(i, 1, ...add);
+        i += add.length - 1;
+        end += add.length - 1;
+      }
+    }
+
     function convertText(value: string): PhrasingContent[] | null {
       const out: PhrasingContent[] = [];
       let last = 0;
@@ -380,6 +475,8 @@ export function remarkVpWiki(options: VpWikiOptions = {}) {
       if (!m.id) body = h("span", { className: ["frame", "r45", "is-pending"], role: "img", ariaLabel: alt, ...mediaAttr(m) });
       else if (m.media?.recipe === "gif" && m.media.animated) body = gifLoop(base, m, alt);
       else body = picture(base, m, alt);
+      // 게시물 대표 이미지: 누르면 미디어 칸에 띄운다(960px 이하는 크게 보기, 01 5.4)
+      if (m.id && self?.collection === "posts") body = h("button", { type: "button", className: ["emb"], dataMedia: m.id, ariaLabel: `${caption} 보기` }, [body]);
       const node = inline(h("figure", { className: ["embed"] }, [body, h("figcaption", {}, [caption])]));
       (node as unknown as { vpEmbed: boolean }).vpEmbed = true;
       return node;
@@ -457,7 +554,24 @@ function selfEntry(index: SiteIndex, file: string): IndexEntry | undefined {
   return index.entries.find((e) => e.file === file);
 }
 
-function autoZones(tree: Root, report: (rule: IssueRule, msg: string) => void, collection: Collection | null) {
+const postMediaCache = new Map<string, PostMedia | null>();
+function postMediaOf(root: string, self: IndexEntry, media: MediaResolver): PostMedia | null {
+  const raw = typeof self.data.raw === "string" ? self.data.raw.replace(/\/$/, "") : null;
+  if (!raw) return null;
+  const key = `${root}\0${raw}`;
+  if (!postMediaCache.has(key)) {
+    let pm: PostMedia | null = null;
+    try {
+      pm = postMediaData(root, raw, media);
+    } catch {
+      pm = null;
+    }
+    postMediaCache.set(key, pm);
+  }
+  return postMediaCache.get(key)!;
+}
+
+function autoZones(tree: Root, report: (rule: IssueRule, msg: string) => void, collection: Collection | null, drop = false) {
   const kids = tree.children;
   const marks: Array<{ i: number; v: string }> = [];
   kids.forEach((n, i) => {
@@ -474,6 +588,10 @@ function autoZones(tree: Root, report: (rule: IssueRule, msg: string) => void, c
   if (!pairOk) return;
   const [a, b] = marks;
   const inner = kids.slice(a.i + 1, b.i);
+  if (drop) {
+    kids.splice(a.i, b.i - a.i + 1);
+    return;
+  }
   const zone: HBlock = { type: "vpBlock", data: { hName: "div", hProperties: { className: ["auto-zone"], dataAuto: "" } }, children: inner };
   kids.splice(a.i, b.i - a.i + 1, zone as unknown as RootContent);
 }

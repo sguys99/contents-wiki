@@ -1,19 +1,17 @@
 ---
 // 개별 컨텐츠 페이지 /p/{h}/ (W17, 03 2.1). 여섯 컬렉션을 이 라우트 하나가 만든다.
 // h는 경로 표(routes.ts)에서만 온다. id(stem·slug)는 출력 경로에 나오지 않는다(E8).
-// 7-8에서 종류별 화면(게시물 머리·미디어 칸, 허브, 초안 칸)으로 바꾼다. 지금은 제목 + 변환한 본문.
-import { readFileSync, existsSync } from "node:fs";
-import path from "node:path";
-import { getCollection, render } from "astro:content";
+// 화면은 종류별 컴포넌트(7-8): 게시물 01 5.4, 인플루언서 5.6, 제품 5.8, 종합·회사 5.10·5.11, 초안 5.13.
+import { getCollection } from "astro:content";
 import Base from "../../layouts/Base.astro";
 import { loadSiteIndex } from "../../lib/wiki-index.ts";
 import { COLLECTIONS, routeKey, type Collection } from "../../lib/routes.ts";
 import { navOf, pageTitle } from "../../lib/names.ts";
-import { createVpRenderer } from "../../lib/markdown.ts";
-import { splitFrontmatter } from "../../lib/wiki-index.ts";
-import { defaultMediaResolver, mediaUrl } from "../../lib/media.ts";
-import { fallbackVariant } from "../../lib/media-core.ts";
-import { postMediaData, jsonIsland, type PostMedia } from "../../lib/post-media.ts";
+import PostPage from "../../components/PostPage.astro";
+import InfluencerPage from "../../components/InfluencerPage.astro";
+import ProductPage from "../../components/ProductPage.astro";
+import ReadPage from "../../components/ReadPage.astro";
+import DraftPage from "../../components/DraftPage.astro";
 
 export async function getStaticPaths() {
   const index = loadSiteIndex();
@@ -33,76 +31,13 @@ interface Props {
   id: string;
 }
 const { collection, id } = Astro.props;
-const entry = (await getCollection(collection)).find((e) => e.id === id)!;
-const { Content } = await render(entry);
-const data = entry.data as Record<string, unknown>;
-const title = pageTitle(collection, data, id);
-
-// 게시물: 미디어 데이터(03 6.5 JSON 섬)와 영상. 7-8 미디어 칸이 이 자리를 대신한다. 지금은 영상을 차례로 둔다
-const base = import.meta.env.BASE_URL;
-let postMedia: PostMedia | null = null;
-const resolver = defaultMediaResolver();
-if (collection === "posts") {
-  const index = loadSiteIndex();
-  postMedia = postMediaData(index.root, String(data.raw).replace(/\/$/, ""), resolver);
-}
-const posterUrl = (id: string | null) => {
-  const m = id ? resolver.byId?.(id) : null;
-  const fb = m ? fallbackVariant(m) : null;
-  return id && fb ? mediaUrl(base, id, fb.name.replace(/\.webp$/, ""), "webp") : undefined;
-};
-const shortTitle = String(data.short_title ?? title);
-
-// 초안: 같은 폴더의 sources.md·caption.txt를 나란히(W11). 지금은 차례로 둔다
-let sourcesHtml: string | null = null;
-let caption: string | null = null;
-if (collection === "drafts") {
-  const index = loadSiteIndex();
-  const dir = path.join(index.root, "outputs", id);
-  const sf = path.join(dir, "sources.md");
-  if (existsSync(sf)) {
-    const { body } = splitFrontmatter(readFileSync(sf, "utf8"));
-    const r = await createVpRenderer({ base: import.meta.env.BASE_URL, index, file: `outputs/${id}/sources.md` });
-    sourcesHtml = (await r.render(body)).code;
-  }
-  const cf = path.join(dir, "caption.txt");
-  if (existsSync(cf)) caption = readFileSync(cf, "utf8");
-}
+const entry = loadSiteIndex().byKey.get(routeKey(collection, id))!;
+const title = pageTitle(collection, entry.data, id);
 ---
-<Base title={title} current={navOf(collection)} currentMode="true">
-  <article class="wrap read" data-collection={collection}>
-    <header class="page-head">
-      <h1>{title}</h1>
-      {collection === "company" && <p>{String(data.name)}</p>}
-    </header>
-    {postMedia && postMedia.videos.length > 0 && (
-      <section class="post-media" aria-label="영상">
-        {postMedia.videos.map((v) => (
-          <figure class="pv-frame" data-video={v.dir}>
-            <video controls preload="none" playsinline poster={posterUrl(v.poster)} width={v.w} height={v.h} class={v.w > v.h ? "is-wide" : undefined} data-media={v.m} aria-label={`${v.label}, ${shortTitle}`}>
-              <source src={mediaUrl(base, v.m, "720", "mp4")} type="video/mp4" />
-            </video>
-            <figcaption>{v.label}</figcaption>
-          </figure>
-        ))}
-      </section>
-    )}
-    <div class="prose">
-      <Content />
-    </div>
-    {caption !== null && (
-      <section class="prose" aria-labelledby="h-caption">
-        <h2 id="h-caption">캡션</h2>
-        <pre class="caption">{caption}</pre>
-      </section>
-    )}
-    {sourcesHtml !== null && (
-      <section class="prose" aria-labelledby="h-sources">
-        <h2 id="h-sources">출처</h2>
-        <Fragment set:html={sourcesHtml} />
-      </section>
-    )}
-  </article>
-  {postMedia && <script type="application/json" id="vp-post" set:html={jsonIsland(postMedia)} />}
+<Base title={title} current={navOf(collection)} currentMode="true" page={collection}>
+  {collection === "posts" && <PostPage id={id} />}
+  {collection === "influencers" && <InfluencerPage id={id} />}
+  {collection === "products" && <ProductPage id={id} />}
+  {(collection === "overviews" || collection === "company") && <ReadPage collection={collection} id={id} />}
+  {collection === "drafts" && <DraftPage id={id} />}
 </Base>
-<script>import "../../scripts/media.ts";</script>

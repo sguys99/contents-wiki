@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // 빌드 9단계: 배포물 검사 (05 9.3, 7-12 작성, 8-2 실행). encrypt.mjs 뒤의 dist를 본다. 하나라도 걸리면 종료 코드 1.
 //   A1 확장자          html css js woff2 avif webp mp4 svg png vpe txt + _data/versions.json 하나. 점으로 시작하는 파일 0
-//   A2 평문 문자열      references/·.pdf·IR_Deck·meta.json·…·@gmail 패턴이 dist 평문(텍스트 파일 전부)에 0
+//   A2 평문 문자열      references/·.pdf·IR_Deck·meta.json·…·@gmail·/Users/·sourceMappingURL·VP_SITE_PASSWORD 패턴과 비밀번호 문자열이 dist 평문(텍스트 파일 전부)에 0
 //   A3 복호화 후        모든 봉투(페이지·데이터·검증값)를 풀어 A등급 패턴, %PDF 0. 예외 없음(05 구현 메모 7-8 결정).
 //                      다만 9.2 B등급(암호문 안 허용)인 notion_url(notion.so|com)과 자료명 표기 "VANAPLACE_IR_Deck p.N"은 A3 패턴에서 뺀다.
 //                      비밀번호 문자열: 평문 로그인 화면에 이미 보이는 낱말(브랜드명)이면 구별할 수 없어 경고로만 센다(05 12절)
@@ -36,8 +36,9 @@ const err = (rule, msg) => errors.push(`ERROR ${rule} ${msg}`);
 const show = (w) => (CI ? `«${w.length}자»` : `"${w}"`);
 
 // A2: 05 9.3 그대로. A3: A등급만(B등급 notion_url·자료명 표기 제외)
-const A2 = /references\/|\.pdf\b|IR_Deck|meta\.json|ocr\.json|scenes\.json|pstatic|cdninstagram|fbcdn|cookies|Chrome\/|sessionid|notion\.(so|com)|ntn_|secret_|ghp_|github_pat_|@gmail/g;
-const A3 = /references\/|\.pdf\b|IR_Deck(?! p\.\d)|meta\.json|ocr\.json|scenes\.json|pstatic|cdninstagram|fbcdn|cookies|Chrome\/|sessionid|ntn_|secret_|ghp_|github_pat_|@gmail|%PDF/g;
+// 8-2 추가: 로컬 절대경로(/Users/), 소스맵 주석(sourceMappingURL), 비밀값 변수 이름(VP_SITE_PASSWORD). 평문 비밀번호 문자열은 아래 A2 끝에서 따로 센다
+const A2 = /references\/|\.pdf\b|IR_Deck|meta\.json|ocr\.json|scenes\.json|pstatic|cdninstagram|fbcdn|cookies|Chrome\/|sessionid|notion\.(so|com)|ntn_|secret_|ghp_|github_pat_|@gmail|\/Users\/|sourceMappingURL|VP_SITE_PASSWORD/g;
+const A3 = /references\/|\.pdf\b|IR_Deck(?! p\.\d)|meta\.json|ocr\.json|scenes\.json|pstatic|cdninstagram|fbcdn|cookies|Chrome\/|sessionid|ntn_|secret_|ghp_|github_pat_|@gmail|%PDF|\/Users\/|VP_SITE_PASSWORD/g;
 const ALLOWED_EXT = new Set(["html", "css", "js", "woff2", "avif", "webp", "mp4", "svg", "png", "vpe", "txt"]);
 const TEXT_EXT = new Set(["html", "css", "js", "svg", "txt", "json"]);
 
@@ -154,6 +155,9 @@ async function main() {
       err("A2", `${r.startsWith("p/") ? "/p/…" : r}: "${w}" ${n}건`);
     }
   }
+  // 비밀번호 문자열이 평문(봉투 밖)에 있는지(8-2). 공개 낱말(브랜드명)이면 구별할 수 없어 A3처럼 경고만
+  let pwPlain = 0;
+  for (const [, s] of texts) pwPlain += s.split(password).length - 1;
 
   const loginPlain = texts.get("login/index.html") ?? "";
   // 평문 로그인 화면에 보이는 글자(본문·alt·aria-label). 여기 있는 낱말은 공개값이라 누출로 셀 수 없다
@@ -232,6 +236,10 @@ async function main() {
       err("A3", `${p.startsWith("/p/") ? "/p/…" : p}: "${w}" ${n}건`);
     }
     pwHits += s.split(password).length - 1;
+  }
+  if (pwPlain) {
+    if (isPublic(password)) notes.push(`WARN A2 비밀번호 문자열이 평문에 ${pwPlain}번 있습니다. 공개 낱말이라 구별할 수 없습니다(05 12절, 7절로 바꾼 뒤 다시 확인)`);
+    else (a2 += pwPlain, err("A2", `비밀번호 문자열이 평문에 ${pwPlain}번 있습니다`));
   }
   if (pwHits) {
     const brand = isPublic(password);

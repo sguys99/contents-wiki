@@ -175,7 +175,7 @@
 목표: Phase 7 사이트를 데이터, 보안, 디자인 품질, 접근성, 성능, 운영 면에서 따로 확인하고 결함을 고친다. 검수는 구현한 에이전트가 아닌 별도 에이전트나 도구가 하고, 결과를 수치와 스크린샷으로 남긴다.
 
 - [x] 8-1. 데이터 정합성: 사이트 페이지 수 = `wiki/` 파일 수(게시물 57, 인플루언서 32, 제품 7, 종합 3, 회사 1) + 초안, 깨진 링크·이미지 0, 인용이 원문 글자 그대로 렌더(따옴표·줄바꿈·특수문자), 표·각주 렌더, 대소문자만 다른 stem 충돌 없음, 게시물 표본 10건을 Obsidian 화면과 나란히 비교
-- [ ] 8-2. 보안: 로그인 전 직접 주소로 HTML·JSON·검색 데이터에 접근했을 때 본문이 보이지 않음, 틀린 id·pw, 실패 대기, 7일 기억과 로그아웃, 세션 만료 후 돌아올 주소, `noindex`·robots, 배포 결과물에서 `references` PDF·IR·쿠키 경로·Notion 토큰·원본 meta.json이 없음을 검색으로 확인
+- [x] 8-2. 보안: 로그인 전 직접 주소로 HTML·JSON·검색 데이터에 접근했을 때 본문이 보이지 않음, 틀린 id·pw, 실패 대기, 7일 기억과 로그아웃, 세션 만료 후 돌아올 주소, `noindex`·robots, 배포 결과물에서 `references` PDF·IR·쿠키 경로·Notion 토큰·원본 meta.json이 없음을 검색으로 확인
 - [ ] 8-3. 디자인 품질: `hallmark sloplint --render`, `design-taste-frontend` 점검기와 finish gate, `impeccable critique·audit·polish`, `ui-taste` 최종 리뷰, `impeccable-finish-reviewer` 독립 검수. 결함은 우선순위 표로 정리해 고친다
 - [ ] 8-4. 문구: UI 문구와 안내 페이지를 `ai-tell-detector`로 점검하고 `humanize-korean` 기준으로 고침, 회사 톤앤매너의 피할 표현이 없는지 확인
 - [ ] 8-5. 접근성: WCAG AA 대비, 키보드만으로 모든 기능, 초점 표시, 랜드마크·제목 순서, 그래프 목록 판, 영상 자막(OCR)·대체 텍스트, reduced-motion
@@ -202,7 +202,7 @@
 | 웹 글꼴 합계 652KB로 예산 650KB를 2KB 넘음(빌드 경고). 8-7에서 줄일 글자를 고름 | 7-11, 7-12 |
 | 그래프 지도 보기 펼침이 5배 가짜 데이터(300건)에서 52fps로 예산 55fps 미달. 숨긴 이름표를 DOM에서 빼는 대책은 게시물 300건 전에 | 7-11 |
 | 웹 검색 데이터 `search.vpe` 196.9KB로 예산 200KB의 98%(게시물 1건 약 2KB). 넘으면 예산 상향 또는 본문 일부 제외를 정해야 함 | 7-10 |
-| 로그인 키 유도 시간을 Firefox에서 재지 못함(Playwright Firefox 빌드 불일치). Chrome 36~40ms, WebKit 64~73ms. 8-2에서 실제 Firefox로 | 7-12 |
+| Pages가 응답 헤더를 정할 수 없어 X-Frame-Options·frame-ancestors·X-Robots-Tag가 없음(meta noindex·CSP만). 봉투 밖 `data-page`·스크립트 이름으로 `/p/{h}/`의 종류가 드러남(받아들임) | 8-2 |
 
 ## 진행 기록 규칙
 

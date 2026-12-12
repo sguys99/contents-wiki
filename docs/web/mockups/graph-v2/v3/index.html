@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="제품마다 누가 무엇을 했는지 보는 관계 그래프 (시안 V3, 밤의 성좌)">
+<title>그래프, 바나플레이스 위키</title>
+<!-- 사이트 머리(app.js)와 데이터 경로(../data/)를 통합 시안 final/과 같게 쓰려고 기준 주소를 final/로 둔다. 이 폴더 파일은 ../graph-v2/v3/로 부른다 -->
+<base href="../../final/">
+<link rel="icon" href="../../../../site/public/favicon.svg" type="image/svg+xml">
+<script>(function(){try{var t=localStorage.getItem('vp-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="stylesheet" href="../../../../site/src/styles/tokens.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../graph-v2/v3/v3.css">
+<script src="app.js" defer></script>
+<script type="module" src="../graph-v2/v3/v3.js"></script>
+</head>
+<body class="sky-page" data-page="graph" data-nav="graph">
+<a class="skip" href="#sky">그래프로 건너뛰기</a>
+<header class="head" id="head"></header>
+
+<div class="sbar">
+  <h1>그래프</h1>
+  <div class="sviews" role="tablist" aria-label="보는 방식">
+    <button type="button" role="tab" id="tab-sky" aria-selected="true" aria-controls="well" data-mode="sky">제품별</button>
+    <button type="button" role="tab" id="tab-tags" aria-selected="false" aria-controls="well" data-mode="tags">주제 겹쳐 보기</button>
+  </div>
+  <div class="ssearch" role="search">
+    <span class="ic i-search" aria-hidden="true"></span>
+    <label class="sr" for="find">그래프에서 찾기</label>
+    <input id="find" type="search" autocomplete="off" placeholder="게시물, 사람, 주제 찾기" role="combobox" aria-expanded="false" aria-controls="find-list" aria-autocomplete="list">
+    <ul id="find-list" class="ssearch__list" role="listbox" aria-label="찾은 항목" hidden></ul>
+  </div>
+  <button type="button" class="sbtn" id="list-toggle" aria-pressed="false">목록으로 보기</button>
+</div>
+
+<main class="well" id="well" data-mode="sky">
+  <section class="sky" id="sky" tabindex="-1" aria-label="관계 그래프">
+    <canvas id="cv" aria-hidden="true"></canvas>
+
+    <!-- 키보드와 화면 읽기용 노드 목록. 화면에는 캔버스가 그리고, 초점 고리도 캔버스에 그린다 -->
+    <div class="knodes sr" id="knodes" role="group" aria-label="그래프 노드. 화살표로 옮기고 Enter로 고릅니다"></div>
+
+    <aside class="ledger" id="ledger" aria-label="제품별 요약"></aside>
+
+    <div class="key" id="key" aria-hidden="true"></div>
+
+    <div class="stools" role="group" aria-label="그래프 조작">
+      <button type="button" class="skb" id="motion" aria-pressed="false"><span class="tbtn__label">움직임 멈추기</span></button>
+      <button type="button" class="skb skb--icon" data-zoom="in" aria-label="확대"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button>
+      <button type="button" class="skb skb--icon" data-zoom="out" aria-label="축소"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+      <button type="button" class="skb skb--icon" data-zoom="fit" aria-label="전체 보기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"/></svg></button>
+    </div>
+
+    <p class="tip" id="tip" hidden></p>
+  </section>
+
+  <aside class="panel" id="panel" aria-label="고른 항목" hidden></aside>
+
+  <section class="list" id="list" aria-label="목록" hidden></section>
+</main>
+<p id="live" class="sr" aria-live="polite"></p>
+<noscript><p class="noscript">그래프는 자바스크립트를 켜야 보입니다.</p></noscript>
+</body>
+</html>

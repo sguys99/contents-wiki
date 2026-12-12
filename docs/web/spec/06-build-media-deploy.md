@@ -33,7 +33,6 @@ Astro 정적 빌드, 원본 미디어를 웹용 파생본으로 바꾸는 파이
 | `astro` | **7.5.1** (`^` 없이 정확히) | 2026-12-12 `npm view astro@latest version`. Context7 CHANGELOG는 7.4.13까지 보였고 레지스트리가 더 새로움. Astro 7은 Vite 8, Zod 4 |
 | `@astrojs/markdown-remark` | 7.4.0 | Astro 7 기본 처리기가 Sätteri라 remark 플러그인은 `unified()` 처리기와 이 패키지가 필요(Astro v7 업그레이드 문서) |
 | `sharp` | 0.35.6 (libvips 8.18.8, aom 3.15.3, libwebp 1.6.0 포함) | 레지스트리 최신, 2026-12-12 실측에 쓴 버전 |
-| `d3-force` | 3.0.1 (그래프 배치, 04) | 레지스트리 최신 |
 | ffmpeg | 버전 고정하지 않음. 실행 버전을 미디어 목록(`index.json`)에 기록 | CI는 Ubuntu 패키지, 로컬은 Homebrew. 파일명은 원본 해시로 정해서 인코더 차이가 이름을 바꾸지 않음(4절) |
 | 업데이트 | 버전은 사용자 승인으로만 올린다. 올리면 빌드 → 8-1 표본 비교 → 배포 | |
 
@@ -85,6 +84,7 @@ export default defineConfig({
 | 키프레임·자막 프레임 | AVIF 480·960, WebP 480 | 같은 설정. 보드 칸과 크게 보기용 |
 | 움직이는 GIF(프레임 2개 이상) | MP4 루프(폭 ≤ 960, 소리 없음) + 첫 프레임 정지 화면(키프레임과 같은 변형) | `<video autoplay muted loop playsinline>`, 움직임 줄이기 설정이면 자동 재생 안 함. 프레임 1개 GIF는 사진으로 처리 |
 | 영상 `video.mp4` | `{id}-720.mp4` 1개 + 포스터 | libx264 High, `-preset slow -crf 28 -maxrate 1200k -bufsize 2400k`, 짧은 변 ≤ 720(확대 안 함), `yuv420p`, 소리 있으면 AAC 96k 스테레오, `-movflags +faststart -map_metadata -1 -nostdin`. 회전 메타데이터는 ffmpeg 자동 회전으로 펴서 저장. 포스터는 새로 만들지 않고 블로그 `thumbnail.jpg` → 릴스 `cover.jpg` → 장면 1 키프레임 순으로 그 사진의 파생본을 쓴다 |
+| 게시물 원형 썸네일(그래프 별자리, 04 §13) | `{id}-d160.webp` 1개 (`disc@1`) | 게시물 대표 이미지에서 160×160 가운데 자르기, WebP `quality 72`. 1장 약 6KB, 57건 400KB 이하. 그래프 첫 그림 뒤에 지연 로드 |
 | `page-full.png` | 세로 2,048px 타일 WebP | 폭 390 그대로, `quality 70`. 타일 수는 상세 JSON 섬의 `page_full.tiles`(03 6.5). 보기 화면이 열릴 때 지연 로드 |
 | 제품 사진(W8) | AVIF 480·960·1600, WebP 480·960 | `site/scripts/product-photos.mjs`를 `references/`가 있는 PC에서 실행해 결과를 `site/src/assets/products/`에 커밋. CI는 `references/`가 없으므로 커밋된 축소본을 원본으로 쓴다 |
 
@@ -109,6 +109,7 @@ export default defineConfig({
 | 키프레임·자막 프레임 | 504 | 표본 83장: AVIF 480 15.9KB·960 34.5KB, WebP 480 23.1KB | 37MB |
 | 움직이는 GIF | 46 | 추정(원본 252MB, 7-7에서 실측) | 25MB 이하 |
 | `page-full` 타일 | 약 246 | 타일 1장 실측 39KB | 10MB |
+| 그래프 원형 썸네일 | 57 | 1장 약 6KB 추정 | 0.4MB |
 | 제품·사이트 사진 | 21 + 5 | 시안 사진 5장 612KB 기준 추정 | 5MB 이하 |
 | **합계** | | | **약 366MB (예산의 73%)** |
 
@@ -261,7 +262,7 @@ jobs:
 | 홈 | 60KB | 20KB | 40KB | `posts` 40KB | 첫 사진(AVIF 1600) 250KB | 2.5초 | 0.05 |
 | 게시물 | 150KB(블로그 이미지 45장 글 기준) | 20KB | 50KB(미디어 칸·복사) | 없음(JSON 섬) | 대표 이미지 1장 150KB | 2.5초 | 0.05 |
 | 소재 보드 | 30KB | 20KB | 45KB | `board` 40KB + `posts` 40KB | 480 썸네일, 첫 화면 24장 지연 로드 | 3.0초 | 0.05 |
-| 그래프 | 30KB | 25KB | 80KB(시안 `graph.js` 62KB 원본) | `graph` 60KB | 없음 | 3.0초 | 0.05 |
+| 그래프 | 30KB | 25KB | 80KB(공통 코어 + 보기 하나 조각, 04 §13) | `graph` 60KB | 첫 그림 뒤 원형 썸네일 지연 로드(별자리) | 3.0초 | 0.05 |
 | 검색(전역) | | | +10KB | `search` 200KB, 처음 열 때만 | | | |
 
 - 글꼴(첫 방문 한 번, 이후 캐시): 8절 합계 650KB 이하. 본문 글꼴만 `preload`.

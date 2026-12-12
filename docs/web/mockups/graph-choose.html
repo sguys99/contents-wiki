@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>그래프 개정 시안 고르기</title>
+<link rel="icon" href="../../../site/public/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../site/src/styles/tokens.css">
+<style>
+  * { box-sizing: border-box; }
+  html { background: var(--surface); color: var(--ink); scroll-padding-top: 72px; }
+  body { margin: 0; font-family: var(--font-body); font-size: 15px; line-height: 1.65; padding-bottom: 96px; }
+  a { color: var(--link); text-underline-offset: 3px; }
+  .wrap { max-width: 1440px; margin: 0 auto; padding: 0 32px; }
+  header.top { position: sticky; top: 0; z-index: 5; background: var(--surface); border-bottom: 1px solid var(--rule); }
+  header.top .wrap { display: flex; align-items: center; gap: 28px; height: 60px; }
+  .wm { width: 105px; height: 14px; flex: none; background: var(--ink); -webkit-mask: url(../../../site/src/assets/brand/vanaplace-wordmark.svg) no-repeat left center / contain; mask: url(../../../site/src/assets/brand/vanaplace-wordmark.svg) no-repeat left center / contain; }
+  nav.jump { display: flex; gap: 18px; font-size: 14px; overflow-x: auto; scrollbar-width: none; }
+  nav.jump a { color: var(--ink-2); text-decoration: none; white-space: nowrap; }
+  nav.jump a:hover { color: var(--ink); text-decoration: underline; }
+  .spacer { flex: 1; }
+  .theme { display: flex; border: 1px solid var(--rule-strong); border-radius: 2px; flex: none; }
+  .theme button { font: inherit; font-size: 13px; background: none; color: var(--ink-2); border: 0; padding: 4px 12px; cursor: pointer; }
+  .theme button[aria-pressed="true"] { background: var(--surface-3); color: var(--ink); }
+
+  .intro { display: grid; grid-template-columns: 7fr 5fr; gap: 56px; padding: 52px 0 36px; }
+  h1 { font-family: var(--font-display); font-weight: 500; font-size: 40px; line-height: 1.2; margin: 0 0 16px; }
+  .intro p { margin: 0 0 10px; color: var(--ink-2); max-width: 64ch; }
+  .intro dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; font-size: 14px; align-self: end; }
+  .intro dt { color: var(--ink-muted); }
+  .intro dd { margin: 0; }
+
+  h2.sec { font-family: var(--font-display); font-weight: 500; font-size: 28px; margin: 48px 0 6px; padding-top: 28px; border-top: 1px solid var(--rule); }
+  p.sec-lead { margin: 0 0 20px; color: var(--ink-muted); font-size: 14px; }
+
+  .cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+  .card { display: flex; flex-direction: column; gap: 10px; }
+  .card h3 { margin: 6px 0 0; font-size: 20px; font-weight: 600; display: flex; align-items: baseline; gap: 10px; }
+  .card h3 .v { font-family: var(--font-display); color: var(--ink-muted); font-weight: 500; }
+  .card p { margin: 0; color: var(--ink-2); font-size: 14px; }
+  .card ul { margin: 0; padding-left: 18px; font-size: 14px; color: var(--ink-2); }
+  .card ul li { margin: 2px 0; }
+  .card .meta { display: grid; grid-template-columns: auto 1fr; gap: 3px 12px; font-size: 13.5px; margin: 0; }
+  .card .meta dt { color: var(--ink-muted); }
+  .card .meta dd { margin: 0; }
+  .sw { display: flex; gap: 4px; align-items: center; flex-wrap: wrap; }
+  .sw i { width: 22px; height: 22px; border-radius: 2px; border: 1px solid var(--rule); display: inline-block; }
+  .sw span { font-size: 12.5px; color: var(--ink-muted); margin-right: 6px; }
+
+  .row { display: grid; grid-template-columns: 150px repeat(3, minmax(0, 1fr)); gap: 14px; padding: 18px 0; border-top: 1px solid var(--rule); align-items: start; }
+  .row.m { grid-template-columns: 150px repeat(3, minmax(0, 220px)); }
+  .row-h b { display: block; font-weight: 600; }
+  .row-h span { font-size: 13px; color: var(--ink-muted); }
+  .shot { display: block; width: 100%; padding: 0; border: 1px solid var(--rule); background: var(--surface-2); cursor: zoom-in; border-radius: 2px; overflow: hidden; text-align: left; color: inherit; font: inherit; }
+  .shot:hover { border-color: var(--rule-strong); }
+  .shot:focus-visible, .btn:focus-visible, .theme button:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+  .shot img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top center; }
+  .shot.m img { aspect-ratio: 375 / 812; }
+  .shot span { display: block; font-size: 12.5px; color: var(--ink-muted); padding: 4px 8px; border-top: 1px solid var(--rule); }
+  .frames { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
+  .frames .shot img { aspect-ratio: 16 / 10; }
+  .colh { display: grid; grid-template-columns: 150px repeat(3, minmax(0, 1fr)); gap: 14px; position: sticky; top: 60px; background: var(--surface); z-index: 3; padding: 8px 0; border-bottom: 1px solid var(--rule-strong); font-weight: 600; }
+  .colh span:first-child { color: var(--ink-muted); font-weight: 400; font-size: 13px; }
+
+  .q { padding: 26px 0; border-top: 1px solid var(--rule); }
+  .q h3 { margin: 0 0 4px; font-size: 18px; }
+  .q .ctx { margin: 0 0 14px; color: var(--ink-2); font-size: 14px; max-width: 80ch; }
+  .opts { display: flex; flex-wrap: wrap; gap: 10px; }
+  .opt { position: relative; border: 1px solid var(--rule-strong); border-radius: 2px; padding: 10px 14px; cursor: pointer; max-width: 420px; }
+  .opt input { position: absolute; opacity: 0; }
+  .opt:has(input:checked) { border-color: var(--accent); background: var(--accent-wash); box-shadow: inset 0 0 0 1px var(--accent); }
+  .opt:has(input:focus-visible) { outline: 2px solid var(--focus); outline-offset: 2px; }
+  .opt b { display: block; font-weight: 600; font-size: 14.5px; }
+  .opt small { display: block; color: var(--ink-2); font-size: 13px; margin-top: 2px; }
+  .opt .mk { float: left; width: 15px; height: 15px; margin: 3px 10px 0 0; border: 1.5px solid var(--rule-strong); border-radius: 50%; }
+  .opt.cb .mk { border-radius: 2px; }
+  .opt:has(input:checked) .mk { background: var(--accent); border-color: var(--accent); box-shadow: inset 0 0 0 3px var(--accent-wash); }
+  .q textarea { width: 100%; max-width: 760px; margin-top: 12px; min-height: 56px; font: inherit; font-size: 14px; color: var(--ink); background: var(--surface); border: 1px solid var(--rule-strong); border-radius: 2px; padding: 8px 10px; }
+
+  .bar { position: fixed; left: 0; right: 0; bottom: 0; background: var(--surface-2); border-top: 1px solid var(--rule-strong); z-index: 10; }
+  .bar .wrap { display: flex; align-items: center; gap: 16px; height: 60px; }
+  .btn { font: inherit; font-size: 14px; padding: 8px 16px; border-radius: 2px; cursor: pointer; border: 1px solid var(--rule-strong); background: var(--surface); color: var(--ink); }
+  .btn.primary { background: var(--ink); color: var(--ink-inverse); border-color: var(--ink); }
+  .status { font-size: 13px; color: var(--ok); min-width: 6em; }
+
+  dialog.lb { width: min(1520px, 97vw); height: 95vh; max-height: none; padding: 0; border: 0; background: var(--surface); color: var(--ink); border-radius: 3px; }
+  dialog.lb::backdrop { background: var(--scrim); }
+  .lb-head { position: sticky; top: 0; display: flex; align-items: center; gap: 12px; padding: 10px 16px; background: var(--surface-2); border-bottom: 1px solid var(--rule); font-size: 14px; z-index: 1; }
+  .lb-head .cap { flex: 1; }
+  .lb-head .pos { color: var(--ink-muted); font-variant-numeric: tabular-nums; }
+  .lb-body { padding: 16px; }
+  .lb-body img { display: block; margin: 0 auto; max-width: 100%; border: 1px solid var(--rule); }
+  .lb-body img.m { max-width: 420px; width: 100%; }
+
+  @media (max-width: 1000px) {
+    .wrap { padding: 0 18px; }
+    .intro, .cols { grid-template-columns: 1fr; gap: 24px; }
+    .row, .row.m, .colh { grid-template-columns: 1fr; }
+    .colh { display: none; }
+    .row .shot::before { content: attr(data-v); display: block; font-size: 12.5px; font-weight: 600; padding: 4px 8px; }
+    nav.jump { display: none; }
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <span class="wm" role="img" aria-label="VANAPLACE"></span>
+    <nav class="jump" aria-label="절로 이동"><a href="#cards">세 시안</a><a href="#scenes">같은 장면 비교</a><a href="#pick">고르기</a></nav>
+    <span class="spacer"></span>
+    <div class="theme" role="group" aria-label="이 페이지 테마">
+      <button type="button" data-t="light" aria-pressed="true">라이트</button>
+      <button type="button" data-t="dark" aria-pressed="false">다크</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="intro">
+    <div>
+      <h1>그래프 개정 시안 세 가지</h1>
+      <p>답해 주신 대로 세 시안 모두 첫 화면이 "제품마다 누가 무엇을 했나"에 답하고, 선은 곡선 다발이며, 열릴 때 펼쳐지고 가리키면 이웃이 당겨지는 움직임이 있습니다. 색 전략과 보기 구성은 시안마다 다릅니다.</p>
+      <p>같은 장면을 세 시안씩 나란히 놓았습니다. 스크린샷을 누르면 크게 열리고 ←/→로 같은 줄의 다른 시안으로 넘어갑니다. 움직임은 "직접 열기"로 보시는 게 가장 정확합니다.</p>
+      <p>아래 "고르기"에서 시안 하나 또는 섞을 요소를 고르고, "고른 결과 복사"를 눌러 붙여 넣어 주세요.</p>
+    </div>
+    <dl>
+      <dt>데이터</dt><dd>실제 위키: 게시물 57, 인플루언서 32, 제품 7, 주제 태그 51</dd>
+      <dt>공통 점검</dt><dd>콘솔 오류 0, 375·1440 가로 스크롤 0, 키보드로 이동·선택, 목록 보기, 움직임 줄이기 설정 시 정지 화면</dd>
+      <dt>유지한 결정</dt><dd>EG200·MG200 따로(34건 모두 함께 표시), 구간 4개, 피할 표현은 천연위고비만, 짧은 제목</dd>
+    </dl>
+  </div>
+
+  <h2 class="sec" id="cards">세 시안</h2>
+  <p class="sec-lead">각 시안 작업자의 설명을 제가 화면을 직접 보고 줄였습니다.</p>
+  <div class="cols" id="cardgrid"></div>
+
+  <h2 class="sec" id="scenes">같은 장면 비교</h2>
+  <p class="sec-lead">줄마다 같은 장면입니다. 라이트 테마 기준이고 다크는 따로 한 줄 있습니다.</p>
+  <div class="colh" aria-hidden="true"><span>장면</span><span>V1 잉크 지도</span><span>V2 정밀 도구</span><span>V3 밤의 성좌</span></div>
+  <div id="rows"></div>
+
+  <h2 class="sec" id="pick">고르기</h2>
+  <div id="qs"></div>
+</main>
+
+<div class="bar">
+  <div class="wrap">
+    <span class="status" id="status" role="status" aria-live="polite"></span>
+    <span class="spacer"></span>
+    <button class="btn" type="button" id="reset">지우기</button>
+    <button class="btn primary" type="button" id="copy">고른 결과 복사</button>
+  </div>
+</div>
+
+<dialog class="lb" id="lb" aria-label="스크린샷 크게 보기">
+  <div class="lb-head"><span class="cap" id="lb-cap"></span><span class="pos" id="lb-pos"></span>
+    <button class="btn" type="button" id="lb-prev">이전</button><button class="btn" type="button" id="lb-next">다음</button><button class="btn" type="button" id="lb-close">닫기</button></div>
+  <div class="lb-body"><img id="lb-img" alt=""></div>
+</dialog>
+
+<script>
+const S = 'shots/graph-v2/';
+const LIVE = 'http://127.0.0.1:8775/docs/web/mockups/graph-v2/';
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+const V = [
+  { id: 'V1', name: '잉크 지도', dir: 'v1', hero: 'v1/map-1440-light.webp',
+    concept: '종이 위 올리브 농장 지도. 가운데 제품 줄기에서 곡선 다발이 갈라져 인플루언서를 거쳐 게시물 이름까지 이어집니다.',
+    good: ['첫 화면 1440에서 사람 이름과 게시물 짧은 제목이 모두 읽힘', '4DROPS는 왼쪽, 바실라키스는 오른쪽. EG200·MG200이 두 색 리본으로 나란히 감', '두 제품을 다 한 3명을 점선 호로 이음', '주제 보기: 가로 위치가 어느 제품 쪽 주제인지를 말함'],
+    weak: ['사진이 거의 없어 글자 지도에 가깝다', '1024 폭에서는 게시물 이름이 확대해야 보임', '발사믹에 게시물이 생기면 좌우 배치를 다시 짜야 함'],
+    palette: [['#b4842f', '4DROPS'], ['#43671f', 'EG200'], ['#9d4f69', 'MG200'], ['#5e7a62', '주제']],
+    canvas: '사이트 테마를 따름(크림 종이 / 올리브 블랙)', fps: '약 60fps, SVG 811개 요소, 라이브러리 없음', cost: '3 / 5' },
+  { id: 'V2', name: '정밀 도구', dir: 'v2', hero: 'v2/graph-focus-1440-dark.webp',
+    concept: '모노톤 고리 하나에서 확대할수록 자세해지는 도구형 화면. 제품을 누르면 같은 점들이 스프링처럼 움직여 사람 → 게시물 → 날짜 나무가 됩니다.',
+    good: ['제품 펼침 나무가 가장 읽기 쉬움(게시일 열까지)', '형식·구간 1~4 필터 칩, ⌘K 이동', '주제를 원판 안에 두어 어느 제품 쪽 주제인지 보임', '색을 거의 안 써서 가장 조용함'],
+    weak: ['첫 화면 고리의 이름표가 기울어져 읽기 불편', '고리는 핸들, 나무는 이름으로 표기가 섞임', '사진이 없어 브랜드 인상이 약함'],
+    palette: [['#2a241c', '먹 진하게'], ['#6b6157', '먹 중간'], ['#b0a698', '먹 옅게'], ['#55661a', '강조 하나']],
+    canvas: '사이트 테마를 따름', fps: '60fps(나무 열 때 한 프레임 33ms)', cost: '3 / 5' },
+  { id: 'V3', name: '밤의 성좌', dir: 'v3', hero: 'v3/sky-1440-light.webp',
+    concept: '크림 머리글 아래 그래프만 어두운 방. 제품 사진이 별 가운데, 게시물 사진 원판이 12시부터 게시일 순으로 둘러싸고, 끊긴 자리가 협찬 구간입니다.',
+    good: ['게시물 사진이 노드라 소재 고르기와 가장 가깝고 브랜드 인상이 가장 강함', '제품을 누르면 카메라가 그 별자리로 날아감', '왼쪽 열이 첫 질문에 숫자로 답함(14명 23건 등)', '주제 겹쳐 보기: 태그를 양쪽 기둥에 세우고 고르면 실이 당겨짐'],
+    weak: ['인플루언서 이름은 가리키거나 확대해야 읽힘', 'EG200이 청록(초록은 로즈와 색각 구분이 안 돼서)', '사진 57장을 불러와 가장 무거움(7-7에 160px 작은 판 필요)'],
+    palette: [['#0f100c', '캔버스'], ['#c8942d', '4DROPS'], ['#00a7af', 'EG200'], ['#da5b76', 'MG200']],
+    canvas: '라이트 테마에서도 그래프만 어두움(답해 주신 대로)', fps: '60fps(CPU 4배 느리게 해도 60)', cost: '3 / 5' },
+];
+
+const ROWS = [
+  { t: '첫 화면', s: '1440 라이트', f: ['v1/map-1440-light.webp', 'v2/graph-1440-light.webp', 'v3/sky-1440-light.webp'] },
+  { t: '다크 테마', s: '1440 다크', f: ['v1/map-1440-dark.webp', 'v2/graph-1440-dark.webp', 'v3/sky-1440-dark.webp'] },
+  { t: '제품 펼침', s: '제품을 누른 뒤', f: ['v1/focus-v-1440-light.webp', 'v2/graph-focus-1440-light.webp', 'v3/focus-4drops-1440-light.webp'] },
+  { t: '가리키기', s: '게시물에 포인터', f: ['v1/hover-1440-light.webp', 'v2/graph-hover-post-1440-light.webp', 'v3/hover-post-1440-light.webp'] },
+  { t: '주제 탐색', s: '"샐러드" 등 태그 고름', f: ['v1/topic-salad-1440-light.webp', 'v2/graph-topic-tag-1440-light.webp', 'v3/tags-salad-1440-light.webp'] },
+  { t: '피할 표현', s: '천연위고비 표시', f: ['v1/topic-avoid-1440-dark.webp', 'v2/graph-topic-avoid-1440-light.webp', 'v3/tags-avoid-1440-dark.webp'] },
+  { t: '목록 보기', s: '같은 내용을 표로', f: ['v1/list-1440-light.webp', 'v2/graph-list-1440-light.webp', 'v3/list-1440-light.webp'] },
+  { t: '키보드', s: '초점 이동', f: ['v1/keyboard-1440-light.webp', 'v2/graph-keyboard-1440-light.webp', 'v3/keyboard-1440-light.webp'] },
+  { t: '휴대폰 첫 화면', s: '375', m: true, f: ['v1/map-375-light.webp', 'v2/graph-375-light.webp', 'v3/sky-375-light.webp'] },
+  { t: '휴대폰 제품', s: '375, 제품 펼침', m: true, f: ['v1/focus-v-375-light.webp', 'v2/graph-focus-375-light.webp', 'v3/focus-eg200-375-light.webp'] },
+  { t: '열릴 때', s: '입장 움직임 세 프레임', frames: [
+      ['v1/enter-1-1440-light.webp', 'v1/enter-2-1440-light.webp', 'v1/enter-3-1440-light.webp'],
+      ['v2/graph-enter-180ms-1440-light.webp', 'v2/graph-enter-480ms-1440-light.webp', 'v2/graph-enter-900ms-1440-light.webp'],
+      ['v3/entrance-450-1440-light.webp', 'v3/entrance-1150-1440-light.webp', 'v3/entrance-1900-1440-light.webp']] },
+];
+
+const QS = [
+  { id: 'Q1', type: 'radio', title: '어느 시안으로 갈까요?', ctx: '하나를 고르거나, 섞고 싶으면 "섞기"를 고르고 아래 Q2에서 가져올 요소를 골라 주세요.',
+    o: [['V1 잉크 지도', '이름이 다 읽히는 에디토리얼 지도'], ['V2 정밀 도구', '모노톤 고리와 펼침 나무, 필터 칩'], ['V3 밤의 성좌', '사진 별자리, 어두운 방'], ['섞기', 'Q2에서 요소를 골라 하나로 합침']] },
+  { id: 'Q2', type: 'check', title: '섞는다면 가져올 요소 (여러 개)', ctx: '고른 시안이 있어도 다른 시안에서 꼭 가져오고 싶은 것이 있으면 골라 주세요.',
+    o: [['V1 첫 화면에서 이름이 모두 읽히는 배치', ''], ['V1 EG200·MG200 두 색 리본', ''], ['V1 주제의 좌우 위치(어느 제품 쪽인지)', ''], ['V2 제품 펼침 나무(게시일 열)', ''], ['V2 형식·구간 필터 칩과 ⌘K', ''], ['V2 확대할수록 자세해지는 한 화면', ''], ['V3 게시물 사진 원형 노드', ''], ['V3 제품 별자리로 날아가는 이동', ''], ['V3 첫 질문에 숫자로 답하는 왼쪽 열', ''], ['V3 끊긴 자리로 보이는 협찬 구간', '']] },
+  { id: 'Q3', type: 'radio', title: '그래프 캔버스 바탕', ctx: '앞서 "그래프만 어두워도 된다"고 하셨는데, V1·V2는 사이트 테마를 따르는 쪽을 골랐습니다. 최종은 어느 쪽인가요?',
+    o: [['항상 어두운 방', '라이트 테마에서도 그래프만 어둡게(V3)'], ['사이트 테마를 따름', '라이트면 크림, 다크면 어둡게(V1·V2)'], ['고른 시안에 맡김', '']] },
+  { id: 'Q4', type: 'radio', title: '그래프 화면의 움직임 예외', ctx: 'DESIGN.md는 "페이지 진입 연출 없음, transform·opacity만 움직임"이 규칙입니다. 세 시안의 입장 연출과 선을 따라 흐르는 빛은 이 규칙을 넘습니다.',
+    o: [['그래프 화면만 예외로 허용', 'DESIGN.md 예외 절에 적음. 움직임 줄이기 설정이면 정지'], ['입장 연출은 빼고 가리킬 때 움직임만', ''], ['규칙대로 거의 정적', '']] },
+  { id: 'Q5', type: 'radio', title: 'EG200 색', ctx: 'V1은 올리브 녹색, V3는 청록입니다. 어두운 바탕에서 녹색과 로즈(MG200)는 적록 색각에서 구분이 안 돼 V3가 청록으로 옮겼습니다. 어느 쪽이든 색만으로 구분하지는 않습니다.',
+    o: [['올리브 녹색 유지', '브랜드에 맞음. 어두운 바탕이면 명도로 구분을 보강'], ['청록 허용', '구분이 가장 확실'], ['고른 시안에 맡김', '']] },
+];
+
+document.getElementById('cardgrid').innerHTML = V.map(v => `<article class="card" aria-labelledby="c-${v.id}">
+  <button type="button" class="shot" data-g="cards" data-src="${S + v.hero}" data-cap="${v.id} ${v.name}"><img src="${S + v.hero}" alt="" loading="lazy"><span>대표 화면</span></button>
+  <h3 id="c-${v.id}"><span class="v">${v.id}</span>${v.name}</h3>
+  <p>${esc(v.concept)}</p>
+  <div class="sw">${v.palette.map(([c, n]) => `<i style="background:${c}"></i><span>${esc(n)}</span>`).join('')}</div>
+  <dl class="meta"><dt>좋은 점</dt><dd><ul>${v.good.map(x => `<li>${esc(x)}</li>`).join('')}</ul></dd>
+    <dt>아쉬운 점</dt><dd><ul>${v.weak.map(x => `<li>${esc(x)}</li>`).join('')}</ul></dd>
+    <dt>바탕</dt><dd>${esc(v.canvas)}</dd><dt>속도</dt><dd>${esc(v.fps)}</dd><dt>구현 비용</dt><dd>${v.cost} (높을수록 쌈)</dd></dl>
+  <p><a href="${LIVE + v.dir}/index.html" target="_blank" rel="noopener">직접 열기</a> <span style="color:var(--ink-muted)">설명: <code>graph-v2/${v.dir}/README.md</code></span></p>
+</article>`).join('');
+
+document.getElementById('rows').innerHTML = ROWS.map((r, ri) => {
+  const cells = r.frames
+    ? r.frames.map((fs, i) => `<div class="frames">${fs.map((f, j) => `<button type="button" class="shot" data-g="r${ri}" data-v="${V[i].id}" data-src="${S + f}" data-cap="${V[i].id} ${V[i].name}: ${r.t} ${j + 1}/3"><img src="${S + f}" alt="" loading="lazy"></button>`).join('')}</div>`).join('')
+    : r.f.map((f, i) => `<button type="button" class="shot ${r.m ? 'm' : ''}" data-g="r${ri}" data-m="${r.m ? 1 : 0}" data-v="${V[i].id} ${V[i].name}" data-src="${S + f}" data-cap="${V[i].id} ${V[i].name}: ${r.t}"><img src="${S + f}" alt="" loading="lazy"><span>${V[i].id} ${V[i].name}</span></button>`).join('');
+  return `<div class="row ${r.m ? 'm' : ''}"><div class="row-h"><b>${esc(r.t)}</b><span>${esc(r.s)}</span></div>${cells}</div>`;
+}).join('');
+
+const KEY = 'vp-graph-v2-choice';
+const st = JSON.parse(localStorage.getItem(KEY) || '{}');
+const save = () => localStorage.setItem(KEY, JSON.stringify(st));
+document.getElementById('qs').innerHTML = QS.map(q => `<section class="q" aria-labelledby="h-${q.id}">
+  <h3 id="h-${q.id}">${q.id}. ${esc(q.title)}</h3><p class="ctx">${esc(q.ctx)}</p>
+  <div class="opts" role="${q.type === 'radio' ? 'radiogroup' : 'group'}" aria-labelledby="h-${q.id}">${q.o.map(([b, s], i) => {
+    const on = q.type === 'radio' ? st[q.id]?.pick === i : (st[q.id]?.picks || []).includes(i);
+    return `<label class="opt ${q.type === 'check' ? 'cb' : ''}"><input type="${q.type === 'radio' ? 'radio' : 'checkbox'}" name="${q.id}" value="${i}" ${on ? 'checked' : ''}><span class="mk" aria-hidden="true"></span><b>${esc(b)}</b>${s ? `<small>${esc(s)}</small>` : ''}</label>`;
+  }).join('')}</div>
+  <textarea data-note="${q.id}" aria-label="${q.id} 메모" placeholder="메모 (선택)">${esc(st[q.id]?.note || '')}</textarea></section>`).join('');
+
+document.addEventListener('change', e => {
+  const t = e.target; if (!t.name || !/^Q\d/.test(t.name)) return;
+  const s = st[t.name] = st[t.name] || {};
+  if (t.type === 'radio') s.pick = Number(t.value);
+  else s.picks = [...document.querySelectorAll(`input[name="${t.name}"]:checked`)].map(x => Number(x.value));
+  save();
+});
+document.addEventListener('input', e => { const id = e.target.dataset.note; if (!id) return; st[id] = { ...st[id], note: e.target.value }; save(); });
+
+const status = document.getElementById('status');
+const flash = m => { status.textContent = m; clearTimeout(flash.t); flash.t = setTimeout(() => status.textContent = '', 2500); };
+document.getElementById('copy').onclick = async () => {
+  const L = ['그래프 개정 시안 선택', ''];
+  QS.forEach(q => {
+    const s = st[q.id] || {};
+    let a = '(안 고름)';
+    if (q.type === 'radio' && Number.isInteger(s.pick)) a = q.o[s.pick][0];
+    if (q.type === 'check' && s.picks?.length) a = s.picks.map(i => q.o[i][0]).join(', ');
+    L.push(`- ${q.id} ${q.title}: ${a}`);
+    if (s.note?.trim()) L.push(`  메모: ${s.note.trim().replace(/\n/g, ' / ')}`);
+  });
+  const text = L.join('\n');
+  try { await navigator.clipboard.writeText(text); } catch { const ta = document.createElement('textarea'); ta.value = text; document.body.append(ta); ta.select(); document.execCommand('copy'); ta.remove(); }
+  flash('복사됨');
+};
+document.getElementById('reset').onclick = () => { Object.keys(st).forEach(k => delete st[k]); save(); document.querySelectorAll('.q input').forEach(i => i.checked = false); document.querySelectorAll('.q textarea').forEach(t => t.value = ''); flash('지웠습니다'); };
+
+const lb = document.getElementById('lb'), lbImg = document.getElementById('lb-img');
+let list = [], idx = 0, opener = null;
+const show = i => { idx = (i + list.length) % list.length; const b = list[idx]; lbImg.src = b.dataset.src; lbImg.className = b.dataset.m === '1' ? 'm' : ''; document.getElementById('lb-cap').textContent = b.dataset.cap; document.getElementById('lb-pos').textContent = `${idx + 1} / ${list.length}`; lb.scrollTop = 0; };
+document.addEventListener('click', e => { const b = e.target.closest('.shot'); if (!b) return; opener = b; list = [...document.querySelectorAll(`.shot[data-g="${b.dataset.g}"]`)]; show(list.indexOf(b)); lb.showModal(); });
+document.getElementById('lb-prev').onclick = () => show(idx - 1);
+document.getElementById('lb-next').onclick = () => show(idx + 1);
+document.getElementById('lb-close').onclick = () => lb.close();
+lb.addEventListener('click', e => { if (e.target === lb) lb.close(); });
+lb.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { e.preventDefault(); show(idx + 1); } if (e.key === 'ArrowLeft') { e.preventDefault(); show(idx - 1); } });
+lb.addEventListener('close', () => opener && opener.focus());
+
+const setTheme = t => { document.documentElement.dataset.theme = t; document.querySelectorAll('.theme button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.t === t))); localStorage.setItem(KEY + '-theme', t); };
+document.querySelectorAll('.theme button').forEach(b => b.onclick = () => setTheme(b.dataset.t));
+setTheme(localStorage.getItem(KEY + '-theme') || 'light');
+</script>
+</body>
+</html>

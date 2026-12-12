@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="제품마다 누가 무엇을 했는지 잇는 관계 지도 (그래프 개정 시안 V1 잉크 지도)">
+<title>그래프, 바나플레이스 위키</title>
+<!-- 사이트 머리(app.js)의 메뉴 링크가 final/ 기준이라 base를 final/로 둔다. 이 폴더의 파일은 ../graph-v2/v1/로 부른다 -->
+<base href="../../final/">
+<link rel="icon" href="../../../../site/public/favicon.svg" type="image/svg+xml">
+<script>(function(){try{var t=localStorage.getItem('vp-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="stylesheet" href="../../../../site/src/styles/tokens.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../graph-v2/v1/ink.css">
+<script src="app.js" defer></script>
+<script type="module" src="../graph-v2/v1/ink.js"></script>
+</head>
+<body class="ink" data-page="graph" data-nav="graph" data-view="map">
+<a class="skip" href="#stage">지도로 건너뛰기</a>
+<header class="head" id="head"></header>
+
+<div class="ibar">
+  <h1>그래프</h1>
+  <nav aria-label="그래프 보기">
+    <ul class="iviews">
+      <li><a href="#view=map" data-go="map">관계 지도</a></li>
+      <li><a href="#view=topic" data-go="topic">주제</a></li>
+    </ul>
+  </nav>
+  <div class="isearch" role="search">
+    <label class="sr" for="isearch">지도에서 찾기</label>
+    <span class="ic i-search" aria-hidden="true"></span>
+    <input id="isearch" type="search" autocomplete="off" placeholder="게시물, 인플루언서, 주제 찾기" role="combobox" aria-expanded="false" aria-controls="isearch-list" aria-autocomplete="list">
+    <ul id="isearch-list" class="isearch__list" role="listbox" aria-label="찾은 항목" hidden></ul>
+  </div>
+  <button type="button" class="ibtn" data-list-toggle aria-pressed="false">목록으로 보기</button>
+</div>
+
+<main class="iapp" id="main">
+  <section class="istage" id="stage" tabindex="-1" aria-label="관계 지도">
+    <div class="ilede" id="lede"></div>
+    <div class="ipick" id="pick" role="group" aria-label="제품 고르기"></div>
+    <div class="itl" id="tlist" hidden></div>
+    <svg class="imap" id="map" role="group" aria-label="제품, 인플루언서, 게시물 관계 지도"></svg>
+    <div class="ikey" id="key"></div>
+    <div class="itools" role="group" aria-label="확대">
+      <button type="button" class="ibtn ibtn--icon" data-zoom="in" aria-label="확대">+</button>
+      <button type="button" class="ibtn ibtn--icon" data-zoom="out" aria-label="축소">−</button>
+      <button type="button" class="ibtn" data-zoom="fit">맞춤</button>
+    </div>
+  </section>
+  <section class="ilist" id="list" aria-label="목록" hidden></section>
+  <aside class="ipanel" id="panel" aria-label="상세" hidden></aside>
+</main>
+<p id="live" class="sr" aria-live="polite"></p>
+<noscript><p class="noscript">지도는 자바스크립트를 켜야 보입니다.</p></noscript>
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="제품마다 누가 무엇을 했나: 제품, 인플루언서, 게시물, 주제의 관계 그래프">
+<title>그래프, 바나플레이스 위키</title>
+<link rel="icon" href="../../../../../site/public/favicon.svg" type="image/svg+xml">
+<script>(function(){try{var t=localStorage.getItem('vp-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="stylesheet" href="../../../../../site/src/styles/tokens.css">
+<link rel="stylesheet" href="../../final/style.css">
+<link rel="stylesheet" href="graph.css">
+<script src="graph.js" defer></script>
+</head>
+<body class="gv" data-nav="graph">
+<a class="skip" href="#canvas">그래프로 건너뛰기</a>
+<header class="head" id="head"></header>
+
+<div class="gv-bar">
+  <div class="gv-bar__in">
+    <h1 class="gv-title">그래프</h1>
+    <div class="seg" role="radiogroup" aria-label="보는 기준" id="mode">
+      <button type="button" role="radio" aria-checked="true" data-mode="product">제품</button>
+      <button type="button" role="radio" aria-checked="false" data-mode="topic">주제</button>
+    </div>
+    <div class="chips" role="group" aria-label="걸러 보기" id="chips"></div>
+    <div class="gv-bar__end">
+      <button type="button" class="cmd" id="cmd-open" aria-haspopup="dialog" aria-keyshortcuts="Meta+K Control+K /">
+        <span class="ic i-search" aria-hidden="true"></span><span class="cmd__label">찾기</span><kbd>⌘K</kbd>
+      </button>
+      <div class="seg seg--view" role="radiogroup" aria-label="보기 방식" id="view">
+        <button type="button" role="radio" aria-checked="true" data-view="graph">그래프</button>
+        <button type="button" role="radio" aria-checked="false" data-view="list">목록</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<main class="gv-main" id="main">
+  <section class="stage" id="stage" aria-label="그래프 판">
+    <div class="stage__crumb" id="crumb" hidden></div>
+    <svg class="canvas is-entering" id="canvas" tabindex="0" role="application" aria-roledescription="관계 그래프" aria-label="관계 그래프. 화살표 키로 노드를 옮기고 Enter로 엽니다. Esc는 한 단계 뒤로." aria-describedby="kbd-help">
+      <g class="l-edges" id="l-edges"></g>
+      <g class="l-pulse" id="l-pulse" aria-hidden="true"></g>
+      <g class="l-arcs" id="l-arcs"></g>
+      <g class="l-nodes" id="l-nodes"></g>
+      <g class="l-labels" id="l-labels"></g>
+      <g class="l-focus" id="l-focus" aria-hidden="true"><rect class="kfocus" id="kfocus" rx="3" ry="3"/></g>
+    </svg>
+    <div class="tip" id="tip" role="presentation" hidden></div>
+    <div class="zoom" role="group" aria-label="확대">
+      <button type="button" class="zbtn" data-zoom="out" aria-label="축소"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8h9"/></svg></button>
+      <output class="zval" id="zval" aria-live="off">100%</output>
+      <button type="button" class="zbtn" data-zoom="in" aria-label="확대"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8h9M8 3.5v9"/></svg></button>
+      <button type="button" class="zbtn zbtn--fit" data-zoom="fit">맞춤</button>
+    </div>
+    <div class="key" id="key" aria-label="표식">
+      <span class="key__i"><svg viewBox="-6 -6 12 12" aria-hidden="true"><circle r="4"/></svg>블로그</span>
+      <span class="key__i"><svg viewBox="-6 -6 12 12" aria-hidden="true"><rect x="-3.6" y="-3.6" width="7.2" height="7.2" rx="1"/></svg>캐러셀</span>
+      <span class="key__i"><svg viewBox="-6 -6 12 12" aria-hidden="true"><path d="M-3.2,-4.4L4.6,0L-3.2,4.4Z"/></svg>릴스</span>
+      <span class="key__note">크기는 좋아요, 같은 형식끼리만 비교</span>
+    </div>
+    <p id="kbd-help" class="sr">화살표 왼쪽 오른쪽은 같은 종류 안에서, 위 아래는 제품, 인플루언서, 게시물 사이를 옮깁니다.</p>
+  </section>
+
+  <section class="listview" id="listview" aria-label="목록" hidden></section>
+
+  <aside class="insp" id="insp" aria-label="상세" aria-live="off"></aside>
+</main>
+
+<dialog class="pal" id="pal" aria-label="그래프에서 찾기">
+  <div class="pal__box">
+    <div class="pal__in">
+      <span class="ic i-search" aria-hidden="true"></span>
+      <label class="sr" for="pal-q">제품, 인플루언서, 게시물, 태그 찾기</label>
+      <input id="pal-q" type="text" autocomplete="off" spellcheck="false" placeholder="제품, 인플루언서, 게시물, 태그" role="combobox" aria-expanded="true" aria-controls="pal-list" aria-autocomplete="list">
+      <kbd>Esc</kbd>
+    </div>
+    <ul class="pal__list" id="pal-list" role="listbox" aria-label="찾은 항목"></ul>
+    <p class="pal__foot"><span><kbd>↑</kbd><kbd>↓</kbd> 고르기</span><span><kbd>Enter</kbd> 그래프에서 보기</span></p>
+  </div>
+</dialog>
+
+<p id="live" class="sr" aria-live="polite"></p>
+<noscript><p class="noscript">그래프는 자바스크립트를 켜야 보입니다.</p></noscript>
+</body>
+</html>

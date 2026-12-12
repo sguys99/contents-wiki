@@ -63,11 +63,12 @@
   --photo-well: #efe9e0;
   --scrim: rgb(51 41 31 / 0.45);
 
-  /* 데이터 표식 색(7-4 확정, dataviz validate_palette 통과 수치는 DESIGN.md "Graph").
+  /* 데이터 표식 색(2026-12-12 그래프 개정으로 V1 팔레트, validate_palette 통과 수치는 DESIGN.md "Graph").
    * 점·선·범례 견본에만 쓴다. 글자·버튼·링크에는 쓰지 않는다(G4). */
-  --data-trofico: #a87a12;
-  --data-eg200: #46691c;
-  --data-mg200: #a5505e;
+  --data-trofico: #b4842f;
+  --data-eg200: #43671f;
+  --data-mg200: #9d4f69;
+  --data-topic: #5e7a62;
   --data-recipe: #499107;
   --data-review: #82580a;
   --data-promo: #c77669;
@@ -76,6 +77,23 @@
   --data-info: #0e6490;
   --data-influencer: #5a4b42;
   --data-overview: #33291f;
+
+  /* 그래프 별자리 방(04 §4). 테마와 상관없이 늘 어둡다. glow는 후광 중심·흐르는 빛에만, 홀로 식별에 쓰지 않는다. */
+  --g-room: #0f100c;
+  --g-room-panel: #15160f;
+  --g-room-ink: #ece6d6;
+  --g-room-ink-2: #c9c0ac;
+  --g-room-muted: #a39b87;
+  --g-room-focus: #f3e7c4;
+  --g-room-none: #6f6a5c;
+  --g-room-danger: #e09a84;
+  --g-room-trofico: #c0953f;
+  --g-room-eg200: #5d822f;
+  --g-room-mg200: #c16a86;
+  --g-room-glow-trofico: #f6ce7d;
+  --g-room-glow-eg200: #a2ce72;
+  --g-room-glow-mg200: #efa6bb;
+  --g-room-dawn: #2a2a22;
 
   /* 글꼴 */
   --font-display: "EB Garamond", "Noto Serif KR", "AppleMyungjo", serif;
@@ -197,9 +215,10 @@
   --note-wash: #302a1b;
   --photo-well: #12130e;
   --scrim: rgb(10 10 8 / 0.6);
-  --data-trofico: #c39538;
-  --data-eg200: #4a7d22;
-  --data-mg200: #c8667a;
+  --data-trofico: #c0953f;
+  --data-eg200: #5a7f2b;
+  --data-mg200: #b96a83;
+  --data-topic: #86a08a;
   --data-recipe: #679724;
   --data-review: #8d5d03;
   --data-promo: #d78072;
@@ -235,9 +254,10 @@
     --note-wash: #302a1b;
     --photo-well: #12130e;
     --scrim: rgb(10 10 8 / 0.6);
-    --data-trofico: #c39538;
-    --data-eg200: #4a7d22;
-    --data-mg200: #c8667a;
+    --data-trofico: #c0953f;
+    --data-eg200: #5a7f2b;
+    --data-mg200: #b96a83;
+    --data-topic: #86a08a;
     --data-recipe: #679724;
     --data-review: #8d5d03;
     --data-promo: #d78072;

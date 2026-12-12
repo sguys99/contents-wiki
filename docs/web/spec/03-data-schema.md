@@ -184,7 +184,7 @@ markdown: { processor: unified({ smartypants: false, gfm: true, remarkPlugins: [
 |---|---|---|
 | `posts.vpe` | 게시물 57건 목록 행 + 인플루언서·제품·종합·회사·초안 요약 (목록·홈·필터) | 시안 `site.json` 1,355KB(gz 135KB, 미디어 포함) → 40KB 이하 |
 | `board.vpe` | 소재 보드 항목 | 시안 986KB(gz 30KB) → 40KB 이하 |
-| `graph.vpe` | 노드·엣지 + 배치(04) | 시안 163KB(gz 15KB) → 60KB 이하(배치 3벌 포함) |
+| `graph.vpe` | 노드·엣지 + 배치(04) | 시안 163KB(gz 15KB) → 60KB 이하(`v: 2`, 갈래 `families`, 보기별 배치 `layout.sky·map·tool` 포함) |
 | `search.vpe` | 2-gram 색인 + 문서 표 | 실측 추정 200KB 이하(아래) |
 
 ### 6.1 `posts.vpe`
@@ -227,7 +227,7 @@ markdown: { processor: unified({ smartypants: false, gfm: true, remarkPlugins: [
 
 ### 6.3 `graph.vpe`
 
-시안 `graph.json`의 노드·엣지 구조를 유지한다: 노드 `company` 1, `product` 7, `overview` 3, `influencer` 32, `post` 57, `tag` 51(게시물 2건 이상이 공유, `layer: "tag"`), 엣지 `carries` 7, `authored` 57, `features` 91, `pair` 22, `source` 157, `tagged` 276(합 610, 시안 실측). 바꾸는 점: 노드 `id`는 페이지 해시 `h`(태그는 `tag:{태그}`), 노드의 `wiki`(파일 경로) → `href`(`/p/{h}/`), `image` → `{ "m", "w", "h" }`, 게시물 노드 `title`은 `short_title`과 같으므로 뺌, `period` 추가, G5 피할 표현 태그 표시 `avoid: true`(기준 `wiki/company/vanaplace.md`), 엣지는 `[source, target, kind]` 배열. stem·핸들·`display_name`·요약은 `posts.vpe`에서 `h`로 찾고 `graph.vpe`에 반복하지 않는다. 전체 형식과 배치 좌표 `layout`은 04 2.3이 정한다.
+시안 `graph.json`의 노드·엣지 구조를 유지한다: 노드 `company` 1, `product` 7, `overview` 3, `influencer` 32, `post` 57, `tag` 51(게시물 2건 이상이 공유, `layer: "tag"`), 엣지 `carries` 7, `authored` 57, `features` 91, `pair` 22, `source` 157, `tagged` 276(합 610, 시안 실측). 바꾸는 점: 노드 `id`는 페이지 해시 `h`(태그는 `tag:{태그}`), 노드의 `wiki`(파일 경로) → `href`(`/p/{h}/`), `image` → `{ "m", "w", "h" }`, 게시물 노드 `title`은 `short_title`과 같으므로 뺌, `period` 추가, G5 피할 표현 태그 표시 `avoid: true`(기준 `wiki/company/vanaplace.md`), 엣지는 `[source, target, kind]` 배열. stem·핸들·`display_name`·요약은 `posts.vpe`에서 `h`로 찾고 `graph.vpe`에 반복하지 않는다. 2026-12-12 그래프 개정으로 형식 `v: 2`: 갈래 `families`(함께 실린 제품 묶음)와 보기별 배치 `layout.sky|map|tool`을 더한다. 전체 형식과 배치 좌표는 04 2.3·3절이 정한다.
 
 ### 6.4 `search.vpe` (W15)
 

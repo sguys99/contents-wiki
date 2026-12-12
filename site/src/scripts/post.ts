@@ -342,7 +342,7 @@ function init(ui: Ui, island: Island) {
       <div class="viewer-photo"><video controls playsinline preload="metadata" ${v.poster ? `poster="${esc(v.poster)}"` : ""} aria-label="${esc(`장면 ${sc.id}부터, ${v.label}`)}"><source src="${esc(v.src)}#t=${t}" type="video/mp4"></video></div>
       <div class="viewer-side"><p class="status num">${mmss(sc.start)}~${mmss(sc.end)}, ${esc(v.label)}</p>
       ${note ? `<p class="sub-text">${esc(note.sub)}</p><p class="status">${esc(note.screen)}</p>` : ""}
-      <details><summary>화면 글자 인식 원문</summary><p class="ocr">${esc(sc.ocr ?? "읽힌 글자가 없습니다.")}</p></details></div></div>`;
+      <details><summary>화면 글자 인식 결과</summary><p class="ocr">${esc(sc.ocr ?? "읽힌 글자가 없습니다.")}</p></details></div></div>`;
     document.body.append(dlg);
     dlg.addEventListener("close", () => {
       $<HTMLVideoElement>("video", dlg)?.pause();

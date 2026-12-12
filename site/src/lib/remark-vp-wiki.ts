@@ -287,7 +287,14 @@ export function remarkVpWiki(options: VpWikiOptions = {}) {
     // 6. 표: 가로 스크롤 영역으로 감싼다(시안 renderTable). 4열 이상은 최소 폭을 둔다
     visit(tree, "table", (node: Table, idx, parent: Parent | undefined) => {
       if (!parent || idx === undefined || (parent as unknown as HBlock).data?.hName === "div") return;
-      const head = node.children[0]?.children.map((c) => mdText(c)).join(", ") ?? "";
+      const cols = node.children[0]?.children.map((c) => mdText(c).trim()) ?? [];
+      // 영역 이름: 열이 3개까지면 열 이름, 더 많으면 바로 위 절 제목(열 이름 10개 나열을 피함, 8-4). 절 제목이 없으면 앞 두 열 + 열 수
+      let head = cols.join(", ");
+      if (cols.length > 3) {
+        const prev = parent.children.slice(0, idx).reverse().find((c) => c.type === "heading");
+        const title = prev ? mdText(prev).trim().replace(/\s*표$/, "") : "";
+        head = title || `${cols.slice(0, 2).join(", ")} 등 ${cols.length}열`;
+      }
       // "유형" 열의 content_type 값(review·promo·recipe…)은 화면에서 한글 유형 이름으로(8-3 AI 티 2, 7-12처럼 웹에서만. 위키 원문은 그대로)
       const ti = node.children[0]?.children.findIndex((c) => mdText(c).trim() === "유형") ?? -1;
       if (ti >= 0) {
@@ -847,7 +854,7 @@ export function wrapSourceParens(tree: Root, posts = false) {
 }
 
 /**
- * 출처 괄호(span.srcs) 안의 회사 사진 출처를 처음 나온 순서로 "사진 N" 링크(#src-photo-N)로 바꾸고,
+ * 출처 괄호(span.srcs)와 인용 위치(span.loc) 안의 회사 사진 출처를 처음 나온 순서로 "사진 N" 링크(#src-photo-N)로 바꾸고,
  * 문서 끝(각주 앞)에 "출처 사진" 번호 목록으로 파일 이름을 모은다. 위키 원문·표 안 파일 이름은 그대로(8-3 B10)
  */
 export function numberPhotoSources(tree: Root) {
@@ -855,7 +862,8 @@ export function numberPhotoSources(tree: Root) {
   visit(tree, (node) => {
     const p = node as Parent & { data?: { hProperties?: Properties } };
     const cls = p.data?.hProperties?.className;
-    if ((node.type as string) !== "vpSpan" || !Array.isArray(cls) || !cls.includes("srcs")) return;
+    // 출처 괄호(srcs)와 인용 위치 괄호(loc, 8-4 N5) 둘 다. 인용 복사 글자는 마크다운 원문에서 만들어 그대로다
+    if ((node.type as string) !== "vpSpan" || !Array.isArray(cls) || !(cls.includes("srcs") || cls.includes("loc"))) return;
     const kids = p.children as PhrasingContent[];
     for (let i = 0; i < kids.length; i++) {
       const photo = refOf(kids[i])?.photo;

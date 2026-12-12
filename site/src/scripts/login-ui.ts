@@ -72,10 +72,10 @@ export const loginUi = {
       const locked = left > 0;
       for (const el of [id, pw, remember, btn]) el.disabled = locked;
       if (locked) {
-        alertEl.textContent = `5번 틀려서 잠시 잠갔습니다. ${left}초 뒤에 다시 시도할 수 있습니다.`;
+        alertEl.textContent = `5번 틀려서 잠시 잠갔습니다. ${left}초 뒤에 다시 시도해 주세요.`;
         lockTimer = window.setTimeout(tick, 1000);
       } else {
-        alertEl.textContent = "다시 시도할 수 있습니다.";
+        alertEl.textContent = "잠금이 풀렸습니다. 다시 로그인해 주세요.";
         id.focus();
       }
     };
@@ -134,7 +134,7 @@ form.addEventListener("submit", async (e) => {
     // 저장소가 막힌 경우 등. 틀린 비밀번호와 구별해 알린다
     console.warn(err);
     loginUi.setBusy(false);
-    alertEl.textContent = "이 브라우저가 저장을 막아 두어 로그인할 수 없습니다. 사생활 보호 설정을 확인해 주세요.";
+    alertEl.textContent = "브라우저 저장소를 쓸 수 없어 로그인하지 못했습니다. 사생활 보호 설정을 확인해 주세요.";
     return;
   }
   if (ok) {

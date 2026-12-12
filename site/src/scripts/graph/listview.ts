@@ -70,7 +70,7 @@ ${fams.map((f) => `<td class="num hide-s">${r.by[f.key] ?? 0}</td>`).join("")}
 </tr>`,
     )
     .join("");
-  return `<table class="glist__t"><caption>태그 ${rows.length}개, 게시물 2건 이상이 함께 쓴 것</caption>${head("tags", cur, cols)}<tbody>${body}</tbody></table>`;
+  return `<table class="glist__t"><caption>게시물 2건 이상에 붙은 태그 ${rows.length}개</caption>${head("tags", cur, cols)}<tbody>${body}</tbody></table>`;
 }
 
 export function renderList(el: HTMLElement, m: GraphModel, s: Readonly<GraphState>, o: ListOpts) {

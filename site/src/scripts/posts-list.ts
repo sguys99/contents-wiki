@@ -178,7 +178,7 @@ function start(root: HTMLElement, data: PostsData) {
           <td class="num">${nf(p.metrics.likes)}</td><td class="nowrap">${p.disclosure == null ? "확인 불가" : p.disclosure ? "있음" : "없음"}</td></tr>`;
         })
         .join("")}</tbody></table></div>
-      <p class="status table-note">좋아요는 ${esc(data.basis.latest_collected_at ?? "")}까지 수집한 시점의 값입니다. 포맷이 다르면 나란히 비교하지 않습니다.</p>`;
+      <p class="status table-note">좋아요는 ${esc(data.basis.latest_collected_at ?? "")}까지 수집한 값입니다. 같은 포맷끼리 비교해 주세요.</p>`;
 
   let lastCount = -1;
   const draw = (opts: { results?: boolean } = {}) => {

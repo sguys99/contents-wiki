@@ -178,7 +178,7 @@
 - [x] 8-1. 데이터 정합성: 사이트 페이지 수 = `wiki/` 파일 수(게시물 57, 인플루언서 32, 제품 7, 종합 3, 회사 1) + 초안, 깨진 링크·이미지 0, 인용이 원문 글자 그대로 렌더(따옴표·줄바꿈·특수문자), 표·각주 렌더, 대소문자만 다른 stem 충돌 없음, 게시물 표본 10건을 Obsidian 화면과 나란히 비교
 - [x] 8-2. 보안: 로그인 전 직접 주소로 HTML·JSON·검색 데이터에 접근했을 때 본문이 보이지 않음, 틀린 id·pw, 실패 대기, 7일 기억과 로그아웃, 세션 만료 후 돌아올 주소, `noindex`·robots, 배포 결과물에서 `references` PDF·IR·쿠키 경로·Notion 토큰·원본 meta.json이 없음을 검색으로 확인
 - [x] 8-3. 디자인 품질: `hallmark sloplint --render`, `design-taste-frontend` 점검기와 finish gate, `impeccable critique·audit·polish`, `ui-taste` 최종 리뷰, `impeccable-finish-reviewer` 독립 검수. 결함은 우선순위 표로 정리해 고친다
-- [ ] 8-4. 문구: UI 문구와 안내 페이지를 `ai-tell-detector`로 점검하고 `humanize-korean` 기준으로 고침, 회사 톤앤매너의 피할 표현이 없는지 확인
+- [x] 8-4. 문구: UI 문구와 안내 페이지를 `ai-tell-detector`로 점검하고 `humanize-korean` 기준으로 고침, 회사 톤앤매너의 피할 표현이 없는지 확인
 - [ ] 8-5. 접근성: WCAG AA 대비, 키보드만으로 모든 기능, 초점 표시, 랜드마크·제목 순서, 그래프 목록 판, 영상 자막(OCR)·대체 텍스트, reduced-motion
 - [ ] 8-6. 반응형·브라우저: 1440·1024·768·375 폭, Chrome·Firefox·WebKit, 실제 iPhone Safari와 Android Chrome(사용자 확인)
 - [ ] 8-7. 성능: Lighthouse(홈, 게시물, 보드, 그래프), LCP·CLS, 페이지 무게, 미디어 합계와 사이트 총용량(Pages 1GB 한도 대비), 빌드 시간, 캐시 적중 시 재빌드 시간
@@ -205,6 +205,7 @@
 | 웹 검색 데이터 `search.vpe` 196.9KB로 예산 200KB의 98%(게시물 1건 약 2KB). 넘으면 예산 상향 또는 본문 일부 제외를 정해야 함 | 7-10 |
 | Pages가 응답 헤더를 정할 수 없어 X-Frame-Options·frame-ancestors·X-Robots-Tag가 없음(meta noindex·CSP만). 봉투 밖 `data-page`·스크립트 이름으로 `/p/{h}/`의 종류가 드러남(받아들임) | 8-2 |
 | 홈 절 머리가 같은 양식(h2 + 오른쪽 회색 한 줄 + 선)으로 반복, 인플루언서 허브에서 게시물 한 묶음뿐인 사람은 카드 오른쪽이 빔, 짝 표지는 순번으로만 골라 같은 요리의 다른 컷이면 비슷해 보임 | 8-3 |
+| 위키에서 끌어온 머리 설명(요약 첫 문장)은 해라체·괄호 부연이 그대로라 사이트 합니다체 옆에 섞임. 고치려면 위키 원문 수정 | 8-4 |
 
 ## 진행 기록 규칙
 

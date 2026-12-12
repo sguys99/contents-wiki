@@ -6,6 +6,7 @@ import { b64decode, gunzip, importDecryptKey, isEnvelope, openEnvelope, parseHea
 import type { BoardData, PostsData } from "../lib/list-logic.ts";
 import type { SearchData } from "../lib/search-core.ts";
 import type { GraphData } from "../lib/graph/types.ts";
+import { STATE_TEXT } from "../lib/page-text.ts";
 
 type Name = "posts" | "board" | "search" | "graph";
 type Shape = { posts: PostsData; board: BoardData; search: SearchData; graph: GraphData };
@@ -85,7 +86,7 @@ export async function withData<T>(region: HTMLElement, what: string, load: () =>
     console.warn(e);
     const fail = (window as unknown as { vpStates?: { failBox: (el: Element, what: string) => void } }).vpStates?.failBox;
     if (fail) fail(region, what);
-    else region.textContent = `${what}을 불러오지 못했습니다.`;
+    else region.textContent = STATE_TEXT.dataFail(what);
     return;
   }
   clearTimeout(slow);

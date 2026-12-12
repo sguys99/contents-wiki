@@ -185,7 +185,7 @@ export const mount: MountView = (ctx) => {
   const notes: Array<{ id: string; el: SVGTextElement }> = [];
   for (const f of fams) {
     if (f.products.length < 2) continue;
-    if (f.posts.every((id) => (m.node.get(id) as PostNode).products.length === f.products.length)) notes.push({ id: `note:${f.key}`, el: addL(`note:${f.key}`, "note", "t--note", `${f.posts.length}건 모두 함께`) });
+    if (f.posts.every((id) => (m.node.get(id) as PostNode).products.length === f.products.length)) notes.push({ id: `note:${f.key}`, el: addL(`note:${f.key}`, "note", "t--note", `${f.posts.length}건 모두 함께 나옴`) });
   }
   if (empty.length) notes.push({ id: "note:empty", el: addL("note:empty", "note", "t--note", `${[...new Set(empty.map((p) => p.category))].join(", ")} ${empty.length}종은 게시물 없음`) });
 
@@ -562,7 +562,7 @@ export const mount: MountView = (ctx) => {
         <dl class="gtool__dl">${fams.map((f) => `<div><dt>${esc(familyName(m, f.key))}</dt><dd>${t.by[f.key] ?? 0}건</dd></div>`).join("")}</dl>
         <h3 class="gtool__h3">함께 붙은 태그</h3><ul class="gtool__tags">${coTags(m, t.id, 10).map((c) => `<li><button type="button" class="gtool__link" data-sel="${esc(c.tag.id)}">${esc(c.tag.name)}</button> ${c.n}</li>`).join("")}</ul>`;
     } else if (st.topic) {
-      html = `<h2 class="gtool__h">주제</h2><p class="gtool__lede">게시물 2건 이상에 붙은 주제 ${m.tags.length}개가 원판 안에 섭니다. 글자 자리는 붙은 게시물 쪽, 크기는 건수입니다. 주제를 고르면 묶음이 그 게시물로 휩니다.</p>
+      html = `<h2 class="gtool__h">주제</h2><p class="gtool__lede">게시물 2건 이상에 붙은 주제 ${m.tags.length}개를 원판 안에 놓았습니다. 각 주제는 해당 게시물 가까이에 있고 글자가 클수록 건수가 많습니다. 주제를 고르면 그 게시물로 선이 모입니다.</p>
         <h3 class="gtool__h3">많이 붙은 주제</h3><ul class="gtool__tags">${[...m.tags].sort((a, b) => b.count - a.count).slice(0, 12).map((t) => `<li><button type="button" class="gtool__link" data-sel="${esc(t.id)}">${esc(t.name)}</button> ${t.count}</li>`).join("")}</ul>`;
     } else if (st.focus) {
       const f = m.family.get(st.focus)!;
@@ -575,7 +575,7 @@ export const mount: MountView = (ctx) => {
         ${img ? `<img class="gtool__photo" src="${ctx.media(img.m, "480.webp")}" width="${img.w}" height="${img.h}" alt="" loading="lazy">` : ""}
         <dl class="gtool__dl"><div><dt>게시물</dt><dd>${f.posts.length}건</dd></div><div><dt>인플루언서</dt><dd>${f.people.length}명</dd></div></dl>
         <h3 class="gtool__h3">구간별</h3><ul class="gtool__bars">${per.map((x) => `<li><span>${esc(periodLabel(m, x.pe.n))}</span>${bar(x.n, maxPer)}<b>${x.n}</b></li>`).join("")}</ul>
-        <h3 class="gtool__h3">누가 무엇을</h3><ul class="gtool__who">${groups
+        <h3 class="gtool__h3">인플루언서별 게시물</h3><ul class="gtool__who">${groups
           .filter((g) => g.fam === f.key)
           .map((g) => `<li><button type="button" class="gtool__row" data-sel="${g.person}" data-hot="${g.person}"><b>${esc(m.node.get(g.person)!.name)}</b><span>${g.posts.map((p) => esc(FORMAT_SHORT[(m.node.get(p) as PostNode).format] ?? "")).join(", ")}</span></button></li>`)
           .join("")}</ul>`;
@@ -592,9 +592,9 @@ export const mount: MountView = (ctx) => {
         })
         .join("");
       const topics = fams.map((f) => `<li><span>${esc(familyName(m, f.key))}</span> ${topTags(m, f.key, 4).map((t) => `<button type="button" class="gtool__link" data-sel="${esc(t.id)}">${esc(t.name)}</button>`).join(", ")}</li>`).join("");
-      html = `<h2 class="gtool__h">제품별 요약</h2><p class="gtool__lede">협찬 게시물 ${m.posts.length}건. 제품을 고르면 그 갈래가 사람과 게시물의 나무로 펼쳐집니다.</p>
+      html = `<h2 class="gtool__h">제품별 요약</h2><p class="gtool__lede">협찬 게시물 ${m.posts.length}건입니다. 제품을 고르면 그 제품의 인플루언서와 게시물을 펼쳐 보여 줍니다.</p>
         <ul class="gtool__prods">${rows}${empty.length ? `<li class="gtool__prod is-none"><span class="gtool__row is-static"><span class="gtool__tone is-none"></span><b>${esc([...new Set(empty.map((p) => p.category))].join(", "))} ${empty.length}종</b><span>0건</span></span></li>` : ""}</ul>
-        <h3 class="gtool__h3">자주 쓴 주제</h3><ul class="gtool__plain">${topics}</ul>
+        <h3 class="gtool__h3">자주 붙은 주제</h3><ul class="gtool__plain">${topics}</ul>
         <h3 class="gtool__h3">종합 페이지</h3><ul class="gtool__plain">${m.overviews.map((o) => `<li><a href="${esc(o.href)}">${esc(o.name)}</a> <span>근거 ${o.count}건</span></li>`).join("")}</ul>`;
     }
     pane.innerHTML = html;

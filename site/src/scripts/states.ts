@@ -1,6 +1,7 @@
 // 상태 화면 (01 6.3). 틀은 Base.astro의 <template>에 있고, 여기서는 <main>이나 영역에 꽂기만 한다.
 // 7-12(복호화)와 7-9~7-11(데이터 영역)이 이 함수를 부른다. 문장은 page-text.ts STATE_TEXT와 같다.
 import { browserStores, clearKey } from "../lib/keystore.ts";
+import { STATE_TEXT } from "../lib/page-text.ts";
 
 const tpl = (id: string) => (document.getElementById(id) as HTMLTemplateElement | null)?.content.firstElementChild?.cloneNode(true) as HTMLElement | null;
 
@@ -46,7 +47,7 @@ export function showLoading(): () => void {
 export function failBox(el: Element, what: string) {
   const box = tpl("vp-state-fail");
   if (!box) return;
-  box.querySelector("[data-state-what]")!.textContent = `${what}을 불러오지 못했습니다.`;
+  box.querySelector("[data-state-what]")!.textContent = STATE_TEXT.dataFail(what);
   el.replaceChildren(box);
   bindReload(box);
 }

@@ -80,11 +80,11 @@ await page.waitForFunction(() => /잠시 잠갔습니다/.test(document.getEleme
 ok('5번째 실패 → 30초 잠금, 입력 비활성', await page.evaluate(() => ['login-id', 'login-pw', 'login-remember'].every((i) => document.getElementById(i).disabled)), await page.textContent('#login-alert'));
 await page.reload();
 await page.waitForTimeout(300);
-ok('다시 열어도 잠금 유지', /초 뒤에 다시 시도할 수 있습니다/.test(await page.textContent('#login-alert')) && await page.isDisabled('#login-pw'));
+ok('다시 열어도 잠금 유지', /초 뒤에 다시 시도해 주세요/.test(await page.textContent('#login-alert')) && await page.isDisabled('#login-pw'));
 // 잠금 끝을 2초 뒤로 당겨 풀림 확인
 await page.evaluate(() => localStorage.setItem('vp-login-fails', JSON.stringify({ n: 5, until: Date.now() + 1500 })));
 await page.reload();
-await page.waitForFunction(() => document.getElementById('login-alert').textContent === '다시 시도할 수 있습니다.', null, { timeout: 5000 });
+await page.waitForFunction(() => document.getElementById('login-alert').textContent === '잠금이 풀렸습니다. 다시 로그인해 주세요.', null, { timeout: 5000 });
 ok('잠금 풀림 → 입력 가능, 아이디 칸 초점', !(await page.isDisabled('#login-pw')) && await page.evaluate(() => document.activeElement?.id === 'login-id'));
 
 // ---------- 4. 맞는 로그인 → next ----------

@@ -212,7 +212,7 @@ describe("모델 도움말", () => {
     expect(ariaLabel(m, p)).toMatch(/^게시물 .+, .+, (블로그|인스타) .+, \d{4}-\d{2}-\d{2}, .+, 구간 \d, (좋아요 \d+|좋아요 기록 없음)$/);
     expect(ariaLabel(m, m.tags.find((t) => t.avoid)!)).toContain("회사 피할 표현");
     expect(periodLabel(m, 1)).toMatch(/^1구간 \d{4}\.\d{2}/);
-    expect(familyName(m, "V")).toBe("EG200, MG200");
+    expect(familyName(m, "V")).toBe("EG200·MG200");
     const prod = m.products.find((x) => x.family === "T")!;
     const rel = related(m, prod.id);
     expect(postsOf(m, prod.id).every((x) => rel.has(x.id))).toBe(true);
@@ -314,7 +314,7 @@ describe("미니 그래프(12절)", () => {
     const r = miniPerson(m2, BASE, extra[3].href)!;
     expect(r.more).toBeGreaterThan(0);
     expect(r.moreHref).toBe(who.href);
-    expect(miniFoot(r)).toContain(`외 ${r.more}건`);
+    expect(miniFoot(r)).toContain(`${r.more}건 더`);
   });
   it("미니 SVG에 stem·핸들 없음", () => {
     for (const p of m.posts.slice(0, 10)) expect(miniPerson(m, BASE, p.href)!.svg).not.toMatch(/\d{8}-(blog|insta)-/);

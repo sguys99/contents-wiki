@@ -167,7 +167,6 @@ export interface GraphLayout {
 export interface GraphData {
   v: 2;
   basis: { latest_published_at: string | null; latest_collected_at: string | null };
-  legend_note: string;
   periods: Period[];
   families: Family[];
   /** 포맷별 최대 좋아요(크기 정규화, 같은 포맷 안에서만 비교) */
@@ -179,4 +178,3 @@ export interface GraphData {
   layout: GraphLayout;
 }
 
-export const LEGEND_NOTE = "좋아요는 수집 시점(collected_at)의 값이고 게시물마다 지난 날수가 달라 같은 포맷 안에서만 비교합니다. 조회수는 수집되지 않았습니다.";

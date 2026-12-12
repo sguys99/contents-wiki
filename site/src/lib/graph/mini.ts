@@ -180,6 +180,6 @@ export function miniPerson(m: GraphModel, base: string, href: string): MiniResul
 
 /** 미니 그림 아래 줄(그래프에서 보기, 외 N건) */
 export function miniFoot(r: MiniResult): string {
-  const more = r.more > 0 ? (r.moreHref ? `<a href="${esc(r.moreHref)}">이 사람의 다른 게시물 외 ${r.more}건</a>` : `<span>외 ${r.more}건</span>`) : "";
+  const more = r.more > 0 ? (r.moreHref ? `<a href="${esc(r.moreHref)}">이 사람의 다른 게시물 ${r.more}건 더</a>` : `<span>${r.more}건 더</span>`) : "";
   return `<p class="mini-foot">${more}<a href="${esc(r.graphHref)}">그래프에서 보기</a></p>`;
 }

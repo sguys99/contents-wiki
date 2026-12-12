@@ -73,7 +73,7 @@ const infName = (s: string) => sd.influencer.get(s)?.name ?? s;
     <div class="intro">
       <h1>협찬 게시물 위키</h1>
       <div class="intro-text">
-        <p>인플루언서 {nf(sd.influencers.length)}명이 올린 협찬 게시물 {nf(sd.posts.length)}건의 원문 인용과 사진을 모았습니다. 고치는 일은 Obsidian에서 하고, 여기서는 읽고 고릅니다.</p>
+        <p>인플루언서 {nf(sd.influencers.length)}명이 올린 협찬 게시물 {nf(sd.posts.length)}건의 원문 인용과 사진을 모았습니다.</p>
         <ul class="jump">
           <li><a href={withBase(base, "posts/")}>게시물 {nf(sd.posts.length)}건</a></li>
           <li><a href={withBase(base, "board/")}>소재 {nf(boardItems)}장</a></li>
@@ -96,7 +96,7 @@ const infName = (s: string) => sd.influencer.get(s)?.name ?? s;
   )}
 
   <section class="block wrap" aria-labelledby="h-prod">
-    <div class="block-head"><h2 id="h-prod">제품</h2><p>빈칸은 회사 셀링포인트 가운데 인플루언서가 거의 말하지 않은 것입니다.</p></div>
+    <div class="block-head"><h2 id="h-prod">제품</h2><p><a href={withBase(base, "guide/#t-gap")}>빈칸</a>은 게시물에 드물게 나오거나 나오지 않은 회사 셀링포인트입니다.</p></div>
     <div class="table-wrap" tabindex="0" role="region" aria-label="제품 표">
       <table class="ptable">
         <caption class="sr">제품 {prods.length}개</caption>
@@ -118,7 +118,7 @@ const infName = (s: string) => sd.influencer.get(s)?.name ?? s;
   </section>
 
   <section class="block wrap" id="gaps" aria-labelledby="h-gaps">
-    <div class="block-head"><h2 id="h-gaps">제품별 빈칸</h2><p>자사 컨텐츠에서 채울 거리입니다. 목록은 제품 위키 "회사 자료와 비교" 절에서 옮겼습니다.</p></div>
+    <div class="block-head"><h2 id="h-gaps">제품별 빈칸</h2><p>목록은 제품 위키 "회사 자료와 비교" 절에서 옮겼습니다.</p></div>
     <div class="gaps">
       {withPosts.map((p) => (
         <div class="gap-prod" id={`gap-${p.id}`}>
@@ -134,7 +134,7 @@ const infName = (s: string) => sd.influencer.get(s)?.name ?? s;
       ))}
       {without.length > 0 && (
         <div class="gap-none" id="gap-none">
-          <div class="gap-none-head"><h3>협찬 전인 제품 {without.length}개</h3><p>게시물이 없어 빈칸을 판단하지 않았습니다. 첫 협찬 브리핑에 쓸 회사 자료 셀링포인트입니다.</p></div>
+          <div class="gap-none-head"><h3>협찬 전인 제품 {without.length}개</h3><p>게시물이 없어 빈칸을 고르지 않았습니다. 아래는 첫 협찬 브리핑에 쓸 회사 자료의 셀링포인트입니다.</p></div>
           <ul class="none-grid">
             {without.map((p) => (
               <li id={`gap-${p.id}`}>

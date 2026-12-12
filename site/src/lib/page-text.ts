@@ -1,5 +1,6 @@
 // 페이지 머리·본문을 만들 때 위키 마크다운을 조금 고치는 순수 함수들 (7-8, 시험 대상).
 // 글자를 바꾸지 않고 자리만 옮긴다(요약 첫 문장 → 머리, 허브의 auto 절 머리 빼기, 제품 "회사 자료와 비교" → "제품별 빈칸").
+import { withJosa } from "./josa.ts";
 
 /** 문단의 첫 문장. 마침표·물음표 뒤에 공백이나 끝이 오는 첫 자리까지 */
 export function firstSentence(para: string): string {
@@ -80,13 +81,13 @@ export function sceneNotes(body: string): Record<number, SceneNote> {
 /** 인스타 원문 제목: 캡션 첫 줄(title)에서 해시태그를 뺀 것(01 7절) */
 export const instaTitle = (title: string | null) => (title ?? "").replace(/\s*#\S+/g, "").trim();
 
-/** 01 6.3 표의 문장(상태 화면). 7-12가 같은 글자를 쓴다 */
+/** 01 6.3 표의 문장(상태 화면). 7-12가 같은 글자를 쓴다. 조사는 받침에 맞춘다(8-4) */
 export const STATE_TEXT = {
   notFound: "찾는 페이지가 없습니다.",
   decryptFail: "이 페이지를 열 수 없습니다.",
   loading: "불러오는 중입니다.",
   noCrypto: "이 브라우저에서는 열 수 없습니다. 최신 Chrome, Safari, Firefox로 열어 주세요.",
-  dataFail: (what: string) => `${what}을 불러오지 못했습니다.`,
+  dataFail: (what: string) => `${withJosa(what, "을/를")} 불러오지 못했습니다.`,
 } as const;
 
 /** 초안 폴더의 곁 파일(W11). 없는 파일은 null → 그 탭을 두지 않는다. 캡션 끝 줄바꿈 하나는 뺀다(복사 글자 = 파일 글자) */

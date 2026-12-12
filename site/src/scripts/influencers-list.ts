@@ -79,7 +79,7 @@ function start(root: HTMLElement, data: PostsData) {
             <td class="num nowrap">${r.recent ?? '<span class="none">-</span>'}</td></tr>`,
           )
           .join("")}</tbody></table></div>
-        <p class="status table-note">좋아요는 ${esc(data.basis.latest_collected_at ?? "")}까지 수집한 값입니다. 포맷마다 따로 평균했습니다.</p>`;
+        <p class="status table-note">좋아요는 ${esc(data.basis.latest_collected_at ?? "")}까지 수집한 값입니다. 포맷마다 따로 평균을 냈습니다.</p>`;
     }
     const qs = infQueryString(st);
     history.replaceState(history.state, "", `${location.pathname}${qs ? `?${qs}` : ""}${location.hash}`);

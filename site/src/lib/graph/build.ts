@@ -10,7 +10,6 @@ import { routeKey } from "../routes.ts";
 import { familiesOf, FAMILY_SLOTS, PRODUCT_TONE } from "./families.ts";
 import { computeLayout } from "./layout.ts";
 import {
-  LEGEND_NOTE,
   type Family,
   type GraphData,
   type GraphEdge,
@@ -228,7 +227,6 @@ export function buildGraph(sd: SiteData): GraphBuildResult {
   const data: Omit<GraphData, "layout"> = {
     v: 2,
     basis: { latest_published_at: latest("published_at"), latest_collected_at: latest("collected_at") },
-    legend_note: LEGEND_NOTE,
     periods,
     families,
     format_max: formatMax,

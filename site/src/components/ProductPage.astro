@@ -28,7 +28,7 @@ const hasCompare = /^## 제품별 빈칸\s*$/m.test(body);
 if (!hasCompare && !posts.length && pr.points.length) {
   const labeled = pr.points.some((x) => x.label);
   const items = pr.points.map((x) => `- ${labeled ? (x.label ?? "") : x.md}`).filter((l) => l.trim() !== "-").join("\n");
-  const block = `## 제품별 빈칸\n\n협찬 전인 제품이라 빈칸을 판단하지 않았습니다. 첫 협찬 브리핑에 쓸 회사 자료 셀링포인트입니다.\n\n${items}\n`;
+  const block = `## 제품별 빈칸\n\n협찬 전인 제품이라 빈칸을 고르지 않았습니다. 아래는 첫 협찬 브리핑에 쓸 회사 자료의 셀링포인트입니다.\n\n${items}\n`;
   const at = body.search(/^\[\^\d+\]:/m);
   body = at < 0 ? `${body}\n\n${block}` : `${body.slice(0, at)}${block}\n${body.slice(at)}`;
 }
@@ -36,7 +36,7 @@ let { html, headings } = await renderWiki(base, body, entry.file);
 // 절 id를 홈·목록이 쓰는 #gaps로, 절 머리 아래에 게시 기간 줄
 html = html.replace(/<h2 id="제품별-빈칸">제품별 빈칸<\/h2>/, () =>
   `<h2 id="gaps" class="gaps-h">제품별 빈칸</h2>` +
-  (span ? `<p class="status gaps-span">${span}. 회사 셀링포인트 가운데 게시물에 드물게 나온 것이 자사 컨텐츠에서 채울 빈칸입니다.</p>` : ""),
+  (span ? `<p class="status gaps-span">${span}</p>` : ""), // 빈칸 정의는 사용 안내 용어 한 곳(8-4)
 );
 headings = headings.map((x) => (x.slug === "제품별-빈칸" ? { ...x, slug: "gaps" } : x));
 const toc = headings.filter((x) => x.depth === 2);

@@ -99,7 +99,7 @@ export const personOf = (m: GraphModel, p: PostNode) => m.node.get(p.influencer)
 export const productName = (p: ProductNode) => p.name;
 /** 갈래 이름: "4DROPS", "EG200, MG200" */
 export const familyName = (m: GraphModel, key: string) =>
-  (m.family.get(key)?.products ?? []).map((id) => productName(m.node.get(id) as ProductNode)).join(", ");
+  (m.family.get(key)?.products ?? []).map((id) => productName(m.node.get(id) as ProductNode)).join("·"); // 쉼표 나열과 섞이지 않게 가운뎃점(8-4)
 /** 제품 색 CSS 변수(지도·도구: --data-*, 별자리: --g-room-*) */
 export const toneVar = (tone: string | null, room = false) => (tone ? `var(--${room ? "g-room" : "data"}-${tone})` : `var(--${room ? "g-room-none" : "rule-strong"})`);
 /** 게시물의 제품 색 토큰들(EG200·MG200 반반) */
@@ -126,7 +126,10 @@ export function ariaLabel(m: GraphModel, n: GraphNode): string {
       const who = personOf(m, n)?.name ?? "";
       const prods = productsOfPost(m, n).map(productName).join(", ");
       const likes = n.likes == null ? "좋아요 기록 없음" : `좋아요 ${n.likes}`;
-      return `게시물 ${n.name}, ${who}, ${PLATFORM[n.platform] ?? n.platform} ${FORMAT_SHORT[n.format] ?? n.format}, ${dateText(n.date)}, ${prods}, 구간 ${n.period}, ${likes}`;
+      const fmt = FORMAT_SHORT[n.format] ?? n.format;
+      const pf = PLATFORM[n.platform] ?? n.platform;
+      // "블로그 글"처럼 포맷 이름이 플랫폼으로 시작하면 플랫폼을 다시 붙이지 않는다(8-4 "블로그 블로그 글")
+      return `게시물 ${n.name}, ${who}, ${fmt.startsWith(pf) ? fmt : `${pf} ${fmt}`}, ${dateText(n.date)}, ${prods}, 구간 ${n.period}, ${likes}`;
     }
     case "tag":
       return `태그 ${n.name}, 게시물 ${n.count}건${n.avoid ? ", 회사 피할 표현" : ""}`;

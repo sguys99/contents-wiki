@@ -7,6 +7,7 @@ import type { InfluencerNode, PostNode, ProductNode, TagNode, XY } from "../../.
 import { MAP, jointId } from "../../../lib/graph/consts.ts";
 import { basisSample, bundleControl } from "../../../lib/graph/curves.ts";
 import { FORMAT_SHORT, familyName, likeShare, postsOf, productName, related } from "../../../lib/graph/model.ts";
+import { withJosa } from "../../../lib/josa.ts";
 import { Camera, NodeButtons, bindPointer, clamp, easeIO, esc, frameLoop, lerp, narrowNow, textW, type Bounds } from "./kit.ts";
 
 const NS = "http://www.w3.org/2000/svg";
@@ -210,12 +211,15 @@ export const mount: MountView = (ctx) => {
       if (!together) continue;
       const y = Math.max(...f.products.map((id) => LM.pos[id]?.[1] ?? 0)) + 134;
       const lb = el("g", { class: "lb", "data-x": 0, "data-y": y }, a);
-      el("text", { class: "t-note lo-hide", "text-anchor": "middle" }, lb).textContent = `${familyName(m, f.key).replace(", ", "과 ")}은 ${f.posts.length}건 모두`;
-      el("text", { class: "t-note lo-hide", "text-anchor": "middle", y: 20 }, lb).textContent = "한 게시물에 함께 나온다";
+      const names = f.products.map((id) => productName(m.node.get(id) as ProductNode));
+      const last = names.at(-1)!;
+      const head = names.length === 2 ? withJosa(names[0], "과/와") + " " + last : names.join("·");
+      el("text", { class: "t-note lo-hide", "text-anchor": "middle" }, lb).textContent = `${withJosa(head, "은/는")} ${f.posts.length}건 모두`;
+      el("text", { class: "t-note lo-hide", "text-anchor": "middle", y: 20 }, lb).textContent = "한 게시물에 함께 나옵니다";
     }
     if (ferries.length) {
       const lb = el("g", { class: "lb", "data-x": 0, "data-y": 556 }, a);
-      el("text", { class: "t-note", "text-anchor": "middle" }, lb).textContent = `${ferries.length}명은 두 제품을 모두 다뤘다`;
+      el("text", { class: "t-note", "text-anchor": "middle" }, lb).textContent = `${ferries.length}명은 두 제품을 모두 다뤘습니다`;
     }
     notes.push({ g: a, for: "map" });
     const c = el("g", { class: "note" }, gAnnot);
@@ -510,7 +514,7 @@ export const mount: MountView = (ctx) => {
     if (lay === "topic") {
       const left = fams.find((f) => f.side < 0);
       const right = fams.find((f) => f.side > 0);
-      lede.innerHTML = `<h2 class="gmap__h">어떤 주제로 썼나</h2><p>게시물에 2건 이상 붙은 주제 ${m.tags.length}개입니다.${nar ? " 많이 붙은 순이고, 누르면 쓴 게시물이 펼쳐집니다." : ` 왼쪽일수록 ${esc(left ? familyName(m, left.key) : "")}, 오른쪽일수록 ${esc(right ? familyName(m, right.key) : "")} 게시물에 많이 붙었고, 위로 갈수록 건수가 많습니다.`}</p>`;
+      lede.innerHTML = `<h2 class="gmap__h">주제</h2><p>게시물 2건 이상에 붙은 주제 ${m.tags.length}개입니다.${nar ? " 많이 붙은 순입니다. 누르면 그 주제가 붙은 게시물이 펼쳐집니다." : ` 왼쪽으로 갈수록 ${esc(left ? familyName(m, left.key) : "")}, 오른쪽으로 갈수록 ${esc(right ? familyName(m, right.key) : "")} 게시물에 많이 붙은 주제입니다. 위로 갈수록 건수가 많습니다.`}</p>`;
     } else if (lay === "focus" && st.focus) {
       const f = m.family.get(st.focus)!;
       lede.innerHTML = `<p class="gmap__crumb"><button type="button" class="gmap__out" data-out>전체 지도</button><b>${esc(familyName(m, f.key))}</b><span>${f.people.length}명이 ${f.posts.length}건을 올렸습니다. 사람별로 묶고 게시일 순으로 놓았습니다.</span></p>`;
@@ -518,7 +522,7 @@ export const mount: MountView = (ctx) => {
       const per = fams.map((f) => `${esc(familyName(m, f.key))} ${f.people.length}명 ${f.posts.length}건`).join(", ");
       lede.innerHTML = nar
         ? `<p class="gmap__vcap"><b>${esc(familyName(m, vineFam))}</b> ${m.family.get(vineFam)!.people.length}명 ${m.family.get(vineFam)!.posts.length}건</p>`
-        : `<h2 class="gmap__h">제품마다 누가 무엇을 했나</h2><p>협찬 게시물 ${m.posts.length}건을 제품에서 사람으로, 사람에서 게시물로 이었습니다. ${per}.</p>`;
+        : `<h2 class="gmap__h">제품별 인플루언서와 게시물</h2><p>협찬 게시물 ${m.posts.length}건을 제품, 인플루언서, 게시물 순으로 이었습니다. ${per}.</p>`;
     }
     pick.hidden = lay !== "vine";
     if (lay === "vine")
@@ -535,9 +539,9 @@ export const mount: MountView = (ctx) => {
     const tones = fams.flatMap((f) => f.products.map((id) => m.node.get(id) as ProductNode));
     const two = fams.find((f) => f.products.length > 1);
     key.innerHTML = `<p class="gmap__krow">${tones.map((p) => `<span class="gmap__sw" style="background:var(--data-${p.tone})" aria-hidden="true"></span>${esc(productName(p))}`).join(" ")}</p>
-      ${two ? `<p class="gmap__krow"><svg class="gmap__ksv" viewBox="-7 -7 14 14" aria-hidden="true">${two.products.slice(0, 2).map((id, i) => `<path d="M0,-6A6,6 0 0 ${i} 0,6Z" style="fill:var(--data-${(m.node.get(id) as ProductNode).tone})"/>`).join("")}</svg>두 오일을 함께 다룬 게시물</p>` : ""}
+      ${two ? `<p class="gmap__krow"><svg class="gmap__ksv" viewBox="-7 -7 14 14" aria-hidden="true">${two.products.slice(0, 2).map((id, i) => `<path d="M0,-6A6,6 0 0 ${i} 0,6Z" style="fill:var(--data-${(m.node.get(id) as ProductNode).tone})"/>`).join("")}</svg>${esc(withJosa(familyName(m, two.key), "이/가"))} 함께 나온 게시물</p>` : ""}
       <p class="gmap__krow"><svg class="gmap__ksv" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="5" class="k-fill"/></svg>블로그 <svg class="gmap__ksv" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="4.5" class="k-ring"/></svg>캐러셀 <svg class="gmap__ksv" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="4.5" class="k-ring"/><circle r="1.6" class="k-fill"/></svg>릴스</p>
-      <p class="gmap__krow is-muted">점 크기는 좋아요. 경과일이 달라 같은 포맷끼리만 견줍니다.</p>
+      <p class="gmap__krow is-muted">점 크기는 좋아요 수입니다. 같은 포맷끼리 비교해 주세요.</p>
       ${lay === "map" ? `<p class="gmap__krow is-muted">제품을 누르면 그 제품만 펼칩니다.${lo ? " 게시물 이름은 확대하거나 가리키면 보입니다." : ""}</p>` : ""}`;
   };
   const renderTopicList = () => {

@@ -231,7 +231,7 @@ function start(root: HTMLElement, data: PostsData, board: BoardData) {
     const n = picks.length;
     tray.hidden = n === 0 && !undo && !note;
     document.body.classList.toggle("has-tray", !tray.hidden);
-    $(".n", tray)!.innerHTML = undo && !n ? "목록을 비웠습니다" : `담은 소재 ${nf(n)}장<span>마크다운 표로 복사</span>`;
+    $(".n", tray)!.innerHTML = undo && !n ? "목록을 비웠습니다" : `담은 소재 ${nf(n)}장<span>Obsidian에 붙일 표로 복사</span>`;
     const noteEl = $(".tray-note", tray)!;
     noteEl.hidden = !note;
     noteEl.textContent = note;

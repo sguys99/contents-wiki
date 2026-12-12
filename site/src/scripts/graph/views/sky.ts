@@ -127,7 +127,7 @@ export const mount: MountView = (ctx) => {
     } else if (st.topic) {
       const tags = [...m.tags].sort((a, b) => b.count - a.count || a.name.localeCompare(b.name, "ko"));
       const fams = m.families;
-      html = `${nar ? "" : `<h2 class="gsky__h">주제</h2><p class="gsky__lede">게시물 2건 이상에 붙은 주제 ${m.tags.length}개입니다. 주제를 고르면 그 주제를 쓴 게시물에 실이 모입니다.</p>`}
+      html = `${nar ? "" : `<h2 class="gsky__h">주제</h2><p class="gsky__lede">게시물 2건 이상에 붙은 주제 ${m.tags.length}개입니다. 주제를 고르면 그 주제가 붙은 게시물에 선이 이어집니다.</p>`}
         <div class="gsky__rows gsky__tags">${tags
           .map((t) => {
             const split = fams.map((f) => `<i style="width:${((t.by[f.key] ?? 0) / t.count) * 100}%;background:${tone((m.node.get(f.products[0]) as ProductNode).tone)}"></i>`).join("");
@@ -143,17 +143,17 @@ export const mount: MountView = (ctx) => {
           const people = new Set(postsOf(m, p.id).map((x) => x.influencer)).size;
           const together = fam.products.length > 1 && fam.posts.every((id) => (m.node.get(id) as PostNode).products.length === fam.products.length);
           const sub = together && p.id === fam.products[0]
-            ? `${people}명. ${fam.posts.length}건 모두 ${fam.products.slice(1).map((x) => productName(m.node.get(x) as ProductNode)).join(", ")}도 함께 나옵니다`
-            : `${people}명. 자주 나온 주제는 ${topTags(m, p.family!, 3).map((t) => t.name).join(", ")}`;
+            ? `${people}명. ${fam.posts.length}건 모두 ${fam.products.slice(1).map((x) => productName(m.node.get(x) as ProductNode)).join("·")}도 함께 나옵니다`
+            : `${people}명. 자주 붙은 주제는 ${topTags(m, p.family!, 3).map((t) => t.name).join(", ")}`;
           return `<button type="button" class="gsky__row" data-sel="${p.id}" aria-pressed="${pressed(p.id)}">${dot(p.tone)}<span class="gsky__name">${esc(productName(p))}</span><span class="gsky__n">${p.count}건</span>${nar ? "" : `<span class="gsky__sub">${esc(sub)}</span>`}</button>`;
         })
         .join("");
       const none = empty.length
         ? `<button type="button" class="gsky__row is-none" data-sel="${empty[0].id}" aria-pressed="${pressed(empty[0].id)}">${dot(null)}<span class="gsky__name">${nar ? "발사믹" : `${esc(empty[0].category || "")} ${empty.length}종`}</span><span class="gsky__n">0건</span>${nar ? "" : `<span class="gsky__sub">${esc([...new Set(empty.map((p) => p.brand))].join(", "))}. 아직 협찬 게시물이 없습니다</span>`}</button>`
         : "";
-      html = `${nar ? "" : `<h2 class="gsky__h">제품마다 누가 무엇을 했나</h2><p class="gsky__lede">협찬 게시물 ${m.posts.length}건이 제품마다 별자리로 모였습니다. 사진 하나가 게시물, 작은 빛 하나가 인플루언서입니다.</p>`}
+      html = `${nar ? "" : `<h2 class="gsky__h">제품별 인플루언서와 게시물</h2><p class="gsky__lede">협찬 게시물 ${m.posts.length}건을 제품별 별자리로 묶었습니다. 사진은 게시물, 작은 점은 인플루언서입니다.</p>`}
         <div class="gsky__rows">${rows}${none}</div>
-        ${bridges.length && !nar ? `<p class="gsky__note">${bridges.length}명은 두 제품을 모두 썼습니다. <button type="button" class="gsky__link" data-bridge aria-pressed="${String(!!setSel)}">이 ${bridges.length}명 보기</button></p>` : ""}`;
+        ${bridges.length && !nar ? `<p class="gsky__note">${bridges.length}명은 두 제품을 모두 다뤘습니다. <button type="button" class="gsky__link" data-bridge aria-pressed="${String(!!setSel)}">이 ${bridges.length}명 보기</button></p>` : ""}`;
     }
     ledger.innerHTML = html;
     ledger.classList.toggle("is-compact", !!st.focus);
@@ -807,7 +807,7 @@ export const mount: MountView = (ctx) => {
           if (i === 0 && k >= 0.55) {
             const together = f.posts.every((id) => (m.node.get(id) as PostNode).products.length === f.products.length);
             const x2 = sx(N.get(prods[prods.length - 1].id)!.dx);
-            lab(together ? `두 제품이 게시물 ${f.posts.length}건에 늘 함께` : `게시물 ${f.posts.length}건`, (X + x2) / 2, Y + r + 10 + size, `400 12px ${SANS}`, MUTED, "center", a, true);
+            lab(together ? `${f.posts.length}건 모두 함께 나옴` : `게시물 ${f.posts.length}건`, (X + x2) / 2, Y + r + 10 + size, `400 12px ${SANS}`, MUTED, "center", a, true);
           }
         }
       });

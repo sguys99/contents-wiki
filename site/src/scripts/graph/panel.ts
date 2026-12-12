@@ -21,6 +21,7 @@ import {
 import type { GraphNode, PostNode, ProductNode } from "../../lib/graph/types.ts";
 import type { GraphState } from "../../lib/graph/url.ts";
 import { esc, type PostsData } from "../../lib/list-logic.ts";
+import { withJosa } from "../../lib/josa.ts";
 
 interface PanelOpts {
   state: Readonly<GraphState>;
@@ -103,14 +104,17 @@ function body(m: GraphModel, n: GraphNode, o: PanelOpts): string {
       const people = new Set(ps.map((p) => p.influencer)).size;
       const inFocus = o.state.focus != null && o.state.focus === n.family;
       const out = inFocus && !o.narrow ? `<p class="gp-out"><button type="button" class="tbtn" data-out>전체로</button></p>` : "";
-      const together = n.family ? (m.family.get(n.family)?.products.length ?? 0) > 1 : false;
+      // 같은 갈래의 다른 제품과 늘 같은 게시물에 나오면 "(모두 MG200과 함께 나옴)"(8-4, 지도·별자리 주석과 같은 말)
+      const fam = n.family ? m.family.get(n.family) : undefined;
+      const together = !!fam && fam.products.length > 1 && fam.posts.every((id) => (m.node.get(id) as PostNode).products.length === fam.products.length);
+      const others = fam ? fam.products.filter((x) => x !== n.id).map((x) => productName(m.node.get(x) as ProductNode)).join("·") : "";
       return [
         title(productName(n)),
         photo(o, n.image, "product"),
         `<dl class="gp-dl">${[
           row("브랜드", esc(n.brand)),
           row("분류", esc(n.category)),
-          row("게시물", ps.length ? `${nf(ps.length)}건${together ? ` <span class="gp-sub">(${esc(familyName(m, n.family!))} 모두 함께)</span>` : ""}` : "없음"),
+          row("게시물", ps.length ? `${nf(ps.length)}건${together ? ` <span class="gp-sub">(모두 ${esc(withJosa(others, "과/와"))} 함께 나옴)</span>` : ""}` : "없음"),
           ps.length ? row("인플루언서", `${nf(people)}명`) : "",
         ].join("")}</dl>`,
         `<p class="gp-go">${

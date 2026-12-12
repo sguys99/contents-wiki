@@ -105,6 +105,16 @@ describe("위키 페이지 링크", () => {
     expect(html).toMatch(/<div class="table-wrap" tabindex="0" role="region" aria-label="게시물, 제품 표"><table>/);
   });
 
+  it("4열 이상 표의 영역 이름은 바로 위 절 제목, 절 제목이 없으면 앞 두 열 + 열 수(8-4)", async () => {
+    const t = "| 요리 | 분류 | 제품 | 난이도 | 원문 |\n|---|---|---|---|---|\n| 가 | 나 | 다 | 라 | 마 |";
+    const a = await render(`## 레시피 표\n\n${t}`);
+    expect(a.html).toContain('aria-label="레시피 표"');
+    const b = await render(`## 레시피 목록\n\n${t}`);
+    expect(b.html).toContain('aria-label="레시피 목록 표"');
+    const c = await render(t);
+    expect(c.html).toContain('aria-label="요리, 분류 등 5열 표"');
+  });
+
   it("표의 유형 열: content_type 값은 한글 유형 이름, 다른 열·다른 글자는 그대로(8-3)", async () => {
     const md = `| 게시물 | 유형 | 메모 |\n|---|---|---|\n| [[wiki/posts/${REEL}\\|짧은 별칭]] | review | review |\n| x | 기타 설명 | - |\n`;
     const { html, issues } = await render(md);
@@ -364,6 +374,15 @@ describe("references (W8, W9)", () => {
     expect(html).toMatch(/<section class="src-photos"><h2[^>]*>출처 사진<\/h2>\s*<ol>\s*<li id="src-photo-1">(<p>)?05_상세.jpg/);
     const other = await render("가 ([[references/img/Trofico/05_상세.jpg]])");
     expect(other.html).toContain("(05_상세.jpg)");
+  });
+
+  it("제품 페이지: 인용 위치 괄호 안 사진 파일 이름도 '사진 N', 인용 복사 글자는 원문 파일 이름(8-4 N5)", async () => {
+    const md = '가 ([[references/img/Trofico/05_상세.jpg]]).\n\n> "맛을 설계합니다." ([[references/img/Trofico/01_상세.jpg]])\n\n<!-- auto:start -->\n<!-- auto:end -->';
+    const { html, issues } = await render(md, { file: "wiki/products/trofico-4drops.md" });
+    expect(issues).toEqual([]);
+    expect(html).toMatch(/<span class="loc">\(<a href="#src-photo-2" class="srcn" title="01_상세.jpg">사진 2<\/a>\)<\/span>/);
+    expect(html).toContain('data-copy="&#x22;맛을 설계합니다.&#x22; (01_상세.jpg)"');
+    expect(html).toContain('<li id="src-photo-2">01_상세.jpg</li>');
   });
 
   it("제품 사진 임베드: 대응 표가 생기기 전(7-7)에는 자리표시, 대체 텍스트는 제품 이름", async () => {

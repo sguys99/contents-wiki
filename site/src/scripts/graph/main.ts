@@ -148,8 +148,8 @@ function start(data: GraphData) {
       live(`${VIEW_NAME[state.view]} 보기, ${familyName(m, state.focus)} 게시물 ${fam.posts.length}건을 게시일 순으로 펼침`);
     } else if (!state.focus && prev.focus) live(`${VIEW_NAME[state.view]} 보기, 전체`);
     else if (state.topic !== prev.topic) live(state.topic ? `주제 모드, 태그 ${m.tags.length}개` : "제품 모드");
-    else if (n && state.node !== prev.node) live(`고름: ${n.name}`);
-    else if (!n && prev.node) live("고름 풀림");
+    else if (n && state.node !== prev.node) live(`선택: ${n.name}`);
+    else if (!n && prev.node) live("선택 해제");
   }
 
   // ---------- 막대·패널·목록 맞추기
@@ -268,7 +268,7 @@ function start(data: GraphData) {
     slot.hidden = !slot.childElementCount;
     if (prev) {
       const n = state.node ? m.node.get(state.node) : null;
-      live(`${VIEW_NAME[view]} 보기${state.focus ? `, ${familyName(m, state.focus)}` : ""}${n ? `, 고름: ${n.name}` : ""}`);
+      live(`${VIEW_NAME[view]} 보기${state.focus ? `, ${familyName(m, state.focus)}` : ""}${n ? `, 선택: ${n.name}` : ""}`);
     }
   }
 
@@ -299,7 +299,7 @@ function start(data: GraphData) {
     motionBtn.setAttribute("aria-pressed", String(mo.still));
     motionBtn.textContent = mo.still ? "움직임 켜기" : "움직임 멈추기";
     motionBtn.disabled = mo.reduced;
-    motionBtn.title = mo.reduced ? "기기의 움직임 줄이기 설정을 따릅니다" : "";
+    motionBtn.title = mo.reduced ? "기기의 동작 줄이기 설정을 따릅니다" : "";
   };
   syncMotionBtn();
   motionBtn.addEventListener("click", () => {

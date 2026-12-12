@@ -93,7 +93,7 @@ jobs:
 
       - name: 빠른 점검(lint, 빌드 전 점검)
         run: |
-          (cd .. && uv run --no-project --with pyyaml==6.0.4 python scripts/lint_wiki.py)
+          (cd .. && uv run --no-project --with pyyaml==6.0.4 --with beautifulsoup4==4.15.0 --with requests==2.34.2 python scripts/lint_wiki.py)
           node scripts/check.mjs --pre
 
       - name: 미디어 계획(캐시 키)

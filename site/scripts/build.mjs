@@ -21,10 +21,12 @@ const node = process.execPath;
 const astroBin = path.join(site, "node_modules", "astro", "bin", "astro.mjs");
 // uv.lock의 pyyaml과 같은 버전
 const PYYAML = "pyyaml==6.0.4";
+// lint의 인용 대조가 fetch_blog.MARKER_RE를 import해 requests·bs4도 필요하다(uv.lock 버전, 7-13 CI에서 확인)
+const LINT_DEPS = ["--with", PYYAML, "--with", "beautifulsoup4==4.15.0", "--with", "requests==2.34.2"];
 
 const steps = [
   // lint는 pyyaml만 쓴다. 프로젝트 환경(mlx-whisper·ocrmac 등 macOS 전용 수집 도구)을 맞추지 않도록 --no-project로 띄운다(CI ubuntu, 06 5.2)
-  { n: 1, name: "위키 lint", cmd: "uv", args: ["run", "--no-project", "--with", PYYAML, "python", "scripts/lint_wiki.py"], cwd: root, skip: process.env.VP_SKIP_LINT === "1" && "VP_SKIP_LINT=1" },
+  { n: 1, name: "위키 lint", cmd: "uv", args: ["run", "--no-project", ...LINT_DEPS, "python", "scripts/lint_wiki.py"], cwd: root, skip: process.env.VP_SKIP_LINT === "1" && "VP_SKIP_LINT=1" },
   { n: 2, name: "빌드 전 점검", script: "scripts/check.mjs", args: ["--pre"] },
   { n: 3, name: "미디어 파생본", script: "scripts/media.mjs", task: "7-7" },
   { n: 4, name: "글꼴 서브셋", script: "scripts/fonts.mjs", task: "7-7" },

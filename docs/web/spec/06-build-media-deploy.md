@@ -55,7 +55,7 @@ export default defineConfig({
 
 | 단계 | 명령 | 하는 일 | 실패 조건 |
 |---|---|---|---|
-| 1 | `uv run --no-project --with pyyaml==6.0.4 python scripts/lint_wiki.py` | 위키 완료 게이트(프로젝트 환경의 macOS 전용 수집 의존성을 맞추지 않음, 7-13) | 오류 1개 이상 |
+| 1 | `uv run --no-project --with pyyaml==6.0.4 --with beautifulsoup4==4.15.0 --with requests==2.34.2 python scripts/lint_wiki.py` | 위키 완료 게이트(프로젝트 환경의 macOS 전용 수집 의존성을 맞추지 않음, 7-13) | 오류 1개 이상 |
 | 2 | `node scripts/check.mjs --pre` | 03 9절 E1~E5, 경로 표 만들기와 E8(해시 충돌·`pathSalt`) | 오류 |
 | 3 | `node scripts/media.mjs` | 4절 파생본, `media-manifest.json` | 원본 없음, 예산 초과(4.4) |
 | 4 | `node scripts/fonts.mjs` | 8절 글꼴 서브셋 | |
@@ -149,7 +149,7 @@ export default defineConfig({
 1. 체크아웃: `lfs: false`면 checkout이 `GIT_LFS_SKIP_SMUDGE=1`로 받아 raw 미디어는 포인터만 있다(checkout v7.0.1 `git-command-manager.ts`).
 2. 비밀번호 secret 확인: 비었으면 바로 실패.
 3. Node 24.18.0 + npm 캐시, uv, `apt-get install ffmpeg`(Ubuntu 24.04 패키지, libx264 포함. 실제 버전은 `index.json`의 `tools.ffmpeg`에 남고 파일명에는 영향 없음, 3절), `npm ci`. sharp·rolldown·Astro 컴파일러의 linux-x64 바이너리는 `package-lock.json`에 있다.
-4. 빠른 점검: `uv run --no-project --with pyyaml==6.0.4 python scripts/lint_wiki.py`, `node scripts/check.mjs --pre`. 오래 걸리는 미디어 단계 전에 위키 오류로 멈추게 한다(빌드 안에서 한 번 더 돈다, 몇 초).
+4. 빠른 점검: `uv run --no-project --with pyyaml==6.0.4 --with beautifulsoup4==4.15.0 --with requests==2.34.2 python scripts/lint_wiki.py`, `node scripts/check.mjs --pre`. 오래 걸리는 미디어 단계 전에 위키 오류로 멈추게 한다(빌드 안에서 한 번 더 돈다, 몇 초).
 5. `node scripts/media.mjs --plan` → `media-plan.txt`. 파생본 캐시 키 = `media-v1-` + 그 파일의 SHA-256.
 6. 파생본 캐시 복원(5.3). 수동 실행에 `media_release`가 있으면 그 릴리스의 `media-cache.tar`를 캐시 위에 푼다(5.5).
 7. 다시 `--plan`: 복원된 캐시 기준으로 `lfs-need.txt`(파생본이나 원형 썸네일이 없는 raw 원본), `lfs-oids.txt`(사이트가 쓰는 raw 원본 oid 전체, LFS 캐시 키). 7-7 구현 메모가 말한 "복원 뒤 다시 `--plan`" 순서다.

@@ -4,7 +4,7 @@
 
 바나플레이스(올리브오일·발사믹 수입사) 협찬 인플루언서 게시물(네이버 블로그, 인스타 릴스/캐러셀) 원본을 `raw/`에 보존하고, `wiki/`에 게시물 단위로 정리한다. 위키는 자사 컨텐츠(블로그, 캐러셀/캡션, 릴스 대본, 상세페이지/광고 소재) 재생성 재료다.
 
-현재(2026-12-12): 수집·위키 파이프라인 완성(Phase 0~6), 게시물 57건 위키 완료. 웹 위키(Phase 7) 진행 중: 7-0 결정 확정(`docs/web/decisions.md` W1~W16), 7-1 디자인 기반(`PRODUCT.md`, `DESIGN.md`, `site/`). 현황·검토 대기·다음 작업은 `docs/plan.md`.
+현재(2026-12-13): 수집·위키 파이프라인 완성(Phase 0~6), 게시물 57건 위키 완료. 웹 위키(Phase 7) 구현·배포 완료(사용자 검토 항목 제외): `site/` Astro 정적 사이트를 main 푸시마다 GitHub Pages로 자동 배포(https://sguys99.github.io/contents-wiki/, 로그인 필요). 다음은 Phase 8 마무리 검수. 현황·검토 대기·다음 작업은 `docs/plan.md`.
 
 ## 문서 지도와 읽기 규칙
 
@@ -14,8 +14,10 @@
 |---|---|---|
 | `docs/plan.md` | 전 Phase 작업 항목과 완료 여부, 상태 표, 검토 대기. 계획 작업을 시작할 때 | 중간 |
 | `docs/decisions.md` | "왜 이렇게 정했나", 리스크, 범위 밖 | 짧음 |
-| `docs/architecture.md` | 어느 스크립트가 어느 raw 파일을 만드는지. 세부는 스크립트 docstring | 짧음 |
-| `docs/web/decisions.md`, `docs/web/design.md` | 웹 위키 결정(W1~W16)·설계. design.md는 해당 7.x 절만 | 중간 |
+| `docs/architecture.md` | 어느 스크립트가 어느 raw 파일을 만드는지, 사이트 빌드 단계. 세부는 스크립트 docstring·머리 주석 | 짧음 |
+| `docs/web/decisions.md`, `docs/web/design.md` | 웹 위키 결정(W1~W17)·설계. design.md는 해당 7.x 절만 | 중간 |
+| `docs/web/spec/` | 웹 위키 명세 01 화면, 02 인터랙션, 03 데이터, 04 그래프, 05 로그인·암호화(7절 비밀번호 변경), 06 빌드·미디어·배포(5절 CI·캐시·LFS). 사이트를 고칠 때 해당 절과 구현 메모만 | 문서마다 250~420줄 |
+| `README.md` | 사람용 개요, 웹 위키 배포·로컬 빌드·LFS 대역폭 | 짧음 |
 | `PRODUCT.md`, `DESIGN.md` | 웹 위키 사용자·용도, 디자인 토큰·규칙(`site/src/styles/tokens.css`와 같은 값). DESIGN.md는 절 제목으로 찾아 읽기 | 400줄 |
 | `docs/create-content-design.md` | create-content 설계·열린 질문 | 중간 |
 | `docs/archive/phase-*.md`, `pilot-notes.md` | 완료 기록: 작업별 경위·수치. 작업 번호로 grep해서 그 줄만 | 줄이 매우 김 |
@@ -34,6 +36,8 @@ Notion DB(큐) / 사용자 URL
   → build_index.py(index.md, 허브 auto 구역) → lint_wiki.py(완료 게이트) → Notion 상태 역기록
   → (종합) wiki/overviews/ recipes·hooks-and-copy·performance, 허브 서술 갱신
   → [create-content] index.md → overviews → 제품 허브 → 게시물 → outputs/{...}/draft.md + sources.md → check_draft.py
+  → (웹) site/ npm run build(lint → 점검 → 미디어 파생본 → astro → 암호화 → 배포물 검사) → site/dist
+  → (사용자 지시로) main 푸시 → .github/workflows/site.yml → GitHub Pages
 ```
 
 ## 운영 규칙
@@ -56,7 +60,7 @@ Notion DB(큐) / 사용자 URL
 
 ```
 contents-wiki/              # 레포 루트 = Obsidian Vault
-├── CLAUDE.md
+├── CLAUDE.md, README.md
 ├── index.md                # 자동 생성 카탈로그 (수작업 편집 금지)
 ├── raw/
 │   ├── blog/{stem}/        # meta.json, content.md, page-full.png, images/001.jpg…, ocr.json, video-NN/
@@ -72,15 +76,17 @@ contents-wiki/              # 레포 루트 = Obsidian Vault
 │   └── company/vanaplace.md  # 회사 개요·브랜드 메시지·톤앤매너 (재생성 기준점)
 ├── outputs/{YYYYMMDD}-{산출물}-{slug}/  # create-content 초안 (draft.md, sources.md, caption.txt). 렌더 이미지 `render/`는 git 미추적
 ├── PRODUCT.md, DESIGN.md   # 웹 위키 사용자·용도, 디자인 시스템 (Phase 7)
-├── site/                   # 웹 위키 Astro 프로젝트(7-6부터). 지금은 styles/tokens.css와 에셋(글꼴·아이콘·사진·워드마크, 출처 SOURCES.md)
+├── site/                   # 웹 위키 Astro 프로젝트. wiki/·outputs/·raw/를 읽기만 함. src/, scripts/(build·check·media·encrypt·audit-dist .mjs),
+│                           # tests/(vitest), crypto/(kdf·paths salt, 커밋함). .env·dist/·.cache/·node_modules/는 git 미추적
 ├── scripts/                # ingest, fetch_*, process_media, new_post, build_index, lint_wiki, check_draft, wiki_common, tests/
 ├── .claude/skills/         # ingest-post, write-wiki, create-content (+ references/)
+├── .github/workflows/      # site.yml(main 푸시 → 빌드·Pages 배포), site-cache-keepalive.yml(5일마다 캐시 유지)
 └── docs/
     ├── plan.md             # 작업 계획: 전 Phase 작업 항목과 완료 여부, 상태, 검토 대기, 알려진 한계
     ├── decisions.md        # 확정 결정, 리스크, 범위 밖
-    ├── architecture.md     # 수집·위키 구조 지도
+    ├── architecture.md     # 수집·위키·사이트 빌드 구조 지도
     ├── create-content-design.md
-    ├── web/                # 웹 위키 decisions.md(W1~W16), design.md, mockups/(build-data.mjs → data/ 시안용 실제 데이터, 시안 HTML), 이후 spec/
+    ├── web/                # 웹 위키 decisions.md(W1~W17), design.md, spec/01~06, mockups/(시안 HTML, tools/ 점검 도구 auth-check·shot·keys·contrast 등)
     └── archive/            # Phase별 완료 기록(작업 번호별 메모), pilot-notes.md
 ```
 
@@ -98,6 +104,7 @@ contents-wiki/              # 레포 루트 = Obsidian Vault
 | Google Drive 공유 드라이브 `VANAPLACE` (ID `0APYfftdsejbRUk9PVA`) | 회사 문서 저장소. 상세페이지·연출컷 원본, 시음회 회차별 자료, 인스타 시안 | 검토만 함. 필요한 파일을 references/에 내려받을지 사용자 확인 대기 |
 | https://sguys99.github.io/ai-wiki/ , https://github.com/sguys99/ai-wiki | 웹 위키 페이지와 관계 그래프(`/graph/`)의 예시 (2026-12-11). 그 레포의 설계 절차 `docs/graph-design-plan.md`, `docs/graph-spec/`, `DESIGN.md` | `docs/web/design.md` 7.0 관찰, 7.4 그래프. 절차와 기능만 참고하고 화면 모양은 바나플레이스 톤앤매너로 새로 만든다 |
 | https://github.com/sguys99/olive-tasting | 시음회 시음노트 웹페이지. 제품 요약(출처 포함), 향미 태그, 문구 규칙 | 검토만 함 |
+| https://sguys99.github.io/contents-wiki/ | 이 레포의 웹 위키(배포본, 2026-12-13). 로그인 아이디 `admin`, 비밀번호는 팀에 직접 전달(문서에 쓰지 않음) | 이 레포가 만든다. 빌드·배포는 `docs/web/spec/06-build-media-deploy.md` 5절, 비밀번호 변경은 `docs/web/spec/05-login-encryption.md` 7절 |
 
 - 비용·인사 파일(수입 비용표, 근무시간 등)은 위키에 옮기지 않는다.
 
@@ -150,8 +157,8 @@ contents-wiki/              # 레포 루트 = Obsidian Vault
 | 스킬 | 역할 | 트리거 예시 | 상태 |
 |---|---|---|---|
 | `ingest-post` | URL 또는 Notion 큐를 받아 `ingest.py`로 `raw/{platform}/{stem}/` 생성, 수집 결과 점검 후 write-wiki로 연결 | "이 링크 ingest 해줘 https://blog.naver.com/xxx/123", "Notion에서 미수집 건 10개 처리해줘" | 사용 중 |
-| `write-wiki` | raw를 읽고 `wiki/posts/{stem}.md` 작성, 허브·종합 페이지 갱신, index 재생성, lint 통과 확인, Notion 상태 기록 | "이 stem 위키 써줘", "수집된 것 위키로 정리해줘" | 사용 중 |
-| `create-content` | 위키·회사 자료 근거로 자사 컨텐츠 초안을 `outputs/`에 만들고 `check_draft.py`로 점검. 인스타 형식은 전역 스킬 ig-carousel·ig-caption·ig-reel에 넘기고 없으면 직접 씀 | "EG200 캐러셀 만들어줘", "4DROPS 상세페이지 문구 써줘" | 초안, 사용자 검토 대기 |
+| `write-wiki` | raw를 읽고 `wiki/posts/{stem}.md` 작성, 허브·종합 페이지 갱신, index 재생성, lint 통과·사이트 빌드 확인, Notion 상태 기록 | "이 stem 위키 써줘", "수집된 것 위키로 정리해줘" | 사용 중 |
+| `create-content` | 위키·회사 자료 근거로 자사 컨텐츠 초안을 `outputs/`에 만들고 `check_draft.py`·사이트 빌드로 점검. 인스타 형식은 전역 스킬 ig-carousel·ig-caption·ig-reel에 넘기고 없으면 직접 씀 | "EG200 캐러셀 만들어줘", "4DROPS 상세페이지 문구 써줘" | 초안, 사용자 검토 대기 |
 
 ## Notion
 
@@ -191,8 +198,19 @@ contents-wiki/              # 레포 루트 = Obsidian Vault
 | `python scripts/process_media.py <dir>` | 폴더 단위 미디어 처리 확인용 (`--no-whisper`, `--no-ocr`). raw 폴더에 직접 돌리지 않는다(meta.json 미갱신) |
 | `python scripts/new_post.py <stem>` | 게시물 위키 골격 생성(meta.json 값 채움) + 인플루언서 허브 연결·생성 (`--influencer SLUG`, `--force`) |
 | `python scripts/build_index.py` | `index.md`와 허브 auto 구역 재생성 (`--check`: 쓰지 않고 최신 여부만, 최신 아니면 종료 코드 1) |
-| `python scripts/lint_wiki.py` | 위키 완료 게이트 (schema.md 5절 L1~L30, 오류 있으면 종료 코드 1, `--strict`는 경고도 실패) |
+| `python scripts/lint_wiki.py` | 위키 완료 게이트 (schema.md 5절 L1~L30, 오류 있으면 종료 코드 1, `--strict`는 경고도 실패). 사이트 빌드·CI는 `uv run --no-project --with pyyaml==6.0.4 --with beautifulsoup4==4.15.0 --with requests==2.34.2`로 같은 lint를 돈다 |
 | `python scripts/check_draft.py outputs/{폴더}` | create-content 초안 점검 (인용 원문 대조 L29, 링크, 금지·주의 표현 D1·D2, 쓰지 않을 표현 D3, sources.md 누락 D4. `--strict`는 경고도 실패) |
+
+웹 위키는 `cd site` 뒤 npm으로 실행한다(Node 24, 처음 한 번 `npm ci`). 스크립트 목록은 `site/package.json`.
+
+| 명령 | 용도 |
+|---|---|
+| `npm run build` | 전체 빌드 9단계(lint → 빌드 전 점검 → 미디어 → 글꼴 → 그래프 → astro → 빌드 후 점검 → 암호화 → 배포물 검사). `site/.env`의 `VP_SITE_PASSWORD` 필요(gitignore). 통과 = `빌드 전·후 점검: 오류 0`, `배포물 검사: 통과`, `빌드 끝` |
+| `npm run check:pre` | 빌드 전 점검만(링크·임베드·스키마·주소 표). 비밀번호 없이 몇 초 |
+| `npm test`, `npm run typecheck` | vitest 단위 테스트, astro check |
+| `npm run media:plan` | 필요한 미디어 파생본·받을 LFS 원본 계획(파생본은 만들지 않고 `site/.cache/`에 목록만 씀) |
+| `npm run preview` | `dist/`를 로컬 서버로 확인. 점검 도구는 `docs/web/mockups/tools/`(auth-check·shot 등) |
+| `gh workflow run site.yml` | 배포 수동 실행(평소엔 main 푸시가 자동 실행). `-f media_release=TAG`는 LFS 한도 때 파생본 씨앗(spec 06 5.5). 푸시·실행은 사용자 지시가 있을 때만 |
 
 ## 작업 진행 기록
 

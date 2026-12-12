@@ -1,4 +1,4 @@
-# 수집·위키 구조 지도
+# 수집·위키·사이트 구조 지도
 
 > 어느 파일을 어느 스크립트가 만들고, 세부 기준이 어디 있는지 찾는 지도다. 2026-12-11 `docs/plan.md` 5·6절을 현재 구현에 맞춰 줄였다.
 > 세부 규칙은 각 스크립트 맨 위 docstring이 기준이다. 필요한 스크립트의 docstring만 읽는다: `awk 'NR==1,/^"""$/' scripts/fetch_blog.py`
@@ -33,3 +33,21 @@
 | 완료 게이트 L1~L30 | `scripts/lint_wiki.py` | schema.md 5절 |
 | create-content 초안 점검 | `scripts/check_draft.py` | `docs/create-content-design.md` |
 | 공용 frontmatter·페이지·auto 마커 | `scripts/wiki_common.py` | |
+
+## 4. 웹 위키 (`site/`)
+
+`wiki/`·`outputs/*/draft.md`·`raw/` 미디어를 읽기만 해서 `site/dist`를 만든다. 순서는 `site/scripts/build.mjs` 머리 주석, 명세는 `docs/web/spec/06-build-media-deploy.md` 3절. 각 스크립트의 머리 주석이 기준이다.
+
+| 단계 | 만드는 곳 | 결과 |
+|---|---|---|
+| 1 lint | `scripts/lint_wiki.py`(`uv run --no-project`) | 위키 오류면 중단 |
+| 2·7 점검 | `site/scripts/check.mjs --pre` / `--post` | 링크·임베드·스키마·주소 표(E1~E8) / 생성 페이지·인용·내부 링크·미디어·데이터 파일·검색·그래프 |
+| 3 미디어 | `site/scripts/media.mjs` (`--plan`, `--publish`) | `site/.cache/media/` 파생본, `src/data/media-manifest.json`, 6b에서 쓰인 것만 `dist/m/` |
+| 4 글꼴 | `site/scripts/fonts.mjs` → `subset_fonts.py` | `src/assets/fonts/subset/` |
+| 5 그래프 | `site/scripts/graph-layout.mjs --check` | 배치 재현성 확인(파일은 astro가 만든다) |
+| 6 astro | `astro build --force` | 평문 `dist/`(페이지 `/p/{h}/`, `_data/*.vpe`) |
+| 8 암호화 | `site/scripts/encrypt.mjs` | 본문·데이터를 VPE1 봉투로(`site/.env`·secret의 `VP_SITE_PASSWORD`, `site/crypto/kdf.json`) |
+| 9 배포물 검사 | `site/scripts/audit-dist.mjs` | 금지 문자열·확장자·복호화 왕복 |
+| 배포 | `.github/workflows/site.yml` | `site/dist` → Pages 아티팩트 → GitHub Pages. 캐시 유지 `site-cache-keepalive.yml` |
+
+- 손으로 돌리는 것: `product-photos.mjs`(references/가 있는 PC에서 제품 사진 축소본), `new-salt.mjs`(비밀번호 변경, spec 05 7절), `new-path-salt.mjs`(모든 주소가 바뀜, 유출 의심 때만), `graph-fixture.mjs`(성능 측정용).

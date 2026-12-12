@@ -18,18 +18,24 @@
 |---|---|---|---|---|---|
 | `EBGaramond-wght-latin.woff2` | github.com/google/fonts `ofl/ebgaramond/EBGaramond[wght].ttf` | 1.003 | OFL 1.1, RFN 없음 (`OFL-EBGaramond.txt`) | 111KB | 라틴 서브셋, 굵기 축 400~800 유지 |
 | `NotoSerifKR-wght-ksx1001.woff2` | github.com/google/fonts `ofl/notoserifkr/NotoSerifKR[wght].ttf` | 2.003 | OFL 1.1, RFN 없음 (`OFL-NotoSerifKR.txt`) | 1,766KB | KS X 1001 한글 2,350자 + 호환 자모 + 라틴 + CJK 문장부호, 굵기 축 200~900 유지 |
-| `SUITE-Variable.woff2` | github.com/sun-typeface/SUITE 릴리스 v2.0.4 `SUITE-Variable-woff2.zip` | 2.040 | OFL 1.1, RFN "SUITE" (`LICENSE-SUITE.txt`) | 523KB | 배포본 그대로 |
-| `PretendardVariable.woff2` | github.com/orioncactus/pretendard v1.3.9 `packages/pretendard/dist/web/variable/woff2/` | 1.309 | OFL 1.1, RFN "Pretendard" (`LICENSE-Pretendard.txt`) | 2,009KB | 배포본 그대로 |
+| `PretendardVariable.woff2` | github.com/orioncactus/pretendard v1.3.9 `packages/pretendard/dist/web/variable/woff2/` | 1.309 | OFL 1.1, RFN "Pretendard" (`LICENSE-Pretendard.txt`) | 2,009KB | 배포본 그대로. 서브셋 입력으로만 쓰고 dist에 싣지 않는다 |
+| `subset/VPSans-wght.woff2` (빌드 생성, git 미추적) | 위 Pretendard | 1.309 | OFL 1.1. RFN 때문에 이름 표(패밀리·전체·PostScript·고유 ID·인스턴스 이름)를 `VP Sans`로 바꿈, 저작권·라이선스 항목은 그대로 | 209KB(7-7) | `site/scripts/fonts.mjs` → `subset_fonts.py`: 위키·초안·화면 문구 글자 + ASCII, 굵기 축·OpenType 기능 유지 |
+| `subset/NotoSerifKR-wght-subset.woff2` (빌드 생성, git 미추적) | 위 Noto Serif KR KS X 1001 서브셋 | 2.003 | OFL 1.1, RFN 없음 | 325KB(7-7) | 같은 글자 집합으로 다시 서브셋 |
 
-- 서브셋은 `site/scripts/subset_fonts.py`로 다시 만들 수 있다. 원본 TTF는 레포에 두지 않는다.
-- SUITE와 Pretendard는 예약 글꼴 이름(RFN)이 있어 서브셋하면 같은 이름으로 배포할 수 없다. 그래서 배포본을 그대로 둔다. Pretendard는 공식 "dynamic subset"(unicode-range로 나눈 파일 묶음) 배포가 있어 7-7에서 용량을 줄일 때 그쪽을 쓴다.
-- 한글 글자 수: Pretendard 11,172자(전부), SUITE 2,668자, 서브셋한 Noto Serif KR 2,350자. EB Garamond에는 한글이 없다. 현재 위키(`wiki/`, `outputs/`)에 쓰인 한글 976자는 모두 KS X 1001 안에 있다(2026-12-12 측정). SUITE에 없는 글자는 글꼴 목록 다음 순서인 Pretendard로 그린다.
-- 7-7에서는 빌드 때 위키에 쓰인 글자만 남기는 서브셋으로 바꾼다. 같은 방식으로 Noto Serif KR을 만들면 334KB였다.
+- `EBGaramond-wght-latin.woff2`, `NotoSerifKR-wght-ksx1001.woff2`는 7-1에서 google/fonts 원본 TTF로 만든 서브셋이다(원본 TTF는 레포에 두지 않는다). 7-1 스크립트는 7-7에서 빌드 서브셋 스크립트로 바뀌었다(`site/scripts/subset_fonts.py`, git 기록에 7-1 판이 있다).
+- 7-7: 빌드 4단계 `site/scripts/fonts.mjs`가 위키(`wiki/`)·초안(`outputs/`)·화면 문구(`site/src/`, 주석 제외)에 쓰인 글자와 ASCII 전체로 VP Sans·Noto Serif KR 서브셋을 만든다(fonttools 4.69.1, `uv run --no-project`). 글자 집합이 같으면 건너뛴다. 2026-12-12: 1,163자(한글 980자), 세 파일 합계 646KB.
+- Pretendard는 RFN이 있어 서브셋 파일을 같은 이름으로 배포할 수 없다. 그래서 이름을 `VP Sans`로 바꾼다(06 8절). 공식 dynamic subset(유니코드 범위로 나눈 원본 묶음)은 요청 수가 많아 택하지 않았다.
+- SUITE(자사몰 본문 글꼴)는 쓰지 않기로 해서(S7) 7-7에서 파일과 라이선스를 지웠다.
+- 입력 글꼴에 없는 글자(이모지, 한자 "無·秋", 싱할라 "ෆ", 이집트 상형 "𓇼")는 시스템 글꼴로 그린다. fonts.mjs가 이모지가 아닌 것만 경고한다.
 
 ### 후보에서 뺀 것
 
 - 마루 부리(MaruBuri): 네이버 한글 배포 페이지의 zip(`hangeul.pstatic.net/hangeul_static/webfont/zips/maruburi.zip`)에 라이선스 문서가 없고, 글꼴 이름 표에도 라이선스 항목이 없다. 라이선스 원문을 확인하기 전에는 레포에 두지 않는다. 웨이트당 OTF 약 640~740KB, 한글 11,172자.
 - 본명조(Source Han Serif KR): Noto Serif KR과 같은 디자인이다. 바나플레이스 자사몰이 이 글꼴을 한글 제목에 쓴다. Google Fonts 쪽 가변 TTF 하나로 받을 수 있는 Noto Serif KR을 택했다.
+
+## 제품·회사 사진 축소본 (`products/`, W8, 7-7)
+
+위키·초안이 임베드한 `![[references/...]]` 사진 21장(제품 19, 회사 로고·시음회 포스터 2)의 웹용 축소본. `references/`가 있는 PC에서 `node site/scripts/product-photos.mjs`로 만들어 일반 git으로 커밋한다(references 원본은 로컬 전용). 폭 ≤ 1600, WebP quality 90, 메타데이터 없음, 합계 3.8MB. 이름은 `{브랜드 폴더}-{원본 경로 SHA-256 앞 10자}.webp`(원래 한글 파일명을 쓰지 않음). 원본 경로 → 축소본 대응은 `site/src/data/product-photos.json`. 사이트에 실리는 것은 이 축소본에서 `media.mjs`가 만든 AVIF·WebP 변형이고 공개 이름은 내용 해시 id다(06 4.1).
 
 ## 기능 아이콘 (`icons/`)
 

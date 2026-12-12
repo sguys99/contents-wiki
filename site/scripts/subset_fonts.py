@@ -1,45 +1,51 @@
-"""시안 단계 글꼴 서브셋 만들기 (7-1).
+"""빌드 글꼴 서브셋 (06 8절, 7-7). site/scripts/fonts.mjs가 부른다.
 
-내려받은 원본 TTF(google/fonts)에서 웹용 woff2를 만든다. 원본 TTF는 레포에 두지 않는다.
+    uv run --no-project --with fonttools==4.69.1 --with brotli==1.2.1 python site/scripts/subset_fonts.py \
+        --text-file site/.cache/fonts/chars.txt --fonts-dir site/src/assets/fonts --out site/src/assets/fonts/subset
 
-    uv run --no-project --with fonttools --with brotli python site/scripts/subset_fonts.py \
-        --ebg EBGaramond[wght].ttf --noto NotoSerifKR[wght].ttf --out site/src/assets/fonts
-
-- EB Garamond: 라틴 기본·보충·일반 문장부호만, 굵기 축(400~800) 유지
-- Noto Serif KR: KS X 1001 한글 2,350자 + 호환 자모 + 라틴 + CJK 문장부호, 굵기 축(200~900) 유지
-- SUITE·Pretendard는 예약 글꼴 이름(RFN)이 있는 OFL이라 고치지 않고 배포본 그대로 쓴다.
-- 실제 사이트 빌드(7-7)에서는 위키에 쓰인 글자만 남기는 서브셋으로 바꾼다(측정: Noto Serif KR 약 334KB).
+- 입력: 레포에 남겨 둔 전체 파일(`PretendardVariable.woff2`, `NotoSerifKR-wght-ksx1001.woff2`). dist에는 싣지 않는다.
+- 글자 집합: fonts.mjs가 모은 위키·초안·화면 문구의 글자 + ASCII 전체.
+- 굵기 축(wght)과 OpenType 기능(`--layout-features='*'`)을 그대로 둔다. 힌팅은 뺀다.
+- Pretendard는 예약 글꼴 이름(RFN "Pretendard")이 있는 OFL이라 서브셋한 파일의 이름 표를 `VP Sans`로 바꾼다
+  (패밀리·전체 이름·PostScript 이름·고유 ID·변형 인스턴스 이름). 저작권(0)·상표 고지(7)·라이선스(13, 14)는 그대로 둔다.
+- Noto Serif KR은 RFN이 없어 이름을 그대로 둔다. EB Garamond는 지금 라틴 서브셋 그대로 쓴다(이 스크립트 밖).
+- 출력: 파일 크기와, 글자 집합 중 입력 글꼴에 없는 글자(시스템 글꼴로 대체됨)를 JSON 한 줄로 stdout에.
 """
 import argparse
+import json
 import os
 
 from fontTools import subset
 from fontTools.ttLib import TTFont
 
-LATIN = (
-    list(range(0x20, 0x7F)) + list(range(0xA0, 0x100))
-    + [0x131, 0x152, 0x153, 0x2BB, 0x2BC, 0x2C6, 0x2DA, 0x2DC]
-    + list(range(0x2000, 0x2070))
-    + [0x20A9, 0x20AC, 0x2103, 0x2122, 0x2190, 0x2191, 0x2192, 0x2193, 0x2212, 0x2215,
-       0x2264, 0x2265, 0x2460, 0x2461, 0x2462, 0x2463, 0x2464, 0x2082, 0xFEFF, 0xFFFD]
-)
-JAMO = list(range(0x3131, 0x318F))
-CJK_PUNCT = list(range(0x3000, 0x3020)) + list(range(0xFF01, 0xFF5F))
+# (입력, 출력, 이름 바꾸기)
+FONTS = [
+    ("PretendardVariable.woff2", "VPSans-wght.woff2", True),
+    ("NotoSerifKR-wght-ksx1001.woff2", "NotoSerifKR-wght-subset.woff2", False),
+]
+RENAME_IDS = {1, 3, 4, 6, 16, 25}
 
 
-def ksx1001_hangul():
-    out = []
-    for c in range(0xAC00, 0xD7A4):
-        try:
-            chr(c).encode("euc-kr")
-            out.append(c)
-        except UnicodeEncodeError:
-            pass
-    return out
+def rename(font, old="Pretendard", new="VP Sans", new_ps="VPSans"):
+    for rec in font["name"].names:
+        nid = rec.nameID
+        if not (nid in RENAME_IDS or nid >= 256):
+            continue
+        s = rec.toUnicode()
+        if old not in s:
+            continue
+        if nid in (3, 6, 25) or nid >= 256:  # PostScript 계열 이름에는 공백이 없다
+            s = s.replace(old + "Variable", new_ps).replace(old, new_ps)
+        else:
+            s = s.replace(old + " Variable", new).replace(old, new)
+        rec.string = s
 
 
-def make(src, dst, unicodes):
-    font = TTFont(src)
+def make(src, dst, text, do_rename):
+    # recalcTimestamp=False: head.modified를 원본 값으로 두어 같은 글자 집합이면 같은 파일(재현 가능한 빌드, 7-13 CI·로컬 비교)
+    font = TTFont(src, recalcTimestamp=False)
+    cmap = font.getBestCmap()
+    missing = sorted({c for c in text if ord(c) >= 0x20 and ord(c) not in cmap})
     opts = subset.Options()
     opts.layout_features = ["*"]
     opts.name_IDs = ["*"]
@@ -48,23 +54,26 @@ def make(src, dst, unicodes):
     opts.hinting = False
     opts.desubroutinize = True
     sub = subset.Subsetter(opts)
-    sub.populate(unicodes=unicodes)
+    sub.populate(text=text)
     sub.subset(font)
+    if do_rename:
+        rename(font)
     font.flavor = "woff2"
     font.save(dst)
-    print(f"{os.path.basename(dst)} {os.path.getsize(dst) / 1024:.0f} KB")
+    return {"file": os.path.basename(dst), "bytes": os.path.getsize(dst), "glyphs": len(font.getGlyphOrder()), "missing": "".join(missing)}
 
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--ebg", required=True)
-    ap.add_argument("--noto", required=True)
+    ap.add_argument("--text-file", required=True)
+    ap.add_argument("--fonts-dir", required=True)
     ap.add_argument("--out", required=True)
     a = ap.parse_args()
+    with open(a.text_file, encoding="utf-8") as f:
+        text = f.read()
     os.makedirs(a.out, exist_ok=True)
-    make(a.ebg, os.path.join(a.out, "EBGaramond-wght-latin.woff2"), LATIN)
-    make(a.noto, os.path.join(a.out, "NotoSerifKR-wght-ksx1001.woff2"),
-         LATIN + ksx1001_hangul() + JAMO + CJK_PUNCT)
+    result = [make(os.path.join(a.fonts_dir, s), os.path.join(a.out, d), text, r) for s, d, r in FONTS]
+    print(json.dumps(result, ensure_ascii=False))
 
 
 if __name__ == "__main__":

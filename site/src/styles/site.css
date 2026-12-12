@@ -2,7 +2,7 @@
  * 바뀐 점: 아이콘·워드마크 경로(src/assets 기준), 파일 끝 "7-6 구현" 블록(현재 위치 true, 전체 화면 메뉴,
  * 테마 단추 아이콘, 위키 본문 요소). 색·글꼴은 tokens.css 의미 토큰만 쓴다.
  * 화면별 블록(홈·목록·상세·보드)은 7-8·7-9에서 실제 화면을 만들며 다듬는다. */
-/* Hallmark · shape: app screen · genre: editorial · theme: custom (pinned by user decisions W12 W13 S1-S13 G1-G6 D1-D5 and DESIGN.md) · paper: #f7f4ef / dark #191a14 · accent: olive #566226 / dark #b3bb76 · display: EB Garamond + Noto Serif KR · body: Pretendard Variable · nav: bg-coloured top bar, wordmark left, seven text links, search, one theme menu, logout, full-screen menu under 64rem · footer: one ruled line with the wiki basis dates · hero: settled, a 21:9 company photograph with the heading below it · signature: the photograph leads and the words sit under it; on post pages the media stays beside the text · axes: light/roman-serif/chromatic-olive · posture: restrained · modes: light+dark · contrast: pass (README) · v2.0.0 */
+/* Hallmark · shape: app screen · genre: editorial · theme: custom (pinned by user decisions W12 W13 S1-S13 G1-G6 D1-D5 and DESIGN.md) · paper: #f7f4ef / dark #191a14 · accent: olive #566226 / dark #b3bb76 · display: EB Garamond + Noto Serif KR · body: VP Sans (Pretendard subset) · nav: bg-coloured top bar, wordmark left, seven text links, search, one theme menu, logout, full-screen menu under 64rem · footer: one ruled line with the wiki basis dates · hero: settled, a 21:9 company photograph with the heading below it · signature: the photograph leads and the words sit under it; on post pages the media stays beside the text · axes: light/roman-serif/chromatic-olive · posture: restrained · modes: light+dark · contrast: pass (README) · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H4 E4 S4 R5 V4 · weakest: E, the Operate screens are dense tables and grids by design; variety comes from ruled rails, a sticky media pane and a matted board, not ornament */
 
 /* Hallmark · waive 39b · button.seek and a.imgref sit inside running wiki sentences such as 장면 3, 00:07~00:15 and keep the line box of the text · a 44px box would break every paragraph, so they read as dotted links */
@@ -632,3 +632,9 @@ cite.ref { color: var(--ink-2); }
 @media (pointer: coarse) {
   .foot-links a { display: inline-block; padding-block: calc((44px - 1lh) / 2); margin-block: calc((1lh - 44px) / 2); }
 }
+
+/* 7-7 임시: 게시물 영상 자리(7-8 미디어 칸이 대신한다) */
+.post-media { display: grid; gap: var(--space-md); margin: 0 0 var(--space-xl); }
+.post-media figure { margin: 0; }
+.post-media figcaption { font-size: var(--text-xs); color: var(--ink-muted); padding: var(--space-2xs) 0; }
+.prose video.gif { width: 100%; height: auto; }

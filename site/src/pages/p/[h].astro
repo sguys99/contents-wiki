@@ -11,6 +11,9 @@ import { COLLECTIONS, routeKey, type Collection } from "../../lib/routes.ts";
 import { navOf, pageTitle } from "../../lib/names.ts";
 import { createVpRenderer } from "../../lib/markdown.ts";
 import { splitFrontmatter } from "../../lib/wiki-index.ts";
+import { defaultMediaResolver, mediaUrl } from "../../lib/media.ts";
+import { fallbackVariant } from "../../lib/media-core.ts";
+import { postMediaData, jsonIsland, type PostMedia } from "../../lib/post-media.ts";
 
 export async function getStaticPaths() {
   const index = loadSiteIndex();
@@ -35,6 +38,21 @@ const { Content } = await render(entry);
 const data = entry.data as Record<string, unknown>;
 const title = pageTitle(collection, data, id);
 
+// 게시물: 미디어 데이터(03 6.5 JSON 섬)와 영상. 7-8 미디어 칸이 이 자리를 대신한다. 지금은 영상을 차례로 둔다
+const base = import.meta.env.BASE_URL;
+let postMedia: PostMedia | null = null;
+const resolver = defaultMediaResolver();
+if (collection === "posts") {
+  const index = loadSiteIndex();
+  postMedia = postMediaData(index.root, String(data.raw).replace(/\/$/, ""), resolver);
+}
+const posterUrl = (id: string | null) => {
+  const m = id ? resolver.byId?.(id) : null;
+  const fb = m ? fallbackVariant(m) : null;
+  return id && fb ? mediaUrl(base, id, fb.name.replace(/\.webp$/, ""), "webp") : undefined;
+};
+const shortTitle = String(data.short_title ?? title);
+
 // 초안: 같은 폴더의 sources.md·caption.txt를 나란히(W11). 지금은 차례로 둔다
 let sourcesHtml: string | null = null;
 let caption: string | null = null;
@@ -57,6 +75,18 @@ if (collection === "drafts") {
       <h1>{title}</h1>
       {collection === "company" && <p>{String(data.name)}</p>}
     </header>
+    {postMedia && postMedia.videos.length > 0 && (
+      <section class="post-media" aria-label="영상">
+        {postMedia.videos.map((v) => (
+          <figure class="pv-frame" data-video={v.dir}>
+            <video controls preload="none" playsinline poster={posterUrl(v.poster)} width={v.w} height={v.h} class={v.w > v.h ? "is-wide" : undefined} data-media={v.m} aria-label={`${v.label}, ${shortTitle}`}>
+              <source src={mediaUrl(base, v.m, "720", "mp4")} type="video/mp4" />
+            </video>
+            <figcaption>{v.label}</figcaption>
+          </figure>
+        ))}
+      </section>
+    )}
     <div class="prose">
       <Content />
     </div>
@@ -73,4 +103,6 @@ if (collection === "drafts") {
       </section>
     )}
   </article>
+  {postMedia && <script type="application/json" id="vp-post" set:html={jsonIsland(postMedia)} />}
 </Base>
+<script>import "../../scripts/media.ts";</script>

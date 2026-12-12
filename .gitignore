@@ -66,3 +66,5 @@ docs/web/mockups/**/node_modules/
 .hallmark/
 site/.cache/
 site/src/data/media-manifest.json
+# 빌드 글꼴 서브셋(site/scripts/fonts.mjs가 빌드마다 만든다, 06 8절)
+site/src/assets/fonts/subset/

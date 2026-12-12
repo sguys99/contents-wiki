@@ -2,7 +2,7 @@
 // 규칙 요약
 // - [[wiki/{컬렉션}/{id}]] → <a href="{base}p/{h}/">, 글자는 별칭 또는 이름 규칙(names.ts). 경로 표에 없으면 E1
 // - 표 안 [[경로\|별칭]]: GFM 표 파서가 \| 를 칸 구분자로 쓰지 않고 | 글자로 넘기므로 여기서 별칭 구분자로 읽는다
-// - ![[raw/...이미지]] → <figure>(미디어 해석기, 7-7 전에는 자리표시), [[raw/...이미지]] → 미디어 칸 버튼
+// - ![[raw/...이미지]] → <figure>+<picture>(움직이는 GIF는 <video> 루프), [[raw/...이미지]] → 미디어 칸 버튼(data-media=id)
 // - [[raw/.../clips/scene-NN.mp4|…]] → 장면 시작 초로 가는 버튼(scenes.json), [[raw/.../page-full.png]] → 원문 전체 캡처 버튼
 // - [[raw/...json|srt|txt|md|m4a]] → 링크 없는 고정폭 경로, 그 밖 raw 확장자는 E1
 // - [[references/{자료}.pdf#page=N]] → <cite class="ref">{자료} p.N</cite>, 링크 없음, 별칭 무시(W9)
@@ -20,7 +20,8 @@ import { visit, SKIP } from "unist-util-visit";
 import type { VFile } from "vfile";
 import { COLLECTIONS, type Collection, pageHref, routeKey } from "./routes.ts";
 import { type SiteIndex, type IndexEntry, loadSiteIndex } from "./wiki-index.ts";
-import { type MediaResolver, type ResolvedMedia, SourceOnlyMediaResolver, rawKind, mediaUrl, PHOTO_WIDTHS } from "./media.ts";
+import { type MediaResolver, type ResolvedMedia, defaultMediaResolver, rawKind, mediaUrl, PHOTO_WIDTHS } from "./media.ts";
+import { photoVariants, fallbackVariant } from "./media-core.ts";
 import { linkLabel, productShortName } from "./names.ts";
 import { repoRoot, toRepoPath } from "./repo.ts";
 
@@ -58,7 +59,7 @@ export interface VpWikiOptions {
   base?: string;
   /** 위키 색인. 없으면 디스크에서 읽는다(빌드당 한 번) */
   index?: SiteIndex;
-  /** 미디어 해석기. 7-7에서 파생본 목록을 읽는 해석기로 바꾼다 */
+  /** 미디어 해석기. 없으면 파생본 목록(media-manifest.json)이 있을 때 그것, 없으면 원본 확인만(media.ts defaultMediaResolver) */
   media?: MediaResolver;
   /** 문제 보고. 없으면 첫 오류에서 파일 처리를 멈춘다(빌드 실패) */
   onIssue?: (issue: WikiIssue) => void;
@@ -154,7 +155,7 @@ export function remarkVpWiki(options: VpWikiOptions = {}) {
   return function transformer(tree: Root, file: VFile) {
     const root = options.index?.root ?? repoRoot();
     const index = options.index ?? loadSiteIndex({ root });
-    const media = options.media ?? new SourceOnlyMediaResolver(root);
+    const media = options.media ?? defaultMediaResolver(root);
     const base = options.base ?? "/";
     const srcFile = options.file ?? (file.path ? toRepoPath(path.resolve(file.path), root) : "(unknown)");
     const self = selfEntry(index, srcFile);
@@ -303,7 +304,7 @@ export function remarkVpWiki(options: VpWikiOptions = {}) {
           const sc = scenes?.find((s) => s.id === Number(clip[2]));
           const video = media.resolveRaw(`${clip[1]}/video.mp4`);
           if (!scenes || !sc) return fail("E2", "장면 시각을 찾지 못했습니다(scenes.json)");
-          if (!video) return fail("E2", "원본 영상이 없습니다");
+          if (!video) return fail("E2", "원본 영상 또는 파생본이 없습니다(media.mjs)");
           links.push({ kind: "clip", target, resolved: video.source });
           return inline(h("button", { type: "button", className: ["seek"], ...mediaAttr(video), dataT: String(sc.start) }, [alias ?? locationName(target)]));
         }
@@ -311,13 +312,13 @@ export function remarkVpWiki(options: VpWikiOptions = {}) {
         if (kind === "page-full") {
           if (embed) return fail("E1", "원문 전체 캡처는 임베드하지 않습니다");
           const m = media.resolveRaw(target);
-          if (!m) return fail("E2", "원본이 없습니다");
+          if (!m) return fail("E2", "원본 또는 파생본이 없습니다(media.mjs)");
           links.push({ kind: "page-full", target, resolved: m.source });
           return inline(h("button", { type: "button", className: ["imgref", "page-full"], ...mediaAttr(m) }, ["원문 전체 캡처"]));
         }
         if (kind === "image" || kind === "gif") {
           const m = media.resolveRaw(target);
-          if (!m) return fail("E2", "원본이 없습니다");
+          if (!m) return fail("E2", "원본 또는 파생본이 없습니다(media.mjs)");
           const loc = locationName(target);
           if (embed) {
             links.push({ kind: "raw-image-embed", target, resolved: m.source });
@@ -330,7 +331,7 @@ export function remarkVpWiki(options: VpWikiOptions = {}) {
         }
         if (RAW_TEXT_EXT.test(target) && !embed) {
           links.push({ kind: "raw-file", target, resolved: null });
-          if (!existsSync(path.join(root, target))) return fail("E2", "원본이 없습니다");
+          if (!existsSync(path.join(root, target))) return fail("E2", "원본 또는 파생본이 없습니다(media.mjs)");
           return inline(h("code", { className: ["path"] }, [target]));
         }
         return fail("E1", "해석 실패: 사이트에서 다루지 않는 raw 파일");
@@ -370,36 +371,78 @@ export function remarkVpWiki(options: VpWikiOptions = {}) {
     }
 
     function mediaAttr(m: ResolvedMedia): Properties {
-      // 7-7 전에는 미디어 id가 없어 원본 경로를 임시로 단다(<main> 암호화 영역 안, 7-7에서 id로 바뀜)
+      // 파생본이 없으면(SourceOnly: 미디어를 만들기 전 dev 서버) 원본 경로를 임시로 단다. 빌드 결과에 남으면 check --post가 E2
       return m.id ? { dataMedia: m.id } : { dataMediaSrc: m.source };
     }
 
     function embedFigure(m: ResolvedMedia, alt: string, caption: string): PhrasingContent {
-      const pic = m.id ? picture(base, m, alt) : h("span", { className: ["frame", "r45", "is-pending"], role: "img", ariaLabel: alt, ...mediaAttr(m) });
-      const node = inline(h("figure", { className: ["embed"] }, [pic, h("figcaption", {}, [caption])]));
+      let body: ElementContent;
+      if (!m.id) body = h("span", { className: ["frame", "r45", "is-pending"], role: "img", ariaLabel: alt, ...mediaAttr(m) });
+      else if (m.media?.recipe === "gif" && m.media.animated) body = gifLoop(base, m, alt);
+      else body = picture(base, m, alt);
+      const node = inline(h("figure", { className: ["embed"] }, [body, h("figcaption", {}, [caption])]));
       (node as unknown as { vpEmbed: boolean }).vpEmbed = true;
       return node;
     }
   };
 }
 
-/** 06 4.2 <picture>: AVIF 480·960·1600 + WebP 480·960, 만들어진 변형만 */
-export function picture(base: string, m: ResolvedMedia, alt: string): ElementContent {
+/**
+ * 06 4.2 <picture>: AVIF 480·960·1600 + WebP 480·960, 만들어진 변형만. 목록 항목이 있으면 srcset 폭은 파생본 실제 폭
+ * (900px 원본의 "960" 변형은 900w). width·height는 <img> 대체 변형(WebP 960)의 실제 크기(CLS 방지).
+ * opts.eager: 첫 화면 사진(홈 첫 사진, 게시물 대표 이미지 1장)만 loading="eager" fetchpriority="high"
+ */
+export function picture(base: string, m: ResolvedMedia, alt: string, opts: { eager?: boolean; sizes?: string; className?: string[] } = {}): ElementContent {
   const id = m.id!;
-  const has = (v: string) => m.variants.includes(v);
-  const avif = PHOTO_WIDTHS.avif.filter(has).map((w) => `${mediaUrl(base, id, w, "avif")} ${w}w`);
-  const webp = PHOTO_WIDTHS.webp.filter(has).map((w) => `${mediaUrl(base, id, w, "webp")} ${w}w`);
-  const fallback = has("960") ? "960" : (PHOTO_WIDTHS.webp.filter(has).pop() ?? "480");
+  let avif: string[];
+  let webp: string[];
+  let fallback: string;
+  let width = m.width ?? undefined;
+  let height = m.height ?? undefined;
+  if (m.media) {
+    avif = photoVariants(m.media, "avif").map((x) => `${mediaUrl(base, id, x.name.replace(/\.avif$/, ""), "avif")} ${x.w}w`);
+    webp = photoVariants(m.media, "webp").map((x) => `${mediaUrl(base, id, x.name.replace(/\.webp$/, ""), "webp")} ${x.w}w`);
+    const fb = fallbackVariant(m.media);
+    fallback = fb ? fb.name.replace(/\.webp$/, "") : "480";
+    if (fb) [width, height] = [fb.w, fb.h];
+  } else {
+    const has = (v: string) => m.variants.includes(v);
+    avif = PHOTO_WIDTHS.avif.filter(has).map((w) => `${mediaUrl(base, id, w, "avif")} ${w}w`);
+    webp = PHOTO_WIDTHS.webp.filter(has).map((w) => `${mediaUrl(base, id, w, "webp")} ${w}w`);
+    fallback = has("960") ? "960" : (PHOTO_WIDTHS.webp.filter(has).pop() ?? "480");
+  }
+  // 본문 임베드는 .embeds 격자 칸(8rem 이상, 본문 폭 42rem 안)에 들어간다. 큰 보기는 7-8 미디어 칸이 sizes를 따로 준다
+  const sizes = opts.sizes ?? "(min-width: 48rem) 14rem, 45vw";
   const img = h("img", {
     src: mediaUrl(base, id, fallback, "webp"),
-    srcSet: webp.join(", ") || undefined,
+    srcSet: webp.length > 1 ? webp.join(", ") : undefined,
+    sizes: webp.length > 1 ? sizes : undefined,
     alt,
-    width: m.width ?? undefined,
-    height: m.height ?? undefined,
-    loading: "lazy",
+    width,
+    height,
+    loading: opts.eager ? "eager" : "lazy",
+    fetchPriority: opts.eager ? "high" : undefined,
     decoding: "async",
   });
-  return h("picture", { className: ["frame"] }, [...(avif.length ? [h("source", { type: "image/avif", srcSet: avif.join(", ") })] : []), img]);
+  const source = avif.length ? [h("source", { type: "image/avif", srcSet: avif.join(", "), sizes: avif.length > 1 ? sizes : undefined })] : [];
+  return h("picture", { className: opts.className ?? ["frame"], dataMedia: id }, [...source, img]);
+}
+
+/**
+ * 06 4.2 움직이는 GIF: MP4 루프(소리 없음) + 첫 프레임 정지 화면을 포스터로. autoplay 속성 대신 data-gif를 달고
+ * 스크립트(src/scripts/media.ts)가 움직임 줄이기 설정이 아닐 때만 화면에 들어오면 재생한다.
+ */
+export function gifLoop(base: string, m: ResolvedMedia, alt: string): ElementContent {
+  const id = m.id!;
+  const v = m.media!.v;
+  const loop = Object.keys(v).find((k) => k.endsWith(".mp4"))!;
+  const poster = v["480.webp"] ? mediaUrl(base, id, "480", "webp") : undefined;
+  const [w, h2] = v[loop];
+  return h(
+    "video",
+    { className: ["frame", "gif"], muted: true, loop: true, playsInline: true, preload: "none", poster, width: w, height: h2, ariaLabel: alt, dataGif: "", dataMedia: id },
+    [h("source", { src: mediaUrl(base, id, loop.replace(/\.mp4$/, ""), "mp4"), type: "video/mp4" })],
+  );
 }
 
 /** 표 머리 칸의 글자(링크는 글자만) */

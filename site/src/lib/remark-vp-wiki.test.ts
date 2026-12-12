@@ -171,7 +171,7 @@ describe("raw 미디어", () => {
       resolveProductPhoto: () => null,
     };
     const { html } = await render(`![[raw/blog/${BLOG}/images/007.jpg]]`, { media });
-    expect(html).toContain(`<source type="image/avif" srcset="${BASE}m/0123456789abcdef0123-480.avif 480w, ${BASE}m/0123456789abcdef0123-960.avif 960w, ${BASE}m/0123456789abcdef0123-1600.avif 1600w">`);
+    expect(html).toContain(`<source type="image/avif" srcset="${BASE}m/0123456789abcdef0123-480.avif 480w, ${BASE}m/0123456789abcdef0123-960.avif 960w, ${BASE}m/0123456789abcdef0123-1600.avif 1600w" sizes=`);
     expect(html).toContain(`src="${BASE}m/0123456789abcdef0123-960.webp"`);
     expect(html).toContain('width="960" height="1200" loading="lazy" decoding="async"');
     expect(html).not.toContain("raw/blog"); // 원본 경로는 나오지 않는다

@@ -54,23 +54,23 @@ typography:
     fontWeight: 600
     lineHeight: 1.3
   body-read:
-    fontFamily: "Pretendard Variable, Apple SD Gothic Neo, sans-serif"
+    fontFamily: "VP Sans, Apple SD Gothic Neo, sans-serif"
     fontSize: "1.0625rem"
     fontWeight: 400
     lineHeight: 1.75
   body:
-    fontFamily: "Pretendard Variable, Apple SD Gothic Neo, sans-serif"
+    fontFamily: "VP Sans, Apple SD Gothic Neo, sans-serif"
     fontSize: "1rem"
     fontWeight: 400
     lineHeight: 1.5
   label:
-    fontFamily: "Pretendard Variable, Apple SD Gothic Neo, sans-serif"
+    fontFamily: "VP Sans, Apple SD Gothic Neo, sans-serif"
     fontSize: "0.875rem"
     fontWeight: 500
     lineHeight: 1.5
     letterSpacing: "0"
   figure:
-    fontFamily: "Pretendard Variable, Apple SD Gothic Neo, sans-serif"
+    fontFamily: "VP Sans, Apple SD Gothic Neo, sans-serif"
     fontSize: "0.875rem"
     fontWeight: 400
     fontFeature: "\"tnum\" 1, \"lnum\" 1"
@@ -120,7 +120,7 @@ components:
 
 **Key Characteristics:**
 - 라이트(크림)와 다크(올리브 블랙) 두 테마, 의미 이름 토큰 하나에 테마별 값(W12)
-- 영문은 EB Garamond, 한글 제목은 Noto Serif KR, 본문과 표는 Pretendard
+- 영문은 EB Garamond, 한글 제목은 Noto Serif KR, 본문과 표는 Pretendard(서브셋 이름 `VP Sans`)
 - 라벨은 본문체 한 단계 작게, 대문자·자간 없이(W13)
 - 사진 위 글자·오버레이 없음
 - 실제 위키 데이터만 쓰고 숫자는 실제 건수
@@ -187,7 +187,7 @@ components:
 
 **제목(영문):** EB Garamond, 굵기 축 400~800. 자사몰 영문 글꼴과 같다.
 **제목(한글):** Noto Serif KR(본명조와 같은 디자인), 굵기 축 200~900. `--font-display` 목록에서 EB Garamond 다음에 두어 한글과 가운뎃점(·)·따옴표를 이 글꼴로 그린다. EB Garamond `unicode-range`에서 U+00B7, U+0022, U+0027, U+2018~201D를 뺐다(Garamond의 ·는 낮게 붙어 "당근라페·라구파스타"가 마침표처럼 읽힌다).
-**본문·라벨·표:** Pretendard Variable(S7). 자사몰 본문 글꼴 SUITE는 쓰지 않는다. 파일은 `site/src/assets/fonts/`에 남아 있고 7-7 서브셋 때 뺀다.
+**본문·라벨·표:** Pretendard Variable(S7)을 위키에 쓰인 글자만 남겨 서브셋한 `VP Sans`. Pretendard는 예약 글꼴 이름(RFN)이 있는 OFL이라 서브셋 파일의 이름 표와 CSS `font-family`를 `VP Sans`로 바꿔 싣는다(06 8절). 굵기 축 45~930 유지. 자사몰 본문 글꼴 SUITE는 쓰지 않는다(7-7에서 파일 삭제).
 **인용·카드 제목:** 한글이 먼저 오는 세리프 목록(Noto Serif KR → EB Garamond). 인용 본문은 `--text-read`.
 **경로·stem·파일명:** 시스템 고정폭(`--font-mono`). 코드 성격의 글자에만 쓴다.
 
@@ -400,7 +400,7 @@ dataviz `validate_palette.js`(2026-12-12) 결과 네 묶음 모두 통과: 유�
 | 방향 | 시안 A(고요한 농장) 뼈대. C에서 복사 형식·장면 자막 정리본, B·C에서 내부 정보 띠를 가져옴 |
 | 바탕 | 라이트 크림 `#f7f4ef`, 다크 올리브 블랙 `#191a14` + 올리브 강조. 골드는 표식 전용 |
 | 사진 틀 | 라이트 `--surface-2`, 다크만 바탕보다 어두운 `#12130e` |
-| 글꼴 | 영문 제목 EB Garamond, 한글 제목 Noto Serif KR, 본문 Pretendard |
+| 글꼴 | 영문 제목 EB Garamond, 한글 제목 Noto Serif KR, 본문 Pretendard(서브셋 이름 `VP Sans`, 7-7) |
 | 머리글 | 바탕색, 테마 메뉴 하나, 메뉴 7개 |
 | 목록 | 사진 판 기본, 표 판 전환 |
 | 날짜·이름·복사 | "Copy" 절(D4, S9, G6, S8) |
@@ -413,8 +413,8 @@ dataviz `validate_palette.js`(2026-12-12) 결과 네 묶음 모두 통과: 유�
 |---|---|---|
 | 워드마크 SVG(`currentColor`) | `site/src/assets/brand/vanaplace-wordmark.svg` | 로고 PNG를 윤곽 추출, `site/src/assets/SOURCES.md` |
 | 파비콘·앱 아이콘 | `site/public/favicon.svg`, `favicon-32.png`, `apple-touch-icon.png`, `icon-512.png` | 워드마크 V |
-| 글꼴 | `site/src/assets/fonts/` | EB Garamond, Noto Serif KR, Pretendard (모두 OFL). SUITE 파일은 쓰지 않음, 7-7에서 뺀다 |
+| 글꼴 | `site/src/assets/fonts/` (입력), `fonts/subset/` (빌드가 만든 서브셋, git 미추적) | EB Garamond, Noto Serif KR, VP Sans(= Pretendard 서브셋, 이름 표 변경) (모두 OFL). 전체 파일은 서브셋 입력으로만 남고 `dist/`에 싣지 않는다 |
 | 기능 아이콘 | `site/src/assets/icons/` | Lucide(ISC), 선 1.5px |
 | 사진 후보 | `site/src/assets/photos/` | `photos/SOURCES.md` |
 
-글꼴 용량(시안 단계): EB Garamond 111KB, Noto Serif KR 1,766KB(KS X 1001 서브셋), Pretendard 2,009KB. 7-7에서 위키에 쓰인 글자만 남기는 서브셋으로 줄인다(Noto Serif KR 실측 334KB).
+글꼴 용량(7-7 빌드 서브셋, 글자 1,163자·한글 980자): VP Sans 209KB, Noto Serif KR 325KB, EB Garamond 111KB(라틴 서브셋 그대로), 합계 646KB(예산 650KB). 빌드 4단계 `site/scripts/fonts.mjs`가 위키·초안·화면 문구의 글자로 매번 다시 만든다.

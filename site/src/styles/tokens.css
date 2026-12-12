@@ -1,5 +1,5 @@
 /* Hallmark · shape: app screen · genre: editorial · theme: custom (pinned by user decisions W12 W13 S1-S13 and DESIGN.md)
- * paper: #f7f4ef / dark #191a14 · accent: olive #566226 / dark #b3bb76 · display: EB Garamond + Noto Serif KR · body: Pretendard Variable (S7)
+ * paper: #f7f4ef / dark #191a14 · accent: olive #566226 / dark #b3bb76 · display: EB Garamond + Noto Serif KR · body: VP Sans (Pretendard subset, S7)
  * nav: bg-coloured header, one theme menu (S6) · signature: photograph first, words under it · states: decided in 7-5
  * axes: light/roman-serif/chromatic-olive · posture: restrained · modes: light+dark · contrast: pass (DESIGN.md 대비 표) · v2.0.0 */
 /* Hallmark · pre-emit critique: tokens only, no page yet · weakest: S, the page shape is chosen in 7-2 mockups */
@@ -10,7 +10,9 @@
  * 토큰은 의미 이름 하나에 테마별 값. 페이지 CSS에는 색·글꼴 리터럴을 쓰지 않는다(Hallmark Floor 1).
  */
 
-/* 글꼴: 모두 자체 호스팅, OFL. 출처·라이선스는 site/src/assets/SOURCES.md */
+/* 글꼴: 모두 자체 호스팅, OFL. 출처·라이선스는 site/src/assets/SOURCES.md
+ * subset/의 두 파일은 빌드 4단계(site/scripts/fonts.mjs)가 위키·초안·화면 문구에 쓰인 글자만 남겨 만든다(git 미추적, 06 8절).
+ * VP Sans = Pretendard Variable 서브셋. Pretendard는 예약 글꼴 이름(RFN)이 있는 OFL이라 서브셋 파일은 이름을 바꿔 싣는다. */
 @font-face {
   font-family: "EB Garamond";
   src: url("../assets/fonts/EBGaramond-wght-latin.woff2") format("woff2");
@@ -22,15 +24,15 @@
 }
 @font-face {
   font-family: "Noto Serif KR";
-  src: url("../assets/fonts/NotoSerifKR-wght-ksx1001.woff2") format("woff2");
+  src: url("../assets/fonts/subset/NotoSerifKR-wght-subset.woff2") format("woff2");
   font-weight: 200 900;
   font-style: normal;
   font-display: swap;
   unicode-range: U+0022, U+0027, U+00B7, U+2018-201D, U+1100-11FF, U+3000-303F, U+3130-318F, U+AC00-D7A3, U+FF01-FF5E;
 }
 @font-face {
-  font-family: "Pretendard Variable";
-  src: url("../assets/fonts/PretendardVariable.woff2") format("woff2-variations");
+  font-family: "VP Sans";
+  src: url("../assets/fonts/subset/VPSans-wght.woff2") format("woff2");
   font-weight: 45 930;
   font-style: normal;
   font-display: swap;
@@ -77,7 +79,7 @@
 
   /* 글꼴 */
   --font-display: "EB Garamond", "Noto Serif KR", "AppleMyungjo", serif;
-  --font-body: "Pretendard Variable", -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --font-body: "VP Sans", -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
   --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   --font-outlier: var(--font-display);
   --weight-body: 400;

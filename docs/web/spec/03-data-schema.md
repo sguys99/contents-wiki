@@ -351,3 +351,14 @@ CI에서는 이 점검 앞에 `uv run python scripts/lint_wiki.py`를 돌려 오
 - **미디어 속성**: 7-7 전에는 파생본 id가 없다. 그래서 `data-media` 대신 임시 `data-media-src`(raw 상대 경로)를 쓴다. 이 경로는 화면에 나오지 않는다. 7-7에서 `MediaResolver`(`site/src/lib/media.ts`)가 id를 돌려주면 `data-media`와 `<picture>`로 바뀐다.
 - **위치 이름 감싸기**: 본문에 그냥 글자로 적힌 "이미지 007" 같은 위치를 미디어 칸 버튼으로 감싸는 일은 7-8로 미뤘다. 지금 미디어 칸 버튼이 되는 것은 위키링크뿐이다.
 - **표**: 표마다 `div.table-wrap[tabindex=0][role=region]`으로 감싼다. 4열 이상이면 `t-wide`를 더한다. 시안의 renderTable과 같고, 375 폭에서 가로 스크롤을 막는다.
+
+## 구현 메모 (7-7)
+
+명세와 다르게 구현했거나 명세가 비워 둔 곳. 2026-12-12 기준.
+
+- **미디어 속성**: 파생본 목록(`site/src/data/media-manifest.json`)이 있으면 변환기 기본 해석기가 `ManifestMediaResolver`(`site/src/lib/media.ts`)가 되고, 버튼·사진·클립의 임시 `data-media-src`는 `data-media="{id}"`로 바뀐다. 목록에 없는 원본은 null이라 E2("원본 또는 파생본이 없습니다")다. 빌드 전 점검(`check.mjs --pre`)은 미디어 단계보다 앞이라 원본 확인만 하는 `SourceOnlyMediaResolver`를 그대로 쓰고, 빌드 후 점검이 결과에 `data-media-src`·`is-pending` 자리표시가 남았는지 다시 E2로 본다.
+- **대체 텍스트**: 4절 규칙 그대로(`{위치 이름}, {short_title}`, 제품 사진 `{제품 name} 제품 사진`). 움직이는 GIF의 `<video>`는 같은 글자를 `aria-label`로, 게시물 영상은 `{영상 이름}, {short_title}`(예: "동영상 01, 브루스케타")를 단다.
+- **`<picture>` 속성**: `srcset`의 폭 표기는 파생본 실제 폭이다(900px 원본의 "960" 변형은 `900w`). 본문 임베드는 격자 칸이라 `sizes="(min-width: 48rem) 14rem, 45vw"`를 단다. `<picture>`에도 `data-media`를 달아 7-8 사진 보기가 id를 읽게 했다. 첫 화면 사진용 `loading="eager" fetchpriority="high"`는 `picture(base, m, alt, { eager: true })`로 켠다(7-8이 대표 이미지에 씀).
+- **움직이는 GIF**: `<video class="frame gif" muted loop playsinline preload="none" poster="{정지 화면 480 WebP}" data-gif>`. `autoplay` 속성 대신 `site/src/scripts/media.ts`가 움직임 줄이기 설정이 아닐 때만 화면에 들어오면 재생한다(06 4.2 "움직임 줄이기 설정이면 자동 재생 안 함"을 속성만으로는 지킬 수 없어서).
+- **6.5 상세 JSON 섬**: `site/src/lib/post-media.ts`가 만들고 게시물 페이지 `<main>` 안 `<script type="application/json" id="vp-post">`로 싣는다. 명세가 비워 둔 값: 슬라이드의 `video`는 그 슬라이드 영상 폴더 이름(`"slide-18"`, `videos[].dir`과 같은 값), 영상 `label`은 "영상"(릴스)·"동영상 01"(블로그)·"슬라이드 18 영상", 장면 `ocr`은 키프레임과 자막 프레임의 OCR 글자를 줄 단위로 중복 제거해 합친 것. 파생본이 없는 원본은 넣지 않는다. 원본 경로·원본 URL·OCR 좌표는 넣지 않는다(단위 테스트로 확인).
+- **영상 자리(임시)**: 7-8 미디어 칸 전까지 게시물 페이지 머리 아래에 영상을 차례로 둔다(`section.post-media > figure.pv-frame > video[controls][preload=none][poster]`, `data-video="{dir}"`). 7-8이 이 자리를 미디어 칸으로 바꾼다.

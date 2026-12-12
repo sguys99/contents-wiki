@@ -1,0 +1,31 @@
+// 미디어 요소 동작(7-7 최소분). 7-8 미디어 칸·사진 보기가 이 위에 붙는다.
+// - video[data-gif]: 움직이는 GIF를 바꾼 MP4 루프. 움직임 줄이기 설정이 아니면 화면에 들어올 때 재생, 나가면 멈춘다(06 4.2)
+// - img 로드 실패: 틀(.frame)에 is-failed를 달아 "사진을 불러오지 못했습니다"를 보인다(site.css)
+const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+const gifs = [...document.querySelectorAll<HTMLVideoElement>("video[data-gif]")];
+
+if (gifs.length && "IntersectionObserver" in window) {
+  const io = new IntersectionObserver(
+    (entries) => {
+      for (const e of entries) {
+        const v = e.target as HTMLVideoElement;
+        if (e.isIntersecting && !reduce.matches) void v.play().catch(() => {});
+        else v.pause();
+      }
+    },
+    { rootMargin: "200px 0px" },
+  );
+  for (const v of gifs) {
+    v.muted = true;
+    io.observe(v);
+  }
+  reduce.addEventListener("change", () => {
+    if (reduce.matches) for (const v of gifs) v.pause();
+  });
+}
+
+for (const img of document.querySelectorAll<HTMLImageElement>(".frame img")) {
+  const mark = () => img.closest(".frame")?.classList.add("is-failed");
+  if (img.complete && img.naturalWidth === 0 && img.currentSrc) mark();
+  else img.addEventListener("error", mark, { once: true });
+}

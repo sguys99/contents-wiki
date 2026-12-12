@@ -323,7 +323,7 @@ jobs:
 | 로컬 빌드 같은 결과 | 같은 커밋의 CI·로컬 `dist` HTML·`.vpe` `diff` 0 | 7-13 |
 | 성능 예산 | Lighthouse(홈·게시물·보드·그래프) 7절 표 이하, LCP·CLS 기록 | 8-7 |
 | 빌드 시간 | 6절 네 경우 실측 | 8-7 |
-| 글꼴 | `dist`의 woff2 3개 합 ≤ 650KB, SUITE 파일 없음, 서브셋 누락 글자 경고 0 | 7-7 |
+| 글꼴 | `dist`의 woff2 3개 합 ≤ 650KB, SUITE 파일 없음, 서브셋 누락 글자 중 한글·라틴 0(그 밖의 드문 문자 ෆ 無 秋 𓇼 등은 시스템 글꼴로 대체, 오케스트레이터 결정 2026-12-12). 650KB까지 5KB 남음: 새 글자로 넘으면 예산을 다시 정한다 | 7-7 |
 | Obsidian | Obsidian 검색에 `site/` 파일이 나오지 않음 | 7-14 |
 | 운영 리허설 | 새 게시물 수집 → 위키 → push → private 빌드 → public 배포 → 사이트 반영, 두 레포 아티팩트 0, 로컬 빌드 경로(5.5)도 한 번 | 8-8 |
 | 토큰 범위 | `SITE_DISPATCH_TOKEN`으로 private 레포 API 호출이 403, `SOURCE_ARTIFACT_TOKEN`으로 private `contents` 읽기가 403(Actions만 됨) | 7-13, 8-2 |
@@ -332,6 +332,33 @@ jobs:
 
 1. 두 fine-grained PAT(5.4 표)의 만료를 1년으로 할지 더 짧게 할지. 짧을수록 새어도 피해 기간이 짧지만 갱신을 잊으면 배포가 멈춘다. 두 토큰은 사용자가 GitHub 설정에서 직접 만들어 secret으로 넣어야 한다(7-13).
 2. 첫 CI 빌드에 2시간 안팎(추정)이 걸리고 GitHub Free 계정의 Actions 사용 시간을 쓴다. 첫 빌드만 로컬(5.5)에서 하고 CI는 캐시가 찬 뒤부터 쓸 수도 있지만, CI 캐시는 CI 안에서만 채워지므로 CI 첫 빌드는 언젠가 한 번 필요하다. 첫 빌드를 언제 돌릴지 정해야 한다.
+
+## 실측 (7-7)
+
+2026-12-12, Apple M5 10코어, sharp 0.35.6(libvips 8.18.8), ffmpeg 9.0.2(Homebrew), 4.2절 레시피 그대로(버전 1). 예산을 넘지 않아 레시피 값을 바꾸지 않았다.
+
+| 종류 | 원본(고유 id) | 파생본 파일 | 크기 | 4.4 예상 |
+|---|---|---|---|---|
+| 사진 `photo`(게시물 사진·표지·영상 표지 821 + 제품·회사 21 + 사이트 사진 5) | 847 | 3,735(1600 변형은 357개 원본만) | 129.9MB | 119MB + 5MB |
+| 키프레임·자막 프레임 `frame` | 479 | 1,420 | 32.9MB | 37MB |
+| GIF `gif`(46장, 고유 45, 모두 프레임 2개 이상) | 45 | 170(MP4 루프 45 + 정지 화면) | 6.8MB | 25MB 이하 |
+| 영상 `video`(54개, 고유 52) | 52 | 52 | 152.5MB | 170MB |
+| `page-full` 타일 | 35 | 267 | 13.9MB | 10MB |
+| **합계(캐시 전체)** | **1,458**(원본 파일 1,500) | **5,644** | **335.8MB / 500MB(67%)** | 366MB |
+
+| 항목 | 값 |
+|---|---|
+| 가장 큰 파일 | 10.5MB(블로그 영상 하나의 `720.mp4`) / 50MB. `find dist -size +50M` 0건 |
+| `dist/m`(페이지가 가리키는 id만, 6b단계) | id 1,343개, 파일 5,292개, 327.2MB. 빠진 115개는 자막 프레임 112장(원본 파일 기준, 상세 데이터는 장면 OCR 글자만 싣고 자막 프레임 id는 싣지 않음)과 사이트 사진 5장. 보드(7-9)·홈(7-8)이 쓰기 시작하면 캐시 전체 335.8MB에 가까워진다 |
+| `dist` 전체 | 330.0MB / 600MB(파일 크기 합. `du -sh`는 블록 단위라 393M로 보임) |
+| 영상 검사 | 짧은 변 최대 720(가로 영상은 1280×720 등), H.264 High, yuv420p, AAC, `moov`가 `mdat` 앞(faststart), 포스터 없는 영상 0 |
+| 첫 빌드(캐시 없음) | 미디어 702초(11.7분, CPU 사용자 시간 5,630초). 같은 시간에 글꼴·시험을 함께 돌려 조금 느려진 값. 글꼴 서브셋 8.2초 |
+| 캐시 적중 빌드(`npm run build` 전체) | 8.0초(미디어 단계 0.4초, 6b 복사 3.0초) |
+| 원본 하나 바뀜 | 사진 1장: 빌드 전체 7.6초(미디어 단계 1.3초, 로그 "새로 1"). 영상 1개: 미디어 단계 7.7초. 원본은 고칠 수 없어(raw 불변) 캐시에서 그 id의 파일을 지워 재현 |
+| 글꼴 | VP Sans 209KB + Noto Serif KR 325KB + EB Garamond 111KB = 645KB / 650KB. 글자 1,163자(한글 980자). 본문 글꼴에 없는 글자는 그림 문자 48자(시스템 이모지 글꼴)와 "ෆ 無 秋 𓇼" 4자(경고) |
+
+- 판정: 미디어 335.8MB(500MB 예산의 67%), 사이트 330MB(600MB 상한의 55%, 5.4 번들 450MB 기준도 아래). 글꼴은 650KB 예산에 5KB 남아 새 글자가 많아지면 넘을 수 있다(넘으면 fonts.mjs가 경고, 8-7에서 다시 본다).
+- 첫 빌드는 6절 "로컬 첫 빌드 30분 이하" 안이다. CI 2 CPU 러너 추정은 사용자 시간 5,630초 기준 약 50분(+ 인코더 차이)이라 6절 150분 안으로 본다(7-13 실측).
 
 ## 구현 메모 (7-6)
 
@@ -343,3 +370,22 @@ jobs:
 - **아직 없는 단계**: `site/scripts/build.mjs`는 3·4·5·8·9·10단계를 "아직 없음 (작업 번호)"으로 알리고 넘어간다. 그 작업이 스크립트를 추가하면 표의 한 줄만 고치면 된다. `VP_SKIP_LINT=1`이면 1단계(uv lint)를 건너뛴다(uv가 없는 곳의 확인용).
 - **`<title>`**: 7-12 전까지는 게시물 제목이 그대로 `<title>`에 들어간다. 암호화(7-12)에서 고정 제목으로 바꿔야 한다.
 - **npm audit**: astro가 쓰는 svgo/css-select에 moderate 4건이 있다. 버전을 고정했으므로 그대로 두고, 7-13 배포 점검 때 다시 본다.
+
+## 구현 메모 (7-7)
+
+명세와 다르게 구현했거나 명세가 비워 둔 곳. 2026-12-12 기준.
+
+- **모듈**: 규칙(레시피 값, id, 폭 단계, 영상 크기, 원본 고르기, LFS 목록 읽기)은 `site/src/lib/media-core.ts` 하나에 두고 `media.mjs`·해석기·시험이 같이 쓴다. id 입력 글자열은 명세 그대로 `oid + "\0" + 레시피 이름 + 레시피 버전`(예: `…\0photo1`). 레시피 이름은 `photo`·`frame`·`gif`·`video`·`page-full`, 버전은 모두 `"1"`.
+- **변형 이름**: 사진 `{id}-{480|960|1600}.{avif|webp}`(이름은 단계, 실제 폭은 원본 이하. `srcset` 폭 표기는 실제 폭), 영상 `{id}-720.mp4`, GIF 루프 `{id}-960.mp4`, 원문 캡처 타일 `{id}-t01.webp`부터. GIF 첫 프레임 정지 화면은 키프레임과 같은 변형(AVIF 480·960, WebP 480).
+- **원본 해시**: `git lfs ls-files -l`의 oid를 쓰되, `git status`에 바뀐 것으로 나오는 파일과 LFS가 아닌 파일(제품·사이트 사진 26개)은 내용 SHA-256. LFS 포인터만 있고 oid 목록에 없으면 실패.
+- **동시 작업**: sharp는 libuv 스레드 풀 크기만큼 동시에 돈다(sharp 문서: 프로세스 시작 전에 `UV_THREADPOOL_SIZE`). 그래서 `media.mjs`는 값이 없으면 CPU 수로 정해 자기 자신을 다시 띄운다. 이미지 작업 = CPU 수, 각 작업의 libvips 스레드는 1개(`sharp.concurrency(1)`, 과다 구독 방지). ffmpeg 작업(영상, GIF 루프) = 2개.
+- **캐시 색인**: `site/.cache/media/index.json`은 명세 항목에 `src`(원본 크기), `duration`·`audio`(영상), `animated`·`frames`(GIF)를 더했다. `recipe`는 `photo@1`처럼 이름@버전. 변형 파일이 하나라도 없으면 그 id를 다시 만든다. 만들 때는 `.tmp/`에 쓰고 옮긴다.
+- **파생본 목록**: `site/src/data/media-manifest.json`(git 미추적) = `{version, tools, sources: {원본 경로: id}, media: {id: {recipe, w, h, v: {변형: [폭, 높이]}, poster?, animated?, duration?, tiles?}}}`. `w`·`h`는 `<img>` 대체 변형(WebP 960, 없으면 가장 큰 WebP)의 실제 크기. 원본 경로는 빌드 안에서만 쓰고 공개 결과물에 싣지 않는다.
+- **`--plan`**: 명세의 `media-plan.txt`에 더해 `site/.cache/lfs-need.txt`(캐시에 없는 id의 raw 원본 경로, 5.2 3단계가 말하는 목록)를 쓴다. 5.2는 계획을 캐시 복원(4단계) 앞에서 만들므로 7-13에서 "복원 뒤 다시 `--plan`"으로 순서를 고쳐야 받을 목록이 맞다.
+- **dist/m 복사(6b단계, 임시)**: 명세는 `encrypt.mjs`(8단계)가 쓰인 변형만 복사한다. 7-12 전에는 빌드 후 점검이 `srcset`·`poster` 주소까지 실제 파일로 확인하므로 `astro build` 바로 뒤 `media.mjs --publish`가 HTML·데이터에 나온 id의 변형 전체를 `dist/m/`로 복사한다(APFS에서는 복제). 7-12에서 이 줄을 `encrypt.mjs`로 옮긴다.
+- **사이트 사진**: `site/src/assets/photos/`의 연출컷 5장도 `photo` 원본으로 넣었다(7-8 홈·로그인용). 그중 하나는 파일명에 인플루언서 핸들이 있지만 공개 이름은 id라 E8에 걸리지 않는다. Astro로 직접 `import`하면 원래 파일명이 `_astro/`에 나오므로 7-8은 해석기(`ManifestMediaResolver`, `sources["site/src/assets/photos/…"]`)로 id를 얻어 쓴다.
+- **제품 사진(W8)**: `site/scripts/product-photos.mjs`가 위키·초안의 `![[references/...이미지]]` 21개(제품 19, 회사 로고·포스터 2)를 폭 ≤ 1600 WebP quality 90으로 줄여 `site/src/assets/products/`(3.8MB, 일반 git)에 쓰고, `product-photos.json`은 `{references 경로: 축소본 경로}` 평평한 표다. `--check`는 references 없이 대응만 본다.
+- **빌드 후 점검 추가**: 내부 주소 검사가 `srcset`(쉼표로 나눠 각 주소)과 `poster`도 본다. E2: 결과에 `data-media-src`·`is-pending` 자리표시가 있으면 오류. E7: `data-media`와 상세 JSON 섬의 `m`·`poster`·`kf`가 모두 목록에 있고 그 변형이 `dist/m`에 있음. 예산(미디어 500MB, 파일 50MB, 사이트 600MB, SUITE 파일 없음)은 E 번호가 없어 `ERROR BUDGET`으로 낸다. 글꼴 합계는 메모로만.
+- **글꼴**: 4단계 `site/scripts/fonts.mjs`가 글자를 모아 `site/scripts/subset_fonts.py`(fonttools 4.69.1·brotli 1.2.1, `uv run --no-project --with`)를 부른다. 결과는 `site/src/assets/fonts/subset/`(git 미추적, `tokens.css`가 가리킴)이라 새로 받은 레포에서는 `npm run fonts`(또는 빌드)를 한 번 돌린 뒤 `astro dev`가 뜬다. 화면 문구는 `site/src/`의 `.astro`·`.ts`·`.mjs`·`.css`에서 주석을 뺀 글자(시험 파일 제외). `head.modified`를 원본 값으로 둬(`recalcTimestamp=False`) 같은 글자 집합이면 같은 파일이 나온다(7-13 CI·로컬 비교). 글자 집합이 같으면 건너뛴다. CI는 uv가 이미 있으므로(1단계 lint) 따로 설치할 것이 없고, 처음 한 번 PyPI에서 fonttools를 받는다.
+- **ffmpeg(CI)**: 5.2 2단계대로 Ubuntu 패키지(`apt-get install ffmpeg`, libx264 포함)를 쓴다. 버전은 목록 `tools.ffmpeg`에 남고 파일명에는 영향이 없다.
+- **게시물 영상 자리(임시)**: 7-8 미디어 칸 전까지 게시물 페이지 머리 아래에 `<video controls preload="none" playsinline poster>`를 차례로 둔다(`section.post-media`, 03 구현 메모 7-7). 포스터는 포스터 사진의 WebP 960.

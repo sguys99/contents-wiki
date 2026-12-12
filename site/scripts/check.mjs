@@ -1,8 +1,9 @@
 #!/usr/bin/env node
 // 빌드 점검 (03 9절). astro build 앞(--pre)과 뒤(--post)에서 돈다. 하나라도 걸리면 종료 코드 1.
 //   --pre : E1 링크 해석, E2 임베드 원본, E3 스키마·본문 조건, E4 대소문자 충돌, E5 원본 수, E8 경로 표·pathSalt
-//   --post: E5 생성 페이지 수, E6 인용 원문 보존, E8 출력 경로, 내부 링크(깨진 주소·base 밖 주소)
-// E7(그래프·보드·미디어 id)은 7-9·7-11, E9(그래프 배치 재현성)는 7-11에서 더한다.
+//   --post: E5 생성 페이지 수, E6 인용 원문 보존, E8 출력 경로, 내부 링크(깨진 주소·base 밖 주소, srcset·poster 포함),
+//           E2 파생본 없는 미디어 자리표시, E7 미디어 id가 모두 파생본 목록·dist/m에 있음, 미디어·사이트 예산(06 4.4), 글꼴 용량(06 8절)
+// E7의 그래프·보드 부분은 7-9·7-11, E9(그래프 배치 재현성)는 7-11에서 더한다.
 // 메시지 형식: "ERROR E1 wiki/posts/x.md: ..." 한 줄씩, 끝에 요약.
 // TypeScript 모듈은 Node 24의 타입 제거로 그대로 읽는다(src/lib는 지울 수 있는 문법만 쓴다).
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
@@ -216,8 +217,12 @@ async function post() {
   let internal = 0;
   for (const f of html) {
     const text = readFileSync(path.join(dist, f), "utf8");
-    for (const m of text.matchAll(/\s(?:href|src|srcset)="([^"]+)"/g)) {
-      const url = m[1];
+    const urls = [];
+    for (const m of text.matchAll(/\s(href|src|srcset|poster)="([^"]+)"/g)) {
+      if (m[1] === "srcset") for (const part of m[2].split(",")) urls.push(part.trim().split(/\s+/)[0]);
+      else urls.push(m[2]);
+    }
+    for (const url of urls) {
       if (/^(https?:|mailto:|#|data:)/.test(url)) continue;
       if (!url.startsWith(base)) {
         err("E1", `dist/${f}`, `base(${base}) 밖 주소: ${url}`);
@@ -249,7 +254,63 @@ async function post() {
     }
   }
   notes.push(`인용 ${quotes}개 대조(마크업이 섞인 ${skipped}개 제외)`);
-  notes.push("E7(그래프·보드·미디어 id): 7-9·7-11에서 추가");
+  mediaChecks(files, html);
+  notes.push("E7(그래프·보드): 7-9·7-11에서 추가");
+}
+
+/** E2·E7 미디어와 예산(06 4.4·7·8절) */
+function mediaChecks(files, html) {
+  const MB = 1024 * 1024;
+  const manifestFile = path.join(site, "src", "data", "media-manifest.json");
+  const manifest = existsSync(manifestFile) ? JSON.parse(readFileSync(manifestFile, "utf8")) : null;
+  if (!manifest) err("E2", "site/src/data/media-manifest.json", "파생본 목록이 없습니다(media.mjs 먼저)");
+  let ids = 0;
+  for (const f of html) {
+    const text = readFileSync(path.join(dist, f), "utf8");
+    // 파생본 없이 그린 자리표시(SourceOnly 해석기)가 남으면 안 된다
+    if (/data-media-src=|class="[^"]*\bis-pending\b/.test(text)) err("E2", `dist/${f}`, "파생본 없는 미디어 자리표시가 남았습니다(media.mjs → astro build 순서)");
+    const found = new Set();
+    for (const m of text.matchAll(/data-media="([^"]*)"/g)) found.add(m[1]);
+    const island = /<script type="application\/json" id="vp-post">([\s\S]*?)<\/script>/.exec(text);
+    if (island) {
+      const walkIds = (v, key) => {
+        if (Array.isArray(v)) v.forEach((x) => walkIds(x, key));
+        else if (v && typeof v === "object") for (const [k, x] of Object.entries(v)) walkIds(x, k);
+        else if (["m", "poster", "kf"].includes(key) && v !== null) found.add(String(v));
+      };
+      walkIds(JSON.parse(island[1]), "");
+    }
+    for (const id of found) {
+      ids++;
+      if (!/^[0-9a-f]{20}$/.test(id)) err("E7", `dist/${f}`, `미디어 id 형식 오류: ${id}`);
+      else if (manifest && !manifest.media[id]) err("E7", `dist/${f}`, `파생본 목록에 없는 미디어 id: ${id}`);
+      else if (manifest) for (const v of Object.keys(manifest.media[id].v)) if (!existsSync(path.join(dist, "m", `${id}-${v}`))) err("E7", `dist/${f}`, `dist/m에 없는 파생본: ${id}-${v}`);
+    }
+  }
+  // 예산: 미디어 500MB, 파일 하나 50MB, 사이트 600MB(06 4.4). 글꼴 650KB(06 8절)
+  let mediaBytes = 0;
+  let siteBytes = 0;
+  let mediaFiles = 0;
+  let fontBytes = 0;
+  const fonts = [];
+  for (const f of files) {
+    const b = statSync(path.join(dist, f)).size;
+    siteBytes += b;
+    if (f.startsWith("m/")) {
+      mediaBytes += b;
+      mediaFiles++;
+    }
+    if (b > 50 * MB) err("BUDGET", `dist/${f}`, `파일 하나 ${(b / MB).toFixed(1)}MB, 50MB 초과(06 4.4)`);
+    if (f.endsWith(".woff2")) {
+      fontBytes += b;
+      fonts.push(f.split("/").pop());
+    }
+    if (/suite/i.test(f)) err("BUDGET", `dist/${f}`, "쓰지 않는 SUITE 글꼴이 들어 있습니다");
+  }
+  if (mediaBytes > 500 * MB) err("BUDGET", "dist/m", `미디어 ${(mediaBytes / MB).toFixed(1)}MB, 예산 500MB 초과`);
+  if (siteBytes > 600 * MB) err("BUDGET", "dist", `사이트 ${(siteBytes / MB).toFixed(1)}MB, 상한 600MB 초과`);
+  notes.push(`미디어 id ${ids}개 참조 확인, dist/m 파일 ${mediaFiles}개 ${(mediaBytes / MB).toFixed(1)}MB / 500MB, 사이트 ${(siteBytes / MB).toFixed(1)}MB / 600MB`);
+  notes.push(`글꼴 ${fonts.length}개 ${(fontBytes / 1024).toFixed(0)}KB / 650KB${fontBytes > 650 * 1024 ? " (경고: 넘음)" : ""}`);
 }
 
 function walk(dir) {

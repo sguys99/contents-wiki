@@ -44,6 +44,8 @@ const toc = headings.filter((x) => x.depth === 2);
 const photo = pr.photo ? pictureHtml(base, pr.photo, `${pr.fullName} 제품 사진`, { eager: true, sizes: "(min-width: 60rem) 22rem, 100vw" }) : null;
 const priceText = pr.sizes.map((s) => (pr.sizes.length > 1 ? `${s} ${won(pr.prices[s])}` : won(pr.prices[s]))).join(", ") || "기록 없음";
 const gapN = pr.gaps?.length ?? 0;
+// 분류, 규격, 정가를 한 줄로: "엑스트라버진 올리브오일, 200ml, 정가 40,000원" / 용량이 여럿이면 "…, 100ml 21,000원, 500ml 69,000원"
+const specLine = [pr.category, pr.sizes.length > 1 ? priceText : [pr.sizes[0] ?? "규격 기록 없음", `정가 ${priceText}`].join(", ")].filter(Boolean).join(", ");
 const aliases = Array.isArray(d.aliases) ? (d.aliases as string[]).filter((a) => a !== pr.fullName && a !== pr.shortName) : [];
 const recipes = posts.filter((p) => typeof p.data.dish === "string" && p.data.dish).sort((a, b) => b.date.localeCompare(a.date));
 const titles = distinctTitles(posts);
@@ -54,14 +56,10 @@ const titles = distinctTitles(posts);
       <figure class="prod-photo frame r45">{photo ? <Fragment set:html={photo} /> : null}</figure>
       <div class="prod-text">
         <h1>{pr.fullName}</h1>
-        <p class="sub">{pr.category}</p>
-        <dl class="meta">
-          <div><dt>규격</dt><dd>{pr.sizes.join(", ") || "기록 없음"}</dd></div>
-          <div class:list={{ wide: pr.sizes.length > 1 }}><dt>정가</dt><dd class="num">{priceText}</dd></div>
-          <div><dt>게시물</dt><dd>{posts.length ? <a href="#posts">{posts.length}건</a> : "0건"}</dd></div>
-          <div><dt>빈칸</dt><dd>{pr.gaps ? <a href="#gaps">{gapN}개</a> : posts.length ? "비교 없음" : <a href="#gaps">협찬 전</a>}</dd></div>
-          {aliases.length > 0 && <div class="wide"><dt>다른 이름</dt><dd>{aliases.join(", ")}</dd></div>}
-        </dl>
+        {/* 머리는 칸 격자 대신 규격 한 줄 + 건수 한 줄(8-3 AI 티 3: 쪽 종류마다 머리를 다르게. 게시물 상세만 메타 칸) */}
+        <p class="sub spec-line">{specLine}</p>
+        <p class="count-line">게시물 {posts.length ? <a href="#posts">{posts.length}건</a> : "0건"}, {pr.gaps ? <>빈칸 <a href="#gaps">{gapN}개</a></> : posts.length ? "빈칸 비교 없음" : <a href="#gaps">협찬 전</a>}</p>
+        {aliases.length > 0 && <p class="aka">다른 이름 {aliases.join(", ")}</p>}
         <div class="internal" role="group" aria-labelledby="h-internal">
           <p id="h-internal">내부 정보</p>
           <dl><div><dt>Notion 협찬 제품 태그</dt><dd>{typeof d.notion_tag === "string" ? d.notion_tag : "기록 없음"}</dd></div></dl>
@@ -80,7 +78,7 @@ const titles = distinctTitles(posts);
     <div class="block-head"><h2 id="h-posts">게시물 {posts.length}건</h2>{posts.length > 0 && <p class="aside status">게시일 최근 순</p>}</div>
     {posts.length ? (
       <>
-        <ul class="post-grid">{posts.map((p) => <PostCard post={p} sd={sd} facts title={titles.get(p.id)} />)}</ul>
+        <ul class="post-grid">{posts.map((p) => <PostCard post={p} sd={sd} facts title={titles.get(p.id)} sizes="(min-width: 80rem) 18.5rem, (min-width: 40rem) 31vw, 45vw" />)}</ul>
         {recipes.length > 0 && (
           <div class="recipes">
             <h3>레시피 {recipes.length}건</h3>

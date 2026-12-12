@@ -97,10 +97,22 @@ describe("위키 페이지 링크", () => {
     const { html, issues } = await render(md);
     expect(issues).toEqual([]);
     expect(html.match(/<td>/g)).toHaveLength(2);
-    expect(html).toContain(`<a href="${BASE}p/${H(`posts/${REEL}`)}/">260306 lalajipbop</a>`);
+    // 별칭이 stem 조각("260306 lalajipbop")이면 화면에는 short_title(8-3 AI 티 2)
+    expect(html).toContain(`<a href="${BASE}p/${H(`posts/${REEL}`)}/">토마토 샐러드</a>`);
+    expect(html).not.toContain("260306 lalajipbop");
     expect(html).toContain(`<a href="${BASE}p/${H("products/vassilakis-eg200")}/">EG200</a>`);
     // 표는 가로 스크롤 영역으로 감싼다(375에서 가로 스크롤 없음). 4열 미만이라 t-wide 아님
     expect(html).toMatch(/<div class="table-wrap" tabindex="0" role="region" aria-label="게시물, 제품 표"><table>/);
+  });
+
+  it("표의 유형 열: content_type 값은 한글 유형 이름, 다른 열·다른 글자는 그대로(8-3)", async () => {
+    const md = `| 게시물 | 유형 | 메모 |\n|---|---|---|\n| [[wiki/posts/${REEL}\\|짧은 별칭]] | review | review |\n| x | 기타 설명 | - |\n`;
+    const { html, issues } = await render(md);
+    expect(issues).toEqual([]);
+    expect(html).toContain(">짧은 별칭</a>");
+    expect(html).toContain("<td>후기</td>");
+    expect(html).toContain("<td>review</td>");
+    expect(html).toContain("<td>기타 설명</td>");
   });
 
   it("표 숫자 열: 값이 모두 숫자면 머리·칸에 num(8-3 C7)", async () => {
@@ -290,6 +302,37 @@ describe("references (W8, W9)", () => {
     expect(c.html).not.toContain("details");
     const d = await render(`- 여과 7건(${L(7)})`);
     expect(d.html).not.toContain("details");
+  });
+
+  it("한 목록에서 한 항목이라도 접히면 그 목록의 ':'·괄호 꼴 링크 줄은 모두 접는다(8-3 N4). 문장 속 링크는 그대로", async () => {
+    const L = (n: number) => Array.from({ length: n }, (_, i) => `[[wiki/posts/${i % 2 ? REEL : BLOG}]]`).join(", ");
+    const auto = "\n\n<!-- auto:start -->\n<!-- auto:end -->\n";
+    const file = "wiki/products/trofico-4drops.md";
+    const a = await render(`- **가** (7건): ${L(7)}\n- **나** (2건): ${L(2)}\n- 다는 [[wiki/posts/${BLOG}]]에서 본다${auto}`, { file });
+    expect(a.issues).toEqual([]);
+    expect(a.html.match(/<details class="more-posts">/g)).toHaveLength(2);
+    expect(a.html).toContain("<summary>게시물 2건<span");
+    expect(a.html).toMatch(/다는 <a [^>]+>브루스케타와 해물 오일파스타<\/a>에서 본다/);
+    const b = await render(`- **가** (6건): ${L(6)}\n- **나** (2건): ${L(2)}${auto}`, { file });
+    expect(b.html).not.toContain("details");
+  });
+
+  it("제품 '인플루언서가 강조한 포인트': 포인트마다 한 행(주장 + 건수), 펼치면 인용과 게시물 링크. 첫 행만 열림, 메모 목록은 행 밖(8-3 AI 티 1)", async () => {
+    const L = (n: number) => Array.from({ length: n }, (_, i) => `[[wiki/posts/${i % 2 ? REEL : BLOG}]]`).join(", ");
+    const auto = "\n\n<!-- auto:start -->\n<!-- auto:end -->\n";
+    const md = `## 인플루언서가 강조한 포인트\n\n집계 기준.\n\n- **부드럽다** (7건, 그중 2건 세트 공통): ${L(7)}\n  > "원문 하나" (본문 1문단)\n  - 건강 효능 표현\n- **향** (2건): ${L(2)}\n  > "원문 둘" (본문 2문단)\n- 그 밖에 (1건씩): **맛** ([[wiki/posts/${BLOG}]])\n\n## 다음${auto}`;
+    const { html, issues } = await render(md, { file: "wiki/products/trofico-4drops.md" });
+    expect(issues).toEqual([]);
+    expect(html).toContain('<ul class="pt-list">');
+    expect(html.match(/<details class="pt-row"/g)).toHaveLength(2);
+    expect(html.match(/<details class="pt-row" open>/g)).toHaveLength(1);
+    expect(html).toContain('<span class="pt-claim"><strong>부드럽다</strong></span><span class="pt-n">7건, 그중 2건 세트 공통</span>');
+    expect(html).not.toContain("more-posts");
+    expect(html).toContain("원문 하나");
+    expect(html).toContain("원문 둘");
+    expect(html).toMatch(/<\/details>\s*<ul>\s*<li>건강 효능 표현<\/li>/);
+    expect(html).toContain("그 밖에 (1건씩): <strong>맛</strong>");
+    expect(html.match(/<a href=/g)).toHaveLength(7 + 2 + 1 + 0);
   });
 
   it("인플루언서 허브는 게시물 링크만 든 출처 괄호를 span.srcs로 감싼다(8-3 A1)", async () => {

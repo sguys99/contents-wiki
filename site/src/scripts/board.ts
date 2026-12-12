@@ -72,7 +72,7 @@ function start(root: HTMLElement, data: PostsData, board: BoardData) {
         <label class="check"><input type="checkbox" id="b-rep"><span>위키 대표 이미지</span><span class="n"></span></label></div></fieldset>
       <button class="tbtn b-clear" type="button" data-b-clear>필터 지우기</button>
     </form>
-    <div class="filters-end b-end"><button class="btn filters-done" type="button" data-b-done>결과 보기</button></div></div>
+    <div class="filters-end b-end"><button class="tbtn" type="button" data-b-clear>필터 지우기</button><button class="btn filters-done" type="button" data-b-done>결과 보기</button></div></div>
     <div class="board-count"><p id="b-count" tabindex="-1" aria-live="polite"></p>
       <button class="tool filters-toggle" type="button" aria-expanded="false" aria-controls="b-sheet" data-b-toggle>${ic("filter")}<span>필터</span></button></div>
     <ul class="tiles" id="tiles"></ul>
@@ -289,7 +289,8 @@ function start(root: HTMLElement, data: PostsData, board: BoardData) {
     if (!b || !root.contains(b)) return;
     if (b.dataset.orient != null) set({ ...st, orient: b.dataset.orient as BoardState["orient"] }, () => $(`[data-orient="${b.dataset.orient}"]`, root));
     else if (b.hasAttribute("data-b-clear")) {
-      const inForm = !!b.closest("#b-form");
+      // 필터 띠·시트 바닥 줄의 지우기는 그 단추에 초점을 남긴다(시트 바닥은 게시물 목록 시트와 같은 꼴, 8-3 N8)
+      const inForm = !!b.closest("#b-form, .b-end");
       set(emptyBoardState(), () => (inForm ? b : $("#b-count", root)));
     } else if (b.hasAttribute("data-b-toggle")) sheet.open();
     else if (b.hasAttribute("data-b-done")) sheet.close(true);

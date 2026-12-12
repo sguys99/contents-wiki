@@ -76,6 +76,8 @@ for (const k of order) {
   groupsOut.push({ head, cells });
 }
 const titles = distinctTitles(posts);
+// 카드 실제 폭(8-3 N6): 80rem 넘으면 4열 약 18rem, 60~80rem 4열 약 22vw, 그 아래 2열 약 45vw. PostCover가 cover 크롭 배율을 곱한다
+const CARD_SIZES = "(min-width: 80rem) 18.5rem, (min-width: 60rem) 23vw, 45vw";
 ---
 <article class="hub wrap">
   <header class="hub-head">
@@ -105,7 +107,7 @@ const titles = distinctTitles(posts);
           <li class="camp-row">
             <h3 class="camp-head">{g.head}</h3>
             <ul class="post-grid camp-grid">
-              {g.cells.map((c) => (c ? <PostCard post={c} sd={sd} facts who={false} title={titles.get(c.id)} /> : <li class="card-empty" aria-hidden="true"></li>))}
+              {g.cells.map((c) => (c ? <PostCard post={c} sd={sd} facts who={false} title={titles.get(c.id)} sizes={CARD_SIZES} /> : <li class="card-empty" aria-hidden="true"></li>))}
             </ul>
           </li>
         ))}

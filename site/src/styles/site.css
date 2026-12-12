@@ -20,6 +20,9 @@
 
 /* 바탕 */
 *, *::before, *::after { box-sizing: border-box; }
+/* hidden 속성은 컴포넌트의 display 규칙보다 늘 앞선다(8-3 N1: .pp-strip{display:flex}가 숨긴 장면 띠를 드러냈다).
+   예외는 인쇄의 초안 두 칸(.draft-pane > [hidden], 더 구체적인 !important)뿐 */
+[hidden] { display: none !important; }
 html { -webkit-text-size-adjust: 100%; scroll-padding-top: var(--space-lg); scrollbar-color: var(--rule-strong) var(--surface); }
 body { margin: 0; background: var(--surface); color: var(--ink); font-family: var(--font-body); font-size: var(--text-md); font-weight: var(--weight-body); line-height: var(--leading-ui); word-break: keep-all; overflow-wrap: break-word; font-variant-numeric: lining-nums; }
 /* 짧은 쪽에서도 바닥글이 화면 아래에 붙는다(8-3 A6) */
@@ -351,7 +354,14 @@ a:visited { color: var(--link); }
   .post-head .meta.cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .post-head .meta.cols-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 }
-/* 메타 둘째 줄(8-3 B6): 반응·표기·원문 제목은 작고 흐리게, 칸 선 없이 첫 줄 칸 아래에 */
+/* 좁은 화면은 2열 고정, 홀수로 남는 마지막 칸은 두 칸 폭(8-3 N7) */
+@media (max-width: 40rem) {
+  .post-head .meta { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .post-head .meta .fill { grid-column: span 2; }
+}
+/* 메타 둘째 줄(8-3 B6): 반응·표기·원문 제목은 작고 흐리게, 칸 선 없이 첫 줄 칸 아래에.
+   수집일은 좋아요 값 옆 같은 줄(홀로 한 줄을 차지하지 않게, 8-3 N7) */
+.post-head .meta-2 .sub { display: inline; margin-left: var(--space-xs); white-space: nowrap; }
 .post-head .meta-2 { margin-top: calc(-1 * var(--space-2xs)); row-gap: var(--space-xs); }
 .post-head .meta-2 div { border-top: 0; padding-top: 0; }
 .post-head .meta-2 dt { font-size: var(--text-xs); }
@@ -583,6 +593,9 @@ dialog::backdrop { background: var(--scrim); }
 .pick[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
 .pick[aria-pressed="true"] .ic { display: inline-block; }
 .tile.is-picked .frame { outline: 3px solid var(--accent); outline-offset: -3px; }
+/* 사진 판에서는 담김 표시를 사진 테두리 하나로: 단추는 채우지 않고 체크 + 링크 색 글자(8-3 N9) */
+.tile-cap .pick[aria-pressed="true"] { background: none; border-color: transparent; color: var(--link); font-weight: 600; }
+.tile-cap .pick[aria-pressed="true"]:hover, .tile-cap .pick[aria-pressed="true"]:focus-visible { border-color: var(--rule-strong); }
 .more { display: flex; justify-content: center; padding-block: var(--space-xl); }
 .tray { position: fixed; left: 0; right: 0; bottom: 0; z-index: var(--z-sticky); background: var(--surface); border-top: var(--rule-hair) solid var(--rule-strong); box-shadow: var(--shadow-float); }
 .tray[hidden] { display: none; }
@@ -741,8 +754,10 @@ cite.ref { color: var(--ink-2); }
 /* 제품 페이지 사진 출처 번호(8-3 B10): 출처 글자와 같은 색, 점선 밑줄 → 쪽 끝 "출처 사진" 목록 */
 .prose .srcs a.srcn { color: inherit; text-decoration-style: dotted; white-space: nowrap; }
 .prose .srcs a.srcn:hover { color: var(--link); text-decoration-style: solid; }
-.prose .src-photos { margin-top: var(--space-3xl); font-size: var(--text-sm); color: var(--ink-2); line-height: 1.7; }
-.prose .src-photos h2 { margin-top: 0; padding-top: var(--space-md); font-family: var(--font-body); font-size: var(--text-sm); font-weight: 600; color: var(--ink-muted); }
+.prose .src-photos { margin-top: var(--space-2xl); font-size: var(--text-sm); color: var(--ink-2); line-height: 1.7; }
+/* 작은 절 머리(h2.h-minor와 같은 꼴, 8-3 AI 티 5) */
+.prose .src-photos h2 { margin-top: 0; padding-top: var(--space-md); font-family: var(--font-body); font-size: var(--text-md); font-weight: 600; color: var(--ink); }
+.prose .src-photos h2 + * { margin-top: var(--space-2xs); }
 .prose .src-photos ol { columns: 2 16rem; column-gap: var(--space-xl); }
 .prose .src-photos li { break-inside: avoid; overflow-wrap: anywhere; }
 .prose .src-photos li:target { background: var(--accent-wash); }
@@ -805,18 +820,45 @@ cite.ref { color: var(--ink-2); }
 .read-layout .prose > :not(.table-wrap):not(.pgrid):not(.ttools) { max-width: var(--f-measure); }
 .read-layout .prose > .table-wrap:not(.t-wide) { max-width: var(--f-measure); }
 .read-head { padding-bottom: var(--space-xl); grid-template-columns: minmax(0, 1fr); }
-.read-head .meta { max-width: var(--f-measure); margin-top: var(--space-xs); }
+.read-head .read-status { margin-top: var(--space-2xs); }
 .read-head .sub-line { font-family: var(--font-display); font-size: var(--text-lg); color: var(--ink-2); }
+/* 제품 "인플루언서가 강조한 포인트"(8-3 AI 티 1): 포인트 한 행 = 주장 + 건수, 선으로 나눈 목록. 펼치면 대표 인용과 게시물 링크.
+   글머리 기호·상자 없음. 메모 목록(건강 효능 표현 등)은 행 아래에 작게 늘 보인다 */
+.prose ul.pt-list { list-style: none; padding-left: 0; border-top: var(--rule-hair) solid var(--rule); }
+.prose ul.pt-list > li { margin: 0; border-bottom: var(--rule-hair) solid var(--rule); }
+.prose ul.pt-list > li > p { padding: var(--space-xs) 0; color: var(--ink-2); font-size: var(--text-sm); }
+.prose ul.pt-list > li > ul { margin: 0; padding: 0 0 var(--space-xs) var(--space-lg); font-size: var(--text-sm); color: var(--ink-2); }
+.pt-row > summary { display: grid; grid-template-columns: minmax(0, 1fr) auto 18px; align-items: baseline; gap: var(--space-md); padding: var(--space-xs) 0; min-height: 44px; cursor: pointer; list-style: none; }
+.pt-row > summary::-webkit-details-marker { display: none; }
+.pt-row > summary .ic { align-self: center; color: var(--ink-muted); transition: rotate var(--dur-micro) var(--ease-out); }
+.pt-row[open] > summary .ic { rotate: 180deg; }
+.pt-row > summary:hover .pt-claim strong { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.22em; }
+.pt-claim strong { font-weight: 500; color: var(--ink); }
+.pt-n { font-size: var(--text-sm); color: var(--ink-muted); text-align: right; font-variant-numeric: tabular-nums lining-nums; }
+.pt-body { padding: 0 0 var(--space-md); }
+.prose .pt-body > .quote { margin-top: 0; }
+.prose .pt-body > .pt-posts { margin-top: var(--space-sm); font-size: var(--text-sm); line-height: 1.75; color: var(--ink-2); }
+@media (max-width: 40rem) { .pt-row > summary { grid-template-columns: minmax(0, 1fr) 18px; row-gap: 0; } .pt-n { grid-row: 2; text-align: left; } }
 /* 종합 쪽 작성 기준 절(8-3 C2): 절 머리 아래 "항목 N개"로 접음. 상자 없이 글자 단추(.more-posts와 같은 꼴) */
 .prose .basis { font-size: var(--text-sm); }
-.prose .basis summary { display: inline-flex; align-items: center; gap: var(--space-2xs); min-height: 32px; color: var(--link); cursor: pointer; list-style: none; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.22em; }
+/* 요약 줄(8-3 N3): "항목 N개"(링크 꼴) + 항목 머리말 한 줄(흐린 글자, 넘치면 말줄임) */
+.prose .basis summary { display: flex; align-items: center; gap: var(--space-2xs); min-height: 32px; cursor: pointer; list-style: none; }
 .prose .basis summary::-webkit-details-marker { display: none; }
-.prose .basis summary:hover { text-decoration-thickness: 2px; }
+.prose .basis .basis-n { flex: none; color: var(--link); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.22em; }
+.prose .basis summary:hover .basis-n { text-decoration-thickness: 2px; }
+.prose .basis summary > .ic { color: var(--link); }
+.prose .basis .basis-keys { min-width: 0; margin-left: var(--space-xs); color: var(--ink-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.prose .basis[open] .basis-keys { visibility: hidden; }
 .prose .basis[open] summary .ic { rotate: 180deg; }
 .prose .basis[open] > summary + * { margin-top: var(--space-sm); }
 .prose .basis > * + * { margin-top: var(--space-sm); }
 .prose .basis ul { font-size: var(--text-md); }
 @media (max-width: 40rem) { .prose .basis summary { min-height: 44px; } }
+/* 작은 절 머리(8-3 AI 티 5): 내용이 적은 절(작성 기준, 관계)은 본문 글꼴 굵은 작은 제목 + 좁은 여백. 다음 절도 덜 띄운다 */
+.prose h2.h-minor { font-family: var(--font-body); font-size: var(--text-md); font-weight: 600; margin-top: var(--space-2xl); padding-top: var(--space-md); }
+.prose h2.h-minor:first-child { margin-top: 0; padding-top: 0; }
+.prose h2.h-minor + * { margin-top: var(--space-2xs); }
+.prose .basis + h2 { margin-top: var(--space-xl); }
 .terms { display: grid; gap: var(--space-sm); margin: 0; }
 .terms div { display: grid; grid-template-columns: 7rem minmax(0, 1fr); gap: var(--space-md); border-top: var(--rule-hair) solid var(--rule); padding-top: var(--space-xs); }
 .terms dt { font-weight: 600; }
@@ -844,7 +886,8 @@ cite.ref { color: var(--ink-2); }
 .hub-head h1 { font-size: var(--text-3xl); }
 .hub-head .who .handles { display: inline-flex; flex-wrap: wrap; gap: 0 var(--space-md); font-size: var(--text-sm); color: var(--ink-muted); }
 .hub-head .lede, .prod-text .lede { font-size: var(--text-lg); line-height: 1.6; color: var(--ink-2); }
-.hub-head .meta { grid-template-columns: repeat(auto-fill, minmax(min(100%, 7.5rem), 1fr)); margin-top: var(--space-xs); }
+/* auto-fit: 빈 칸 자리를 접어 칸 끝선이 내부 정보 띠 끝과 같다(8-3 N10) */
+.hub-head .meta { grid-template-columns: repeat(auto-fit, minmax(min(100%, 7.5rem), 1fr)); margin-top: var(--space-xs); }
 .hub-head .meta .wide { grid-column: span 2; }
 .hub > .prose { max-width: var(--f-measure); }
 .hub-posts { margin-top: var(--space-2xl); }
@@ -859,8 +902,9 @@ cite.ref { color: var(--ink-2); }
 .camp-grid { padding-top: var(--space-md); grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-xl) var(--space-lg); }
 .camp-rows.one .camp-grid { grid-template-columns: minmax(0, 1fr); }
 /* 허브의 관계 절: 소개·스타일 메모와 같은 절 머리(선 + 제목), 8-3 B13 */
-.hub > .hub-mini { margin-top: var(--section-gap); padding-top: var(--space-lg); border-top: var(--rule-hair) solid var(--rule); max-width: 45rem; }
-.hub > .hub-mini > h2 { font-size: var(--text-2xl); }
+.hub > .hub-mini { margin-top: var(--space-2xl); padding-top: var(--space-md); border-top: var(--rule-hair) solid var(--rule); max-width: 45rem; }
+/* 관계는 그림 하나뿐인 절이라 작은 절 머리(h2.h-minor와 같은 꼴, 8-3 AI 티 5) */
+.hub > .hub-mini > h2 { font-family: var(--font-body); font-size: var(--text-md); font-weight: 600; }
 .card-empty { min-width: 0; }
 
 /* 제품 페이지 */
@@ -869,17 +913,21 @@ cite.ref { color: var(--ink-2); }
 .prod-photo img { object-fit: cover; object-position: center 40%; } /* 회사 연출컷: 4:5 틀을 채운다(레터박스 없음, 7-8b). 게시물 사진·보드는 contain 유지 */
 .prod-text { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-md); }
 .prod-text h1 { font-size: var(--text-3xl); }
-.prod-text .sub { color: var(--ink-2); }
-.prod-text .meta { grid-template-columns: repeat(2, minmax(0, 1fr)); } /* 칸 끝선이 들쭉날쭉하지 않게 2열 고정(8-3 A11) */
-.prod-text .meta .wide { grid-column: span 2; }
-.pgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 10rem), 1fr)); gap: var(--space-lg) var(--space-md); margin: var(--space-md) 0 0; padding: 0; list-style: none; max-width: 52rem; }
+/* 제품 머리(8-3 AI 티 3): 칸 격자 대신 규격 한 줄(세리프), 건수 한 줄, 다른 이름은 작게. 선은 내부 정보 띠 하나 */
+.prod-text { gap: var(--space-xs); }
+.prod-text .spec-line { font-family: var(--font-display); font-size: var(--text-xl); line-height: 1.35; color: var(--ink-2); font-variant-numeric: lining-nums; }
+.prod-text .count-line { margin-top: var(--space-xs); font-variant-numeric: tabular-nums lining-nums; }
+.prod-text .aka { font-size: var(--text-sm); color: var(--ink-muted); }
+.prod-text .internal { margin-top: var(--space-md); }
+/* 제품 이미지 격자(8-3 N2): 본문 폭 안에서 칸 수를 사진 수에 맞춘다(4장이면 한 줄 4칸, 빈 칸 없음).
+   틀은 4:5로 고정하고 사진은 바탕 없이 contain + 아래 맞춤: 세로·가로 사진이 섞여도 캡션 시작선이 같고 띠가 생기지 않는다 */
+.pgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr)); gap: var(--space-lg) var(--space-md); margin: var(--space-md) 0 0; padding: 0; list-style: none; max-width: var(--f-measure); }
 .pimg { display: grid; gap: var(--space-2xs); align-content: start; min-width: 0; }
 .pimg > * + * { margin: 0; }
 .pimg-open { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
-/* 원본 비율 그대로(4:5 contain 띠 없음, 8-3 A11). 누끼 사진이 바탕에 뜨지 않게 사진 바탕만 깐다 */
-.pimg-open picture { display: block; background: var(--photo-well); }
-.pimg-open img { width: 100%; height: auto; }
-.pimg-name { font-family: var(--font-mono); font-size: var(--text-xs); color: var(--ink-muted); overflow-wrap: anywhere; margin-top: var(--space-2xs); }
+.pimg-open picture { display: block; aspect-ratio: var(--ratio-portrait); background: none; }
+.pimg-open img { width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; }
+.pimg-what { margin-top: var(--space-2xs); }
 .pimg-what { font-size: var(--text-sm); color: var(--ink); line-height: 1.55; }
 .pimg-use { font-size: var(--text-xs); color: var(--ink-muted); line-height: 1.55; }
 .prose .gaps-h { padding-top: var(--space-md); border-top: var(--rule-hair) solid var(--rule-strong); }
@@ -905,6 +953,15 @@ cite.ref { color: var(--ink-2); }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme]) .lead-photo .lead-day { display: none; }
   :root:not([data-theme]) .lead-photo .lead-night { display: contents; }
+}
+
+/* 다크의 작은 제품 썸네일(홈 제품 표, 협찬 전인 제품, 8-3 A4 후속): 흰·베이지 연출컷이 글자 옆에서 스티커처럼 뜨지 않게
+   사진 틀 바탕(--photo-well) 위에 여백을 두고 contain. 필터는 걸지 않는다(DESIGN.md "밝은 사진은 --photo-well 바탕 위에") */
+[data-theme="dark"] :is(.ptable, .none-grid) .frame { padding: var(--space-2xs); }
+[data-theme="dark"] :is(.ptable, .none-grid) .frame img { object-fit: contain; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) :is(.ptable, .none-grid) .frame { padding: var(--space-2xs); }
+  :root:not([data-theme]) :is(.ptable, .none-grid) .frame img { object-fit: contain; }
 }
 
 /* 목록 표(종합, 초안) */
@@ -1059,6 +1116,7 @@ cite.ref { color: var(--ink-2); }
 .tray-list li .tbtn { justify-self: end; }
 .tray [data-t-clear][hidden] { display: none; }
 .viewer-side .pick { min-height: var(--control-height); padding-inline: var(--space-md); font-size: var(--text-sm); border-color: var(--rule-strong); color: var(--ink); }
+.viewer-side .pick[aria-pressed="true"] { border-color: var(--accent); color: var(--accent-ink); } /* 채운 올리브 위 글자는 accent-ink(ink는 대비 미달) */
 
 @media (max-width: 60rem) {
   .ltools .count { margin-left: 0; width: 100%; min-height: 0; order: -1; }
@@ -1067,8 +1125,9 @@ cite.ref { color: var(--ink-2); }
   .board-sheet[data-open="true"] { position: fixed; inset: 0; z-index: var(--z-modal); background: var(--surface); padding: 0 var(--gutter); overflow-y: auto; overscroll-behavior: contain; }
   .board-sheet .board-filters { flex-direction: column; align-items: stretch; gap: var(--space-lg); border-top: 0; border-bottom: 0; padding-top: var(--space-md); }
   .board-sheet .board-filters .field, .board-sheet .board-filters .b-inf { min-width: 0; flex: none; }
-  .board-sheet .board-filters .tbtn { margin-left: 0; align-self: flex-start; }
-  .board-sheet .b-end { display: flex; justify-content: flex-end; }
+  /* 시트에서는 "필터 지우기"를 바닥 줄 왼쪽으로(게시물 목록 시트와 같은 바닥, 8-3 N8) */
+  .board-sheet .board-filters .b-clear { display: none; }
+  .board-sheet .b-end { display: flex; justify-content: space-between; }
   .board-count { align-items: center; border-top: var(--rule-hair) solid var(--rule-strong); }
   .prod-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }

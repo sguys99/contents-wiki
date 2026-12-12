@@ -16,22 +16,39 @@ const sources = Array.isArray(d.sources) ? d.sources.length : 0;
 let { html, headings } = await renderWiki(base, entry.body, entry.file);
 if (collection === "overviews") {
   // 작성 기준 절(`## 기준`, `## 기준과 한계`)은 절 머리를 남기고 본문을 접는다(8-3 C2, 사이트에서만. 위키 원문 순서 그대로)
-  html = html.replace(/(<h2 id="(기준|기준과-한계)">[\s\S]*?<\/h2>)([\s\S]*?)(?=<h2 |$)/, (_m, h: string, _id: string, rest: string) => {
-    const n = topLevelItems(rest);
-    return `${h}\n<details class="basis"><summary>${n ? `항목 ${n}개` : "펼치기"}<span class="ic i-down" aria-hidden="true"></span></summary>${rest}</details>\n`;
+  // 접힌 요약 줄은 "항목 N개" 뒤에 항목 머리말(":" 앞 글자)을 한 줄로 보여 무엇이 들었는지 알린다(8-3 N3). 절 머리는 작은 머리(h-minor, AI 티 5)
+  html = html.replace(/<h2 id="(기준|기준과-한계)">([\s\S]*?)<\/h2>([\s\S]*?)(?=<h2 |$)/, (_m, hid: string, htext: string, rest: string) => {
+    const items = topLevelItems(rest);
+    const keys = items.map(itemKey).filter((k): k is string => !!k);
+    const head = items.length ? `<span class="basis-n">항목 ${items.length}개</span>` : `<span class="basis-n">펼치기</span>`;
+    const tail = keys.length ? `<span class="basis-keys">${keys.join(", ")}</span>` : "";
+    return `<h2 id="${hid}" class="h-minor">${htext}</h2>\n<details class="basis"><summary>${head}<span class="ic i-down" aria-hidden="true"></span>${tail}</summary>${rest}</details>\n`;
   });
 }
-/** 첫 목록의 바깥 항목 수 */
-function topLevelItems(html: string): number {
+/** 첫 목록의 바깥 항목들: 안쪽 목록 앞까지의 HTML */
+function topLevelItems(html: string): string[] {
   let depth = 0;
-  let n = 0;
-  for (const m of html.matchAll(/<(\/?)(ul|ol|li)\b/g)) {
+  let at = -1;
+  const out: string[] = [];
+  for (const m of html.matchAll(/<(\/?)(ul|ol|li)\b[^>]*>/g)) {
+    if (at >= 0) {
+      out.push(html.slice(at, m.index));
+      at = -1;
+    }
     if (m[2] === "li") {
-      if (!m[1] && depth === 1) n++;
+      if (!m[1] && depth === 1) at = m.index + m[0].length;
     } else if (m[1]) depth--;
     else depth++;
   }
-  return n;
+  return out;
+}
+/** 항목 머리말: 태그를 걷은 글자의 ":"(또는 " =") 앞, 괄호 풀이는 뺀다. 짧은 이름이 아니면 없음 */
+function itemKey(li: string): string | null {
+  const text = li.replace(/<[^>]+>/g, "").replace(/&#x([0-9a-f]+);/gi, (_x, h: string) => String.fromCodePoint(parseInt(h, 16))).replace(/&amp;/g, "&").trim();
+  const m = /^([^:=。.]{1,24}?)\s*(?::|\s=)/.exec(text);
+  if (!m) return null;
+  const key = m[1].replace(/\([^)]*\)/g, "").trim();
+  return key && key.length <= 12 ? key : null;
 }
 const toc = headings.filter((x) => x.depth === 2);
 const title = collection === "company" ? "회사 기준" : String(d.title ?? id);
@@ -41,10 +58,8 @@ const title = collection === "company" ? "회사 기준" : String(d.title ?? id)
     <header class="page-head read-head">
       <h1>{title}</h1>
       {collection === "company" && <p class="sub-line">{String(d.name ?? "")}</p>}
-      <dl class="meta">
-        {collection === "overviews" ? <div><dt>근거 게시물</dt><dd>{sources}건</dd></div> : <div><dt>근거 자료</dt><dd>{sources}개</dd></div>}
-        <div><dt>고친 날</dt><dd class="num">{String(d.updated_at ?? "기록 없음")}</dd></div>
-      </dl>
+      {/* 메타 칸 대신 한 줄 상태(8-3 AI 티 3) */}
+      <p class="status read-status">{collection === "overviews" ? `근거 게시물 ${sources}건` : `근거 자료 ${sources}개`}, 고친 날 {String(d.updated_at ?? "기록 없음")}</p>
     </header>
   </div>
   <div class="read-layout wrap">

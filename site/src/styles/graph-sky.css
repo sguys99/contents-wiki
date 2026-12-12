@@ -34,8 +34,11 @@
 @media (max-width: 64rem) { .gsky__ledger { width: 15rem; } }
 @media (max-width: 45rem) {
   .gsky__ledger, .gsky__ledger.is-topic, .gsky__ledger.is-compact { left: 0; right: 0; top: 0; width: auto; max-width: none; max-height: none; padding: var(--space-xs) var(--gutter); overflow-x: auto; overflow-y: hidden; scrollbar-width: none; background: var(--g-room); border-bottom: var(--rule-hair) solid var(--g-room-rule); }
-  .gsky__rows { display: flex; gap: var(--space-xs); border: 0; width: max-content; }
-  .gsky__row, .gsky__trow { display: inline-flex; align-items: center; gap: var(--space-xs); width: auto; padding: 0 var(--space-sm); border: var(--rule-hair) solid var(--g-room-rule-strong); border-radius: var(--radius-control); white-space: nowrap; }
+  /* 좁은 화면 장부는 테두리 칩 대신 글자 줄(8-3 N11): 항목 사이는 간격, 고른 항목은 밑줄 2px(도구 보기 토글과 같은 꼴) */
+  .gsky__rows { display: flex; gap: var(--space-lg); border: 0; width: max-content; }
+  .gsky__row, .gsky__trow { display: inline-flex; align-items: center; gap: var(--space-xs); width: auto; padding: 0; border: 0; border-radius: 0; white-space: nowrap; }
+  .gsky__row:hover, .gsky__trow:hover { background: none; }
+  .gsky__row[aria-pressed="true"], .gsky__trow[aria-pressed="true"] { background: none; box-shadow: inset 0 -2px 0 var(--g-room-ink); }
   .gsky__name { font-size: var(--text-base); }
   .gsky__avoid { margin-left: 4px; }
 }

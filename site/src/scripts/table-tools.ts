@@ -1,4 +1,4 @@
-// 8행 이상 표의 도구 (01 5.10): 표 위 "표에서 찾기"(행 글자 부분 일치) + 행 수 알림, 숫자·날짜 열과 제품·분류·유형 열 정렬.
+// 8행 이상 표의 도구 (01 5.10): 숫자·날짜 열과 제품·분류·유형 열 정렬. 15행을 넘는 표만 표 위 "표에서 찾기"(행 글자 부분 일치) + 행 수 알림(8-3)
 // 정렬은 시안 .dtable 규칙: 처음 누르면 내림차순, 다시 누르면 오름차순. 빈 값은 늘 아래
 import { announce } from "./live.ts";
 
@@ -9,13 +9,20 @@ const cellText = (td: Element | undefined) => (td?.textContent ?? "").replace(/\
 const numOf = (s: string) => Number(s.replace(/[^\d.-]/g, ""));
 
 let seq = 0;
+/** 찾기 칸을 붙이는 행 수 문턱(이 수를 넘는 표만) */
+export const FIND_OVER = 15;
 export function tableTools(table: HTMLTableElement) {
   const tbody = table.tBodies[0];
   if (!tbody) return;
   const rows = [...tbody.rows];
-  const n = ++seq;
   const wrap = table.closest(".table-wrap") ?? table;
   const label = wrap.getAttribute("aria-label")?.replace(/ 표$/, "") ?? "표";
+  // "표에서 찾기"와 행 수는 한눈에 훑기 어려운 긴 표(FIND_OVER행 초과)에만. 짧은 표는 정렬만(8-3 AI 티 4)
+  if (rows.length > FIND_OVER) findBar(wrap, rows, label, ++seq);
+  sortHeads(table, tbody, rows);
+}
+
+function findBar(wrap: Element, rows: HTMLTableRowElement[], label: string, n: number) {
   const bar = document.createElement("div");
   bar.className = "ttools";
   bar.innerHTML = `<label class="field"><span class="label">표에서 찾기</span><input class="input" type="search" id="tt-${n}" autocomplete="off" spellcheck="false" aria-describedby="tt-${n}-n"></label>
@@ -46,7 +53,9 @@ export function tableTools(table: HTMLTableElement) {
       input.dispatchEvent(new Event("input"));
     }
   });
+}
 
+function sortHeads(table: HTMLTableElement, tbody: HTMLTableSectionElement, rows: HTMLTableRowElement[]) {
   // 정렬할 열
   const heads = [...(table.tHead?.rows[0]?.cells ?? [])];
   heads.forEach((th, ci) => {

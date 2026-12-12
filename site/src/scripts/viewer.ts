@@ -87,9 +87,9 @@ export function openViewer(items: ViewerItem[], index: number, opts: ViewerOpts 
       <div class="viewer-photo" data-v-photo></div>
       <div class="viewer-side">
         ${opts.title ? `<p class="status">${esc(opts.title)}</p>` : ""}
-        <dl>${(it.rows ?? []).map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}
-          ${it.path ? `<div><dt>경로</dt><dd class="mono">${esc(it.path)}</dd></div>` : ""}</dl>
-        ${it.path || opts.extra ? `<div class="row">${opts.extra ? opts.extra(i) : ""}${it.path ? `<button class="tbtn" type="button" data-v-copy>${ic("copy")}경로 복사</button>` : ""}</div>` : ""}
+        ${it.rows?.length ? `<dl>${it.rows.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>` : ""}
+        ${/* 파일 경로는 화면에 늘어놓지 않고 복사 단추 안에(복사 결과는 그대로, 가리키면 title로 보인다. 8-3 AI 티 2) */ ""}
+        ${it.path || opts.extra ? `<div class="row">${opts.extra ? opts.extra(i) : ""}${it.path ? `<button class="tbtn" type="button" data-v-copy title="${esc(it.path)}">${ic("copy")}경로 복사</button>` : ""}</div>` : ""}
         ${items.length > 1 ? `<div class="row v-nav">
           <button class="tool" type="button" data-v-prev aria-label="이전 사진"${i === 0 ? " disabled" : ""}>${ic("left")}</button>
           <span class="status num">${i + 1} / ${items.length}</span>

@@ -27,6 +27,7 @@ import { type SiteIndex, type IndexEntry, loadSiteIndex } from "./wiki-index.ts"
 import { type MediaResolver, type ResolvedMedia, defaultMediaResolver, rawKind, mediaUrl, PHOTO_WIDTHS } from "./media.ts";
 import { photoVariants, fallbackVariant } from "./media-core.ts";
 import { linkLabel, productShortName } from "./names.ts";
+import { TYPE } from "./list-logic.ts";
 import { repoRoot, toRepoPath } from "./repo.ts";
 import { postMediaData, type PostMedia } from "./post-media.ts";
 import { quoteFigures, checkNotes, wrapPostLocations, refIds, overviewTables, clock, sceneTimeLabel, glueLocPunct } from "./remark-vp-blocks.ts";
@@ -227,7 +228,11 @@ export function remarkVpWiki(options: VpWikiOptions = {}) {
       return [SKIP, idx + parts.length];
     });
 
-    // 2b. 허브의 게시물 링크 더미(8-3 A1): ", "로만 이어진 게시물 링크가 6개를 넘으면 문단 밖 <details>로 접는다
+    // 2a. 제품 "인플루언서가 강조한 포인트": 포인트마다 한 행(주장 + 건수), 게시물 링크·인용은 행을 펼칠 때(첫 행만 열림, 8-3 AI 티 1)
+    if (self?.collection === "products") pointRows(tree);
+
+    // 2b. 허브의 게시물 링크 더미(8-3 A1): ", "로만 이어진 게시물 링크가 6개를 넘으면 문단 밖 <details>로 접는다.
+    //     한 목록 안에서 한 항목이라도 접히면 그 목록의 다른 항목도 같은 꼴로 접는다(8-3 N4)
     if (self?.collection === "products" || self?.collection === "influencers") foldPostRuns(tree);
 
     // 3. 임베드만 있는 문단 → 사진 격자
@@ -283,6 +288,15 @@ export function remarkVpWiki(options: VpWikiOptions = {}) {
     visit(tree, "table", (node: Table, idx, parent: Parent | undefined) => {
       if (!parent || idx === undefined || (parent as unknown as HBlock).data?.hName === "div") return;
       const head = node.children[0]?.children.map((c) => mdText(c)).join(", ") ?? "";
+      // "유형" 열의 content_type 값(review·promo·recipe…)은 화면에서 한글 유형 이름으로(8-3 AI 티 2, 7-12처럼 웹에서만. 위키 원문은 그대로)
+      const ti = node.children[0]?.children.findIndex((c) => mdText(c).trim() === "유형") ?? -1;
+      if (ti >= 0) {
+        for (const r of node.children.slice(1)) {
+          const c = r.children[ti];
+          const v = c ? mdText(c).trim() : "";
+          if (c && Object.hasOwn(TYPE, v) && c.children.every((k) => k.type === "text")) c.children = [{ type: "text", value: TYPE[v] }];
+        }
+      }
       // 숫자 열: 값이 모두 숫자(빈칸·"-" 빼고)면 머리·칸에 num(오른쪽 정렬·고정폭, 8-3 C7, DESIGN.md "표 숫자")
       const ncol = node.children[0]?.children.length ?? 0;
       for (let ci = 0; ci < ncol; ci++) {
@@ -385,7 +399,7 @@ export function remarkVpWiki(options: VpWikiOptions = {}) {
           const file = target.split("/").pop() ?? target;
           links.push({ kind: "product-photo-ref", target, resolved: m.source });
           const open = h("button", { type: "button", className: ["pimg-open"], dataMedia: m.id!, dataPath: file, dataLabel: file, ariaLabel: `${file} 크게 보기` }, [
-            picture(base, m, `${name} 제품 사진`, { sizes: "(min-width: 48rem) 12rem, 45vw" }),
+            picture(base, m, `${name} 제품 사진`, { sizes: "(min-width: 48rem) 10rem, 45vw" }),
           ]);
           const cell = (k: number) => (r.children[k]?.children ?? []) as unknown as RootContent[];
           return {
@@ -393,7 +407,7 @@ export function remarkVpWiki(options: VpWikiOptions = {}) {
             data: { hName: "li", hProperties: { className: ["pimg"] } },
             children: [
               { type: "paragraph", children: [inline(open)] },
-              { type: "vpBlock", data: { hName: "p", hProperties: { className: ["pimg-name"] } }, children: [{ type: "text", value: file }] },
+              // 파일 이름은 캡션에 쓰지 않는다: 사진을 누르면 보기 창의 "경로 복사"가 같은 이름을 복사한다(8-3 AI 티 2)
               { type: "vpBlock", data: { hName: "p", hProperties: { className: ["pimg-what"] } }, children: cell(1) },
               { type: "vpBlock", data: { hName: "p", hProperties: { className: ["pimg-use"] } }, children: cell(2) },
             ],
@@ -451,7 +465,9 @@ export function remarkVpWiki(options: VpWikiOptions = {}) {
           href += `#${slug}`;
         }
         links.push({ kind: "wiki", target, resolved: hh });
-        const a = inline(h("a", { href }, [alias ?? linkLabel(collection, entry.data, entry.id)]));
+        // 별칭이 stem 조각("251025 ccma243", 표의 게시물 열)이면 사람이 읽는 short_title로(8-3 AI 티 2, 표시만)
+        const label = alias && !(collection === "posts" && STEM_ALIAS.test(alias)) ? alias : linkLabel(collection, entry.data, entry.id);
+        const a = inline(h("a", { href }, [label]));
         return collection === "posts" && !anchor ? postNode(a) : a;
       }
 
@@ -611,6 +627,9 @@ export function gifLoop(base: string, m: ResolvedMedia, alt: string): ElementCon
   );
 }
 
+/** 게시물 링크 별칭 가운데 stem 조각(YYMMDD + 핸들): 화면에서는 short_title로 바꾼다 */
+export const STEM_ALIAS = /^\d{6} [\w.-]+$/;
+
 type PostMarked = PhrasingContent & { vpPost?: true };
 const postNode = (n: PhrasingContent): PhrasingContent => Object.assign(n, { vpPost: true as const });
 const isPost = (n: unknown) => !!(n as PostMarked | undefined)?.vpPost;
@@ -622,28 +641,104 @@ export const FOLD_OVER = 6;
  * 문단 안에서 ", "로만 떨어져 이어진 게시물 링크가 FOLD_OVER개를 넘으면 그 줄을 빼서 문단 바로 뒤 <details class="more-posts">로 옮긴다.
  * 링크를 감싼 "(…)" 괄호와 링크 앞 ": "는 같이 뺀다. 링크와 순서는 그대로(표시만, 위키 원문은 그대로)
  */
+/**
+ * 제품 "인플루언서가 강조한 포인트" 목록(8-3 AI 티 1): 항목 "**주장** (N건, …): 게시물 링크…" + 인용 + (메모 목록)을
+ * <details class="pt-row">로 바꾼다. 요약 줄 = 주장 + 건수(괄호 안 글자 그대로), 펼치면 대표 인용과 게시물 링크.
+ * 첫 행만 열어 대표 인용 하나가 보인다. 메모 목록(건강 효능 표현 등)은 접지 않고 행 아래에 둔다. 위키 원문·인용 글자는 그대로
+ */
+export function pointRows(tree: Root) {
+  const kids = tree.children;
+  const start = kids.findIndex((n) => n.type === "heading" && n.depth === 2 && mdText(n) === "인플루언서가 강조한 포인트");
+  if (start < 0) return;
+  let first = true;
+  for (let i = start + 1; i < kids.length; i++) {
+    const n = kids[i];
+    if (n.type === "heading") break;
+    if (n.type !== "list") continue;
+    let rows = 0;
+    for (const li of n.children) {
+      const [para, ...rest] = li.children;
+      if (para?.type !== "paragraph" || para.children[0]?.type !== "strong") continue;
+      const after = para.children[1];
+      const m = after?.type === "text" ? /^\s*\(([^)]*)\)\s*:?\s*/.exec(after.value) : null;
+      if (!m || after?.type !== "text") continue;
+      const links = [...para.children.slice(2)];
+      const tailText = after.value.slice(m[0].length);
+      if (tailText) links.unshift({ type: "text", value: tailText });
+      const notes = rest.filter((c) => c.type === "list");
+      const body = rest.filter((c) => c.type !== "list");
+      const postsP = { type: "paragraph", children: links, vpNoFold: true, data: { hProperties: { className: ["pt-posts"] } } } as unknown as RootContent;
+      const summary = {
+        type: "vpBlock",
+        data: { hName: "summary" },
+        children: [
+          { type: "vpBlock", data: { hName: "span", hProperties: { className: ["pt-claim"] } }, children: [para.children[0]] },
+          { type: "vpBlock", data: { hName: "span", hProperties: { className: ["pt-n"] } }, children: [{ type: "text", value: m[1] }] },
+          inline(h("span", { className: ["ic", "i-down"], ariaHidden: "true" })),
+        ],
+      };
+      const row = {
+        type: "vpBlock",
+        data: { hName: "details", hProperties: { className: ["pt-row"], open: first || undefined } },
+        children: [summary, { type: "vpBlock", data: { hName: "div", hProperties: { className: ["pt-body"] } }, children: [...body, ...(links.length ? [postsP] : [])] }],
+      } as unknown as RootContent;
+      first = false;
+      li.children = [row, ...notes] as typeof li.children;
+      rows++;
+    }
+    if (rows) {
+      const d = ((n as { data?: Record<string, unknown> }).data ??= {});
+      d.hProperties = { className: ["pt-list"] };
+    }
+  }
+}
+
+/** 문단 안 ", "로 이어진 게시물 링크 줄들의 [시작, 끝, 개수] */
+function postRuns(kids: PhrasingContent[]): Array<[number, number, number]> {
+  const out: Array<[number, number, number]> = [];
+  for (let i = 0; i < kids.length; i++) {
+    if (!isPost(kids[i])) continue;
+    let j = i;
+    let n = 1;
+    while (j + 2 < kids.length && kids[j + 1].type === "text" && SEP.test((kids[j + 1] as Text).value) && isPost(kids[j + 2])) {
+      j += 2;
+      n++;
+    }
+    out.push([i, j, n]);
+    i = j;
+  }
+  return out;
+}
+
 export function foldPostRuns(tree: Root) {
+  // 접힘 문턱 통일(8-3 N4): 바로 아래 항목 문단 가운데 하나라도 FOLD_OVER개를 넘는 목록은, 그 목록의 모든 항목에서
+  // "주장 (N건): 링크…"·"(링크…)" 꼴의 게시물 링크 줄을 개수와 상관없이 접는다(한 목록 안에 펼친 링크와 접힌 링크가 섞이지 않게)
+  const foldAll = new Set<Parent>();
+  visit(tree, "list", (list: Parent) => {
+    const items = list.children as Parent[];
+    const big = items.some((li) => li.children.some((c) => c.type === "paragraph" && postRuns((c as Paragraph).children).some(([, , n]) => n > FOLD_OVER)));
+    if (big) for (const li of items) foldAll.add(li);
+  });
   visit(tree, "paragraph", (node: Paragraph, idx, parent: Parent | undefined) => {
-    if (!parent || idx === undefined) return;
+    if (!parent || idx === undefined || (node as { vpNoFold?: boolean }).vpNoFold) return;
     const kids = node.children;
     const folds: PhrasingContent[][] = [];
+    const all = foldAll.has(parent);
     for (let i = 0; i < kids.length; i++) {
       if (!isPost(kids[i])) continue;
-      let j = i;
-      let n = 1;
-      while (j + 2 < kids.length && kids[j + 1].type === "text" && SEP.test((kids[j + 1] as Text).value) && isPost(kids[j + 2])) {
-        j += 2;
-        n++;
-      }
-      if (n <= FOLD_OVER) {
-        i = j;
+      const [, j, n] = postRuns(kids.slice(i))[0];
+      const jj = i + j;
+      const prev = kids[i - 1];
+      const next = kids[jj + 1];
+      // 목록 통일로 접는 짧은 줄은 출처 꼴(앞이 ":" 또는 "(" … ")")일 때만. 문장 속 링크는 그대로
+      const listLike = prev?.type === "text" && (/:\s*$/.test(prev.value) || (/\(\s*$/.test(prev.value) && next?.type === "text" && /^\s*\)/.test(next.value)));
+      if (n <= FOLD_OVER && !(all && listLike)) {
+        i = jj;
         continue;
       }
-      const run = kids.slice(i, j + 1);
-      const prev = kids[i - 1];
-      const next = kids[j + 1];
+      const run = kids.slice(i, jj + 1);
       let from = i;
-      let to = j;
+      let to = jj;
       if (prev?.type === "text" && next?.type === "text" && /\(\s*$/.test(prev.value) && /^\s*\)/.test(next.value)) {
         prev.value = prev.value.replace(/\(\s*$/, "");
         next.value = next.value.replace(/^\s*\)/, "");

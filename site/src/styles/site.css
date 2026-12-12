@@ -664,6 +664,8 @@ html:has(body.has-menu) { overflow-y: hidden; }
 .read .page-head .sub { font-size: var(--text-sm); color: var(--ink-muted); }
 .prose blockquote { margin: var(--space-lg) 0 0; padding: 0 0 0 var(--space-lg); border-left: var(--rule-hair) solid var(--rule-strong); font-family: var(--f-quote-face); font-variant-numeric: lining-nums; line-height: 1.85; color: var(--ink-2); }
 .prose blockquote p + p { margin-top: var(--space-xs); }
+/* 인용 안 줄바꿈(원문 줄)을 화면에 그대로 보인다. Obsidian(엄격한 줄바꿈 꺼짐, 기본)과 같다(8-1). 연속 공백은 HTML처럼 하나로 */
+.prose blockquote p { white-space: pre-line; }
 .prose blockquote .loc { font-family: var(--font-body); font-size: var(--text-xs); color: var(--ink-muted); white-space: nowrap; }
 .prose cite, cite.ref { font-style: normal; }
 cite.ref { color: var(--ink-2); }

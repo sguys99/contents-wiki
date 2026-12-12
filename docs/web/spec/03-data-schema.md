@@ -413,3 +413,9 @@ CI에서는 이 점검 앞에 `uv run python scripts/lint_wiki.py`를 돌려 오
 - **브라우저**: `data.ts open()`이 봉투면 저장된 K_enc로 풀고(가져온 `CryptoKey`는 페이지마다 한 번), gzip이면 바로 푼다. 실패는 모두 `DataOpenError`(그 영역만 실패, 검색은 "검색 색인을 열 수 없습니다.").
 - **복사 글자(6.5·4절)**: 인용·행 복사 글자의 `[[references/…]]`는 `{자료} p.N` 또는 파일 이름으로 바꿔 싣는다(`plainRefs`). 제품 사진 격자의 `data-path`도 파일 이름만.
 - **내부 파일 이름(4절 보충)**: 위키 서술(인용 밖)의 `meta.json`은 "수집 메타데이터", `references/`(코드 글자)는 "회사 자료 폴더"로 그린다(`maskInternalNames`, remark 0단계). 검색 색인도 같은 변환을 거쳐 S1 경고 5건이 0이 됐다. 위키 원문은 그대로다.
+
+## 구현 메모 (8-1)
+
+- **인용 줄바꿈**: 인용 문단은 원문 줄바꿈 글자(`\n`)를 HTML에 그대로 두고, 화면 줄바꿈은 CSS `.prose blockquote p { white-space: pre-line }`이 맡는다. 그전에는 여러 줄 인용 399개 중 396개가 화면에서 한 줄로 이어졌다(Obsidian은 엄격한 줄바꿈 꺼짐이 기본이라 줄을 바꾼다). 연속 공백은 HTML·Obsidian처럼 하나로 보인다(인용 4개). 시험: `remark-vp-wiki.test.ts` "여러 줄 인용은 화면에서도 줄을 바꾼다".
+- **E6 범위**: 목록 안에 들여쓴 인용(`- 훅:` 아래 `  > "…"`, 253개)도 대조한다(693 → 946개). 원본의 Markdown 이스케이프(`\-` 등, templates.md 0절)는 풀어서, 렌더 글자의 `.sr`("새 창")는 빼고 대조한다.
+- **화면 기준 점검**: `docs/web/mockups/tools/integrity.mjs`가 로그인한 헤드리스 Chrome으로 복호화된 DOM을 순회해 페이지 1:1, 내부 주소 응답·이미지 해독, 앵커, 인용·표·각주·절 제목·메타 칸을 원본과 대조한다(결과 `docs/web/review/8-1-data.md`).

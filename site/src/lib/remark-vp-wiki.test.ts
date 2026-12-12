@@ -1,5 +1,5 @@
 // 위키 문법 변환기 시험 (03 4절 표의 행마다, 11절 "변환기 표 각 행"). Astro와 같은 처리기(createVpRenderer)로 돌린다.
-import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
@@ -297,6 +297,12 @@ describe("본문 요소", () => {
     const { html } = await render(`> "첫 줄\n> 둘째 줄" (캡션 3~4줄, [[wiki/posts/${REEL}]])`);
     expect(html).toContain("첫 줄\n둘째 줄");
     expect(html).toMatch(/<span class="loc">\(캡션 3~4줄, <a href="[^"]+">토마토 샐러드<\/a>\)<\/span>/);
+  });
+
+  it("여러 줄 인용은 화면에서도 줄을 바꾼다(8-1): 인용 문단에 white-space: pre-line", () => {
+    // HTML은 줄바꿈 글자를 그대로 두고(위 시험), 화면 줄바꿈은 CSS가 맡는다. 빠지면 Obsidian과 달리 한 줄로 이어진다
+    const css = readFileSync(path.join(import.meta.dirname, "../styles/site.css"), "utf8");
+    expect(css).toMatch(/\.prose blockquote p\s*\{[^}]*white-space:\s*pre-line/);
   });
 
   it("물결 하나는 취소선이 아니다(범위 표기), 두 개는 취소선", async () => {

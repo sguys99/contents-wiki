@@ -464,16 +464,19 @@ function walk(dir) {
 }
 
 /** 원본 본문의 > "..." 인용에서 따옴표로 감싼 원문 부분(여러 줄이면 줄바꿈 포함) */
+// 목록 안에 들여쓴 인용(- 훅: … 다음 줄 "  > \"…\"")도 본다(8-1). Markdown 이스케이프(\-, \* 등)는 화면에 글자만 남으므로 풀어서 대조한다
 function blockQuotes(body) {
   const out = [];
   const lines = body.split("\n");
   for (let i = 0; i < lines.length; i++) {
-    if (!/^> ?"/.test(lines[i])) continue;
+    const ind = /^(\s*)> ?"/.exec(lines[i])?.[1];
+    if (ind === undefined) continue;
     const block = [];
-    while (i < lines.length && lines[i].startsWith(">")) block.push(lines[i++].replace(/^> ?/, ""));
+    while (i < lines.length && lines[i].startsWith(`${ind}>`)) block.push(lines[i++].slice(ind.length).replace(/^> ?/, ""));
+    i--;
     const text = block.join("\n");
     const m = /^("[\s\S]*["”])/.exec(text.replace(/\s*\([^()]*(?:\([^()]*\)[^()]*)*\)\s*$/, ""));
-    if (m) out.push(m[1]);
+    if (m) out.push(m[1].replace(/\\([\\`*_{}\[\]()#+\-.!|~<>])/g, "$1"));
   }
   return out;
 }
@@ -482,6 +485,8 @@ function mainText(htmlText) {
   const m = /<main[^>]*>([\s\S]*)<\/main>/.exec(htmlText);
   const s = (m ? m[1] : htmlText)
     .replace(/<script[\s\S]*?<\/script>/g, "")
+    // 화면 읽기 전용 글자(외부 링크 뒤 "새 창")는 보이는 글자가 아니다. 인용 안 주소 자동 링크에 붙는다(8-1)
+    .replace(/<span class="sr">[^<]*<\/span>/g, "")
     .replace(/<br\s*\/?>/g, "\n")
     .replace(/<[^>]+>/g, "")
     .replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (all, g) =>

@@ -34,6 +34,14 @@ export function liftLede(body: string, title: string): { lede: string | null; bo
   return { lede, body: out.join("\n").replace(/^\n+/, "") };
 }
 
+/**
+ * 렌더한 HTML에서 인라인 <code>를 벗겨 보통 글자로 둔다. 머리 요약·목록 한 줄 설명·빈칸 목록처럼 페이지 일부만 렌더하는 곳에서 쓴다(7-8b).
+ * 고정폭은 본문의 stem·경로에만 쓴다. 글자는 그대로다(태그만 뺀다)
+ */
+export function plainInlineCode(html: string): string {
+  return html.replace(/<code(?:\s[^>]*)?>([\s\S]*?)<\/code>/g, "$1");
+}
+
 /** `## {제목}` 줄만 지운다(아래 auto 구역은 렌더러가 빼고, 각주 정의는 남긴다) */
 export function dropHeading(body: string, title: string): string {
   return body

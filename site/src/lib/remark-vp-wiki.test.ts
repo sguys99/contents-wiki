@@ -235,6 +235,27 @@ describe("references (W8, W9)", () => {
     expect(html).not.toContain("소개서 p7");
   });
 
+  it("같은 자료의 이어진 쪽은 한 cite로 합치고, 출처만 든 괄호는 span.srcs로 감싼다(7-8b, 표시만)", async () => {
+    const md = "사업 ([[references/VANAPLACE Introduction.pdf#page=1]], [[references/VANAPLACE Introduction.pdf#page=3]], [[references/VANAPLACE Introduction.pdf#page=10]]) 끝";
+    const { html, issues } = await render(md);
+    expect(issues).toEqual([]);
+    expect(html).toContain('사업 <span class="srcs">(<cite class="ref">VANAPLACE Introduction p.1, 3, 10</cite>)</span> 끝');
+  });
+
+  it("다른 자료가 끼면 거기서 끊고 원문 순서를 지킨다", async () => {
+    const md = "([[references/A.pdf#page=5]], [[references/B.pdf#page=9]], [[references/B.pdf#page=7]], [[references/A.pdf#page=6]])";
+    const { html } = await render(md);
+    expect(html).toContain('<span class="srcs">(<cite class="ref">A p.5</cite>, <cite class="ref">B p.9, 7</cite>, <cite class="ref">A p.6</cite>)</span>');
+  });
+
+  it("출처 말고 다른 글이 섞인 괄호는 감싸지 않는다. 인용 위치 괄호(span.loc)도 그대로", async () => {
+    const { html } = await render("가 ([[references/A.pdf#page=1]] 참고)");
+    expect(html).not.toContain("srcs");
+    const q = await render('> "원문" ([[references/A.pdf#page=1]], [[references/A.pdf#page=2]])');
+    expect(q.html).toContain('<cite class="ref">A p.1, 2</cite>');
+    expect(q.html).not.toContain("srcs");
+  });
+
   it("#page 형식이 틀리면 E1", async () => {
     const { issues } = await render("[[references/자료.pdf#p7]]");
     expect(rules(issues)).toEqual(["E1"]);

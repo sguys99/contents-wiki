@@ -2,7 +2,7 @@
 import { describe, expect, it } from "vitest";
 import { splitQuote, quoteCopyText, rowCopyText, quoteSource, splitLocations } from "./remark-vp-blocks.ts";
 import { parseGaps, parsePoints, boldLead, distinctTitles, recentPosts, boardCount, countChecks, type PostInfo, type SiteData } from "./site-data.ts";
-import { firstSentence, liftLede, dropHeading, liftGaps, sceneNotes, draftFiles, overviewBlurb, instaTitle } from "./page-text.ts";
+import { firstSentence, liftLede, dropHeading, liftGaps, sceneNotes, draftFiles, overviewBlurb, instaTitle, plainInlineCode } from "./page-text.ts";
 import type { PostMedia } from "./post-media.ts";
 
 const STEM = "20260306-insta-lalajipbop-DVi-5NAEtK2";
@@ -131,6 +131,10 @@ describe("머리 요약(S10)", () => {
   });
   it("절 첫 줄이 목록이면 떼지 않는다", () => {
     expect(liftLede("## 소개\n- 항목", "소개").lede).toBeNull();
+  });
+  it("머리 요약의 인라인 코드는 보통 글자로(7-8b)", () => {
+    expect(plainInlineCode('계정 <code>easy_meal_</code>의 글, 경로 <code class="path">raw/a.json</code>')).toBe("계정 easy_meal_의 글, 경로 raw/a.json");
+    expect(plainInlineCode("<p>코드 없음</p>")).toBe("<p>코드 없음</p>");
   });
   it("허브 auto 절 머리만 지운다", () => {
     expect(dropHeading("## 게시물\n<!-- auto:start -->\nx\n<!-- auto:end -->", "게시물")).toBe("<!-- auto:start -->\nx\n<!-- auto:end -->");

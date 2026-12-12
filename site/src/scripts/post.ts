@@ -271,7 +271,12 @@ function init(ui: Ui, island: Island) {
     back.innerHTML = rs.length
       ? `<span>본문</span>${rs.map((r) => `<a href="#${r.id}">${esc(r.section || "위치")}</a>`).join("")}`
       : `<span>본문에서 번호로 가리키지 않는 ${ui.kind === "blog" ? "사진" : "슬라이드"}</span>`;
-    $$("[data-pp-go]", pp).forEach((b) => b.setAttribute("aria-current", String(Number(b.dataset.ppGo) === k)));
+    $$("[data-pp-go]", pp).forEach((b) => {
+      const n = Number(b.dataset.ppGo);
+      b.setAttribute("aria-current", String(n === k));
+      // 띠의 현재 장 ±4는 바로 받는다(스크롤 영역 안 lazy 사진이 늦게 떠 빈 칸으로 보이지 않게, 7-8b)
+      if (Math.abs(n - k) <= 4) for (const img of b.querySelectorAll("img")) if (img.loading !== "eager") img.loading = "eager";
+    });
     const cb = $<HTMLElement>(`[data-pp-go="${k}"]`, pp);
     const strip = cb?.closest<HTMLElement>(".pp-strip");
     if (cb && strip) strip.scrollTo({ left: cb.offsetLeft - strip.clientWidth / 2 + cb.offsetWidth / 2, behavior: reduceMotion() ? "auto" : "smooth" });

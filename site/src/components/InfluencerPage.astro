@@ -1,5 +1,6 @@
 ---
-// 인플루언서 허브 (01 5.6). 머리(이름, 핸들, 요약, 메타 칸, 내부 정보) → 소개·스타일 메모 → 협찬 번호마다 블로그 | 인스타 카드 줄.
+// 인플루언서 허브 (01 5.6). 머리(이름, 핸들, 요약, 메타 칸, 내부 정보) → 협찬 번호마다 블로그 | 인스타 카드 줄 → 소개·스타일 메모.
+// 카드를 소개 앞에 둔다: 찾는 대상이 게시물이고, 1440 첫 화면에 사진이 보이게(7-8b, 사용자 승인)
 // auto 구역 표는 렌더하지 않고(렌더러 dropAutoZone) 같은 값을 카드로 그린다.
 import { loadSiteIndex } from "../lib/wiki-index.ts";
 import { siteData, distinctTitles, type PostInfo } from "../lib/site-data.ts";
@@ -81,8 +82,6 @@ const titles = distinctTitles(posts);
       </dl>
     </div>
   </header>
-  <div class="prose" set:html={html} />
-
   <section class="hub-posts" aria-labelledby="h-posts">
     <div class="block-head">
       <h2 id="h-posts">게시물 {posts.length}건</h2>
@@ -102,6 +101,7 @@ const titles = distinctTitles(posts);
       </ol>
     ) : <p class="status">연결된 게시물이 없습니다.</p>}
   </section>
+  <div class="prose hub-notes" set:html={html} />
   {/* 7-11: 관계 미니 그래프(인플루언서 → 게시물 → 제품) 자리 */}
   <section class="mini" data-graph-slot="mini" data-graph-node={`influencer:${id}`} aria-labelledby="h-mini" hidden><h2 class="after-h" id="h-mini">관계</h2></section>
 </article>

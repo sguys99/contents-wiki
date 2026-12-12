@@ -11,7 +11,7 @@ handoff: "ig-carousel 구조 규칙 + ig-caption caption.py 점검 (이미지 �
 ## 요청
 - 산출물: 인스타 캐러셀 + 캡션 (1080×1350, 9장)
 - 제품: [[wiki/products/vassilakis-eg200]], [[wiki/products/vassilakis-mg200]]
-- 각도: 두 제품을 용도로 나눈다. "샐러드엔 EG200, 요리엔 MG200" ([[wiki/products/vassilakis-eg200]] `### MG200과 구분한 방식` 23건)
+- 각도: 두 제품을 용도로 나눈다. "샐러드엔 EG200, 요리엔 MG200" ([[wiki/products/vassilakis-eg200#MG200과 구분한 방식|EG200 페이지 "MG200과 구분한 방식"]] 23건)
 - 채운 빈칸: 코로네이키 품종(게시물 0건), MG200의 쓴맛·매운맛이 덜하다는 설명(0건), 손수확·27°C 이하 냉압착(3~4건)
 - 근거 목록: 같은 폴더 `sources.md`
 

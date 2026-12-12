@@ -76,6 +76,8 @@ a:visited { color: var(--link); }
 .nav a[aria-current="page"] { color: var(--ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.5em; }
 .nav a:not([href]) { cursor: default; }
 .tools { margin-left: auto; display: flex; align-items: center; gap: var(--space-2xs); }
+/* 마지막 단추(로그아웃) 글자의 오른쪽 끝을 본문 오른쪽 끝에 맞춘다: 단추 안쪽 여백만큼 밖으로. 메뉴 단추가 나오는 폭(64rem 이하)에서는 두지 않는다 */
+@media (min-width: 64.0625rem) { .tools { margin-right: calc(-1 * var(--space-sm)); } }
 .tool { display: inline-flex; align-items: center; gap: var(--space-xs); min-height: 40px; padding: 0 var(--space-sm); background: none; border: 0; border-radius: var(--radius-control); color: var(--ink-2); font-size: var(--text-sm); cursor: pointer; transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out); }
 .tool:hover { color: var(--ink); background: var(--surface-2); }
 .tool:active { background: var(--surface-3); }
@@ -203,6 +205,7 @@ a:visited { color: var(--link); }
 .jump { display: flex; flex-wrap: wrap; gap: var(--space-xs) var(--space-lg); margin: 0; padding: 0; list-style: none; }
 .block { margin-top: var(--section-gap); }
 .block-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-xs) var(--space-lg); padding-bottom: var(--space-lg); }
+.block-head .aside a { white-space: nowrap; }
 .block-head h2 { font-size: var(--text-2xl); }
 .block-head p { color: var(--ink-2); max-width: var(--f-measure); }
 .block-head .aside { font-size: var(--text-sm); }
@@ -292,7 +295,7 @@ a:visited { color: var(--link); }
 .dtable th { text-align: left; font-weight: 600; color: var(--ink-2); padding: var(--space-sm) var(--space-sm) var(--space-xs); border-bottom: var(--rule-hair) solid var(--rule-strong); white-space: nowrap; vertical-align: bottom; }
 .dtable td { padding: var(--space-2xs) var(--space-sm); border-bottom: var(--rule-hair) solid var(--rule); vertical-align: middle; color: var(--ink-2); }
 .dtable tbody tr:hover { background: var(--surface-2); }
-.dtable .num { text-align: right; }
+.dtable .num, .dtable th.num { text-align: right; }
 .dtable td.t { color: var(--ink); min-width: 14rem; }
 .dtable td.t a { color: var(--ink); text-decoration: none; }
 .dtable td.t a:hover { text-decoration: underline; }
@@ -370,6 +373,7 @@ a:visited { color: var(--link); }
 .pp-strip { display: flex; gap: var(--space-2xs); overflow-x: auto; padding-bottom: var(--space-2xs); margin: 0; list-style: none; padding-left: 0; scrollbar-width: thin; scrollbar-color: var(--rule-strong) transparent; }
 .pp-strip button { flex: none; width: 3rem; padding: 0; border: 0; background: none; cursor: pointer; display: grid; gap: 1px; font-size: 11px; color: var(--ink-muted); font-variant-numeric: tabular-nums lining-nums; }
 .pp-strip .frame { width: 3rem; aspect-ratio: var(--ratio-portrait); }
+.pp-strip .frame.is-failed::after { content: none; } /* 띠의 작은 칸: 받는 중·실패 모두 사진 바탕색 칸과 아래 번호만 */
 .pp-strip button[aria-current="true"] .frame { outline: 2px solid var(--accent); outline-offset: 1px; }
 .pp-strip button[aria-current="true"] { color: var(--ink); }
 
@@ -382,12 +386,15 @@ a:visited { color: var(--link); }
 .prose ul, .prose ol { padding-left: 1.25em; }
 .prose li + li { margin-top: var(--space-xs); }
 .prose li > * + * { margin-top: var(--space-sm); }
-.prose code { background: var(--surface-3); padding: 0 var(--space-2xs); border-radius: var(--radius-control); overflow-wrap: anywhere; }
+/* 인라인 코드(stem·경로·키): 줄 높이를 늘리지 않는다(line-height 1, 세로 여백 0). 하이픈에서만 줄을 바꾸고, 좁은 폭(40rem 이하)에서만 아무 곳에서나 끊는다 */
+.prose code { font-size: 0.875em; line-height: 1; padding: 0 0.25em; background: var(--surface-3); border-radius: var(--radius-control); overflow-wrap: normal; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+@media (max-width: 40rem) { .prose code { overflow-wrap: anywhere; } }
 .quote { margin: var(--space-lg) 0 0; padding: 0 0 0 var(--space-lg); border-left: var(--rule-hair) solid var(--rule-strong); display: grid; gap: var(--space-xs); }
 .quote blockquote { margin: 0; font-variant-numeric: lining-nums; font-family: var(--f-quote-face); font-size: var(--text-read); line-height: 1.85; color: var(--ink-2); }
 .quote figcaption { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2xs) var(--space-md); font-size: var(--text-xs); color: var(--ink-muted); }
 .quote figcaption .tbtn { font-size: var(--text-xs); }
-.seek, .imgref { display: inline; white-space: nowrap; padding: 0; border: 0; background: none; font: inherit; color: var(--link); text-decoration: underline; text-decoration-style: dotted; text-decoration-thickness: 1px; text-underline-offset: 0.22em; cursor: pointer; }
+/* 문장 속 위치 단추: 버튼은 inline-block이라 줄 높이를 늘린다. line-height 1 + 위아래 여백을 음수 바깥 여백으로 상쇄해 줄 간격은 본문과 같게, 누르는 칸은 유지(7-8b) */
+.seek, .imgref { display: inline; white-space: nowrap; padding: 0.3em 0; margin-block: -0.3em; border: 0; background: none; font: inherit; line-height: 1; color: var(--link); text-decoration: underline; text-decoration-style: dotted; text-decoration-thickness: 1px; text-underline-offset: 0.22em; cursor: pointer; }
 .seek:hover, .imgref:hover { text-decoration-style: solid; }
 .imgref.is-target { background: var(--accent-wash); }
 .prose .table-wrap { margin-top: var(--space-lg); }
@@ -613,6 +620,9 @@ html:has(body.has-menu) { overflow-y: hidden; }
 .prose blockquote .loc { font-family: var(--font-body); font-size: var(--text-xs); color: var(--ink-muted); white-space: nowrap; }
 .prose cite, cite.ref { font-style: normal; }
 cite.ref { color: var(--ink-2); }
+/* 회사 자료 출처: 본문보다 작고 옅게. 괄호째 감싼 .srcs, 문장 속 cite.ref 모두 (7-8b) */
+.prose .srcs, .prose cite.ref { font-family: var(--font-body); font-size: var(--text-xs); color: var(--ink-muted); }
+.prose .srcs cite.ref { font-size: inherit; }
 .prose code.path { font-size: var(--text-xs); }
 .prose .auto-zone > * + * { margin-top: var(--space-md); }
 .prose .embeds figure.embed { margin: 0; display: grid; gap: var(--space-2xs); }
@@ -692,13 +702,17 @@ cite.ref { color: var(--ink-2); }
 
 /* 인플루언서 허브 */
 .hub { padding-bottom: var(--space-xl); }
-.hub-head { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-md); padding: var(--space-xl) 0; max-width: var(--f-measure); }
+.hub-head { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-md); padding: var(--space-xl) 0 0; max-width: 56rem; }
+.hub-head .lede { max-width: var(--f-measure); }
 .hub-head h1 { font-size: var(--text-3xl); }
 .hub-head .who .handles { display: inline-flex; flex-wrap: wrap; gap: 0 var(--space-md); font-size: var(--text-sm); color: var(--ink-muted); }
 .hub-head .lede, .prod-text .lede { font-size: var(--text-lg); line-height: 1.6; color: var(--ink-2); }
 .hub-head .meta { grid-template-columns: repeat(auto-fill, minmax(min(100%, 7.5rem), 1fr)); margin-top: var(--space-xs); }
 .hub > .prose { max-width: var(--f-measure); }
-.hub-posts { margin-top: var(--section-gap); }
+.hub-posts { margin-top: var(--space-2xl); }
+/* 카드 뒤 소개·스타일 메모: 첫 절 머리에도 위 선을 둔다 */
+.hub > .hub-notes { margin-top: var(--section-gap); }
+.hub > .hub-notes > h2:first-child { padding-top: var(--space-lg); border-top: var(--rule-hair) solid var(--rule); }
 .camp-rows { list-style: none; margin: 0; padding: 0; display: grid; }
 .camp-row { border-top: var(--rule-hair) solid var(--rule); padding-top: var(--space-md); margin-top: var(--space-xl); }
 .camp-row.cont { border-top: 0; padding-top: 0; margin-top: var(--space-lg); }
@@ -710,7 +724,7 @@ cite.ref { color: var(--ink-2); }
 /* 제품 페이지 */
 .prod-head { display: grid; grid-template-columns: minmax(0, 20rem) minmax(0, var(--f-measure)); gap: var(--space-xl) var(--gap-columns); padding: var(--space-xl) 0 var(--space-2xl); align-items: start; }
 .prod-photo { margin: 0; }
-.prod-photo img { object-fit: contain; }
+.prod-photo img { object-fit: cover; object-position: center 40%; } /* 회사 연출컷: 4:5 틀을 채운다(레터박스 없음, 7-8b). 게시물 사진·보드는 contain 유지 */
 .prod-text { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-md); }
 .prod-text h1 { font-size: var(--text-3xl); }
 .prod-text .sub { color: var(--ink-2); }
@@ -745,6 +759,10 @@ cite.ref { color: var(--ink-2); }
 /* 목록 표(종합, 초안) */
 .list-table { width: 100%; border-collapse: collapse; font-size: var(--text-sm); }
 .list-table td { padding: var(--space-sm) var(--space-md) var(--space-sm) 0; border-bottom: var(--rule-hair) solid var(--rule); vertical-align: top; color: var(--ink-2); }
+/* 머리 칸과 값 칸의 왼쪽·오른쪽 끝을 맞춘다: 같은 안쪽 여백, 마지막 칸은 오른쪽 여백 없음 (7-9 목록 표도 이 규칙을 쓴다) */
+.list-table th { padding: var(--space-sm) var(--space-md) var(--space-xs) 0; }
+.list-table th:last-child, .list-table td:last-child, .ptable th:last-child, .ptable td:last-child { padding-right: 0; }
+.list-table .num + :not(.num), .ptable .num + :not(.num) { padding-left: var(--space-lg); } /* 오른쪽 맞춤 숫자 칸 뒤 왼쪽 맞춤 글 칸이 붙어 보이지 않게 */
 .list-table td.t a { font-family: var(--f-quote-face); font-size: var(--text-md); }
 .list-table tbody.ruled { border-top: var(--rule-hair) solid var(--rule-strong); }
 .list-table tbody.ruled tr:first-child td { padding-top: var(--space-lg); }

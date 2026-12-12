@@ -6,6 +6,8 @@
 // - [[raw/.../clips/scene-NN.mp4|…]] → 장면 시작 초로 가는 버튼(scenes.json), [[raw/.../page-full.png]] → 원문 전체 캡처 버튼
 // - [[raw/...json|srt|txt|md|m4a]] → 링크 없는 고정폭 경로, 그 밖 raw 확장자는 E1
 // - [[references/{자료}.pdf#page=N]] → <cite class="ref">{자료} p.N</cite>, 링크 없음, 별칭 무시(W9)
+//   같은 자료의 쪽이 ", "로 이어지면 한 cite로 합쳐 보인다("{자료} p.1, 3, 10", 7-8b). 자료 출처만 든 괄호는 <span class="srcs">로 감싼다.
+//   표시만 바꾼다. 인용 복사 글자는 마크다운 원문 위치에서 만든다(remark-vp-blocks.ts)
 // - ![[references/img/...]] → 제품 사진 축소본(W8), [[references/img/...]] → 축소본이 있으면 버튼, 없으면 파일명
 // - <!-- auto:start --> ~ <!-- auto:end --> → 마커만 지우고 사이 내용은 <div class="auto-zone">으로 렌더
 // - > "원문" (위치) → 글자는 그대로, 끝 괄호를 <span class="loc">로 감싼다. 곧은따옴표는 smartypants: false로 보존
@@ -272,6 +274,9 @@ export function remarkVpWiki(options: VpWikiOptions = {}) {
       }
     }
 
+    // 10. 회사 자료 출처만 든 괄호 "([[references/...]], ...)"를 작은 출처 글자(span.srcs)로. 인용 위치(span.loc) 안은 그대로
+    wrapSourceParens(tree);
+
     // ---- 내부 함수 ----
     function productImageGrid(t: Root, me: IndexEntry) {
       const kids = t.children;
@@ -358,7 +363,7 @@ export function remarkVpWiki(options: VpWikiOptions = {}) {
       }
       if (!found) return null;
       if (last < value.length) out.push({ type: "text", value: value.slice(last) });
-      return out;
+      return mergeRefPages(out);
     }
 
     function convertLink(embed: boolean, inner: string): PhrasingContent {
@@ -447,8 +452,8 @@ export function remarkVpWiki(options: VpWikiOptions = {}) {
             return embedFigure(m, alt, fileName);
           }
           links.push({ kind: "product-photo-ref", target, resolved: m?.source ?? null });
-          if (m?.id) return inline(h("button", { type: "button", className: ["imgref"], ...mediaAttr(m) }, [alias ?? fileName]));
-          return { type: "text", value: alias ?? fileName };
+          if (m?.id) return refNode(inline(h("button", { type: "button", className: ["imgref"], ...mediaAttr(m) }, [alias ?? fileName])));
+          return refNode({ type: "text", value: alias ?? fileName });
         }
         if (embed) return fail("E1", "자료 파일은 임베드하지 않습니다");
         const pdf = /^references\/(?:.*\/)?([^/]+)\.pdf$/i.exec(target);
@@ -456,10 +461,10 @@ export function remarkVpWiki(options: VpWikiOptions = {}) {
           const page = anchor ? /^page=(\d+)$/.exec(anchor)?.[1] : null;
           if (anchor && !page) return fail("E1", "해석 실패: #page=N 형식");
           links.push({ kind: "reference-pdf", target, resolved: null });
-          return inline(h("cite", { className: ["ref"] }, [page ? `${pdf[1]} p.${page}` : pdf[1]]));
+          return refNode(inline(h("cite", { className: ["ref"] }, [page ? `${pdf[1]} p.${page}` : pdf[1]])), { doc: pdf[1], page });
         }
         links.push({ kind: "reference-file", target, resolved: null });
-        return inline(h("cite", { className: ["ref"] }, [target.split("/").pop() ?? target]));
+        return refNode(inline(h("cite", { className: ["ref"] }, [target.split("/").pop() ?? target])));
       }
 
       return fail("E1", "해석 실패: wiki/·raw/·references/로 시작하는 전체 경로가 아닙니다");
@@ -488,8 +493,9 @@ export function remarkVpWiki(options: VpWikiOptions = {}) {
  * 06 4.2 <picture>: AVIF 480·960·1600 + WebP 480·960, 만들어진 변형만. 목록 항목이 있으면 srcset 폭은 파생본 실제 폭
  * (900px 원본의 "960" 변형은 900w). width·height는 <img> 대체 변형(WebP 960)의 실제 크기(CLS 방지).
  * opts.eager: 첫 화면 사진(홈 첫 사진, 게시물 대표 이미지 1장)만 loading="eager" fetchpriority="high"
+ * opts.loading: 우선순위 없이 로딩 방식만 정할 때(미디어 칸 띠의 현재 ±4장, 7-8b)
  */
-export function picture(base: string, m: ResolvedMedia, alt: string, opts: { eager?: boolean; sizes?: string; className?: string[] } = {}): ElementContent {
+export function picture(base: string, m: ResolvedMedia, alt: string, opts: { eager?: boolean; loading?: "eager" | "lazy"; sizes?: string; className?: string[] } = {}): ElementContent {
   const id = m.id!;
   let avif: string[];
   let webp: string[];
@@ -517,7 +523,7 @@ export function picture(base: string, m: ResolvedMedia, alt: string, opts: { eag
     alt,
     width,
     height,
-    loading: opts.eager ? "eager" : "lazy",
+    loading: opts.eager ? "eager" : (opts.loading ?? "lazy"),
     fetchPriority: opts.eager ? "high" : undefined,
     decoding: "async",
   });
@@ -540,6 +546,77 @@ export function gifLoop(base: string, m: ResolvedMedia, alt: string): ElementCon
     { className: ["frame", "gif"], muted: true, loop: true, playsInline: true, preload: "none", poster, width: w, height: h2, ariaLabel: alt, dataGif: "", dataMedia: id },
     [h("source", { src: mediaUrl(base, id, loop.replace(/\.mp4$/, ""), "mp4"), type: "video/mp4" })],
   );
+}
+
+type RefInfo = { doc?: string; page?: string | null };
+type RefMarked = PhrasingContent & { vpRef?: RefInfo };
+const refNode = (n: PhrasingContent, info: RefInfo = {}): PhrasingContent => Object.assign(n, { vpRef: info });
+const refOf = (n: unknown): RefInfo | undefined => (n as RefMarked | undefined)?.vpRef;
+
+/**
+ * 같은 자료 PDF 쪽 출처가 ", "로만 떨어져 이어지면 한 cite로 합친다: "자료 p.1", ", ", "자료 p.3" → "자료 p.1, 3".
+ * 다른 자료가 끼면 거기서 끊는다(자료 순서는 원문 그대로)
+ */
+export function mergeRefPages(parts: PhrasingContent[]): PhrasingContent[] {
+  const out: PhrasingContent[] = [];
+  for (let i = 0; i < parts.length; i++) {
+    const cur = refOf(parts[i]);
+    if (!cur?.doc || !cur.page) {
+      out.push(parts[i]);
+      continue;
+    }
+    const pages = [cur.page];
+    let j = i;
+    while (j + 2 < parts.length) {
+      const sep = parts[j + 1];
+      const next = refOf(parts[j + 2]);
+      if (sep.type !== "text" || !/^,\s*$/.test(sep.value) || next?.doc !== cur.doc || !next.page) break;
+      pages.push(next.page);
+      j += 2;
+    }
+    out.push(pages.length > 1 ? refNode(inline(h("cite", { className: ["ref"] }, [`${cur.doc} p.${pages.join(", ")}`])), { doc: cur.doc, page: pages.join(", ") }) : parts[i]);
+    i = j;
+  }
+  return out;
+}
+
+/**
+ * "(" + 자료 출처들(쉼표·쌍반점으로만 떨어짐) + ")"를 span.srcs로 감싼다. 괄호 글자는 그대로 둔다.
+ * 인용 위치(span.loc)는 이미 작은 글자이고 위치 단추가 있으므로 건드리지 않는다
+ */
+export function wrapSourceParens(tree: Root) {
+  visit(tree, (node) => {
+    const p = node as Parent & { data?: { hProperties?: Properties } };
+    const type = node.type as string;
+    if (type === "vpSpan") return SKIP;
+    if (!Array.isArray(p.children)) return;
+    const kids = p.children as PhrasingContent[];
+    for (let i = 0; i < kids.length; i++) {
+      const open = kids[i];
+      if (open.type !== "text" || !/\(\s*$/.test(open.value)) continue;
+      let j = i + 1;
+      let refs = 0;
+      while (j < kids.length) {
+        const k = kids[j];
+        if (refOf(k)) refs++;
+        else if (!(k.type === "text" && /^[,;]\s*$/.test(k.value))) break;
+        j++;
+      }
+      const close = kids[j];
+      if (!refs || !close || close.type !== "text" || !/^\s*\)/.test(close.value)) continue;
+      const at = open.value.lastIndexOf("(");
+      const end = close.value.indexOf(")") + 1;
+      const span = {
+        type: "vpSpan",
+        data: { hName: "span", hProperties: { className: ["srcs"] } },
+        children: [{ type: "text", value: open.value.slice(at) }, ...kids.slice(i + 1, j), { type: "text", value: close.value.slice(0, end) }],
+      } as unknown as PhrasingContent;
+      const before: PhrasingContent[] = at > 0 ? [{ type: "text", value: open.value.slice(0, at) }] : [];
+      const after: PhrasingContent[] = end < close.value.length ? [{ type: "text", value: close.value.slice(end) }] : [];
+      kids.splice(i, j - i + 1, ...before, span, ...after);
+      i += before.length;
+    }
+  });
 }
 
 /** 표 머리 칸의 글자(링크는 글자만) */

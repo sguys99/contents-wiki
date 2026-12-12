@@ -95,8 +95,10 @@ const ui = {
   pageFull: view.pageFull ? { m: view.pageFull.m, tiles: view.pageFull.tiles } : null,
   extra,
 };
-const ownPicture = (it: (typeof view.items)[number], opts: { eager?: boolean; sizes?: string } = {}) =>
-  pictureHtml(base, it.media, `${it.label}, ${p.title}`, { sizes: opts.sizes ?? "(min-width: 48rem) 8rem, 30vw", eager: opts.eager });
+const ownPicture = (it: (typeof view.items)[number], opts: { eager?: boolean; loading?: "eager" | "lazy"; still?: boolean; sizes?: string } = {}) =>
+  pictureHtml(base, it.media, `${it.label}, ${p.title}`, { sizes: opts.sizes ?? "(min-width: 48rem) 8rem, 30vw", eager: opts.eager, loading: opts.loading, still: opts.still });
+// 미디어 칸 띠: 현재 장 ±4는 바로 받고(스크롤 영역 안 lazy가 늦게 떠 빈 칸이 보이던 문제), 나머지는 lazy. GIF는 정지 화면(7-8b)
+const STRIP_NEAR = 4;
 const stateText = (it: (typeof view.items)[number]) => (it.gif ? "GIF" : it.text == null ? "" : it.text ? "글자 있음" : "글자 없음");
 const backName = blog ? "네이버 블로그" : "인스타그램";
 ---
@@ -157,7 +159,7 @@ const backName = blog ? "네이버 블로그" : "인스타그램";
             <ul class="pp-strip" aria-label={`${unit} ${view.items.length}장`}>
               {view.items.map((it) => (
                 <li><button type="button" data-pp-go={it.k} aria-current={it.k === view.start ? "true" : "false"} aria-label={it.label}>
-                  <span class="frame"><Fragment set:html={ownPicture(it, { sizes: "3rem" })} /></span>{it.n}{it.video && <span class="ic i-play" aria-hidden="true"></span>}
+                  <span class="frame"><Fragment set:html={ownPicture(it, { sizes: "3rem", still: true, loading: Math.abs(it.k - view.start) <= STRIP_NEAR ? "eager" : "lazy" })} /></span>{it.n}{it.video && <span class="ic i-play" aria-hidden="true"></span>}
                 </button></li>
               ))}
             </ul>

@@ -5,6 +5,7 @@ import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { createVpRenderer } from "./markdown.ts";
 import { loadSiteIndex } from "./wiki-index.ts";
+import { plainInlineCode } from "./page-text.ts";
 
 export interface Heading {
   depth: number;
@@ -33,9 +34,10 @@ export async function renderWiki(base: string, md: string, file: string): Promis
 
 /**
  * 한 줄 마크다운 → 문단 태그 없는 HTML. 머리 요약·빈칸 목록처럼 페이지 일부만 렌더하므로 어느 컬렉션 파일도 아닌 것으로 다룬다
- * (허브 auto 마커 검사, 게시물 위치 참조 단추를 붙이지 않는다). file은 오류 메시지용
+ * (허브 auto 마커 검사, 게시물 위치 참조 단추를 붙이지 않는다). file은 오류 메시지용.
+ * 인라인 코드는 보통 글자로 둔다(머리·요약 자리에 고정폭 상자를 두지 않는다, 7-8b)
  */
 export async function renderInline(base: string, md: string, file: string): Promise<string> {
   const { html } = await renderWiki(base, md, `site/inline/${file.replace(/\//g, "__")}`);
-  return html.trim().replace(/^<p>/, "").replace(/<\/p>$/, "");
+  return plainInlineCode(html.trim().replace(/^<p>/, "").replace(/<\/p>$/, ""));
 }

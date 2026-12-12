@@ -30,6 +30,7 @@
 - [x] 7-12 확인: 위키 서술 5곳의 `meta.json`·`references/`를 웹에서는 "수집 메타데이터"·"회사 자료 폴더"로 보이게 함(A3 예외 없음 결정을 지키려고, 위키 원문은 그대로). 위키 원문을 고치는 쪽이 낫다면 알려 주기. 스크린샷 `docs/web/mockups/shots/impl-7-12/`, spec 05 구현 메모 (7-12) → 2026-12-13 답: 지금대로(웹에서만 바꿈)
 - [x] 그래프 개정 시안 V1~V3 선택: 셋 다 구현, 첫 보기 별자리, 색 V1 통일, 미니 그래프 V1 (`docs/web/decisions.md` "그래프 전면 개정")
 - [ ] 8-1 게시물 10건 Obsidian·사이트 나란히 보기(화면 캡처 권한이 없어 자동 비교는 구조 대조로 대신함): `docs/web/review/8-1-data.md` 5절 목록
+- [ ] 회사 페이지 `wiki/company/vanaplace.md`의 IR 자료 근거 서술 7곳(소싱, 유통 채널, 2027년 이후 계획, 인용 2)이 public 레포에 평문으로 있음: 회사에 공개 가능 여부 확인 뒤 유지 또는 소개서 근거로 대체·삭제 (8-2, `docs/web/review/8-2-security.md` 4절)
 - [ ] vanaplace.com을 references에 스냅샷으로 저장할지 (CLAUDE.md 외부 참고 자료)
 - [ ] Google Drive `VANAPLACE`에서 references/로 내려받을 파일 (CLAUDE.md 외부 참고 자료)
 

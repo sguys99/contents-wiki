@@ -60,7 +60,7 @@ function start(root: HTMLElement, data: PostsData, board: BoardData) {
   const ORIENT: Array<["" | Orient, string]> = [["", "전체"], ["landscape", "가로"], ["portrait", "세로"], ["square", "정사각"]];
 
   // ---- 틀 ----
-  root.innerHTML = `<div class="board-sheet" id="b-sheet" data-open="false" aria-label="소재 필터">
+  root.innerHTML = `<div class="board-sheet" id="b-sheet" data-open="false" role="group" aria-label="소재 필터">
     <div class="sheet-head"><h2 id="b-sheet-h">필터</h2><button class="tool" type="button" data-sheet-close aria-label="필터 닫기">${ic("x")}</button></div>
     <form class="board-filters" id="b-form" novalidate aria-label="소재 필터">
       <div class="field"><label class="label" for="b-product">제품</label><div class="select-wrap"><select class="select" id="b-product"><option value=""></option>${products.map((p) => `<option value="${p.slug}"></option>`).join("")}</select>${ic("down")}</div></div>
@@ -162,8 +162,9 @@ function start(root: HTMLElement, data: PostsData, board: BoardData) {
     const t = titleOf(it);
     return `<li class="tile${on ? " is-picked" : ""}">
       <button class="open" type="button" data-i="${i}" aria-label="${esc(`${where}, ${t}, 크게 보기`)}"><span class="frame">${pictureMarkup(base, it, "", { sizes: "(min-width: 40rem) 11rem, 50vw" })}</span></button>
-      <div class="tile-cap"><span class="l">${esc(where)}</span><span class="s">${esc(t)}</span>
-        <button class="pick" type="button" data-pick="${i}" aria-pressed="${on}" aria-label="${esc(`${where}, ${t} 담기`)}">${ic("check")}<span>${on ? "담김" : "담기"}</span></button></div></li>`;
+      <div class="tile-cap"><span class="l" id="bt${i}-l">${esc(where)}</span><span class="s" id="bt${i}-s">${esc(t)}</span>
+        ${/* 이름은 보이는 글자("담기"/"담김")로 시작하고 위치·제목을 잇는다(2.5.3 이름 속 보이는 글자, 8-5). 눌림은 aria-pressed */ ""}
+        <button class="pick" type="button" data-pick="${i}" aria-pressed="${on}" aria-labelledby="bt${i}-v bt${i}-l bt${i}-s">${ic("check")}<span id="bt${i}-v">${on ? "담김" : "담기"}</span></button></div></li>`;
   };
   const more = () => {
     const next = res.slice(shown, shown + CHUNK);
@@ -379,10 +380,9 @@ function start(root: HTMLElement, data: PostsData, board: BoardData) {
 
   // Esc 4순위: 담은 목록 펼침을 접고 "목록 보기"로(02 3.3). 모달·시트·메뉴·테마 팝오버가 먼저
   document.addEventListener("keydown", (e) => {
-    if (e.key !== "Escape" || e.isComposing || trayList.hidden) return;
+    // 머리글(chrome.ts)이 메뉴·테마 팝오버를 먼저 닫으며 preventDefault한 키는 받지 않는다(같은 키로 두 층이 닫히던 것, 8-5)
+    if (e.key !== "Escape" || e.isComposing || e.defaultPrevented || trayList.hidden) return;
     if (document.querySelector("dialog[open]") || document.body.classList.contains("has-menu") || document.body.classList.contains("has-sheet")) return;
-    const pop = document.getElementById("theme-pop");
-    if (pop && !pop.hidden) return;
     e.preventDefault();
     setList(false);
     listBtn.focus();

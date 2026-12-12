@@ -115,6 +115,23 @@ describe("위키 페이지 링크", () => {
     expect(c.html).toContain('aria-label="요리, 분류 등 5열 표"');
   });
 
+  it("같은 이름의 표 영역이 겹치면 바로 위 절 제목을 앞에 붙이고, 그래도 겹치면 순번(8-5)", async () => {
+    const t = "| 재료 | 분량 | 비고 |\n|---|---|---|\n| 가 | 나 | 다 |";
+    const { html } = await render(`### 샐러드\n\n${t}\n\n### 파스타\n\n${t}\n\n${t}`);
+    const names = [...html.matchAll(/role="region" aria-label="([^"]+)"/g)].map((m) => m[1]);
+    expect(names).toEqual(["샐러드, 재료, 분량, 비고 표", "파스타, 재료, 분량, 비고 표", "파스타, 재료, 분량, 비고 표 2"]);
+    const one = await render(`### 샐러드\n\n${t}`);
+    expect(one.html).toContain('aria-label="재료, 분량, 비고 표"');
+  });
+
+  it("인용 안 외부 링크: 화면 읽기 글자 '새 창' 대신 공용 설명 #vp-newtab(8-5)", async () => {
+    const { html } = await render('> "원문 https://example.com 참고" (문단 3)\n\n[밖](https://example.org)');
+    const quote = /<blockquote>[\s\S]*?<\/blockquote>/.exec(html)![0];
+    expect(quote).toContain('aria-describedby="vp-newtab"');
+    expect(quote).not.toContain("새 창");
+    expect(html.replace(quote, "")).toContain('<span class="sr">새 창</span>');
+  });
+
   it("표의 유형 열: content_type 값은 한글 유형 이름, 다른 열·다른 글자는 그대로(8-3)", async () => {
     const md = `| 게시물 | 유형 | 메모 |\n|---|---|---|\n| [[wiki/posts/${REEL}\\|짧은 별칭]] | review | review |\n| x | 기타 설명 | - |\n`;
     const { html, issues } = await render(md);

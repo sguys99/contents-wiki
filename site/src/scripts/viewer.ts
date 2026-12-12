@@ -2,6 +2,7 @@
 // - 처음 초점은 닫기, 닫으면 연 요소로(preventScroll). → / ← 로 다음·이전, 끝에서 가던 쪽 단추가 비활성이면 반대쪽, 둘 다 없으면 닫기로 초점
 // - 터치: 가로로 50px 이상 밀면 이전·다음(02 5절)
 // - "경로 복사"는 레포 기준 경로(02 7.2)
+// - 움직이는 GIF는 "움직임 켜기/멈추기" 단추(8-5)
 import { copyText } from "./copy.ts";
 import { $, esc } from "./live.ts";
 
@@ -29,9 +30,41 @@ function cloneLarge(el: Element | null, alt: string): Node {
   }
   if (c.tagName === "VIDEO") {
     (c as HTMLVideoElement).controls = false;
+    c.removeAttribute("aria-hidden"); // 대체 텍스트 없는 본문 GIF는 숨김이지만 사진 보기에서는 위치 이름으로 읽는다
     c.setAttribute("aria-label", alt);
   }
   return c;
+}
+
+/**
+ * 움직이는 GIF(MP4 루프)는 사진 보기에서 끝까지 볼 수 있게 재생·정지 단추를 단다(8-5, WCAG 2.2.2 멈춤 수단).
+ * 움직임 줄이기 설정이면 정지로 시작한다. 단추 이름은 보이는 글자(그래프 "움직임 멈추기"와 같은 말)
+ */
+function gifControl(d: HTMLDialogElement) {
+  const v = d.querySelector<HTMLVideoElement>("[data-v-photo] video[data-gif]");
+  if (!v) return;
+  v.muted = true;
+  v.loop = true;
+  v.playsInline = true;
+  v.preload = "auto";
+  const side = $(".viewer-side", d)!;
+  let row = side.querySelector<HTMLElement>(".row:not(.v-nav)");
+  if (!row) {
+    row = document.createElement("div");
+    row.className = "row";
+    side.insertBefore(row, side.querySelector(".v-nav"));
+  }
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "tbtn";
+  btn.dataset.vPlay = "";
+  const set = () => (btn.textContent = v.paused ? "움직임 켜기" : "움직임 멈추기");
+  v.addEventListener("play", set);
+  v.addEventListener("pause", set);
+  btn.addEventListener("click", () => (v.paused ? void v.play().catch(() => {}) : v.pause()));
+  row.prepend(btn);
+  set();
+  if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) void v.play().catch(() => {});
 }
 
 export interface ViewerOpts {
@@ -96,6 +129,7 @@ export function openViewer(items: ViewerItem[], index: number, opts: ViewerOpts 
           <button class="tool" type="button" data-v-next aria-label="다음 사진"${i === items.length - 1 ? " disabled" : ""}>${ic("right")}</button></div>` : ""}
       </div></div>`;
     $("[data-v-photo]", dlg!)!.append(cloneLarge(it.source(), `${it.label}${opts.title ? `, ${opts.title}` : ""}`));
+    gifControl(dlg!);
     $("[data-v-copy]", dlg!)?.addEventListener("click", (e) => void copyText(it.path ?? "", e.currentTarget as HTMLElement));
     $("[data-v-close]", dlg!)!.addEventListener("click", () => dlg!.close());
     $("[data-v-prev]", dlg!)?.addEventListener("click", () => dlg!._go!(-1));

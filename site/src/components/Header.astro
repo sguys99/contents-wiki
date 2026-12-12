@@ -35,9 +35,10 @@ const cur = (k: NavKey) => (k === current ? currentMode : undefined);
       {NAV.map(([k, label, href]) => <a href={withBase(base, href)} aria-current={cur(k)}>{label}</a>)}
     </nav>
     <div class="tools">
-      <button class="tool" type="button" data-open-search aria-keyshortcuts="/ Meta+K Control+K"><span class="ic i-search" aria-hidden="true"></span><span class="tool-label">검색</span><kbd aria-hidden="true">/</kbd><span class="sr">검색 열기</span></button>
+      {/* 이름은 aria-label 하나로(보이는 "검색"·"테마"를 앞에 담음, 2.5.3). 보이는 글자와 숨긴 글자가 겹쳐 "검색 검색 열기"로 읽히던 것(8-5) */}
+      <button class="tool" type="button" data-open-search aria-keyshortcuts="/ Meta+K Control+K" aria-label="검색 열기"><span class="ic i-search" aria-hidden="true"></span><span class="tool-label">검색</span><kbd aria-hidden="true">/</kbd></button>
       <div class="theme">
-        <button class="tool" type="button" data-theme-btn aria-expanded="false" aria-controls="theme-pop"><span class="ic i-monitor" aria-hidden="true"></span><span class="tool-label">테마</span><span class="sr">테마 바꾸기</span></button>
+        <button class="tool" type="button" data-theme-btn aria-expanded="false" aria-controls="theme-pop" aria-label="테마 바꾸기"><span class="ic i-monitor" aria-hidden="true"></span><span class="tool-label">테마</span></button>
         <div class="pop" id="theme-pop" role="group" aria-label="테마" hidden>
           {THEMES.map(([v, label, icon]) => <button class="opt" type="button" data-set-theme={v} aria-pressed="false"><span class={`ic i-${icon}`} aria-hidden="true"></span>{label}</button>)}
         </div>

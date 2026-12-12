@@ -14,7 +14,7 @@ import { findFields, findNodes } from "./find.ts";
 import { topicBoxes, type MapLayoutFull } from "./layout-map.ts";
 import { type ToolLayoutFull } from "./layout-tool.ts";
 import { ariaSort, nextSort, passFilter, postRows, sortRows, tagRows } from "./list.ts";
-import { miniFoot, miniPerson } from "./mini.ts";
+import { clipWord, miniFoot, miniPerson } from "./mini.ts";
 import { ariaLabel, buildModel, familyName, likeShare, periodLabel, postsOf, related } from "./model.ts";
 import { clip, nearestInDir, placeLabels } from "./nav.ts";
 import { relaxTags, ringRadius, spring, treeLayout } from "./tool-geom.ts";
@@ -315,6 +315,20 @@ describe("미니 그래프(12절)", () => {
     expect(r.more).toBeGreaterThan(0);
     expect(r.moreHref).toBe(who.href);
     expect(miniFoot(r)).toContain(`${r.more}건 더`);
+  });
+  it("게시물 링크 이름은 보이는 두 줄(제목, 날짜·포맷·좋아요)을 담는다(2.5.3, 8-5)", () => {
+    const p = m.posts.find((x) => x.likes != null)!;
+    const r = miniPerson(m, BASE, p.href)!;
+    const links = [...r.svg.matchAll(/<a href="[^"]+" aria-label="([^"]+)"><g class="leaf[^"]*"[^>]*>[\s\S]*?<text class="lab sub"[^>]*>([^<]+)<\/text>/g)];
+    const cur = /role="img" aria-label="([^"]+)"><g class="leaf[^"]*"[^>]*>[\s\S]*?<text class="lab sub"[^>]*>([^<]+)<\/text>/.exec(r.svg)!;
+    for (const [, label, sub] of [...links, cur]) expect(label.endsWith(sub)).toBe(true);
+    expect(links.length + 1).toBeGreaterThan(0);
+  });
+  it("제목 줄이기: 글자 폭 기준(영문 0.6칸), 넘치면 낱말 경계에서(8-5)", () => {
+    expect(clipWord("EG200·MG200 소개와 감바스 파스타", 22)).toBe("EG200·MG200 소개와 감바스 파스타");
+    expect(clipWord("아보카도 토스트와 토마토 달걀볶음과 루꼴라 샐러드", 22)).toBe("아보카도 토스트와 토마토 달걀볶음과 루꼴라…");
+    expect(clipWord("가나다라마바사아자차카타파하가나다라마바사아자", 22)).toBe("가나다라마바사아자차카타파하가나다라마바사…");
+    for (const p of m.posts) if (miniPerson(m, BASE, p.href)?.svg.includes("…</text>")) throw new Error(`잘린 제목 ${p.name}`);
   });
   it("미니 SVG에 stem·핸들 없음", () => {
     for (const p of m.posts.slice(0, 10)) expect(miniPerson(m, BASE, p.href)!.svg).not.toMatch(/\d{8}-(blog|insta)-/);

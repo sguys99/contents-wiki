@@ -4,6 +4,7 @@
   "type": "module",
   "description": "웹 위키 시안 스크린샷·점검 도구 (Phase 7-2·7-3)",
   "dependencies": {
+    "axe-core": "4.14.1",
     "playwright-core": "1.66.0"
   }
 }

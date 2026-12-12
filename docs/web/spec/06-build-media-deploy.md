@@ -421,3 +421,8 @@ gh release delete "$tag" --yes --cleanup-tag
 - CI에서 처음 드러난 두 가지: (1) lint의 인용 대조가 `fetch_blog.MARKER_RE`를 import해 `requests`·`beautifulsoup4`가 필요하다. `--with beautifulsoup4==4.15.0 --with requests==2.34.2`(uv.lock 버전)를 build.mjs와 site.yml에 더했다. (2) 장면 클립 `raw/**/clips/`는 gitignore라 CI에 없다. lint L5는 그 `clips/` 폴더가 없으면 경고로 낮춘다(폴더가 있는데 파일이 없으면 오류).
 - 첫 배포는 5.5 씨앗(로컬 `site/.cache/media` 352MB tar, prerelease `media-seed-fe076ad`)으로 했고 캐시 저장 뒤 릴리스·태그를 지웠다. 씨앗 빌드 1분25초, 이후 평소 빌드 1분38초(LFS 받기 0개).
 - 레포를 처음 public으로 바꾸는 커밋들은 `[skip ci]`로 올려 씨앗 없는 자동 빌드(LFS 1.85GB)를 막았다.
+
+## 구현 메모 (8-5)
+
+- **GIF 루프 5초 멈춤**: 84행 표의 `<video autoplay muted loop>` 동작을 바꿨다. 화면에 들어오면 재생하고 5초 뒤 멈춘다(WCAG 2.2.2 움직이는 내용 5초). 화면에서 벗어나면 멈추고 시간도 지우며, 다시 들어오면 5초 더 재생한다. 사진 보기에서는 "움직임 켜기/멈추기" 단추(`tbtn`)로 끝까지 반복 재생하거나 멈춘다. 열면 재생으로 시작하고, 움직임 줄이기 설정이면 정지로 시작한다(`scripts/viewer.ts` `gifControl`). 사진 칸 미리보기 복제본도 같다. 움직임 줄이기 설정이면 처음부터 재생하지 않는다(그대로). `scripts/media.ts` `AUTO_MS`, `scripts/post.ts`.
+- **GIF 루프 이름**: 대체 텍스트가 있으면 `aria-label`, 없으면 `aria-hidden="true"`(빈 이름 영상이 남지 않게). `remark-vp-wiki.ts`.

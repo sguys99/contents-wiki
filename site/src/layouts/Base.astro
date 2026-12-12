@@ -64,6 +64,8 @@ const docTitle = title ? `${title}, ${SITE_NAME}` : SITE_NAME;
   </>
 )}
 <p id="vp-live" class="sr" aria-live="polite"></p>
+{/* 인용 안 외부 링크의 공용 설명(aria-describedby). 인용 낭독에 "새 창"이 섞이지 않게 글자 대신 설명으로 붙인다(8-5) */}
+<span id="vp-newtab" hidden>새 창에서 열림</span>
 <noscript><p class="noscript">이 위키는 자바스크립트를 켜야 보입니다.</p></noscript>
 {chrome === "full" && <script>import "../scripts/chrome.ts";</script>}
 {chrome === "full" && <script>import "../scripts/states.ts"; import "../scripts/page.ts";</script>}

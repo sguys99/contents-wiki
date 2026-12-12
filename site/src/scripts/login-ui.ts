@@ -18,7 +18,13 @@ const form = $<HTMLFormElement>("#login-form");
 const id = $<HTMLInputElement>("#login-id");
 const pw = $<HTMLInputElement>("#login-pw");
 const remember = $<HTMLInputElement>("#login-remember");
-const alertEl = $("#login-alert");
+const alertEl = $("#login-msg");
+const leftEl = $("#login-left");
+/** 알림 문장(role=alert). 남은 초 줄은 비운다 */
+const say = (t: string) => {
+  alertEl.textContent = t;
+  leftEl.textContent = "";
+};
 const btn = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
 const base = document.body.dataset.base ?? "/";
 const params = new URLSearchParams(location.search);
@@ -48,6 +54,7 @@ const perf = { kdfMs: 0 };
 (window as unknown as { __vpLogin: typeof perf }).__vpLogin = perf;
 
 let lockTimer = 0;
+const LOCKED = "5번 틀려서 잠시 잠갔습니다.";
 export const loginUi = {
   /** 같은 사이트 안의 돌아갈 곳. 바깥 주소·로그인 화면·이상한 값은 홈 */
   next(): string {
@@ -60,7 +67,7 @@ export const loginUi = {
     btn.textContent = on ? "확인 중" : "로그인";
   },
   wrong(left: number) {
-    alertEl.textContent = `아이디 또는 비밀번호가 맞지 않습니다. 남은 시도 ${left}번.`;
+    say(`아이디 또는 비밀번호가 맞지 않습니다. 남은 시도 ${left}번.`);
     pw.setAttribute("aria-invalid", "true");
     pw.select();
     pw.focus();
@@ -72,10 +79,11 @@ export const loginUi = {
       const locked = left > 0;
       for (const el of [id, pw, remember, btn]) el.disabled = locked;
       if (locked) {
-        alertEl.textContent = `5번 틀려서 잠시 잠갔습니다. ${left}초 뒤에 다시 시도해 주세요.`;
+        if (alertEl.textContent !== LOCKED) say(LOCKED);
+        leftEl.textContent = ` ${left}초 뒤에 다시 시도해 주세요.`;
         lockTimer = window.setTimeout(tick, 1000);
       } else {
-        alertEl.textContent = "잠금이 풀렸습니다. 다시 로그인해 주세요.";
+        say("잠금이 풀렸습니다. 다시 로그인해 주세요.");
         id.focus();
       }
     };
@@ -120,12 +128,12 @@ form.addEventListener("submit", async (e) => {
   if (btn.disabled) return;
   if (!id.value.trim() || !pw.value) {
     const f = !id.value.trim() ? id : pw;
-    alertEl.textContent = f === id ? "아이디를 입력해 주세요." : "비밀번호를 입력해 주세요.";
+    say(f === id ? "아이디를 입력해 주세요." : "비밀번호를 입력해 주세요.");
     f.setAttribute("aria-invalid", "true");
     f.focus();
     return;
   }
-  alertEl.textContent = "";
+  say("");
   loginUi.setBusy(true);
   let ok = false;
   try {
@@ -134,7 +142,7 @@ form.addEventListener("submit", async (e) => {
     // 저장소가 막힌 경우 등. 틀린 비밀번호와 구별해 알린다
     console.warn(err);
     loginUi.setBusy(false);
-    alertEl.textContent = "브라우저 저장소를 쓸 수 없어 로그인하지 못했습니다. 사생활 보호 설정을 확인해 주세요.";
+    say("브라우저 저장소를 쓸 수 없어 로그인하지 못했습니다. 사생활 보호 설정을 확인해 주세요.");
     return;
   }
   if (ok) {

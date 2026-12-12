@@ -20,6 +20,7 @@ export function filterSheet(sheet: HTMLElement, toggle: HTMLButtonElement): Shee
   };
   const head = sheet.querySelector<HTMLElement>(".sheet-head h2");
   const label = sheet.getAttribute("aria-label");
+  const role0 = sheet.getAttribute("role"); // 닫힌 동안의 역할(보드는 group: 이름 붙은 div가 역할 없이 남지 않게, 8-5)
   function open() {
     sheet.dataset.open = "true";
     sheet.setAttribute("role", "dialog");
@@ -37,7 +38,8 @@ export function filterSheet(sheet: HTMLElement, toggle: HTMLButtonElement): Shee
   function close(focus: boolean) {
     if (!isOpen()) return;
     sheet.dataset.open = "false";
-    sheet.removeAttribute("role");
+    if (role0) sheet.setAttribute("role", role0);
+    else sheet.removeAttribute("role");
     sheet.removeAttribute("aria-modal");
     sheet.removeAttribute("aria-labelledby");
     if (label) sheet.setAttribute("aria-label", label);

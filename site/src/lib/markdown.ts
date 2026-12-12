@@ -11,7 +11,8 @@ export function remarkRehypeOptions() {
     footnoteLabelTagName: "h2",
     footnoteLabelProperties: { className: ["sr"] },
     footnoteBackLabel: (referenceIndex: number, rereferenceIndex: number) =>
-      `본문 위치로 돌아가기 (각주 ${referenceIndex + 1}${rereferenceIndex > 1 ? `-${rereferenceIndex}` : ""})`,
+      // 같은 각주를 두 번 이상 부르면 보이는 글자가 "↩2"다. 이름에도 그 숫자를 앞쪽에 낱말로 둔다(2.5.3, 8-5)
+      `본문 위치로 돌아가기${rereferenceIndex > 1 ? ` ${rereferenceIndex}` : ""} (각주 ${referenceIndex + 1})`,
   };
 }
 

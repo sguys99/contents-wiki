@@ -33,6 +33,7 @@ const { lede, body } = liftLede(entry.body, "요약");
 const { html, headings } = await renderWiki(base, body, entry.file);
 const ledeHtml = lede ? await renderInline(base, lede, entry.file) : null;
 const toc = headings.filter((x) => x.depth === 2);
+const hasScenes = toc.some((x) => x.text.trim() === "구성 분석");
 const view = postView(index.root, rawDir, p.format, entry.body, resolver, base, p.reps.map((r) => r.path));
 const inf = sd.influencer.get(p.influencer);
 const blog = p.platform === "blog";
@@ -197,10 +198,12 @@ const backName = blog ? "네이버 블로그" : "인스타그램";
               </div>
             )}
             <div class="pv-frame">
-              <video controls preload="none" playsinline poster={pvStart!.poster ?? undefined} width={pvStart!.w} height={pvStart!.h} class:list={{ "is-wide": pvStart!.w > pvStart!.h }} data-media={pvStart!.m} data-dir={pvStart!.dir} aria-label={`${pvStart!.label}, ${p.title}`}>
+              <video controls preload="none" playsinline poster={pvStart!.poster ?? undefined} width={pvStart!.w} height={pvStart!.h} class:list={{ "is-wide": pvStart!.w > pvStart!.h }} data-media={pvStart!.m} data-dir={pvStart!.dir} aria-label={`${pvStart!.label}, ${p.title}`} aria-describedby="pv-desc">
                 <source src={pvStart!.src} type="video/mp4" />
               </video>
             </div>
+            {/* 영상의 글자 대체(1.2.1·1.2.3, 8-5): 자막 트랙 대신 장면 칸과 본문 장면 표가 글자 정리본이다. 영상에서 그 자리를 알린다 */}
+            <p class="sr" id="pv-desc">{view.kind === "reel" ? `장면마다 자막 정리와 화면 설명은 영상 아래 장면 칸에${hasScenes ? ", 전체 장면 표는 본문 구성 분석 절에" : ""} 있습니다.` : "장면마다 화면 글자 인식 결과는 영상 아래 장면 칸에 있습니다."}</p>
             <p class="scene-now k">
               <b data-sc-label aria-live="polite">{firstScene ? `장면 ${firstScene.id}` : ""}</b>
               <span class="t num" data-sc-time>{firstScene ? `${mmss(firstScene.start)}~${mmss(firstScene.end)}` : ""}</span>

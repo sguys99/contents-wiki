@@ -310,8 +310,20 @@ export class NodeButtons {
       frag.push(b);
     }
     this.el.replaceChildren(...frag);
-    if (!this.cur || !this.btn.has(this.cur) || this.btn.get(this.cur)!.hidden) this.rove(ids.find((id) => visible(id)) ?? null);
+    if (!this.cur || !this.btn.has(this.cur) || this.btn.get(this.cur)!.hidden) this.rove(this.first(ids.filter((id) => visible(id))));
     else this.rove(this.cur);
+  }
+  /** Tab으로 처음 들어올 노드(04 10절): 건수 많은 태그(주제 모드) → 게시물 많은 제품 → 보기 순서 첫 노드. 보기마다 같은 규칙(8-5) */
+  private first(vis: string[]): string | null {
+    let best: string | null = null;
+    let score = -1;
+    for (const id of vis) {
+      const n = this.m.node.get(id);
+      if (!n || (n.kind !== "tag" && n.kind !== "product")) continue;
+      const sc = (n.kind === "tag" ? 1e6 : 0) + (n.count ?? 0);
+      if (sc > score) (best = id), (score = sc);
+    }
+    return best ?? vis[0] ?? null;
   }
   setPressed(sel: string | null) {
     for (const [id, b] of this.btn) b.setAttribute("aria-pressed", String(id === sel));

@@ -126,6 +126,16 @@ document.addEventListener("keydown", (e) => {
   }
 });
 
+// ---- 건너뛰기 링크 ----
+// 주소의 해시를 바꾸지 않고 본문으로 초점만 옮긴다. 그래프는 해시가 상태(view·node)라 "#main"이 들어가면 보기와 고름이 풀렸다(8-5)
+document.querySelector<HTMLAnchorElement>(".skip")?.addEventListener("click", (e) => {
+  const main = document.getElementById("main");
+  if (!main) return;
+  e.preventDefault();
+  main.focus({ preventScroll: true });
+  main.scrollIntoView({ block: "start" });
+});
+
 // ---- 단추 ----
 document.addEventListener("click", (e) => {
   const t = e.target as Element;

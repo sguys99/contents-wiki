@@ -209,7 +209,7 @@ a:visited { color: var(--link); }
 .login-form { display: grid; gap: var(--space-lg); }
 .login-form .btn { width: 100%; }
 .login-alert { font-size: var(--text-sm); color: var(--danger); min-height: 1.5em; }
-.login-alert:empty { min-height: 0; }
+.login-alert:empty, .login-alert:not(:has(span:not(:empty))) { min-height: 0; }
 .login-note { font-size: var(--text-sm); color: var(--ink-muted); }
 .login-tools { display: flex; gap: var(--space-2xs); margin-left: calc(var(--space-sm) * -1); }
 .login-tools .pop { top: auto; bottom: calc(100% + var(--space-2xs)); left: 0; right: auto; }
@@ -770,7 +770,8 @@ cite.ref { color: var(--ink-2); }
 .prose .footnotes { margin-top: var(--space-3xl); padding-top: var(--space-md); border-top: var(--rule-hair) solid var(--rule); font-size: var(--text-sm); color: var(--ink-2); line-height: 1.7; }
 .prose .footnotes ol { padding-left: 1.25em; }
 .prose sup a { text-decoration: none; padding-inline: 1px; }
-.prose a[data-footnote-backref] { text-decoration: none; }
+/* 되돌아가기 링크는 각주 글 안에 있어 색만으로는 구별되지 않는다(1.4.1, axe link-in-text-block 8-5). 밑줄을 남긴다 */
+.prose a[data-footnote-backref] { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
 
 /* 목록 자리(7-9에서 사진 판·필터로 바뀐다) */
 .plain-list { list-style: none; margin: 0; padding: 0; display: grid; border-top: var(--rule-hair) solid var(--rule); max-width: 56rem; }

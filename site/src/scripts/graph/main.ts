@@ -95,6 +95,8 @@ function start(data: GraphData) {
   let mounting: ViewName | null = null;
   const motionCbs = new Set<(mo: Motion) => void>();
   let lastFocus: string | null = null;
+  /** 사용자가 노드를 고른 직후 한 번: 패널을 그리면 제목으로 초점(02 4절) */
+  let focusPanel = false;
 
   /** 상태 규칙(04 6.2): 게시물 있는 제품을 고르면 제품 모드, 태그면 주제 모드. 갈래 밖 노드를 고르면 제품 모드에서 나온다 */
   function normalize(s: GraphState, prev: GraphState | null): GraphState {
@@ -177,6 +179,7 @@ function start(data: GraphData) {
 
   function drawPanel() {
     const n = state.node && state.panel ? m.node.get(state.node) : null;
+    if (!n) focusPanel = false;
     const was = !panel.hidden;
     if (!n) {
       panel.hidden = true;
@@ -192,6 +195,9 @@ function start(data: GraphData) {
     panel.innerHTML = renderPanel(m, n, { state, posts, base, narrow: narrow() });
     panel.hidden = false;
     panel.scrollTop = 0;
+    // 노드·연결 목록·목록 판에서 고르면 처음 초점은 패널 제목(02 4절, 8-5). 주소로 열 때와 찾기로 고를 때는 옮기지 않는다
+    if (focusPanel) panel.querySelector<HTMLElement>("#panel-title")?.focus({ preventScroll: true });
+    focusPanel = false;
     document.body.classList.toggle("has-gsheet", narrow());
     if (!was) handle?.resize();
   }
@@ -205,7 +211,12 @@ function start(data: GraphData) {
         drawList();
         list.querySelector<HTMLButtonElement>(`[data-sort-table="${table}"][data-sort="${s.key}"]`)?.focus();
       },
-      select: (id) => setState({ node: id || null }),
+      select: (id) => {
+        focusPanel = !!id;
+        setState({ node: id || null });
+        // "모든 태그"로 고름을 풀면 다시 그린 표의 첫 머리로(초점이 body로 빠지지 않게, 8-5)
+        if (!id) list.querySelector<HTMLElement>("[data-sort], [data-sel]")?.focus({ preventScroll: true });
+      },
     });
   }
 
@@ -227,7 +238,10 @@ function start(data: GraphData) {
       base,
       media: (id, variant) => `${base}m/${id}-${variant}`,
       getState: () => state,
-      select: (id) => setState({ node: id }),
+      select: (id) => {
+        focusPanel = !!id;
+        setState({ node: id });
+      },
       setState: (patch) => setState(patch),
       announce: live,
       insets: (): Insets => {
@@ -342,6 +356,7 @@ function start(data: GraphData) {
       t.setAttribute("aria-expanded", String(panel.classList.contains("is-tall")));
       handle?.resize();
     } else if (t.dataset.sel) {
+      focusPanel = true;
       setState({ node: t.dataset.sel });
     }
   });
@@ -350,7 +365,8 @@ function start(data: GraphData) {
     const id = state.node;
     const n = id ? m.node.get(id) : null;
     // 태그·제품 모드 제품은 고름을 남기고 패널만 닫는다(04 10절 Esc 순서: 패널 → 주제 태그 → 제품 모드)
-    const keep = n?.kind === "tag" || (n?.kind === "product" && state.focus === n.family);
+    // 게시물 없는 제품은 갈래가 없어(focus·family 모두 비어 같다고 나옴) 고름을 남기던 것을 막는다(8-5)
+    const keep = n?.kind === "tag" || (n?.kind === "product" && !!state.focus && state.focus === n.family);
     setState(keep ? { panel: false } : { node: null });
     if (restore && id) {
       lastFocus = id;
@@ -379,12 +395,11 @@ function start(data: GraphData) {
       find.focus();
       return;
     }
-    if (e.key !== "Escape" || modal) return;
+    if (e.key !== "Escape" || modal || e.defaultPrevented) return;
     if (find.close()) {
       e.preventDefault();
       return;
     }
-    if (document.querySelector(".theme-pop:not([hidden])")) return;
     if (state.panel) {
       e.preventDefault();
       closePanel(true);

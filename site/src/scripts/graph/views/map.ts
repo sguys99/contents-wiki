@@ -78,7 +78,8 @@ export const mount: MountView = (ctx) => {
   const postR = (p: PostNode) => 2.6 + 8.6 * Math.sqrt(likeShare(m, p));
 
   // ---------- DOM
-  const svg = el("svg", { class: "gmap", role: "presentation" }) as SVGSVGElement;
+  // 판 그림은 낭독에서 뺀다: 노드는 판 위 단추 목록(kit NodeButtons)이 이름과 함께 맡는다. 그림 글자가 단추 이름과 겹쳐 읽히던 것(8-5)
+  const svg = el("svg", { class: "gmap", "aria-hidden": "true" }) as SVGSVGElement;
   const lede = document.createElement("div");
   lede.className = "gmap__lede";
   const key = document.createElement("div");

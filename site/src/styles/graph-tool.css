@@ -124,6 +124,8 @@
 .gapp[data-view="tool"] .gctl { right: calc(22rem + var(--space-md)); }
 @media (max-width: 64rem) { .gapp[data-view="tool"] .gctl { right: calc(18rem + var(--space-md)); } }
 @media (max-width: 45rem) { .gapp[data-view="tool"] .gctl { right: var(--space-xs); top: calc(min(32rem, 100vw + 40px) - 52px); bottom: auto; } }
+/* 45rem 이하는 판 아래 칸이 같은 스크롤 안에서 판 조작 단추 밑을 지나간다. 칸에 초점이 있으면 단추를 숨겨 초점을 가리지 않는다(2.4.11, 8-5) */
+@media (max-width: 45rem) { .gapp[data-view="tool"] .gstage:has(.gtool__pane:focus-within) .gctl { visibility: hidden; } }
 /* 도구 보기의 패널은 오른쪽 칸 자리를 그대로 덮는다(판을 가리지 않음, 04 11절) */
 @media (min-width: 45.01rem) {
   .gapp[data-view="tool"] .gpanel { top: 0; right: 0; bottom: 0; width: 22rem; border-width: 0 0 0 var(--rule-hair); }

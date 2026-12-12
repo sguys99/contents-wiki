@@ -879,7 +879,7 @@ export const mount: MountView = (ctx) => {
         const Y = sy(n.dy);
         const col = hit ? (t.count >= 4 ? INK : INK2) : MUTED;
         const r = lab(t.name, X, Y, font, col, side < 0 ? "right" : "left", v * (hit ? 1 : 0.55), true, true)!;
-        const cnt = lab(String(t.count), side < 0 ? X - r.w - 6 : X + r.w + 6, Y, `400 11px ${SANS}`, MUTED, side < 0 ? "right" : "left", v * (hit ? 0.9 : 0.4), true, true)!;
+        const cnt = lab(String(t.count), side < 0 ? X - r.w - 6 : X + r.w + 6, Y, `400 11px ${SANS}`, MUTED, side < 0 ? "right" : "left", v * (hit ? 1 : 0.4), true, true)!; // 건수 글자는 방 글자 기준 6.9 이상(04 19절, 8-5: 0.9배로 5.8이던 것)
         let ex = 0;
         if (t.avoid) {
           const ax = side < 0 ? X - r.w - cnt.w - 14 : X + r.w + cnt.w + 14;

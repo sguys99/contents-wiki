@@ -267,6 +267,8 @@ function init(ui: Ui, island: Island) {
         if (c.tagName === "VIDEO") {
           c.setAttribute("autoplay", "");
           if (reduceMotion()) c.removeAttribute("autoplay");
+          // 저절로 도는 GIF 루프는 5초 안에 멈춘다(WCAG 2.2.2, media.ts와 같은 규칙, 8-5)
+          else window.setTimeout(() => (c as HTMLVideoElement).pause(), 5000);
         }
         frame.replaceChildren(c);
       }

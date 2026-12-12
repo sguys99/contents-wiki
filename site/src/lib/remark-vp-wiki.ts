@@ -285,16 +285,31 @@ export function remarkVpWiki(options: VpWikiOptions = {}) {
     });
 
     // 6. 표: 가로 스크롤 영역으로 감싼다(시안 renderTable). 4열 이상은 최소 폭을 둔다
+    // 영역 이름: 열이 3개까지면 열 이름, 더 많으면 바로 위 절 제목(열 이름 10개 나열을 피함, 8-4). 절 제목이 없으면 앞 두 열 + 열 수
+    const tableName = (node: Table, idx: number, parent: Parent) => {
+      const cols = node.children[0]?.children.map((c) => mdText(c).trim()) ?? [];
+      if (cols.length <= 3) return cols.join(", ");
+      const prev = parent.children.slice(0, idx).reverse().find((c) => c.type === "heading");
+      const title = prev ? mdText(prev).trim().replace(/\s*표$/, "") : "";
+      return title || `${cols.slice(0, 2).join(", ")} 등 ${cols.length}열`;
+    };
+    // 같은 이름의 영역이 한 쪽에 둘 이상이면(레시피마다 "재료, 분량, 비고" 표) 바로 위 절 제목을 앞에 붙여 가르고, 그래도 겹치면 순번(8-5 랜드마크 이름 중복)
+    const baseCount = new Map<string, number>();
+    visit(tree, "table", (node: Table, idx, parent: Parent | undefined) => {
+      if (parent && idx !== undefined) baseCount.set(tableName(node, idx, parent), (baseCount.get(tableName(node, idx, parent)) ?? 0) + 1);
+    });
+    const usedNames = new Map<string, number>();
     visit(tree, "table", (node: Table, idx, parent: Parent | undefined) => {
       if (!parent || idx === undefined || (parent as unknown as HBlock).data?.hName === "div") return;
-      const cols = node.children[0]?.children.map((c) => mdText(c).trim()) ?? [];
-      // 영역 이름: 열이 3개까지면 열 이름, 더 많으면 바로 위 절 제목(열 이름 10개 나열을 피함, 8-4). 절 제목이 없으면 앞 두 열 + 열 수
-      let head = cols.join(", ");
-      if (cols.length > 3) {
+      let head = tableName(node, idx, parent);
+      if ((baseCount.get(head) ?? 0) > 1) {
         const prev = parent.children.slice(0, idx).reverse().find((c) => c.type === "heading");
-        const title = prev ? mdText(prev).trim().replace(/\s*표$/, "") : "";
-        head = title || `${cols.slice(0, 2).join(", ")} 등 ${cols.length}열`;
+        const title = prev ? mdText(prev).trim() : "";
+        if (title && title !== head) head = `${title}, ${head}`;
       }
+      const used = (usedNames.get(head) ?? 0) + 1;
+      usedNames.set(head, used);
+      const label = `${head} 표${used > 1 ? ` ${used}` : ""}`;
       // "유형" 열의 content_type 값(review·promo·recipe…)은 화면에서 한글 유형 이름으로(8-3 AI 티 2, 7-12처럼 웹에서만. 위키 원문은 그대로)
       const ti = node.children[0]?.children.findIndex((c) => mdText(c).trim() === "유형") ?? -1;
       if (ti >= 0) {
@@ -320,7 +335,7 @@ export function remarkVpWiki(options: VpWikiOptions = {}) {
         type: "vpBlock",
         data: {
           hName: "div",
-          hProperties: { className: node.children[0]?.children.length >= 4 ? ["table-wrap", "t-wide"] : ["table-wrap"], tabIndex: 0, role: "region", ariaLabel: `${head} 표` },
+          hProperties: { className: node.children[0]?.children.length >= 4 ? ["table-wrap", "t-wide"] : ["table-wrap"], tabIndex: 0, role: "region", ariaLabel: label },
         },
         children: [node],
       };
@@ -332,6 +347,14 @@ export function remarkVpWiki(options: VpWikiOptions = {}) {
     visit(tree, "blockquote", (node: Blockquote) => {
       const last = node.children[node.children.length - 1];
       if (last?.type === "paragraph") wrapLocation(last);
+      // 인용 안 외부 링크: 화면 읽기 글자 "새 창"이 인용 낭독에 섞이지 않게 글자를 빼고 공용 설명(Base.astro #vp-newtab)으로 잇는다(8-5)
+      visit(node, "link", (l) => {
+        const data = (l as { data?: { hProperties?: Properties } }).data;
+        const cls = data?.hProperties?.className;
+        if (!data?.hProperties || !Array.isArray(cls) || !cls.includes("ext")) return;
+        l.children = l.children.filter((c) => !((c as { data?: { hProperties?: Properties } }).data?.hProperties?.className as string[] | undefined)?.includes("sr"));
+        data.hProperties.ariaDescribedBy = ["vp-newtab"];
+      });
     });
 
     // 8. 인용 → figure.quote + 복사, "확인 필요:" 메모, 종합 표 행 복사·표 도구 (7-8)
@@ -629,7 +652,8 @@ export function gifLoop(base: string, m: ResolvedMedia, alt: string): ElementCon
   const [w, h2] = v[loop];
   return h(
     "video",
-    { className: ["frame", "gif"], muted: true, loop: true, playsInline: true, preload: "none", poster, width: w, height: h2, ariaLabel: alt, dataGif: "", dataMedia: id },
+    // 대체 텍스트가 빈 곳(카드 썸네일처럼 옆에 제목이 있는 장식)은 이름 없는 영상 대신 낭독에서 뺀다(8-5)
+    { className: ["frame", "gif"], muted: true, loop: true, playsInline: true, preload: "none", poster, width: w, height: h2, ...(alt ? { ariaLabel: alt } : { ariaHidden: "true" }), dataGif: "", dataMedia: id },
     [h("source", { src: mediaUrl(base, id, loop.replace(/\.mp4$/, ""), "mp4"), type: "video/mp4" })],
   );
 }

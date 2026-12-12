@@ -70,7 +70,7 @@ export function renderPanel(m: GraphModel, n: GraphNode, o: PanelOpts): string {
 
 function body(m: GraphModel, n: GraphNode, o: PanelOpts): string {
   const { posts, base } = o;
-  const title = (t: string) => `<h2 id="panel-title" class="gp-title">${esc(t)}</h2>`;
+  const title = (t: string) => `<h2 id="panel-title" class="gp-title" tabindex="-1">${esc(t)}</h2>`;
   switch (n.kind) {
     case "post": {
       const row1 = posts?.posts.find((p) => p.h === n.id);

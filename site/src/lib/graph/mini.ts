@@ -7,7 +7,26 @@ import { buildGraph } from "./build.ts";
 import { MAP } from "./consts.ts";
 import { basisSample, bundleControl, offsetPolyline, polylinePath } from "./curves.ts";
 import { FORMAT_SHORT, buildModel, likeShare, pairOf, type GraphModel } from "./model.ts";
-import { clip } from "./nav.ts";
+
+/** 글자 폭으로 줄인다(한글 1, 영문·숫자·기호 0.6, 빈칸 0.35 칸). 넘치면 낱말 경계에서(앞 12칸 뒤에 빈칸이 있으면 거기서).
+ *  영문이 섞인 제목이 글자 수만으로 잘리지 않게 하고, 잘려도 보이는 낱말이 낭독 이름에 그대로 들어가게(2.5.3, 8-5) */
+export const clipWord = (s: string, n: number) => {
+  const wOf = (c: string) => (c === " " ? 0.35 : c.charCodeAt(0) < 0x2e80 ? 0.6 : 1);
+  const a = Array.from(s);
+  let w = 0;
+  let end = a.length;
+  for (let i = 0; i < a.length; i++) {
+    w += wOf(a[i]);
+    if (w > n - 1) {
+      end = i;
+      break;
+    }
+  }
+  if (end === a.length) return s;
+  const cut = a.slice(0, end).join("");
+  const sp = cut.lastIndexOf(" ");
+  return `${sp >= 12 ? cut.slice(0, sp) : cut}…`;
+};
 import type { GraphData, InfluencerNode, PostNode, ProductNode, XY } from "./types.ts";
 
 const cache = new Map<string, GraphModel>();
@@ -168,10 +187,12 @@ export function miniPerson(m: GraphModel, base: string, href: string): MiniResul
     const y = rowY.get(p.id)!;
     const cur = me.kind === "post" && p.id === me.id;
     const r = 3.4 + 3.4 * Math.sqrt(likeShare(m, p));
-    const title = clip(p.name, 22) + (nameCount.get(p.name)! > 1 ? ` (${fmtName(p.format)})` : "") + (pairs.has(p.id) ? ", 짝" : "");
+    const title = clipWord(p.name, 22) + (nameCount.get(p.name)! > 1 ? ` (${fmtName(p.format)})` : "") + (pairs.has(p.id) ? ", 짝" : "");
     const meta = `${p.date.slice(0, 10)}, ${fmtName(p.format)}${p.likes != null ? `, 좋아요 ${p.likes}` : ""}`;
-    const g = `<g class="leaf${cur ? " cur" : ""}" transform="translate(${X_LEAF} ${n1(y)})">${cur ? `<circle class="ring" r="${n1(r + 4)}"/>` : ""}${leaf(p, tonesOf(m, p), r)}<text class="lab pt" x="14" y="-3">${esc(title)}</text><text class="lab sub" x="14" y="13">${esc(meta)}</text><rect class="hl" x="-10" y="-14" width="${W - X_LEAF + 6}" height="32" rx="2"/></g>`;
-    nodes += cur ? `<g aria-current="page" role="img" aria-label="${esc(`이 게시물: ${p.name}, ${p.date.slice(0, 10)}`)}">${g}</g>` : `<a href="${esc(p.href)}" aria-label="${esc(`${p.name}, ${p.date.slice(0, 10)}, ${fmtName(p.format)}`)}">${g}</a>`;
+    const g = `<g class="leaf${cur ? " cur" : ""}" transform="translate(${X_LEAF} ${n1(y)})">${cur ? `<circle class="ring" r="${n1(r + 4)}"/>` : ""}${leaf(p, tonesOf(m, p), r)}<text class="lab pt" x="14" y="-3">${esc(title)}</text> <text class="lab sub" x="14" y="13">${esc(meta)}</text><rect class="hl" x="-10" y="-14" width="${W - X_LEAF + 6}" height="32" rx="2"/></g>`;
+    // 이름은 보이는 두 줄(제목 + 날짜·포맷·좋아요)을 그대로 담는다(2.5.3 이름 안 보이는 글자, 8-5). 제목은 자르지 않은 것
+    const full = p.name + (nameCount.get(p.name)! > 1 ? ` (${fmtName(p.format)})` : "") + (pairs.has(p.id) ? ", 짝" : "");
+    nodes += cur ? `<g aria-current="page" role="img" aria-label="${esc(`이 게시물: ${full}, ${meta}`)}">${g}</g>` : `<a href="${esc(p.href)}" aria-label="${esc(`${full}, ${meta}`)}">${g}</a>`;
   }
   const svg = `<svg class="mini-svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="group" aria-label="${esc(`${person.name}의 제품과 게시물 관계`)}"><g class="edges" aria-hidden="true">${edges}</g>${nodes}</svg>`;
   const more = all.length - rows.length;

@@ -65,7 +65,8 @@ export const mount: MountView = (ctx) => {
   // ---------- DOM: 판(svg) + 칸
   const board = document.createElement("div");
   board.className = "gtool__board";
-  const svg = el("svg", { class: "gtool__svg", role: "presentation" }) as SVGSVGElement;
+  // 판 그림은 낭독에서 뺀다(노드는 단추 목록이 맡음, 8-5)
+  const svg = el("svg", { class: "gtool__svg", "aria-hidden": "true" }) as SVGSVGElement;
   board.append(svg);
   const pane = document.createElement("aside");
   pane.className = "gtool__pane";

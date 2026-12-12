@@ -1,9 +1,9 @@
 {
  "basis": {
-  "generated_at": "2026-12-12T01:11:49+09:00",
+  "generated_at": "2026-12-12T03:36:19+09:00",
   "latest_published_at": "2026-06-28",
   "latest_collected_at": "2026-12-11",
-  "source_commit": "0d61d8f8fd5b36e2dac0f16cc70b2e664b81a339",
+  "source_commit": "d195b9eea01664fe6c8423de18091c95d1a4a2b7",
   "media_base": "../../../",
   "path_rules": "path=레포 루트 기준, src=시안 HTML(docs/web/mockups/) 기준, thumb=시안 HTML 기준(.cache/thumbs, --thumbs 실행 시에만)"
  },
@@ -22,7 +22,7 @@
   {
    "stem": "20260628-blog-dalcomcat_-224329684176",
    "title": "160년 그리스산 엑스트라버진 올리브오일추천 바실라키스 세트",
-   "topic": "160년 그리스산 엑스트라버진 올리브오일추천 바실라키스 세트",
+   "topic": "초간편 샌드위치",
    "alias": "260628 dalcomcat_",
    "platform": "blog",
    "format": "blog-post",
@@ -46,6 +46,8 @@
     "아침루틴"
    ],
    "dish": "초간편 샌드위치",
+   "short_title": "초간편 샌드위치",
+   "short_title_source": "short_title",
    "disclosure": true,
    "metrics": {
     "likes": 9,
@@ -504,7 +506,7 @@
   {
    "stem": "20260628-blog-damibyeol-224329612817",
    "title": "올리브오일 추천! 아침엔 올레샷, 저녁엔 샐러드 드레싱으로 건강을 챙기는 바실라키스 올리브 오일",
-   "topic": "올리브오일 추천!",
+   "topic": "아침 공복과 카프레제·감바스",
    "alias": "260628 damibyeol",
    "platform": "blog",
    "format": "blog-post",
@@ -528,6 +530,8 @@
     "세트상품"
    ],
    "dish": null,
+   "short_title": "아침 공복과 카프레제·감바스",
+   "short_title_source": "short_title",
    "disclosure": true,
    "metrics": {
     "likes": 3,
@@ -853,7 +857,7 @@
   {
    "stem": "20260628-blog-hyetnee-224329552136",
    "title": "그리스 엑스트라 버진 올리브유 천연 위고비, 샐러드까지 올라운더 오일!",
-   "topic": "루꼴라 샐러드",
+   "topic": "루꼴라 산딸기 샐러드",
    "alias": "260628 hyetnee",
    "platform": "blog",
    "format": "blog-post",
@@ -877,6 +881,8 @@
     "피니싱오일"
    ],
    "dish": "루꼴라 샐러드",
+   "short_title": "루꼴라 산딸기 샐러드",
+   "short_title_source": "short_title",
    "disclosure": true,
    "metrics": {
     "likes": 4,
@@ -1261,7 +1267,7 @@
   {
    "stem": "20260628-blog-kim-hyunhak-224329703225",
    "title": "<넾다세일> 엑스트라버진올리브오일 1주년 할인전! 바나플레이스 올리브오일추천 후기",
-   "topic": "<넾다세일> 엑스트라버진올리브오일 1주년 할인전!",
+   "topic": "요거트 볼 테이스팅 노트",
    "alias": "260628 kim-hyunhak",
    "platform": "blog",
    "format": "blog-post",
@@ -1285,6 +1291,8 @@
     "올리브오일보관"
    ],
    "dish": "유러피안 헬시 브런치 볼",
+   "short_title": "요거트 볼 테이스팅 노트",
+   "short_title_source": "short_title",
    "disclosure": true,
    "metrics": {
     "likes": 23,
@@ -1640,7 +1648,7 @@
   {
    "stem": "20260628-blog-wlsdud5744-224329931521",
    "title": "그리스의 햇살을 담은 프리미엄 한 방울, 바나플레이스 바실라키스 올리브오일로 시작하는 보송하고 산뜻한 아침 공복 루틴!",
-   "topic": "그리스의 햇살을 담은 프리미엄 한 방울, 바나플레이스 바실라키스 올리브오…",
+   "topic": "호밀빵 디핑과 공복 루틴",
    "alias": "260628 wlsdud5744",
    "platform": "blog",
    "format": "blog-post",
@@ -1664,6 +1672,8 @@
     "세트상품"
    ],
    "dish": null,
+   "short_title": "호밀빵 디핑과 공복 루틴",
+   "short_title_source": "short_title",
    "disclosure": true,
    "metrics": {
     "likes": 1,
@@ -1912,7 +1922,7 @@
   {
    "stem": "20260628-insta-1004.9k-DaIZqCRAVbV",
    "title": "#협찬",
-   "topic": "#협찬",
+   "topic": "샷잔에 담은 공복 한 스푼",
    "alias": "260628 1004.9k",
    "platform": "insta",
    "format": "carousel",
@@ -1935,6 +1945,8 @@
     "세트상품"
    ],
    "dish": null,
+   "short_title": "샷잔에 담은 공복 한 스푼",
+   "short_title_source": "short_title",
    "disclosure": true,
    "metrics": {
     "likes": 55,
@@ -2311,7 +2323,7 @@
   {
    "stem": "20260628-insta-damibyeol-DaHkB0Jk_vS",
    "title": "#제품제공",
-   "topic": "#제품제공",
+   "topic": "샐러드에 두른 EG200",
    "alias": "260628 damibyeol",
    "platform": "insta",
    "format": "carousel",
@@ -2333,6 +2345,8 @@
     "선물"
    ],
    "dish": null,
+   "short_title": "샐러드에 두른 EG200",
+   "short_title_source": "short_title",
    "disclosure": true,
    "metrics": {
     "likes": 13,
@@ -2473,7 +2487,7 @@
   {
    "stem": "20260628-insta-dive.into.u-DaIZ8qYGXVa",
    "title": "요즘 자주 먹는 천연 위고비 레시피 공유🍽 #협찬",
-   "topic": "천연 위고비",
+   "topic": "계란 과일 접시와 루꼴라 샐러드",
    "alias": "260628 dive.into.u",
    "platform": "insta",
    "format": "carousel",
@@ -2496,6 +2510,8 @@
     "아침루틴"
    ],
    "dish": "천연 위고비",
+   "short_title": "계란 과일 접시와 루꼴라 샐러드",
+   "short_title_source": "short_title",
    "disclosure": true,
    "metrics": {
     "likes": 3,
@@ -2685,7 +2701,7 @@
   {
    "stem": "20260628-insta-iamfoodstylist-DaHz2NSgQJM",
    "title": "#광고 나이들수록 꼭 라벨을 먼저 보게 되네요!",
-   "topic": "나이들수록 꼭 라벨을 먼저 보게 되네요!",
+   "topic": "요거트 볼에 두른 오일",
    "alias": "260628 iamfoodstylist",
    "platform": "insta",
    "format": "carousel",
@@ -2707,6 +2723,8 @@
     "선물"
    ],
    "dish": null,
+   "short_title": "요거트 볼에 두른 오일",
+   "short_title_source": "short_title",
    "disclosure": true,
    "metrics": {
     "likes": 3,
@@ -2940,7 +2958,7 @@
   {
    "stem": "20260627-insta-dalcom_cat-DaFkW9DBtp8",
    "title": "#협찬 🫒",
-   "topic": "🫒",
+   "topic": "치아바타 샌드위치 릴스",
    "alias": "260627 dalcom_cat",
    "platform": "insta",
    "format": "reel",
@@ -2963,6 +2981,8 @@
     "세트상품"
    ],
    "dish": "치아바타 샌드위치",
+   "short_title": "치아바타 샌드위치 릴스",
+   "short_title_source": "short_title",
    "disclosure": true,
    "metrics": {
     "likes": 20,
@@ -3618,7 +3638,7 @@
   {
    "stem": "20260626-blog-ssohe5003-224328318405",
    "title": "엑스트라버진올리브오일 그리스 TROFICO 엑스트라버진 올리브유 바질페스토 파스타 만들기",
-   "topic": "엑스트라버진올리브오일 그리스 TROFICO 엑스트라버진 올리브유 바질페스…",
+   "topic": "우삼겹 바질페스토 파스타",
    "alias": "260626 ssohe5003",
    "platform": "blog",
    "format": "blog-post",
@@ -3641,6 +3661,8 @@
     "소용량"
    ],
    "dish": "바질페스토오일파스타",
+   "short_title": "우삼겹 바질페스토 파스타",
+   "short_title_source": "short_title",
    "disclosure": true,
    "metrics": {
     "likes": 4,
@@ -4031,7 +4053,7 @@
   {
    "stem": "20260626-insta-ee_oss-DaDGxrOk8Yq",
    "title": "#협찬",
-   "topic": "#협찬",
+   "topic": "바질페스토 파스타와 언박싱",
    "alias": "260626 ee_oss",
    "platform": "insta",
    "format": "carousel",
@@ -4052,6 +4074,8 @@
     "할인이벤트"
    ],
    "dish": null,
+   "short_title": "바질페스토 파스타와 언박싱",
+   "short_title_source": "short_title",
    "disclosure": true,
    "metrics": {
     "likes": 3,
@@ -4331,7 +4355,7 @@
   {
    "stem": "20260620-blog-mjh4408-224321983170",
    "title": "그리스 프리미엄 엑스트라버진 올리브오일 추천! 바실라키스 MG200 + EG200 세트 솔직 후기.",
-   "topic": "그리스 프리미엄 엑스트라버진 올리브오일 추천!",
+   "topic": "야외 그리들 소고기 구이",
    "alias": "260620 mjh4408",
    "platform": "blog",
    "format": "blog-post",
@@ -4355,6 +4379,8 @@
     "야외식탁"
    ],
    "dish": null,
+   "short_title": "야외 그리들 소고기 구이",
+   "short_title_source": "short_title",
    "disclosure": true,
    "metrics": {
     "likes": 14,
@@ -4886,7 +4912,7 @@
   {
    "stem": "20260620-insta-fishingcampingtv-DZzoYN_kqf-",
    "title": "#광고 낚핑TV 부부낚시 엑스트라버진 올리브오일 소개합니다.",
-   "topic": "낚핑TV 부부낚시 엑스트라버진 올리브오일 소개합니다.",
+   "topic": "소고기 채소볶음 캐러셀",
    "alias": "260620 fishingcampingtv",
    "platform": "insta",
    "format": "carousel",
@@ -4908,6 +4934,8 @@
     "선물"
    ],
    "dish": null,
+   "short_title": "소고기 채소볶음 캐러셀",
+   "short_title_source": "short_title",
    "disclosure": true,
    "metrics": {
     "likes": 123,
@@ -5272,7 +5300,7 @@
   {
    "stem": "20260328-insta-daesikga_88-DWbmvkYkhXd",
    "title": "#협찬",
-   "topic": "#협찬",
+   "topic": "식빵 찍어 먹는 데일리 오일",
    "alias": "260328 daesikga_88",
    "platform": "insta",
    "format": "carousel",
@@ -5292,6 +5320,8 @@
     "파스타"
    ],
    "dish": null,
+   "short_title": "식빵 찍어 먹는 데일리 오일",
+   "short_title_source": "short_title",
    "disclosure": true,
    "metrics": {
     "likes": 17,
@@ -5519,7 +5549,7 @@
   {
    "stem": "20260316-insta-jazzu.look-DV7KRemkzrx",
    "title": "지중해 식단의 첫 발걸음🇬🇷🫒 올리브오일 잘 고르기",
-   "topic": "지중해 식단의 첫 발걸음🇬🇷🫒 올리브오일 잘 고르기",
+   "topic": "소용량 올리브오일 고르는 법",
    "alias": "260316 jazzu.look",
    "platform": "insta",
    "format": "reel",
@@ -5541,6 +5571,8 @@
     "공복"
    ],
    "dish": null,
+   "short_title": "소용량 올리브오일 고르는 법",
+   "short_title_source": "short_title",
    "disclosure": true,
    "metrics": {
     "likes": 5,
@@ -6018,7 +6050,7 @@
   {
    "stem": "20260313-blog-candor_-224215265166",
    "title": "엑스트라버진 올리브오일 TROFICO 그리스산 트로피코 올리브유 세트로 만든 봄동전",
-   "topic": "엑스트라버진 올리브오일 TROFICO 그리스산 트로피코 올리브유 세트로…",
+   "topic": "4DROPS로 부친 봄동전",
    "alias": "260313 candor_",
    "platform": "blog",
    "format": "blog-post",
@@ -6041,6 +6073,8 @@
     "세트상품"
    ],
    "dish": "봄동전",
+   "short_title": "4DROPS로 부친 봄동전",
+   "short_title_source": "short_title",
    "disclosure": true,
    "metrics": {
     "likes": 10,
@@ -6473,7 +6507,7 @@
   {
    "stem": "20260307-blog-jun880512-224208227199",
    "title": "올리브오일추천 매일 먹어도 질리지 않는 TROFICO 엑스트라버진 올리브유",
-   "topic": "올리브오일추천 매일 먹어도 질리지 않는 TROFICO 엑스트라버진 올리브…",
+   "topic": "4DROPS 특징 다섯 가지",
    "alias": "260307 jun880512",
    "platform": "blog",
    "format": "blog-post",
@@ -6494,6 +6528,8 @@
     "파스타"
    ],
    "dish": null,
+   "short_title": "4DROPS 특징 다섯 가지",
+   "short_title_source": "short_title",
    "disclosure": true,
    "metrics": {
     "likes": 0,
@@ -6711,7 +6747,7 @@
   {
    "stem": "20260306-blog-hellodany_-224207243295",
    "title": "혈당다이어트 관심 있다면? 트로피코 올리브오일추천 올레샷 후기",
-   "topic": "혈당다이어트 관심 있다면? 트로피코 올리브오일추천 올레샷 후기",
+   "topic": "4DROPS 올레샷과 샐러드 드레싱",
    "alias": "260306 hellodany_",
    "platform": "blog",
    "format": "blog-post",
@@ -6734,6 +6770,8 @@
     "올리브오일입문"
    ],
    "dish": "샐러드 드레싱",
+   "short_title": "4DROPS 올레샷과 샐러드 드레싱",
+   "short_title_source": "short_title",
    "disclosure": true,
    "metrics": {
     "likes": 26,
@@ -7230,7 +7268,7 @@
   {
    "stem": "20260306-blog-jh99716-224206775746",
    "title": "올레샷 당근라페 토마토마리네이드 / 그리스 엑스트라버진올리브오일 바실라키스",
-   "topic": "당근라페",
+   "topic": "당근라페와 토마토 마리네이드",
    "alias": "260306 jh99716",
    "platform": "blog",
    "format": "blog-post",
@@ -7254,6 +7292,8 @@
     "라구파스타"
    ],
    "dish": "당근라페",
+   "short_title": "당근라페와 토마토 마리네이드",
+   "short_title_source": "short_title",
    "disclosure": true,
    "metrics": {
     "likes": 17,
@@ -8424,7 +8464,7 @@
   {
    "stem": "20260306-blog-seryuni-224206662946",
    "title": "건강한 그리스 올리브오일 추천 후기와 활용법 🫒✨",
-   "topic": "건강한 그리스 올리브오일 추천 후기와 활용법 🫒✨",
+   "topic": "브리 치즈부터 크림 커피까지",
    "alias": "260306 seryuni",
    "platform": "blog",
    "format": "blog-post",
@@ -8447,6 +8487,8 @@
     "치즈페어링"
    ],
    "dish": null,
+   "short_title": "브리 치즈부터 크림 커피까지",
+   "short_title_source": "short_title",
    "disclosure": true,
    "metrics": {
     "likes": 1,
@@ -8797,7 +8839,7 @@
   {
    "stem": "20260306-blog-spoonb-224207031506",
    "title": "요리 풍미 바꾸는 엑스트라버진올리브오일 찾으시나요? 그리스 명가 바실라키스 MG200 & EG200",
-   "topic": "요리 풍미 바꾸는 엑스트라버진올리브오일 찾으시나요?",
+   "topic": "부라타 딸기와 애호박 구이",
    "alias": "260306 spoonb",
    "platform": "blog",
    "format": "blog-post",
@@ -8821,6 +8863,8 @@
     "세트상품"
    ],
    "dish": null,
+   "short_title": "부라타 딸기와 애호박 구이",
+   "short_title_source": "short_title",
    "disclosure": true,
    "metrics": {
     "likes": 7,
@@ -10037,7 +10081,7 @@
   {
    "stem": "20260306-insta-cook_hee_table_-DVi8iHLkwj8",
    "title": "요즘 데일리 홈쿡 루틴에 빠질 수 없는",
-   "topic": "요즘 데일리 홈쿡 루틴에 빠질 수 없는",
+   "topic": "두 칸 종지에 담은 두 오일",
    "alias": "260306 cook_hee_table_",
    "platform": "insta",
    "format": "carousel",
@@ -10060,6 +10104,8 @@
     "브루스케타"
    ],
    "dish": null,
+   "short_title": "두 칸 종지에 담은 두 오일",
+   "short_title_source": "short_title",
    "disclosure": false,
    "metrics": {
     "likes": 11,
@@ -10262,7 +10308,7 @@
   {
    "stem": "20260306-insta-damat.zip-DVi6kBaExWY",
    "title": "#제품제공",
-   "topic": "#제품제공",
+   "topic": "4DROPS 레몬 올레샷 만들기",
    "alias": "260306 damat.zip",
    "platform": "insta",
    "format": "carousel",
@@ -10284,6 +10330,8 @@
     "식단관리"
    ],
    "dish": null,
+   "short_title": "4DROPS 레몬 올레샷 만들기",
+   "short_title_source": "short_title",
    "disclosure": true,
    "metrics": {
     "likes": 3,
@@ -10547,7 +10595,7 @@
   {
    "stem": "20260306-insta-lalajipbop-DVi-5NAEtK2",
    "title": "#협찬",
-   "topic": "#협찬",
+   "topic": "당근라페·라구파스타 릴스",
    "alias": "260306 lalajipbop",
    "platform": "insta",
    "format": "reel",
@@ -10571,6 +10619,8 @@
     "피니싱오일"
    ],
    "dish": null,
+   "short_title": "당근라페·라구파스타 릴스",
+   "short_title_source": "short_title",
    "disclosure": true,
    "metrics": {
     "likes": 57,
@@ -11146,7 +11196,7 @@
   {
    "stem": "20260306-insta-seryun4fun-DVjAB4bkXI8",
    "title": "그리스 올리브오일 🫒 맛있어서 소개드림",
-   "topic": "그리스 올리브오일 🫒 맛있어서 소개드림",
+   "topic": "참외샐러드와 삶은 계란",
    "alias": "260306 seryun4fun",
    "platform": "insta",
    "format": "reel",
@@ -11169,6 +11219,8 @@
     "피니싱오일"
    ],
    "dish": "참외샐러드",
+   "short_title": "참외샐러드와 삶은 계란",
+   "short_title_source": "short_title",
    "disclosure": false,
    "metrics": {
     "likes": 13,
@@ -11601,7 +11653,7 @@
   {
    "stem": "20260306-insta-spoonb.home-DVieXKlD3d_",
    "title": "🫒요리 맛 바꾸는 올리브유💚#광고",
-   "topic": "🫒요리 맛 바꾸는 올리브유💚",
+   "topic": "크루아상 브런치와 부라타 접시",
    "alias": "260306 spoonb.home",
    "platform": "insta",
    "format": "carousel",
@@ -11624,6 +11676,8 @@
     "세트상품"
    ],
    "dish": null,
+   "short_title": "크루아상 브런치와 부라타 접시",
+   "short_title_source": "short_title",
    "disclosure": true,
    "metrics": {
     "likes": 20,
@@ -11984,7 +12038,7 @@
   {
    "stem": "20260303-blog-minnni7-224202786289",
    "title": "엑스트라버진올리브오일 추천 TROFICO 바실라키스 올리브오일",
-   "topic": "엑스트라버진올리브오일 추천 TROFICO 바실라키스 올리브오일",
+   "topic": "드레싱과 데친 채소 활용",
    "alias": "260303 minnni7",
    "platform": "blog",
    "format": "blog-post",
@@ -12006,6 +12060,8 @@
     "파스타"
    ],
    "dish": null,
+   "short_title": "드레싱과 데친 채소 활용",
+   "short_title_source": "short_title",
    "disclosure": true,
    "metrics": {
     "likes": 2,
@@ -12341,7 +12397,7 @@
   {
    "stem": "20260228-blog-i_love_living-224199395357",
    "title": "엑스트라버진올리브오일 이렇게 먹으면 되겠네!",
-   "topic": "토마토 달걀 볶음",
+   "topic": "아보카도 토스트와 토마토 달걀볶음",
    "alias": "260228 i_love_living",
    "platform": "blog",
    "format": "blog-post",
@@ -12363,6 +12419,8 @@
     "피니싱오일"
    ],
    "dish": "토마토 달걀 볶음",
+   "short_title": "아보카도 토스트와 토마토 달걀볶음",
+   "short_title_source": "short_title",
    "disclosure": true,
    "metrics": {
     "likes": 9,
@@ -12816,7 +12874,7 @@
   {
    "stem": "20260228-blog-lovelytime5-224199152316",
    "title": "그리스 올리브유 바실라키스 풍미좋은 올리브오일 추천",
-   "topic": "그리스 올리브유 바실라키스 풍미좋은 올리브오일 추천",
+   "topic": "병아리콩 샐러드와 두 오일",
    "alias": "260228 lovelytime5",
    "platform": "blog",
    "format": "blog-post",
@@ -12840,6 +12898,8 @@
     "올리브오일입문"
    ],
    "dish": "토마토 병아리콩 오이 샐러드",
+   "short_title": "병아리콩 샐러드와 두 오일",
+   "short_title_source": "short_title",
    "disclosure": true,
    "metrics": {
     "likes": 6,
@@ -13602,7 +13662,7 @@
   {
    "stem": "20260228-blog-wh35blue-224199587899",
    "title": "그리스산 엑스트라버진 올리브오일 추천",
-   "topic": "그리스산 엑스트라버진 올리브오일 추천",
+   "topic": "점심 오픈토스트와 공복 한 스푼",
    "alias": "260228 wh35blue",
    "platform": "blog",
    "format": "blog-post",
@@ -13626,6 +13686,8 @@
     "제품비교"
    ],
    "dish": null,
+   "short_title": "점심 오픈토스트와 공복 한 스푼",
+   "short_title_source": "short_title",
    "disclosure": true,
    "metrics": {
     "likes": 1,
@@ -14512,7 +14574,7 @@
   {
    "stem": "20260228-insta-i_love_living1114-DVTLWl2k6Dl",
    "title": "#올리브오일 풍미 가득한 초간단 #와인안주 만들기",
-   "topic": "토달볶",
+   "topic": "초간단 와인 안주 릴스",
    "alias": "260228 i_love_living1114",
    "platform": "insta",
    "format": "reel",
@@ -14534,6 +14596,8 @@
     "피니싱오일"
    ],
    "dish": "토달볶",
+   "short_title": "초간단 와인 안주 릴스",
+   "short_title_source": "short_title",
    "disclosure": false,
    "metrics": {
     "likes": 6,
@@ -15197,7 +15261,7 @@
   {
    "stem": "20260228-insta-lovelytime5-DVSLfFckesg",
    "title": "#협찬",
-   "topic": "#협찬",
+   "topic": "병아리콩 샐러드 캐러셀",
    "alias": "260228 lovelytime5",
    "platform": "insta",
    "format": "carousel",
@@ -15220,6 +15284,8 @@
     "피니싱오일"
    ],
    "dish": null,
+   "short_title": "병아리콩 샐러드 캐러셀",
+   "short_title_source": "short_title",
    "disclosure": true,
    "metrics": {
     "likes": 60,
@@ -15877,7 +15943,7 @@
   {
    "stem": "20260228-insta-wh35blue-DVTaLMsCbqP",
    "title": "#협찬",
-   "topic": "#협찬",
+   "topic": "햄 오픈토스트에 EG200",
    "alias": "260228 wh35blue",
    "platform": "insta",
    "format": "reel",
@@ -15900,6 +15966,8 @@
     "공복"
    ],
    "dish": null,
+   "short_title": "햄 오픈토스트에 EG200",
+   "short_title_source": "short_title",
    "disclosure": true,
    "metrics": {
     "likes": 3,
@@ -16426,7 +16494,7 @@
   {
    "stem": "20260227-blog-renai_jin-224198594054",
    "title": "TROFICO 엑스트라버진 올리브유 100ml로 건강식단으로 바꿔가고 있어요!",
-   "topic": "TROFICO 엑스트라버진 올리브유 100ml로 건강식단으로 바꿔가고 있…",
+   "topic": "소용량 4DROPS 계란 샐러드",
    "alias": "260227 renai_jin",
    "platform": "blog",
    "format": "blog-post",
@@ -16449,6 +16517,8 @@
     "소용량"
    ],
    "dish": null,
+   "short_title": "소용량 4DROPS 계란 샐러드",
+   "short_title_source": "short_title",
    "disclosure": true,
    "metrics": {
     "likes": 9,
@@ -16742,7 +16812,7 @@
   {
    "stem": "20260227-insta-kimjinhee1872-DVQ3HVIEiDe",
    "title": "협찬",
-   "topic": "협찬",
+   "topic": "4DROPS 언박싱과 반숙 계란",
    "alias": "260227 kimjinhee1872",
    "platform": "insta",
    "format": "reel",
@@ -16764,6 +16834,8 @@
     "브런치"
    ],
    "dish": null,
+   "short_title": "4DROPS 언박싱과 반숙 계란",
+   "short_title_source": "short_title",
    "disclosure": true,
    "metrics": {
     "likes": 14,
@@ -17178,7 +17250,7 @@
   {
    "stem": "20260112-blog-isu2399-224144108699",
    "title": "TROFICO 4DROPS 엑스트라버진 올리브오일 추천 요리",
-   "topic": "TROFICO 4DROPS 엑스트라버진 올리브오일 추천 요리",
+   "topic": "레몬즙 루틴과 4가지 활용",
    "alias": "260112 isu2399",
    "platform": "blog",
    "format": "blog-post",
@@ -17201,6 +17273,8 @@
     "오일파스타"
    ],
    "dish": null,
+   "short_title": "레몬즙 루틴과 4가지 활용",
+   "short_title_source": "short_title",
    "disclosure": false,
    "metrics": {
     "likes": 4,
@@ -17500,7 +17574,7 @@
   {
    "stem": "20260112-blog-jh99716-224143957488",
    "title": "TROFICO 엑스트라버진 올리브유 / 샐러드드레싱 올리브오일 추천",
-   "topic": "TROFICO 엑스트라버진 올리브유 / 샐러드드레싱 올리브오일 추천",
+   "topic": "4DROPS 먹는 법 여섯 가지",
    "alias": "260112 jh99716",
    "platform": "blog",
    "format": "blog-post",
@@ -17523,6 +17597,8 @@
     "아이스크림"
    ],
    "dish": null,
+   "short_title": "4DROPS 먹는 법 여섯 가지",
+   "short_title_source": "short_title",
    "disclosure": true,
    "metrics": {
     "likes": 17,
@@ -18845,7 +18921,7 @@
   {
    "stem": "20260112-blog-spoonb-224143993577",
    "title": "부드러움 끝판왕 요리에 사용하기 좋은 TROFICO 엑스트라버진 올리브오일 후기",
-   "topic": "부드러움 끝판왕 요리에 사용하기 좋은 TROFICO 엑스트라버진 올리브오…",
+   "topic": "토마토 마리네이드와 토스트",
    "alias": "260112 spoonb",
    "platform": "blog",
    "format": "blog-post",
@@ -18867,6 +18943,8 @@
     "아침루틴"
    ],
    "dish": "토마토 마리네이드 샐러드",
+   "short_title": "토마토 마리네이드와 토스트",
+   "short_title_source": "short_title",
    "disclosure": true,
    "metrics": {
     "likes": 6,
@@ -19750,7 +19828,7 @@
   {
    "stem": "20260112-insta-lalajipbop-DTaI-5kkrAh",
    "title": "#협찬",
-   "topic": "#협찬",
+   "topic": "여섯 가지 먹는 법 캐러셀",
    "alias": "260112 lalajipbop",
    "platform": "insta",
    "format": "carousel",
@@ -19773,6 +19851,8 @@
     "아이스크림"
    ],
    "dish": null,
+   "short_title": "여섯 가지 먹는 법 캐러셀",
+   "short_title_source": "short_title",
    "disclosure": true,
    "metrics": {
     "likes": 80,
@@ -20677,7 +20757,7 @@
   {
    "stem": "20260112-insta-tourrye-DTaS6aSkzcW",
    "title": "#협찬",
-   "topic": "#협찬",
+   "topic": "부라타 샐러드와 조개 파스타",
    "alias": "260112 tourrye",
    "platform": "insta",
    "format": "carousel",
@@ -20699,6 +20779,8 @@
     "부라타치즈"
    ],
    "dish": null,
+   "short_title": "부라타 샐러드와 조개 파스타",
+   "short_title_source": "short_title",
    "disclosure": true,
    "metrics": {
     "likes": 49,
@@ -20890,7 +20972,7 @@
   {
    "stem": "20260109-blog-jjii-hhee0505-224140626915",
    "title": "최고급 그리스산 TROFICO 엑스트라버진 올리브오일 리얼후기",
-   "topic": "최고급 그리스산 TROFICO 엑스트라버진 올리브오일 리얼후기",
+   "topic": "4DROPS 하루 한 스푼 후기",
    "alias": "260109 jjii-hhee0505",
    "platform": "blog",
    "format": "blog-post",
@@ -20911,6 +20993,8 @@
     "샐러드"
    ],
    "dish": null,
+   "short_title": "4DROPS 하루 한 스푼 후기",
+   "short_title_source": "short_title",
    "disclosure": true,
    "metrics": {
     "likes": 2,
@@ -21259,7 +21343,7 @@
   {
    "stem": "20260109-insta-easy_meal_-DTR3GVDk1C7",
    "title": "#협찬 하루에 한스푼으로 건강 챙기세요!TROFICO 그리스 엑스트라버진 올리브오일은 신선한 풀향과 과일향이 조화를 이루어 지중해의 향기를 경험을 안겨 주었어요. 부드럽고 고소한 목넘김으로 누구나 편안하게 즐길수 있어요 #올리브오일#그리스올리브오일#엑스트라버진올리브오일",
-   "topic": "하루에 한스푼으로 건강 챙기세요!",
+   "topic": "구운 고기에 4DROPS 두르기",
    "alias": "260109 easy_meal_",
    "platform": "insta",
    "format": "carousel",
@@ -21279,6 +21363,8 @@
     "피니싱오일"
    ],
    "dish": null,
+   "short_title": "구운 고기에 4DROPS 두르기",
+   "short_title_source": "short_title",
    "disclosure": true,
    "metrics": {
     "likes": 41,
@@ -21449,7 +21535,7 @@
   {
    "stem": "20260107-blog-tnals1033-224137737298",
    "title": "올리브오일 유목민 정착! TROFICO 엑스트라버진으로 완성하는 건강한 식단",
-   "topic": "올리브오일 유목민 정착!",
+   "topic": "빵·소금·후추 디핑 후기",
    "alias": "260107 tnals1033",
    "platform": "blog",
    "format": "blog-post",
@@ -21471,6 +21557,8 @@
     "선물"
    ],
    "dish": null,
+   "short_title": "빵·소금·후추 디핑 후기",
+   "short_title_source": "short_title",
    "disclosure": true,
    "metrics": {
     "likes": 2,
@@ -21810,7 +21898,7 @@
   {
    "stem": "20251228-blog-quilly2432-224125734753",
    "title": "공복에 먹기 좋은 엑스트라버진 올리브오일 추천 바실라키스",
-   "topic": "공복에 먹기 좋은 엑스트라버진 올리브오일 추천 바실라키스",
+   "topic": "EG200·MG200 비교 후기",
    "alias": "251228 quilly2432",
    "platform": "blog",
    "format": "blog-post",
@@ -21833,6 +21921,8 @@
     "제품비교"
    ],
    "dish": null,
+   "short_title": "EG200·MG200 비교 후기",
+   "short_title_source": "short_title",
    "disclosure": true,
    "metrics": {
     "likes": 23,
@@ -22213,7 +22303,7 @@
   {
    "stem": "20251227-blog-king940-224124172103",
    "title": "그리스 올리브오일 크레타 바실라키스 엑스트라버진 올리브유 EG200, MG200",
-   "topic": "그리스 올리브오일 크레타 바실라키스 엑스트라버진 올리브유 EG200, M…",
+   "topic": "토마토 오이 마리네이드",
    "alias": "251227 king940",
    "platform": "blog",
    "format": "blog-post",
@@ -22237,6 +22327,8 @@
     "언박싱"
    ],
    "dish": "토마토&오이 마리네이드",
+   "short_title": "토마토 오이 마리네이드",
+   "short_title_source": "short_title",
    "disclosure": true,
    "metrics": {
     "likes": 28,
@@ -22904,7 +22996,7 @@
   {
    "stem": "20251226-blog-byobyoblog-224122689518",
    "title": "바실라키스 그리스 크레타섬 엑스트라버진 올리브오일 추천",
-   "topic": "해물 오일파스타",
+   "topic": "브루스케타와 해물 오일파스타",
    "alias": "251226 byobyoblog",
    "platform": "blog",
    "format": "blog-post",
@@ -22928,6 +23020,8 @@
     "제품비교"
    ],
    "dish": "해물 오일파스타",
+   "short_title": "브루스케타와 해물 오일파스타",
+   "short_title_source": "short_title",
    "disclosure": true,
    "metrics": {
     "likes": 19,
@@ -23931,7 +24025,7 @@
   {
    "stem": "20251226-blog-wjdfla7929-224123389179",
    "title": "샐러드용 올리브오일 추천 바실라키스 엑스트라버진 프리미엄 올리브오일",
-   "topic": "샐러드용 올리브오일 추천 바실라키스 엑스트라버진 프리미엄 올리브오일",
+   "topic": "레몬 드레싱 야채샐러드",
    "alias": "251226 wjdfla7929",
    "platform": "blog",
    "format": "blog-post",
@@ -23954,6 +24048,8 @@
     "제품비교"
    ],
    "dish": "야채샐러드",
+   "short_title": "레몬 드레싱 야채샐러드",
+   "short_title_source": "short_title",
    "disclosure": true,
    "metrics": {
     "likes": 23,
@@ -24432,7 +24528,7 @@
   {
    "stem": "20251225-blog-elefixie-224122574495",
    "title": "그리스 크레타섬의 햇살을 담은 바실라키스 올리브오일 2종 추천",
-   "topic": "그리스 크레타섬의 햇살을 담은 바실라키스 올리브오일 2종 추천",
+   "topic": "연말 식탁 두 오일 후기",
    "alias": "251225 elefixie",
    "platform": "blog",
    "format": "blog-post",
@@ -24456,6 +24552,8 @@
     "연말식탁"
    ],
    "dish": null,
+   "short_title": "연말 식탁 두 오일 후기",
+   "short_title_source": "short_title",
    "disclosure": true,
    "metrics": {
     "likes": 11,
@@ -25113,7 +25211,7 @@
   {
    "stem": "20251225-insta-ttong74-DSsAjdxCX0M",
    "title": "#협찬",
-   "topic": "#협찬",
+   "topic": "크리스마스 식탁 차리기",
    "alias": "251225 ttong74",
    "platform": "insta",
    "format": "reel",
@@ -25136,6 +25234,8 @@
     "피니싱오일"
    ],
    "dish": null,
+   "short_title": "크리스마스 식탁 차리기",
+   "short_title_source": "short_title",
    "disclosure": true,
    "metrics": {
     "likes": 3,
@@ -25462,7 +25562,7 @@
   {
    "stem": "20251108-blog-momo__young-224066048727",
    "title": "그리스 올리브유 바실라키스 올리브오일 오일파스타 후기",
-   "topic": "그리스 올리브유 바실라키스 올리브오일 오일파스타 후기",
+   "topic": "깻잎장아찌 오일파스타",
    "alias": "251108 momo__young",
    "platform": "blog",
    "format": "blog-post",
@@ -25486,6 +25586,8 @@
     "세트상품"
    ],
    "dish": "오일파스타",
+   "short_title": "깻잎장아찌 오일파스타",
+   "short_title_source": "short_title",
    "disclosure": false,
    "metrics": {
     "likes": 8,
@@ -26141,7 +26243,7 @@
   {
    "stem": "20251103-blog-whiteyam-1262-224062986573",
    "title": "최고의 그리스 올리브오일 제품으로 선정된 바실라키스 오일 2종 후기",
-   "topic": "쉬림프 오일파스타",
+   "topic": "스테이크와 쉬림프 오일파스타",
    "alias": "251103 whiteyam-1262",
    "platform": "blog",
    "format": "blog-post",
@@ -26165,6 +26267,8 @@
     "제품비교"
    ],
    "dish": "쉬림프 오일파스타",
+   "short_title": "스테이크와 쉬림프 오일파스타",
+   "short_title_source": "short_title",
    "disclosure": true,
    "metrics": {
     "likes": 24,
@@ -28665,7 +28769,7 @@
   {
    "stem": "20251102-blog-dldudfks0818-224061910088",
    "title": "그리스 올리브오일 바실라키스 공복 섭취 효과 추천 이유",
-   "topic": "그리스 올리브오일 바실라키스 공복 섭취 효과 추천 이유",
+   "topic": "EG200·MG200 소개와 감바스 파스타",
    "alias": "251102 dldudfks0818",
    "platform": "blog",
    "format": "blog-post",
@@ -28689,6 +28793,8 @@
     "제품비교"
    ],
    "dish": null,
+   "short_title": "EG200·MG200 소개와 감바스 파스타",
+   "short_title_source": "short_title",
    "disclosure": true,
    "metrics": {
     "likes": 13,
@@ -29062,7 +29168,7 @@
   {
    "stem": "20251029-blog-momo__young-224055745036",
    "title": "엑스트라버진 올리브유 트로피코 4DROPS 그리스 올리브오일로 부담없는 공복 루틴 시작",
-   "topic": "엑스트라버진 올리브유 트로피코 4DROPS 그리스 올리브오일로 부담없는…",
+   "topic": "4DROPS 공복 루틴 첫 도전",
    "alias": "251029 momo__young",
    "platform": "blog",
    "format": "blog-post",
@@ -29085,6 +29191,8 @@
     "올리브오일입문"
    ],
    "dish": null,
+   "short_title": "4DROPS 공복 루틴 첫 도전",
+   "short_title_source": "short_title",
    "disclosure": false,
    "metrics": {
     "likes": 7,
@@ -29694,7 +29802,7 @@
   {
    "stem": "20251027-blog-spspxm123-224054896987",
    "title": "엑스트라버진 올리브오일 공복 올리브유 올레샷 트로피코 오일 먹는법",
-   "topic": "엑스트라버진 올리브오일 공복 올리브유 올레샷 트로피코 오일 먹는법",
+   "topic": "4DROPS 올레샷과 한 스푼",
    "alias": "251027 spspxm123",
    "platform": "blog",
    "format": "blog-post",
@@ -29717,6 +29825,8 @@
     "빵디핑"
    ],
    "dish": null,
+   "short_title": "4DROPS 올레샷과 한 스푼",
+   "short_title_source": "short_title",
    "disclosure": true,
    "metrics": {
     "likes": 18,
@@ -30300,7 +30410,7 @@
   {
    "stem": "20251026-blog-flysteady_0127-224054431966",
    "title": "엑스트라버진 올리브오일 [ 트로피코 ] 아침 토마토랑 건강하게 먹기 추천해요",
-   "topic": "엑스트라버진 올리브오일 [ 트로피코 ] 아침 토마토랑 건강하게 먹기 추천…",
+   "topic": "아침 토마토에 4DROPS",
    "alias": "251026 flysteady_0127",
    "platform": "blog",
    "format": "blog-post",
@@ -30322,6 +30432,8 @@
     "올리브오일입문"
    ],
    "dish": null,
+   "short_title": "아침 토마토에 4DROPS",
+   "short_title_source": "short_title",
    "disclosure": true,
    "metrics": {
     "likes": 0,
@@ -30600,7 +30712,7 @@
   {
    "stem": "20251025-blog-ccma243-224053701909",
    "title": "그리스의 햇살을 담은 한 병, 바실라키스 올리브유",
-   "topic": "그리스의 햇살을 담은 한 병, 바실라키스 올리브유",
+   "topic": "파스타 샐러드와 두 오일 비교",
    "alias": "251025 ccma243",
    "platform": "blog",
    "format": "blog-post",
@@ -30624,6 +30736,8 @@
     "빵디핑"
    ],
    "dish": null,
+   "short_title": "파스타 샐러드와 두 오일 비교",
+   "short_title_source": "short_title",
    "disclosure": true,
    "metrics": {
     "likes": 38,

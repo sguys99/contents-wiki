@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="제품, 게시물, 인플루언서, 태그의 관계 그래프">
+<title>그래프, 바나플레이스 위키</title>
+<link rel="icon" href="../../../../site/public/favicon.svg" type="image/svg+xml">
+<script>(function(){try{var t=localStorage.getItem('vp-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="stylesheet" href="../../../../site/src/styles/tokens.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="graph.css">
+<script src="app.js" defer></script>
+</head>
+<body class="gpage" data-page="graph" data-nav="graph">
+<a class="skip" href="#stage">그래프로 건너뛰기</a>
+<header class="head" id="head"></header>
+<div class="gbar">
+  <h1>그래프</h1>
+  <nav aria-label="그래프 보기">
+    <ul class="gviews">
+      <li><a href="graph.html" data-view-link="graph.html" id="v-rel">관계</a></li>
+      <li><a href="graph.html?map=tags" data-view-link="graph.html?map=tags" id="v-tags">태그 지도</a></li>
+    </ul>
+  </nav>
+  <div class="gsearch" role="search">
+    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+    <label class="sr-only" for="search">그래프에서 찾기</label>
+    <input id="search" type="search" autocomplete="off" placeholder="그래프에서 찾기" role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
+    <ul id="search-results" class="gsearch__results" role="listbox" aria-label="찾은 노드" hidden></ul>
+  </div>
+  <div class="gbar-tools">
+    <button type="button" class="gbtn gbtn--icon only-narrow" data-rail-toggle aria-expanded="false" aria-controls="rail"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 5h20"/><path d="M6 12h12"/><path d="M9 19h6"/></svg><span class="sr-only">범례와 필터</span></button>
+    <button type="button" class="gbtn" data-mode-toggle aria-pressed="false"><span class="lbl">목록으로 보기</span></button>
+  </div>
+</div>
+<main class="app" id="main">
+  <aside class="rail" id="rail" aria-label="범례와 필터"></aside>
+  <section class="stage" id="stage" tabindex="-1" aria-label="그래프 판">
+    <svg class="graph" role="group" tabindex="-1" aria-label="관계 그래프"></svg>
+    <p class="stage__crumb" id="crumb" hidden></p>
+    <p class="stage__hint">끌어서 옮기고 휠로 확대합니다.</p>
+    <div class="stage__tools" role="group" aria-label="확대">
+      <button type="button" class="gbtn gbtn--icon" data-zoom="in" aria-label="확대"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="M12 5v14"/></svg></button>
+      <button type="button" class="gbtn gbtn--icon" data-zoom="out" aria-label="축소"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/></svg></button>
+      <button type="button" class="gbtn gbtn--icon" data-zoom="fit" aria-label="화면에 맞춤"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg></button>
+    </div>
+  </section>
+  <section class="list" id="list" aria-label="목록" hidden></section>
+  <aside class="panel" id="panel" aria-label="상세" hidden></aside>
+</main>
+<p id="live" class="sr-only" aria-live="polite"></p>
+<noscript><p class="noscript">그래프는 자바스크립트를 켜야 보입니다.</p></noscript>
+<script>
+(function () {
+  var tags = new URLSearchParams(location.search).get('map') === 'tags';
+  document.getElementById(tags ? 'v-tags' : 'v-rel').setAttribute('aria-current', 'page');
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+
+  // 협찬 구간: 게시일 간격이 14일을 넘으면 새 구간(G2). 구간끼리 달이 겹치지 않아 월 필터로 정확히 고른다
+  function periods(app) {
+    var days = Array.from(new Set(Array.from(app.postsById.values()).map(function (p) { return p.date; }))).sort();
+    var out = [], cur = null;
+    days.forEach(function (d) {
+      if (cur && (Date.parse(d) - Date.parse(cur.to)) / 864e5 <= 14) cur.to = d; else { cur = { from: d, to: d }; out.push(cur); }
+    });
+    return out.map(function (p, i) {
+      var n = Array.from(app.postsById.values()).filter(function (x) { return x.date >= p.from && x.date <= p.to; }).length;
+      return { n: i + 1, from: p.from, to: p.to, mFrom: p.from.slice(0, 7), mTo: p.to.slice(0, 7), count: n };
+    });
+  }
+  function periodRail(app) {
+    var ps = periods(app);
+    return '<h2>협찬 구간</h2><ul class="legend">' + ps.map(function (p) {
+      var on = app.filters.from === p.mFrom && app.filters.to === p.mTo;
+      return '<li><button type="button" class="prow" data-period-set="' + p.n + '" aria-pressed="' + on + '"><span class="name">구간 ' + p.n + ' <span class="sub">' + p.from + '~' + p.to.slice(5) + '</span></span><span class="count">' + p.count + '건</span></button></li>';
+    }).join('') + '</ul><p>게시일 사이가 14일 넘게 비면 다음 구간입니다.</p>';
+  }
+  function periodClick(app, e) {
+    var b = e.target.closest('[data-period-set]');
+    if (!b) return false;
+    var p = periods(app)[Number(b.dataset.periodSet) - 1];
+    var on = app.filters.from === p.mFrom && app.filters.to === p.mTo;
+    app.filters.from = on ? null : p.mFrom; app.filters.to = on ? null : p.mTo;
+    app.writeHash(); app.buildRail(); app.updateResult(); app.render();
+    if (app.mode === 'list') app.buildList();
+    var again = document.querySelector('[data-period-set="' + p.n + '"]'); if (again) again.focus();
+    return true;
+  }
+
+  if (tags) {
+    window.GRAPH_VIEW = {
+      id: 'g5', title: '태그 지도', layout: '../graph/layout-g5.json',
+      kinds: ['post', 'tag'], edges: ['tagged'], color: 'type', postScale: 0.85,
+      labelZoom: { influencer: 9, post: 1.9 },
+      lede: '태그를 함께 쓴 게시물끼리 모입니다. 10건 이상 붙은 흔한 태그는 옅은 글자입니다. 마름모 표시는 회사가 피하는 건강 효능 표현입니다.',
+      firstCursor: function (app) { return app.byId.get('tag:샐러드') || app.nodes.find(function (n) { return n.kind === 'tag'; }); },
+      railExtra: periodRail,
+      onClick: function (app, e) { periodClick(app, e); },
+      tagPanel: function (app, n) {
+        var H = window.graphHelpers;
+        var posts = (app.tagPosts.get(n.id) || []).filter(function (id) { return app.byId.has(id); }).map(function (id) { return app.byId.get(id); })
+          .sort(function (a, b) { return b.d.date.localeCompare(a.d.date); });
+        var co = new Map();
+        posts.forEach(function (p) { (app.adj.get(p.id) || []).forEach(function (e) { if (e.kind === 'tagged' && e.target !== n.id) co.set(e.target, (co.get(e.target) || 0) + 1); }); });
+        var coList = Array.from(co.entries()).sort(function (a, b) { return b[1] - a[1] || a[0].localeCompare(b[0]); }).slice(0, 10);
+        var types = {};
+        posts.forEach(function (p) { types[p.d.content_type] = (types[p.d.content_type] || 0) + 1; });
+        var typeText = Object.entries(types).sort(function (a, b) { return b[1] - a[1]; }).map(function (x) { return H.TYPE_NAMES[x[0]] + ' ' + x[1]; }).join(', ');
+        var thumbs = posts.map(function (p) {
+          var img = p.d.image, src = img ? (img.thumb ? H.THUMB + img.thumb : H.MEDIA + img.path) : '';
+          return '<li><button type="button" data-go="' + esc(p.id) + '">' + (src ? '<img src="' + esc(encodeURI(src)) + '" alt="" loading="lazy" decoding="async">' : '') + '<span>' + esc(p.name) + '</span><span class="sr-only">, ' + esc(p.d.date) + '</span></button></li>';
+        }).join('');
+        return '<h2 id="panel-title">' + esc(n.name) + '</h2>' +
+          (n.avoid ? '<p class="avoid-note">회사 피할 표현</p><p>건강 효능을 말하는 태그입니다. 회사 톤앤매너에서 자사 컨텐츠 메시지로 쓰지 않는 표현이라, 인용이나 소재로 옮길 때 빼 주세요.</p>' : '') +
+          '<dl class="gmeta"><dt>게시물</dt><dd>' + posts.length + '건</dd><dt>유형</dt><dd>' + esc(typeText) + '</dd></dl>' +
+          (n.common ? '<p>게시물 10건 이상에 붙은 흔한 태그라 주제를 가르는 힘이 약합니다. 함께 붙은 태그로 좁혀 보세요.</p>' : '') +
+          '<p class="panel__open-row"><a class="panel__open" href="posts.html?tag=' + encodeURIComponent(n.name) + '">게시물 목록에서 보기</a></p>' +
+          '<h3>함께 붙은 태그 <span class="sub">상위 ' + coList.length + '개</span></h3><ul class="links">' + coList.map(function (x) {
+            var t = app.byId.get(x[0]);
+            return '<li><button type="button" data-go="' + esc(x[0]) + '"><span aria-hidden="true"></span><span class="t">' + esc(t ? t.name : x[0]) + (t && t.avoid ? ' <span class="avoid">회사 피할 표현</span>' : '') + '</span><span class="sub">' + x[1] + '건 겹침</span></button></li>';
+          }).join('') + '</ul>' +
+          '<h3>게시물 <span class="sub">' + posts.length + '건, 최근 순</span></h3><ul class="thumbs">' + thumbs + '</ul>';
+      },
+    };
+    return;
+  }
+
+  // 관계(G1 올리브 숲). 제품을 고르면 그 제품의 게시물만 게시일 순 고리로 펼친다(G2 초점)
+  window.GRAPH_VIEW = {
+    id: 'g1', title: '관계', layout: '../graph/layout-g1.json', focusLayout: '../graph/layout-g2.json',
+    kinds: ['company', 'product', 'overview', 'post', 'influencer'],
+    edges: ['features', 'authored', 'pair'],
+    optionalEdges: { carries: { on: false }, source: { on: false } },
+    portrait: true, color: 'product', quietLabels: true,
+    labelZoom: { influencer: 1.25, post: 2.2 },
+    lede: '제품을 가운데 두고 게시물이 둘레에, 인플루언서가 바깥에 모입니다. 제품을 누르면 그 제품의 게시물만 게시일 순으로 한 바퀴 펼칩니다.',
+    focus: null,
+    fitExtra: function (app) {
+      if (!this.focus) return null;
+      var r = app.focusLayout.radii.influencer + 70; return [-r, -r, r, r];
+    },
+    guides: function (app) {
+      if (!this.focus) {
+        return app.caption(app.layout.groups.balsamic.ids, '게시물 없는 제품 4종') +
+          app.caption(app.nodes.filter(function (n) { return n.kind === 'overview'; }).map(function (n) { return n.id; }), '종합 페이지');
+      }
+      var L = app.focusLayout, R = L.radii, f = L.focus[this.focus];
+      var cx = app.sx(0), cy = app.sy(0), s = '';
+      var circ = function (r) { return '<circle class="guide" cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="' + (r * app.k).toFixed(1) + '"/>'; };
+      var pt = function (a, r) { return [cx + Math.cos(a * Math.PI / 180) * r * app.k, cy + Math.sin(a * Math.PI / 180) * r * app.k]; };
+      s += circ(R.post) + circ(R.influencer);
+      f.months.forEach(function (m) {
+        var a = pt(m.angle, R.post - 14), b = pt(m.angle, R.post + 14);
+        s += '<line class="guide" x1="' + a[0].toFixed(1) + '" y1="' + a[1].toFixed(1) + '" x2="' + b[0].toFixed(1) + '" y2="' + b[1].toFixed(1) + '" style="stroke:var(--rule-strong)"/>';
+        var t = pt(m.angle + 2, R.influencer + 30); // 바큇살·연결선이 없는 바깥 고리 밖에 둔다
+        var n0 = app.guideBoxes.length;
+        app.guideBox(t[0], t[1] + 4, m.month, 13, 'middle');
+        var bx = app.guideBoxes[n0];
+        if (app.guideBoxes.slice(0, n0).some(function (o) { return bx[0] < o[2] && bx[2] > o[0] && bx[1] < o[3] && bx[3] > o[1]; })) { app.guideBoxes.pop(); return; }
+        s += '<text class="guide-text" x="' + t[0].toFixed(1) + '" y="' + (t[1] + 4).toFixed(1) + '" text-anchor="middle">' + m.month + '</text>';
+      });
+      return s;
+    },
+    enter: function (app, pid) {
+      if (this.focus === pid) return;
+      var f = app.focusLayout.focus[pid];
+      if (!f || !f.count) return;
+      this.focus = pid;
+      var hidden = new Set(app.nodes.filter(function (n) { return !f.pos[n.id]; }).map(function (n) { return n.id; }));
+      app.moveTo(f.pos, hidden, function () { app.fit(true); });
+      var n = app.byId.get(pid);
+      var crumb = document.getElementById('crumb');
+      crumb.innerHTML = '<span>' + esc(n.name) + ' 게시물 ' + f.count + '건, 12시부터 시계 방향으로 게시일 순. 이름은 점을 가리키거나 옆 목록에서 봅니다.</span><button type="button" class="gbtn" data-unfocus>전체로</button>';
+      crumb.hidden = false;
+      app.announce(n.name + ' 게시물 ' + f.count + '건을 게시일 순으로 펼침');
+    },
+    leave: function (app) {
+      if (!this.focus) return;
+      this.focus = null;
+      var portrait = app.portrait;
+      var home = Object.fromEntries(app.nodes.map(function (n) { return [n.id, portrait ? [n.home[1], n.home[0]] : n.home]; }));
+      app.moveTo(home, new Set(), function () { app.fit(true); });
+      document.getElementById('crumb').hidden = true;
+      app.announce('전체 관계');
+    },
+    onSelect: function (app, id) {
+      var n = id && app.byId.get(id);
+      if (n && n.kind === 'product') this.enter(app, id);
+      else if (n && this.focus && app.hiddenIds.has(id)) this.leave(app);
+    },
+    onEscape: function (app) { this.leave(app); },
+    onClick: function (app, e) {
+      if (periodClick(app, e)) return;
+      if (e.target.closest('[data-unfocus]')) { app.select(null); this.leave(app); }
+    },
+    productAction: function (app, n) {
+      return n.d.post_count ? '<p>그래프에 이 제품의 게시물 ' + n.d.post_count + '건만 게시일 순으로 펼쳤습니다. <button type="button" class="gbtn" data-unfocus>전체로</button></p>' : '';
+    },
+    railExtra: function (app) {
+      return periodRail(app) + '<p>회사와 제품 사이 선, 종합 페이지 근거 선은 화면을 가로지르므로 처음에는 꺼 둡니다. 연결선 범례에서 켭니다.</p>';
+    },
+  };
+})();
+</script>
+<script src="graph.js"></script>
+</body>
+</html>

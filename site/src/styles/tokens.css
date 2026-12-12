@@ -1,10 +1,10 @@
-/* Hallmark · shape: app screen · genre: editorial · theme: custom (pinned by user decisions W12 W13 and DESIGN.md)
- * paper: #f7f4ef / dark #191a14 · accent: olive #566226 / dark #b3bb76 · display: EB Garamond + Noto Serif KR · body: SUITE Variable
- * nav: decided in 7-2 · signature: decided in 7-2 · states: decided in 7-5
+/* Hallmark · shape: app screen · genre: editorial · theme: custom (pinned by user decisions W12 W13 S1-S13 and DESIGN.md)
+ * paper: #f7f4ef / dark #191a14 · accent: olive #566226 / dark #b3bb76 · display: EB Garamond + Noto Serif KR · body: Pretendard Variable (S7)
+ * nav: bg-coloured header, one theme menu (S6) · signature: photograph first, words under it · states: decided in 7-5
  * axes: light/roman-serif/chromatic-olive · posture: restrained · modes: light+dark · contrast: pass (DESIGN.md 대비 표) · v2.0.0 */
 /* Hallmark · pre-emit critique: tokens only, no page yet · weakest: S, the page shape is chosen in 7-2 mockups */
 
-/* 바나플레이스 웹 위키 디자인 토큰 (7-1 초안)
+/* 바나플레이스 웹 위키 디자인 토큰 (7-1 초안, 7-4 확정: 본문 글꼴 S7, 사진 틀 S4, 데이터 색 G4)
  * 값의 기준은 레포 루트 DESIGN.md. 이 파일과 DESIGN.md가 어긋나면 DESIGN.md를 먼저 고치고 여기에 옮긴다.
  * 테마: 라이트(크림)가 기본. [data-theme="dark"]가 우선하고, data-theme이 없을 때만 시스템 설정을 따른다(W12).
  * 토큰은 의미 이름 하나에 테마별 값. 페이지 CSS에는 색·글꼴 리터럴을 쓰지 않는다(Hallmark Floor 1).
@@ -17,7 +17,8 @@
   font-weight: 400 800;
   font-style: normal;
   font-display: swap;
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20A9, U+20AC, U+2122, U+2190-2193, U+2212, U+2215;
+  /* 따옴표(U+0022, U+0027, U+2018~201D)와 가운뎃점(U+00B7)은 빼서 한글 제목 안에서 Noto Serif KR로 그린다(7-4 검토: "당근라페·라구파스타"의 ·가 마침표처럼 보임) */
+  unicode-range: U+0000-0021, U+0023-0026, U+0028-00B6, U+00B8-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-2017, U+201E-206F, U+20A9, U+20AC, U+2122, U+2190-2193, U+2212, U+2215;
 }
 @font-face {
   font-family: "Noto Serif KR";
@@ -25,14 +26,7 @@
   font-weight: 200 900;
   font-style: normal;
   font-display: swap;
-  unicode-range: U+1100-11FF, U+3000-303F, U+3130-318F, U+AC00-D7A3, U+FF01-FF5E;
-}
-@font-face {
-  font-family: "SUITE Variable";
-  src: url("../assets/fonts/SUITE-Variable.woff2") format("woff2-variations");
-  font-weight: 300 900;
-  font-style: normal;
-  font-display: swap;
+  unicode-range: U+0022, U+0027, U+00B7, U+2018-201D, U+1100-11FF, U+3000-303F, U+3130-318F, U+AC00-D7A3, U+FF01-FF5E;
 }
 @font-face {
   font-family: "Pretendard Variable";
@@ -67,17 +61,23 @@
   --photo-well: #efe9e0;
   --scrim: rgb(51 41 31 / 0.45);
 
-  /* 그래프·차트 표식 후보(7-3에서 확정). 글자에 쓰지 않는다 */
-  --data-trofico: #8f7d12;
-  --data-eg200: #3e4a1c;
-  --data-mg200: #9a5f2a;
+  /* 데이터 표식 색(7-4 확정, dataviz validate_palette 통과 수치는 DESIGN.md "Graph").
+   * 점·선·범례 견본에만 쓴다. 글자·버튼·링크에는 쓰지 않는다(G4). */
+  --data-trofico: #a87a12;
+  --data-eg200: #46691c;
+  --data-mg200: #a5505e;
+  --data-recipe: #499107;
+  --data-review: #82580a;
+  --data-promo: #c77669;
+  --data-lifestyle: #1d9ca3;
+  --data-gift: #961d57;
+  --data-info: #0e6490;
   --data-influencer: #5a4b42;
   --data-overview: #33291f;
 
   /* 글꼴 */
   --font-display: "EB Garamond", "Noto Serif KR", "AppleMyungjo", serif;
-  --font-body: "SUITE Variable", "Pretendard Variable", -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
-  --font-body-alt: "Pretendard Variable", "SUITE Variable", -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --font-body: "Pretendard Variable", -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
   --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   --font-outlier: var(--font-display);
   --weight-body: 400;
@@ -193,11 +193,17 @@
   --danger: #e09a84;
   --ok: #a9c48c;
   --note-wash: #302a1b;
-  --photo-well: #212219;
+  --photo-well: #12130e;
   --scrim: rgb(10 10 8 / 0.6);
-  --data-trofico: #d8c45a;
-  --data-eg200: #a3b46e;
-  --data-mg200: #dc9a62;
+  --data-trofico: #c39538;
+  --data-eg200: #4a7d22;
+  --data-mg200: #c8667a;
+  --data-recipe: #679724;
+  --data-review: #8d5d03;
+  --data-promo: #d78072;
+  --data-lifestyle: #39afaf;
+  --data-gift: #b04270;
+  --data-info: #007899;
   --data-influencer: #cfc5b4;
   --data-overview: #ece6da;
   --weight-body: 380;
@@ -225,11 +231,17 @@
     --danger: #e09a84;
     --ok: #a9c48c;
     --note-wash: #302a1b;
-    --photo-well: #212219;
+    --photo-well: #12130e;
     --scrim: rgb(10 10 8 / 0.6);
-    --data-trofico: #d8c45a;
-    --data-eg200: #a3b46e;
-    --data-mg200: #dc9a62;
+    --data-trofico: #c39538;
+    --data-eg200: #4a7d22;
+    --data-mg200: #c8667a;
+    --data-recipe: #679724;
+    --data-review: #8d5d03;
+    --data-promo: #d78072;
+    --data-lifestyle: #39afaf;
+    --data-gift: #b04270;
+    --data-info: #007899;
     --data-influencer: #cfc5b4;
     --data-overview: #ece6da;
     --weight-body: 380;

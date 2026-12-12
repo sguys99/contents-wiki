@@ -1,9 +1,9 @@
 {
  "basis": {
-  "generated_at": "2026-12-12T01:11:49+09:00",
+  "generated_at": "2026-12-12T03:36:19+09:00",
   "latest_published_at": "2026-06-28",
   "latest_collected_at": "2026-12-11",
-  "source_commit": "0d61d8f8fd5b36e2dac0f16cc70b2e664b81a339",
+  "source_commit": "d195b9eea01664fe6c8423de18091c95d1a4a2b7",
   "media_base": "../../../",
   "path_rules": "path=레포 루트 기준, src=시안 HTML(docs/web/mockups/) 기준, thumb=시안 HTML 기준(.cache/thumbs, --thumbs 실행 시에만)"
  },
@@ -558,10 +558,20 @@
    "id": "post:20260628-blog-dalcomcat_-224329684176",
    "kind": "post",
    "label": "260628 dalcomcat_",
-   "title": "160년 그리스산 엑스트라버진 올리브오일추천 바실라키스 세트",
+   "short_title": "초간편 샌드위치",
+   "title": "초간편 샌드위치",
    "platform": "blog",
    "format": "blog-post",
    "content_type": "review",
+   "tags": [
+    "제품비교",
+    "세트상품",
+    "삶은계란",
+    "당근라페",
+    "샌드위치",
+    "아침루틴"
+   ],
+   "disclosure": true,
    "products": [
     "vassilakis-eg200",
     "vassilakis-mg200"
@@ -584,10 +594,20 @@
    "id": "post:20260628-blog-damibyeol-224329612817",
    "kind": "post",
    "label": "260628 damibyeol",
-   "title": "올리브오일 추천!",
+   "short_title": "아침 공복과 카프레제·감바스",
+   "title": "아침 공복과 카프레제·감바스",
    "platform": "blog",
    "format": "blog-post",
    "content_type": "review",
+   "tags": [
+    "제품비교",
+    "공복",
+    "아침루틴",
+    "카프레제",
+    "감바스",
+    "세트상품"
+   ],
+   "disclosure": true,
    "products": [
     "vassilakis-eg200",
     "vassilakis-mg200"
@@ -610,10 +630,20 @@
    "id": "post:20260628-blog-hyetnee-224329552136",
    "kind": "post",
    "label": "260628 hyetnee",
-   "title": "루꼴라 샐러드",
+   "short_title": "루꼴라 산딸기 샐러드",
+   "title": "루꼴라 산딸기 샐러드",
    "platform": "blog",
    "format": "blog-post",
    "content_type": "recipe",
+   "tags": [
+    "루꼴라샐러드",
+    "샐러드드레싱",
+    "천연위고비",
+    "삶은계란",
+    "제품비교",
+    "피니싱오일"
+   ],
+   "disclosure": true,
    "products": [
     "vassilakis-eg200",
     "vassilakis-mg200"
@@ -636,10 +666,20 @@
    "id": "post:20260628-blog-kim-hyunhak-224329703225",
    "kind": "post",
    "label": "260628 kim-hyunhak",
-   "title": "<넾다세일> 엑스트라버진올리브오일 1주년 할인전!",
+   "short_title": "요거트 볼 테이스팅 노트",
+   "title": "요거트 볼 테이스팅 노트",
    "platform": "blog",
    "format": "blog-post",
    "content_type": "review",
+   "tags": [
+    "요거트볼",
+    "냉동과일",
+    "브런치",
+    "공복",
+    "피니싱오일",
+    "올리브오일보관"
+   ],
+   "disclosure": true,
    "products": [
     "vassilakis-eg200",
     "vassilakis-mg200"
@@ -662,10 +702,20 @@
    "id": "post:20260628-blog-wlsdud5744-224329931521",
    "kind": "post",
    "label": "260628 wlsdud5744",
-   "title": "그리스의 햇살을 담은 프리미엄 한 방울, 바나플레이스 바실라키스 올리브오…",
+   "short_title": "호밀빵 디핑과 공복 루틴",
+   "title": "호밀빵 디핑과 공복 루틴",
    "platform": "blog",
    "format": "blog-post",
    "content_type": "review",
+   "tags": [
+    "공복",
+    "아침루틴",
+    "올리브오일샷",
+    "카프레제",
+    "빵디핑",
+    "세트상품"
+   ],
+   "disclosure": true,
    "products": [
     "vassilakis-eg200",
     "vassilakis-mg200"
@@ -688,10 +738,19 @@
    "id": "post:20260628-insta-1004.9k-DaIZqCRAVbV",
    "kind": "post",
    "label": "260628 1004.9k",
-   "title": "#협찬",
+   "short_title": "샷잔에 담은 공복 한 스푼",
+   "title": "샷잔에 담은 공복 한 스푼",
    "platform": "insta",
    "format": "carousel",
    "content_type": "review",
+   "tags": [
+    "공복",
+    "아침루틴",
+    "올레샷",
+    "언박싱",
+    "세트상품"
+   ],
+   "disclosure": true,
    "products": [
     "vassilakis-eg200",
     "vassilakis-mg200"
@@ -714,10 +773,18 @@
    "id": "post:20260628-insta-damibyeol-DaHkB0Jk_vS",
    "kind": "post",
    "label": "260628 damibyeol",
-   "title": "#제품제공",
+   "short_title": "샐러드에 두른 EG200",
+   "title": "샐러드에 두른 EG200",
    "platform": "insta",
    "format": "carousel",
    "content_type": "promo",
+   "tags": [
+    "공복",
+    "샐러드",
+    "세트상품",
+    "선물"
+   ],
+   "disclosure": true,
    "products": [
     "vassilakis-eg200",
     "vassilakis-mg200"
@@ -740,10 +807,19 @@
    "id": "post:20260628-insta-dive.into.u-DaIZ8qYGXVa",
    "kind": "post",
    "label": "260628 dive.into.u",
-   "title": "천연 위고비",
+   "short_title": "계란 과일 접시와 루꼴라 샐러드",
+   "title": "계란 과일 접시와 루꼴라 샐러드",
    "platform": "insta",
    "format": "carousel",
    "content_type": "recipe",
+   "tags": [
+    "천연위고비",
+    "루꼴라샐러드",
+    "샐러드드레싱",
+    "공복",
+    "아침루틴"
+   ],
+   "disclosure": true,
    "products": [
     "vassilakis-eg200",
     "vassilakis-mg200"
@@ -766,10 +842,18 @@
    "id": "post:20260628-insta-iamfoodstylist-DaHz2NSgQJM",
    "kind": "post",
    "label": "260628 iamfoodstylist",
-   "title": "나이들수록 꼭 라벨을 먼저 보게 되네요!",
+   "short_title": "요거트 볼에 두른 오일",
+   "title": "요거트 볼에 두른 오일",
    "platform": "insta",
    "format": "carousel",
    "content_type": "review",
+   "tags": [
+    "요거트볼",
+    "냉동과일",
+    "피니싱오일",
+    "선물"
+   ],
+   "disclosure": true,
    "products": [
     "vassilakis-eg200",
     "vassilakis-mg200"
@@ -792,10 +876,19 @@
    "id": "post:20260627-insta-dalcom_cat-DaFkW9DBtp8",
    "kind": "post",
    "label": "260627 dalcom_cat",
-   "title": "🫒",
+   "short_title": "치아바타 샌드위치 릴스",
+   "title": "치아바타 샌드위치 릴스",
    "platform": "insta",
    "format": "reel",
    "content_type": "promo",
+   "tags": [
+    "샌드위치",
+    "당근라페",
+    "삶은계란",
+    "올레샷",
+    "세트상품"
+   ],
+   "disclosure": true,
    "products": [
     "vassilakis-eg200",
     "vassilakis-mg200"
@@ -818,10 +911,20 @@
    "id": "post:20260626-blog-ssohe5003-224328318405",
    "kind": "post",
    "label": "260626 ssohe5003",
-   "title": "엑스트라버진올리브오일 그리스 TROFICO 엑스트라버진 올리브유 바질페스…",
+   "short_title": "우삼겹 바질페스토 파스타",
+   "title": "우삼겹 바질페스토 파스타",
    "platform": "blog",
    "format": "blog-post",
    "content_type": "review",
+   "tags": [
+    "바질페스토파스타",
+    "오일파스타",
+    "우삼겹",
+    "삶은계란",
+    "공복",
+    "소용량"
+   ],
+   "disclosure": true,
    "products": [
     "trofico-4drops"
    ],
@@ -843,10 +946,18 @@
    "id": "post:20260626-insta-ee_oss-DaDGxrOk8Yq",
    "kind": "post",
    "label": "260626 ee_oss",
-   "title": "#협찬",
+   "short_title": "바질페스토 파스타와 언박싱",
+   "title": "바질페스토 파스타와 언박싱",
    "platform": "insta",
    "format": "carousel",
    "content_type": "promo",
+   "tags": [
+    "바질페스토파스타",
+    "파스타",
+    "언박싱",
+    "할인이벤트"
+   ],
+   "disclosure": true,
    "products": [
     "trofico-4drops"
    ],
@@ -868,10 +979,20 @@
    "id": "post:20260620-blog-mjh4408-224321983170",
    "kind": "post",
    "label": "260620 mjh4408",
-   "title": "그리스 프리미엄 엑스트라버진 올리브오일 추천!",
+   "short_title": "야외 그리들 소고기 구이",
+   "title": "야외 그리들 소고기 구이",
    "platform": "blog",
    "format": "blog-post",
    "content_type": "review",
+   "tags": [
+    "샐러드드레싱",
+    "고기요리",
+    "스테이크",
+    "피니싱오일",
+    "선물세트",
+    "야외식탁"
+   ],
+   "disclosure": true,
    "products": [
     "vassilakis-eg200",
     "vassilakis-mg200"
@@ -894,10 +1015,18 @@
    "id": "post:20260620-insta-fishingcampingtv-DZzoYN_kqf-",
    "kind": "post",
    "label": "260620 fishingcampingtv",
-   "title": "낚핑TV 부부낚시 엑스트라버진 올리브오일 소개합니다.",
+   "short_title": "소고기 채소볶음 캐러셀",
+   "title": "소고기 채소볶음 캐러셀",
    "platform": "insta",
    "format": "carousel",
    "content_type": "review",
+   "tags": [
+    "고기요리",
+    "야채샐러드",
+    "샐러드드레싱",
+    "선물"
+   ],
+   "disclosure": true,
    "products": [
     "vassilakis-eg200",
     "vassilakis-mg200"
@@ -920,10 +1049,17 @@
    "id": "post:20260328-insta-daesikga_88-DWbmvkYkhXd",
    "kind": "post",
    "label": "260328 daesikga_88",
-   "title": "#협찬",
+   "short_title": "식빵 찍어 먹는 데일리 오일",
+   "title": "식빵 찍어 먹는 데일리 오일",
    "platform": "insta",
    "format": "carousel",
    "content_type": "review",
+   "tags": [
+    "빵디핑",
+    "샐러드",
+    "파스타"
+   ],
+   "disclosure": true,
    "products": [
     "trofico-4drops"
    ],
@@ -945,10 +1081,19 @@
    "id": "post:20260316-insta-jazzu.look-DV7KRemkzrx",
    "kind": "post",
    "label": "260316 jazzu.look",
-   "title": "지중해 식단의 첫 발걸음🇬🇷🫒 올리브오일 잘 고르기",
+   "short_title": "소용량 올리브오일 고르는 법",
+   "title": "소용량 올리브오일 고르는 법",
    "platform": "insta",
    "format": "reel",
    "content_type": "info",
+   "tags": [
+    "올리브오일고르는법",
+    "올리브오일보관",
+    "소용량",
+    "봄동전",
+    "공복"
+   ],
+   "disclosure": true,
    "products": [
     "trofico-4drops"
    ],
@@ -970,10 +1115,20 @@
    "id": "post:20260313-blog-candor_-224215265166",
    "kind": "post",
    "label": "260313 candor_",
-   "title": "엑스트라버진 올리브오일 TROFICO 그리스산 트로피코 올리브유 세트로…",
+   "short_title": "4DROPS로 부친 봄동전",
+   "title": "4DROPS로 부친 봄동전",
    "platform": "blog",
    "format": "blog-post",
    "content_type": "promo",
+   "tags": [
+    "봄동전",
+    "한식",
+    "올레샷",
+    "공복",
+    "오일파스타",
+    "세트상품"
+   ],
+   "disclosure": true,
    "products": [
     "trofico-4drops"
    ],
@@ -995,10 +1150,18 @@
    "id": "post:20260307-blog-jun880512-224208227199",
    "kind": "post",
    "label": "260307 jun880512",
-   "title": "올리브오일추천 매일 먹어도 질리지 않는 TROFICO 엑스트라버진 올리브…",
+   "short_title": "4DROPS 특징 다섯 가지",
+   "title": "4DROPS 특징 다섯 가지",
    "platform": "blog",
    "format": "blog-post",
    "content_type": "promo",
+   "tags": [
+    "올리브오일고르는법",
+    "데일리오일",
+    "샐러드",
+    "파스타"
+   ],
+   "disclosure": true,
    "products": [
     "trofico-4drops"
    ],
@@ -1020,10 +1183,20 @@
    "id": "post:20260306-blog-hellodany_-224207243295",
    "kind": "post",
    "label": "260306 hellodany_",
-   "title": "혈당다이어트 관심 있다면? 트로피코 올리브오일추천 올레샷 후기",
+   "short_title": "4DROPS 올레샷과 샐러드 드레싱",
+   "title": "4DROPS 올레샷과 샐러드 드레싱",
    "platform": "blog",
    "format": "blog-post",
    "content_type": "review",
+   "tags": [
+    "올레샷",
+    "공복",
+    "레몬즙",
+    "샐러드드레싱",
+    "다이어트식단",
+    "올리브오일입문"
+   ],
+   "disclosure": true,
    "products": [
     "trofico-4drops"
    ],
@@ -1045,10 +1218,20 @@
    "id": "post:20260306-blog-jh99716-224206775746",
    "kind": "post",
    "label": "260306 jh99716",
-   "title": "당근라페",
+   "short_title": "당근라페와 토마토 마리네이드",
+   "title": "당근라페와 토마토 마리네이드",
    "platform": "blog",
    "format": "blog-post",
    "content_type": "recipe",
+   "tags": [
+    "당근라페",
+    "토마토마리네이드",
+    "올레샷",
+    "공복",
+    "오픈샌드위치",
+    "라구파스타"
+   ],
+   "disclosure": true,
    "products": [
     "vassilakis-eg200",
     "vassilakis-mg200"
@@ -1071,10 +1254,19 @@
    "id": "post:20260306-blog-seryuni-224206662946",
    "kind": "post",
    "label": "260306 seryuni",
-   "title": "건강한 그리스 올리브오일 추천 후기와 활용법 🫒✨",
+   "short_title": "브리 치즈부터 크림 커피까지",
+   "title": "브리 치즈부터 크림 커피까지",
    "platform": "blog",
    "format": "blog-post",
    "content_type": "review",
+   "tags": [
+    "제품비교",
+    "피니싱오일",
+    "참외샐러드",
+    "삶은계란",
+    "치즈페어링"
+   ],
+   "disclosure": true,
    "products": [
     "vassilakis-eg200",
     "vassilakis-mg200"
@@ -1097,10 +1289,20 @@
    "id": "post:20260306-blog-spoonb-224207031506",
    "kind": "post",
    "label": "260306 spoonb",
-   "title": "요리 풍미 바꾸는 엑스트라버진올리브오일 찾으시나요?",
+   "short_title": "부라타 딸기와 애호박 구이",
+   "title": "부라타 딸기와 애호박 구이",
    "platform": "blog",
    "format": "blog-post",
    "content_type": "review",
+   "tags": [
+    "제품비교",
+    "부라타치즈",
+    "딸기",
+    "채소구이",
+    "샐러드",
+    "세트상품"
+   ],
+   "disclosure": true,
    "products": [
     "vassilakis-eg200",
     "vassilakis-mg200"
@@ -1123,10 +1325,19 @@
    "id": "post:20260306-insta-cook_hee_table_-DVi8iHLkwj8",
    "kind": "post",
    "label": "260306 cook_hee_table_",
-   "title": "요즘 데일리 홈쿡 루틴에 빠질 수 없는",
+   "short_title": "두 칸 종지에 담은 두 오일",
+   "title": "두 칸 종지에 담은 두 오일",
    "platform": "insta",
    "format": "carousel",
    "content_type": "review",
+   "tags": [
+    "세트상품",
+    "샐러드드레싱",
+    "빵디핑",
+    "파스타",
+    "브루스케타"
+   ],
+   "disclosure": false,
    "products": [
     "vassilakis-eg200",
     "vassilakis-mg200"
@@ -1149,10 +1360,19 @@
    "id": "post:20260306-insta-damat.zip-DVi6kBaExWY",
    "kind": "post",
    "label": "260306 damat.zip",
-   "title": "#제품제공",
+   "short_title": "4DROPS 레몬 올레샷 만들기",
+   "title": "4DROPS 레몬 올레샷 만들기",
    "platform": "insta",
    "format": "carousel",
    "content_type": "review",
+   "tags": [
+    "올레샷",
+    "아침루틴",
+    "샐러드드레싱",
+    "레몬즙",
+    "식단관리"
+   ],
+   "disclosure": true,
    "products": [
     "trofico-4drops"
    ],
@@ -1174,10 +1394,20 @@
    "id": "post:20260306-insta-lalajipbop-DVi-5NAEtK2",
    "kind": "post",
    "label": "260306 lalajipbop",
-   "title": "#협찬",
+   "short_title": "당근라페·라구파스타 릴스",
+   "title": "당근라페·라구파스타 릴스",
    "platform": "insta",
    "format": "reel",
    "content_type": "promo",
+   "tags": [
+    "당근라페",
+    "토마토마리네이드",
+    "라구파스타",
+    "올레샷",
+    "공복",
+    "피니싱오일"
+   ],
+   "disclosure": true,
    "products": [
     "vassilakis-eg200",
     "vassilakis-mg200"
@@ -1200,10 +1430,19 @@
    "id": "post:20260306-insta-seryun4fun-DVjAB4bkXI8",
    "kind": "post",
    "label": "260306 seryun4fun",
-   "title": "그리스 올리브오일 🫒 맛있어서 소개드림",
+   "short_title": "참외샐러드와 삶은 계란",
+   "title": "참외샐러드와 삶은 계란",
    "platform": "insta",
    "format": "reel",
    "content_type": "promo",
+   "tags": [
+    "참외샐러드",
+    "샐러드",
+    "삶은계란",
+    "공복",
+    "피니싱오일"
+   ],
+   "disclosure": false,
    "products": [
     "vassilakis-eg200",
     "vassilakis-mg200"
@@ -1226,10 +1465,19 @@
    "id": "post:20260306-insta-spoonb.home-DVieXKlD3d_",
    "kind": "post",
    "label": "260306 spoonb.home",
-   "title": "🫒요리 맛 바꾸는 올리브유💚",
+   "short_title": "크루아상 브런치와 부라타 접시",
+   "title": "크루아상 브런치와 부라타 접시",
    "platform": "insta",
    "format": "carousel",
    "content_type": "review",
+   "tags": [
+    "제품비교",
+    "부라타치즈",
+    "딸기",
+    "채소구이",
+    "세트상품"
+   ],
+   "disclosure": true,
    "products": [
     "vassilakis-eg200",
     "vassilakis-mg200"
@@ -1252,10 +1500,18 @@
    "id": "post:20260303-blog-minnni7-224202786289",
    "kind": "post",
    "label": "260303 minnni7",
-   "title": "엑스트라버진올리브오일 추천 TROFICO 바실라키스 올리브오일",
+   "short_title": "드레싱과 데친 채소 활용",
+   "title": "드레싱과 데친 채소 활용",
    "platform": "blog",
    "format": "blog-post",
    "content_type": "review",
+   "tags": [
+    "샐러드드레싱",
+    "브루스케타",
+    "채소구이",
+    "파스타"
+   ],
+   "disclosure": true,
    "products": [
     "vassilakis-eg200",
     "vassilakis-mg200"
@@ -1278,10 +1534,19 @@
    "id": "post:20260228-blog-i_love_living-224199395357",
    "kind": "post",
    "label": "260228 i_love_living",
-   "title": "토마토 달걀 볶음",
+   "short_title": "아보카도 토스트와 토마토 달걀볶음",
+   "title": "아보카도 토스트와 토마토 달걀볶음",
    "platform": "blog",
    "format": "blog-post",
    "content_type": "recipe",
+   "tags": [
+    "와인안주",
+    "아보카도토스트",
+    "토마토달걀볶음",
+    "토스트",
+    "피니싱오일"
+   ],
+   "disclosure": true,
    "products": [
     "trofico-4drops"
    ],
@@ -1303,10 +1568,20 @@
    "id": "post:20260228-blog-lovelytime5-224199152316",
    "kind": "post",
    "label": "260228 lovelytime5",
-   "title": "그리스 올리브유 바실라키스 풍미좋은 올리브오일 추천",
+   "short_title": "병아리콩 샐러드와 두 오일",
+   "title": "병아리콩 샐러드와 두 오일",
    "platform": "blog",
    "format": "blog-post",
    "content_type": "review",
+   "tags": [
+    "샐러드",
+    "토마토",
+    "병아리콩",
+    "공복",
+    "제품비교",
+    "올리브오일입문"
+   ],
+   "disclosure": true,
    "products": [
     "vassilakis-eg200",
     "vassilakis-mg200"
@@ -1329,10 +1604,20 @@
    "id": "post:20260228-blog-wh35blue-224199587899",
    "kind": "post",
    "label": "260228 wh35blue",
-   "title": "그리스산 엑스트라버진 올리브오일 추천",
+   "short_title": "점심 오픈토스트와 공복 한 스푼",
+   "title": "점심 오픈토스트와 공복 한 스푼",
    "platform": "blog",
    "format": "blog-post",
    "content_type": "review",
+   "tags": [
+    "오픈토스트",
+    "샌드위치",
+    "빵식단",
+    "공복",
+    "피니싱오일",
+    "제품비교"
+   ],
+   "disclosure": true,
    "products": [
     "vassilakis-eg200",
     "vassilakis-mg200"
@@ -1355,10 +1640,19 @@
    "id": "post:20260228-insta-i_love_living1114-DVTLWl2k6Dl",
    "kind": "post",
    "label": "260228 i_love_living1114",
-   "title": "토달볶",
+   "short_title": "초간단 와인 안주 릴스",
+   "title": "초간단 와인 안주 릴스",
    "platform": "insta",
    "format": "reel",
    "content_type": "recipe",
+   "tags": [
+    "와인안주",
+    "아보카도토스트",
+    "토마토달걀볶음",
+    "루꼴라",
+    "피니싱오일"
+   ],
+   "disclosure": false,
    "products": [
     "trofico-4drops"
    ],
@@ -1380,10 +1674,19 @@
    "id": "post:20260228-insta-lovelytime5-DVSLfFckesg",
    "kind": "post",
    "label": "260228 lovelytime5",
-   "title": "#협찬",
+   "short_title": "병아리콩 샐러드 캐러셀",
+   "title": "병아리콩 샐러드 캐러셀",
    "platform": "insta",
    "format": "carousel",
    "content_type": "review",
+   "tags": [
+    "샐러드",
+    "병아리콩",
+    "제품비교",
+    "세트상품",
+    "피니싱오일"
+   ],
+   "disclosure": true,
    "products": [
     "vassilakis-eg200",
     "vassilakis-mg200"
@@ -1406,10 +1709,19 @@
    "id": "post:20260228-insta-wh35blue-DVTaLMsCbqP",
    "kind": "post",
    "label": "260228 wh35blue",
-   "title": "#협찬",
+   "short_title": "햄 오픈토스트에 EG200",
+   "title": "햄 오픈토스트에 EG200",
    "platform": "insta",
    "format": "reel",
    "content_type": "promo",
+   "tags": [
+    "오픈토스트",
+    "피니싱오일",
+    "제품비교",
+    "선물",
+    "공복"
+   ],
+   "disclosure": true,
    "products": [
     "vassilakis-eg200",
     "vassilakis-mg200"
@@ -1432,10 +1744,20 @@
    "id": "post:20260227-blog-renai_jin-224198594054",
    "kind": "post",
    "label": "260227 renai_jin",
-   "title": "TROFICO 엑스트라버진 올리브유 100ml로 건강식단으로 바꿔가고 있…",
+   "short_title": "소용량 4DROPS 계란 샐러드",
+   "title": "소용량 4DROPS 계란 샐러드",
    "platform": "blog",
    "format": "blog-post",
    "content_type": "review",
+   "tags": [
+    "샐러드드레싱",
+    "야채샐러드",
+    "삶은계란",
+    "토마토",
+    "빵디핑",
+    "소용량"
+   ],
+   "disclosure": true,
    "products": [
     "trofico-4drops"
    ],
@@ -1457,10 +1779,19 @@
    "id": "post:20260227-insta-kimjinhee1872-DVQ3HVIEiDe",
    "kind": "post",
    "label": "260227 kimjinhee1872",
-   "title": "협찬",
+   "short_title": "4DROPS 언박싱과 반숙 계란",
+   "title": "4DROPS 언박싱과 반숙 계란",
    "platform": "insta",
    "format": "reel",
    "content_type": "review",
+   "tags": [
+    "삶은계란",
+    "아침루틴",
+    "언박싱",
+    "소용량",
+    "브런치"
+   ],
+   "disclosure": true,
    "products": [
     "trofico-4drops"
    ],
@@ -1482,10 +1813,20 @@
    "id": "post:20260112-blog-isu2399-224144108699",
    "kind": "post",
    "label": "260112 isu2399",
-   "title": "TROFICO 4DROPS 엑스트라버진 올리브오일 추천 요리",
+   "short_title": "레몬즙 루틴과 4가지 활용",
+   "title": "레몬즙 루틴과 4가지 활용",
    "platform": "blog",
    "format": "blog-post",
    "content_type": "review",
+   "tags": [
+    "공복",
+    "레몬즙",
+    "아이스크림",
+    "샐러드드레싱",
+    "빵디핑",
+    "오일파스타"
+   ],
+   "disclosure": false,
    "products": [
     "trofico-4drops"
    ],
@@ -1507,10 +1848,20 @@
    "id": "post:20260112-blog-jh99716-224143957488",
    "kind": "post",
    "label": "260112 jh99716",
-   "title": "TROFICO 엑스트라버진 올리브유 / 샐러드드레싱 올리브오일 추천",
+   "short_title": "4DROPS 먹는 법 여섯 가지",
+   "title": "4DROPS 먹는 법 여섯 가지",
    "platform": "blog",
    "format": "blog-post",
    "content_type": "review",
+   "tags": [
+    "올레샷",
+    "공복",
+    "샐러드드레싱",
+    "빵디핑",
+    "토마토주스",
+    "아이스크림"
+   ],
+   "disclosure": true,
    "products": [
     "trofico-4drops"
    ],
@@ -1532,10 +1883,19 @@
    "id": "post:20260112-blog-spoonb-224143993577",
    "kind": "post",
    "label": "260112 spoonb",
-   "title": "부드러움 끝판왕 요리에 사용하기 좋은 TROFICO 엑스트라버진 올리브오…",
+   "short_title": "토마토 마리네이드와 토스트",
+   "title": "토마토 마리네이드와 토스트",
    "platform": "blog",
    "format": "blog-post",
    "content_type": "review",
+   "tags": [
+    "토마토마리네이드",
+    "토마토",
+    "샐러드",
+    "토스트",
+    "아침루틴"
+   ],
+   "disclosure": true,
    "products": [
     "trofico-4drops"
    ],
@@ -1557,10 +1917,20 @@
    "id": "post:20260112-insta-lalajipbop-DTaI-5kkrAh",
    "kind": "post",
    "label": "260112 lalajipbop",
-   "title": "#협찬",
+   "short_title": "여섯 가지 먹는 법 캐러셀",
+   "title": "여섯 가지 먹는 법 캐러셀",
    "platform": "insta",
    "format": "carousel",
    "content_type": "review",
+   "tags": [
+    "공복",
+    "올레샷",
+    "샐러드드레싱",
+    "빵디핑",
+    "토마토주스",
+    "아이스크림"
+   ],
+   "disclosure": true,
    "products": [
     "trofico-4drops"
    ],
@@ -1582,10 +1952,19 @@
    "id": "post:20260112-insta-tourrye-DTaS6aSkzcW",
    "kind": "post",
    "label": "260112 tourrye",
-   "title": "#협찬",
+   "short_title": "부라타 샐러드와 조개 파스타",
+   "title": "부라타 샐러드와 조개 파스타",
    "platform": "insta",
    "format": "carousel",
    "content_type": "review",
+   "tags": [
+    "공복",
+    "아침루틴",
+    "샐러드",
+    "오일파스타",
+    "부라타치즈"
+   ],
+   "disclosure": true,
    "products": [
     "trofico-4drops"
    ],
@@ -1607,10 +1986,18 @@
    "id": "post:20260109-blog-jjii-hhee0505-224140626915",
    "kind": "post",
    "label": "260109 jjii-hhee0505",
-   "title": "최고급 그리스산 TROFICO 엑스트라버진 올리브오일 리얼후기",
+   "short_title": "4DROPS 하루 한 스푼 후기",
+   "title": "4DROPS 하루 한 스푼 후기",
    "platform": "blog",
    "format": "blog-post",
    "content_type": "review",
+   "tags": [
+    "공복",
+    "피니싱오일",
+    "고기요리",
+    "샐러드"
+   ],
+   "disclosure": true,
    "products": [
     "trofico-4drops"
    ],
@@ -1632,10 +2019,17 @@
    "id": "post:20260109-insta-easy_meal_-DTR3GVDk1C7",
    "kind": "post",
    "label": "260109 easy_meal_",
-   "title": "하루에 한스푼으로 건강 챙기세요!",
+   "short_title": "구운 고기에 4DROPS 두르기",
+   "title": "구운 고기에 4DROPS 두르기",
    "platform": "insta",
    "format": "carousel",
    "content_type": "review",
+   "tags": [
+    "한스푼",
+    "고기요리",
+    "피니싱오일"
+   ],
+   "disclosure": true,
    "products": [
     "trofico-4drops"
    ],
@@ -1657,10 +2051,19 @@
    "id": "post:20260107-blog-tnals1033-224137737298",
    "kind": "post",
    "label": "260107 tnals1033",
-   "title": "올리브오일 유목민 정착!",
+   "short_title": "빵·소금·후추 디핑 후기",
+   "title": "빵·소금·후추 디핑 후기",
    "platform": "blog",
    "format": "blog-post",
    "content_type": "review",
+   "tags": [
+    "빵디핑",
+    "공복",
+    "아침루틴",
+    "언박싱",
+    "선물"
+   ],
+   "disclosure": true,
    "products": [
     "trofico-4drops"
    ],
@@ -1682,10 +2085,19 @@
    "id": "post:20251228-blog-quilly2432-224125734753",
    "kind": "post",
    "label": "251228 quilly2432",
-   "title": "공복에 먹기 좋은 엑스트라버진 올리브오일 추천 바실라키스",
+   "short_title": "EG200·MG200 비교 후기",
+   "title": "EG200·MG200 비교 후기",
    "platform": "blog",
    "format": "blog-post",
    "content_type": "review",
+   "tags": [
+    "공복",
+    "알리오올리오",
+    "샐러드",
+    "피니싱오일",
+    "제품비교"
+   ],
+   "disclosure": true,
    "products": [
     "vassilakis-eg200",
     "vassilakis-mg200"
@@ -1708,10 +2120,20 @@
    "id": "post:20251227-blog-king940-224124172103",
    "kind": "post",
    "label": "251227 king940",
-   "title": "그리스 올리브오일 크레타 바실라키스 엑스트라버진 올리브유 EG200, M…",
+   "short_title": "토마토 오이 마리네이드",
+   "title": "토마토 오이 마리네이드",
    "platform": "blog",
    "format": "blog-post",
    "content_type": "promo",
+   "tags": [
+    "토마토마리네이드",
+    "토마토",
+    "오이",
+    "피니싱오일",
+    "제품비교",
+    "언박싱"
+   ],
+   "disclosure": true,
    "products": [
     "vassilakis-eg200",
     "vassilakis-mg200"
@@ -1734,10 +2156,20 @@
    "id": "post:20251226-blog-byobyoblog-224122689518",
    "kind": "post",
    "label": "251226 byobyoblog",
-   "title": "해물 오일파스타",
+   "short_title": "브루스케타와 해물 오일파스타",
+   "title": "브루스케타와 해물 오일파스타",
    "platform": "blog",
    "format": "blog-post",
    "content_type": "recipe",
+   "tags": [
+    "오일파스타",
+    "브루스케타",
+    "과카몰리",
+    "해물",
+    "피니싱오일",
+    "제품비교"
+   ],
+   "disclosure": true,
    "products": [
     "vassilakis-eg200",
     "vassilakis-mg200"
@@ -1760,10 +2192,19 @@
    "id": "post:20251226-blog-wjdfla7929-224123389179",
    "kind": "post",
    "label": "251226 wjdfla7929",
-   "title": "샐러드용 올리브오일 추천 바실라키스 엑스트라버진 프리미엄 올리브오일",
+   "short_title": "레몬 드레싱 야채샐러드",
+   "title": "레몬 드레싱 야채샐러드",
    "platform": "blog",
    "format": "blog-post",
    "content_type": "review",
+   "tags": [
+    "야채샐러드",
+    "샐러드드레싱",
+    "레몬즙",
+    "브런치",
+    "제품비교"
+   ],
+   "disclosure": true,
    "products": [
     "vassilakis-eg200",
     "vassilakis-mg200"
@@ -1786,10 +2227,20 @@
    "id": "post:20251225-blog-elefixie-224122574495",
    "kind": "post",
    "label": "251225 elefixie",
-   "title": "그리스 크레타섬의 햇살을 담은 바실라키스 올리브오일 2종 추천",
+   "short_title": "연말 식탁 두 오일 후기",
+   "title": "연말 식탁 두 오일 후기",
    "platform": "blog",
    "format": "blog-post",
    "content_type": "review",
+   "tags": [
+    "제품비교",
+    "피니싱오일",
+    "샐러드",
+    "냉파스타",
+    "공복",
+    "연말식탁"
+   ],
+   "disclosure": true,
    "products": [
     "vassilakis-eg200",
     "vassilakis-mg200"
@@ -1812,10 +2263,19 @@
    "id": "post:20251225-insta-ttong74-DSsAjdxCX0M",
    "kind": "post",
    "label": "251225 ttong74",
-   "title": "#협찬",
+   "short_title": "크리스마스 식탁 차리기",
+   "title": "크리스마스 식탁 차리기",
    "platform": "insta",
    "format": "reel",
    "content_type": "promo",
+   "tags": [
+    "샐러드",
+    "파스타",
+    "식전빵",
+    "연말식탁",
+    "피니싱오일"
+   ],
+   "disclosure": true,
    "products": [
     "vassilakis-eg200",
     "vassilakis-mg200"
@@ -1838,10 +2298,20 @@
    "id": "post:20251108-blog-momo__young-224066048727",
    "kind": "post",
    "label": "251108 momo__young",
-   "title": "그리스 올리브유 바실라키스 올리브오일 오일파스타 후기",
+   "short_title": "깻잎장아찌 오일파스타",
+   "title": "깻잎장아찌 오일파스타",
    "platform": "blog",
    "format": "blog-post",
    "content_type": "review",
+   "tags": [
+    "오일파스타",
+    "깻잎장아찌",
+    "한식재료",
+    "피니싱오일",
+    "제품비교",
+    "세트상품"
+   ],
+   "disclosure": false,
    "products": [
     "vassilakis-eg200",
     "vassilakis-mg200"
@@ -1864,10 +2334,20 @@
    "id": "post:20251103-blog-whiteyam-1262-224062986573",
    "kind": "post",
    "label": "251103 whiteyam-1262",
-   "title": "쉬림프 오일파스타",
+   "short_title": "스테이크와 쉬림프 오일파스타",
+   "title": "스테이크와 쉬림프 오일파스타",
    "platform": "blog",
    "format": "blog-post",
    "content_type": "recipe",
+   "tags": [
+    "오일파스타",
+    "스테이크",
+    "샐러드",
+    "새우",
+    "피니싱오일",
+    "제품비교"
+   ],
+   "disclosure": true,
    "products": [
     "vassilakis-eg200",
     "vassilakis-mg200"
@@ -1890,10 +2370,20 @@
    "id": "post:20251102-blog-dldudfks0818-224061910088",
    "kind": "post",
    "label": "251102 dldudfks0818",
-   "title": "그리스 올리브오일 바실라키스 공복 섭취 효과 추천 이유",
+   "short_title": "EG200·MG200 소개와 감바스 파스타",
+   "title": "EG200·MG200 소개와 감바스 파스타",
    "platform": "blog",
    "format": "blog-post",
    "content_type": "promo",
+   "tags": [
+    "공복",
+    "아침루틴",
+    "샐러드",
+    "감바스파스타",
+    "피니싱오일",
+    "제품비교"
+   ],
+   "disclosure": true,
    "products": [
     "vassilakis-eg200",
     "vassilakis-mg200"
@@ -1916,10 +2406,20 @@
    "id": "post:20251029-blog-momo__young-224055745036",
    "kind": "post",
    "label": "251029 momo__young",
-   "title": "엑스트라버진 올리브유 트로피코 4DROPS 그리스 올리브오일로 부담없는…",
+   "short_title": "4DROPS 공복 루틴 첫 도전",
+   "title": "4DROPS 공복 루틴 첫 도전",
    "platform": "blog",
    "format": "blog-post",
    "content_type": "review",
+   "tags": [
+    "올레샷",
+    "공복",
+    "아침루틴",
+    "레몬",
+    "카프레제",
+    "올리브오일입문"
+   ],
+   "disclosure": false,
    "products": [
     "trofico-4drops"
    ],
@@ -1941,10 +2441,20 @@
    "id": "post:20251027-blog-spspxm123-224054896987",
    "kind": "post",
    "label": "251027 spspxm123",
-   "title": "엑스트라버진 올리브오일 공복 올리브유 올레샷 트로피코 오일 먹는법",
+   "short_title": "4DROPS 올레샷과 한 스푼",
+   "title": "4DROPS 올레샷과 한 스푼",
    "platform": "blog",
    "format": "blog-post",
    "content_type": "review",
+   "tags": [
+    "올레샷",
+    "공복",
+    "아침루틴",
+    "레몬",
+    "샐러드",
+    "빵디핑"
+   ],
+   "disclosure": true,
    "products": [
     "trofico-4drops"
    ],
@@ -1966,10 +2476,19 @@
    "id": "post:20251026-blog-flysteady_0127-224054431966",
    "kind": "post",
    "label": "251026 flysteady_0127",
-   "title": "엑스트라버진 올리브오일 [ 트로피코 ] 아침 토마토랑 건강하게 먹기 추천…",
+   "short_title": "아침 토마토에 4DROPS",
+   "title": "아침 토마토에 4DROPS",
    "platform": "blog",
    "format": "blog-post",
    "content_type": "review",
+   "tags": [
+    "토마토",
+    "아침루틴",
+    "공복",
+    "선물세트",
+    "올리브오일입문"
+   ],
+   "disclosure": true,
    "products": [
     "trofico-4drops"
    ],
@@ -1991,10 +2510,20 @@
    "id": "post:20251025-blog-ccma243-224053701909",
    "kind": "post",
    "label": "251025 ccma243",
-   "title": "그리스의 햇살을 담은 한 병, 바실라키스 올리브유",
+   "short_title": "파스타 샐러드와 두 오일 비교",
+   "title": "파스타 샐러드와 두 오일 비교",
    "platform": "blog",
    "format": "blog-post",
    "content_type": "review",
+   "tags": [
+    "제품비교",
+    "선물",
+    "피니싱오일",
+    "파스타샐러드",
+    "공복",
+    "빵디핑"
+   ],
+   "disclosure": true,
    "products": [
     "vassilakis-eg200",
     "vassilakis-mg200"

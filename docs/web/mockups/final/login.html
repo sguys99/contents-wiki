@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="바나플레이스 협찬 게시물 위키 로그인">
+<title>로그인, 바나플레이스 위키</title>
+<link rel="icon" href="../../../../site/public/favicon.svg" type="image/svg+xml">
+<script>(function(){try{var t=localStorage.getItem('vp-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="stylesheet" href="../../../../site/src/styles/tokens.css">
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body data-page="login">
+<main id="main" class="login">
+  <figure class="login-photo frame">
+    <img class="photo-light" src="../../../../site/src/assets/photos/vassilakis-pair-branch-portrait.webp" alt="올리브 가지가 걸친 Vassilakis 두 병, 회사 연출컷" width="1600" height="2400" fetchpriority="high">
+    <img class="photo-dark" src="../../../../site/src/assets/photos/trofico-100ml-dark-portrait.webp" alt="화산석과 고목 위에 선 Trofico 4DROPS 100ml 병, 회사 연출컷" width="1600" height="2400" loading="lazy">
+  </figure>
+  <div class="login-side">
+    <span class="wm" role="img" aria-label="VANAPLACE"></span>
+    <div class="login-main">
+      <div><h1>협찬 게시물 위키</h1><p class="lede">바나플레이스 마케팅과 디자인 팀이 쓰는 내부 사이트입니다.</p></div>
+      <form class="login-form" id="login-form" novalidate>
+        <div class="field"><label class="label" for="login-id">아이디</label><input class="input" id="login-id" name="username" autocomplete="username" required aria-describedby="login-alert"></div>
+        <div class="field"><label class="label" for="login-pw">비밀번호</label><input class="input" id="login-pw" name="password" type="password" autocomplete="current-password" required aria-describedby="login-alert"></div>
+        <label class="check"><input type="checkbox" id="login-remember" checked><span>이 브라우저에서 7일 동안 기억</span></label>
+        <p class="login-alert" id="login-alert" role="alert"></p>
+        <button class="btn" type="submit">로그인</button>
+      </form>
+      <p class="login-note">기억을 끄면 이 탭을 닫을 때 로그아웃됩니다.</p>
+    </div>
+    <div class="login-tools theme">
+      <button class="tool" type="button" data-theme-btn aria-expanded="false" aria-controls="theme-pop"><span class="ic i-monitor" aria-hidden="true"></span><span>테마</span></button>
+      <div class="pop" id="theme-pop" role="group" aria-label="테마" hidden></div>
+    </div>
+  </div>
+</main>
+<noscript><p class="noscript">로그인하려면 자바스크립트를 켜야 합니다.</p></noscript>
+</body>
+</html>

@@ -54,6 +54,7 @@ import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
+const FORMAT_SHORT = { "blog-post": "블로그 글", carousel: "캐러셀", reel: "릴스" };
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../..");
 const MOCK_DIR = path.join(ROOT, "docs/web/mockups");
 const OUT_DIR = path.join(MOCK_DIR, "data");
@@ -530,6 +531,9 @@ function build() {
       content_type: fm.content_type,
       tags: fm.tags,
       dish: fm.dish,
+      // G6(7-4): 짧은 제목. frontmatter short_title이 없으면 dish, 그것도 없으면 "핸들 + 포맷"
+      short_title: fm.short_title ?? fm.dish ?? `${handle ?? infSlug ?? ""} ${FORMAT_SHORT[fm.format] ?? fm.format}`.trim(),
+      short_title_source: fm.short_title ? "short_title" : fm.dish ? "dish" : "handle-format",
       disclosure: fm.disclosure,
       metrics: fm.metrics,
       url: fm.url,
@@ -720,8 +724,8 @@ function build() {
     nodes.push({ id: `influencer:${inf.slug}`, kind: "influencer", label: inf.slug, display_name: inf.display_name, handles: inf.handles, post_count: inf.posts.length, wiki: inf.wiki });
   for (const x of posts)
     nodes.push({
-      id: `post:${x.stem}`, kind: "post", label: x.alias, title: x.topic ?? x.title, platform: x.platform, format: x.format,
-      content_type: x.content_type, products: x.products, influencer: x.influencer, date: x.published_at,
+      id: `post:${x.stem}`, kind: "post", label: x.alias, short_title: x.short_title, title: x.topic ?? x.title, platform: x.platform, format: x.format,
+      content_type: x.content_type, tags: x.tags, disclosure: x.disclosure, products: x.products, influencer: x.influencer, date: x.published_at,
       likes: x.metrics?.likes ?? null, comments: x.metrics?.comments ?? null,
       image: x.rep_images[0] ? pick(x.rep_images[0]) : null, summary_first_sentence: x.summary_first_sentence, wiki: x.wiki,
     });

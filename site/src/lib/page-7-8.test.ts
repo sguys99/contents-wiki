@@ -1,7 +1,7 @@
 // 7-8 화면 로직 단위 시험: 인용·행 복사 글자, 위치 표기 감싸기, 제품별 빈칸, 요약 첫 문장, 장면 정리본, 초안 곁 파일
 import { describe, expect, it } from "vitest";
 import { splitQuote, quoteCopyText, rowCopyText, quoteSource, splitLocations } from "./remark-vp-blocks.ts";
-import { parseGaps, parsePoints, boldLead, distinctTitles, recentPosts, boardCount, countChecks, type PostInfo, type SiteData } from "./site-data.ts";
+import { parseGaps, parsePoints, splitGap, boldLead, distinctTitles, recentPosts, boardCount, countChecks, type PostInfo, type SiteData } from "./site-data.ts";
 import { firstSentence, liftLede, dropHeading, liftGaps, sceneNotes, draftFiles, overviewBlurb, instaTitle, plainInlineCode } from "./page-text.ts";
 import type { PostMedia } from "./post-media.ts";
 
@@ -99,6 +99,12 @@ describe("제품별 빈칸·셀링포인트", () => {
   it("비교 절이 없으면 null, 빈칸 항목이 없으면 빈 배열", () => {
     expect(parseGaps("## 제품 정보\n- a\n")).toBeNull();
     expect(parseGaps("### 회사 자료와 비교\n- **맞는 포인트**: a\n")).toEqual([]);
+  });
+  it("빈칸 한 줄을 포인트 / 건수와 게시물 두 칸으로(8-3 A1, 글자는 그대로)", () => {
+    expect(splitGap("**테루아**: 석회암 2건([[wiki/posts/a]]), 역사 0건.")).toEqual({ label: "테루아", rest: "석회암 2건([[wiki/posts/a]]), 역사 0건." });
+    expect(splitGap('단독 수상(Gold, 상장의 "A: B"): 0건.')).toEqual({ label: '단독 수상(Gold, 상장의 "A: B")', rest: "0건." });
+    expect(splitGap("손수확 3건([[wiki/posts/a]]), 냉압착 4건")).toEqual({ label: "손수확", rest: "3건([[wiki/posts/a]]), 냉압착 4건" });
+    expect(splitGap("설명 없음")).toEqual({ label: "설명 없음", rest: "" });
   });
   it("셀링포인트 요지", () => {
     expect(parsePoints(PRODUCT)).toEqual([

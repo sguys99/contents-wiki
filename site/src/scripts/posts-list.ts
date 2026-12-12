@@ -79,7 +79,7 @@ function start(root: HTMLElement, data: PostsData) {
         <div class="filters-end"><button class="tbtn" type="button" data-clear>필터 지우기</button><button class="btn filters-done" type="button" data-filters-done>결과 보기</button></div>
       </form>
     </aside>
-    <section class="results" aria-label="결과">
+    <section class="results" aria-labelledby="h-results"><h2 class="sr" id="h-results">결과</h2>
       <div class="bar">
         <p class="count" id="count" tabindex="-1" aria-live="polite"></p>
         <button class="tool filters-toggle" type="button" aria-expanded="false" aria-controls="filters" data-filters-toggle>${ic("filter")}<span>필터</span></button>
@@ -156,7 +156,7 @@ function start(root: HTMLElement, data: PostsData) {
   const card = (p: PostRow) => {
     const c = coverOf(p);
     const who = inf.get(p.influencer)?.name ?? p.influencer;
-    return `<li class="card"><a class="card-link" href="${base}p/${p.h}/"><span class="frame r45">${c ? pictureMarkup(base, c, "", { sizes: "(min-width: 80rem) 14rem, (min-width: 40rem) 30vw, 45vw" }) : ""}</span><h3 class="card-title">${esc(titles.get(p.stem))}</h3></a>
+    return `<li class="card"><a class="card-link" href="${base}p/${p.h}/"><span class="frame r45">${c ? pictureMarkup(base, c, "", { sizes: "(min-width: 80rem) 14rem, (min-width: 40rem) 30vw, 45vw", cover: 1.25 }) : ""}</span><h3 class="card-title">${esc(titles.get(p.stem))}</h3></a>
       <div class="card-meta"><p class="who">${esc(who)}</p>
         <dl class="facts"><div class="bare"><dt>게시일</dt><dd>${p.published_at}</dd></div><div class="bare"><dt>형식</dt><dd>${FORMAT_SHORT[p.format] ?? p.format}</dd></div></dl>
         <dl class="facts"><div class="bare"><dt>제품</dt><dd>${esc(p.products.map((s) => prodShort.get(s) ?? s).join(", "))}</dd></div><div><dt>좋아요</dt><dd>${nf(p.metrics.likes)}</dd></div></dl></div></li>`;
@@ -169,7 +169,7 @@ function start(root: HTMLElement, data: PostsData) {
       <tbody>${res
         .map((p) => {
           const c = coverOf(p);
-          return `<tr><td class="thumb hide-s"><span class="frame">${c ? pictureMarkup(base, c, "", { sizes: "48px" }) : ""}</span></td>
+          return `<tr><td class="thumb hide-s"><span class="frame">${c ? pictureMarkup(base, c, "", { sizes: "48px", cover: 1.25 }) : ""}</span></td>
           <td class="num nowrap hide-s">${p.published_at}</td><td class="t first"><a href="${base}p/${p.h}/">${esc(titles.get(p.stem))}</a><span class="row-sub show-s">${p.published_at}</span></td>
           <td>${esc(inf.get(p.influencer)?.name ?? p.influencer)}</td><td class="nowrap">${FORMAT[p.format] ?? p.format}</td>
           <td class="nowrap">${esc(p.products.map((s) => prodShort.get(s) ?? s).join(", "))}</td><td class="nowrap">${TYPE[p.content_type] ?? p.content_type}</td>

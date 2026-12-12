@@ -14,7 +14,7 @@ import { findFields, findNodes } from "./find.ts";
 import { topicBoxes, type MapLayoutFull } from "./layout-map.ts";
 import { type ToolLayoutFull } from "./layout-tool.ts";
 import { ariaSort, nextSort, passFilter, postRows, sortRows, tagRows } from "./list.ts";
-import { miniFoot, miniPerson, miniProduct, sprig } from "./mini.ts";
+import { miniFoot, miniPerson } from "./mini.ts";
 import { ariaLabel, buildModel, familyName, likeShare, periodLabel, postsOf, related } from "./model.ts";
 import { clip, nearestInDir, placeLabels } from "./nav.ts";
 import { relaxTags, ringRadius, spring, treeLayout } from "./tool-geom.ts";
@@ -315,17 +315,6 @@ describe("미니 그래프(12절)", () => {
     expect(r.more).toBeGreaterThan(0);
     expect(r.moreHref).toBe(who.href);
     expect(miniFoot(r)).toContain(`외 ${r.more}건`);
-  });
-  it("제품: 게시물 0건이면 그림 없음, 있으면 사람 이름·잎 수 = 갈래 게시물 수", () => {
-    const none = m.products.find((x) => !x.count)!;
-    expect(miniProduct(m, BASE, none.href)).toBeNull();
-    expect(sprig(m, BASE, none.href)).toBeNull();
-    const t = m.products.find((x) => x.family === "T")!;
-    const r = miniProduct(m, BASE, t.href)!;
-    expect((r.svg.match(/class="leaf"/g) ?? []).length).toBe(23);
-    const s = sprig(m, BASE, t.href)!;
-    expect(s).toContain(`href="${BASE}graph/#node=${t.id}"`);
-    expect(s).toContain("--data-trofico");
   });
   it("미니 SVG에 stem·핸들 없음", () => {
     for (const p of m.posts.slice(0, 10)) expect(miniPerson(m, BASE, p.href)!.svg).not.toMatch(/\d{8}-(blog|insta)-/);

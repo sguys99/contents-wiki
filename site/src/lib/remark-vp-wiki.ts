@@ -12,6 +12,8 @@
 // - <!-- auto:start --> ~ <!-- auto:end --> → 마커만 지우고 사이 내용은 <div class="auto-zone">으로 렌더
 // - > "원문" (위치) → 글자는 그대로, 끝 괄호를 <span class="loc">로 감싼다. 곧은따옴표는 smartypants: false로 보존
 // - Markdown 내부 링크 [..](path) → E1. http(s)·mailto만 새 창 링크
+// - 제품·인플루언서 허브: ", "로만 이어진 게시물 링크가 6개를 넘으면 문단 밖 <details>"게시물 N건"으로 접는다(8-3 A1, 표시만).
+//   인플루언서 허브는 게시물 링크만 든 출처 괄호도 span.srcs(작고 옅은 출처 글자)로 감싼다
 // 코드(펜스·인라인) 안의 [[...]]는 텍스트 노드가 아니므로 건드리지 않는다(L4·L5와 같은 규칙).
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
@@ -222,6 +224,9 @@ export function remarkVpWiki(options: VpWikiOptions = {}) {
       return [SKIP, idx + parts.length];
     });
 
+    // 2b. 허브의 게시물 링크 더미(8-3 A1): ", "로만 이어진 게시물 링크가 6개를 넘으면 문단 밖 <details>로 접는다
+    if (self?.collection === "products" || self?.collection === "influencers") foldPostRuns(tree);
+
     // 3. 임베드만 있는 문단 → 사진 격자
     visit(tree, "paragraph", (node: Paragraph, idx, parent: Parent | undefined) => {
       if (!parent || idx === undefined) return;
@@ -309,7 +314,7 @@ export function remarkVpWiki(options: VpWikiOptions = {}) {
     }
 
     // 10. 회사 자료 출처만 든 괄호 "([[references/...]], ...)"를 작은 출처 글자(span.srcs)로. 인용 위치(span.loc) 안은 그대로
-    wrapSourceParens(tree);
+    wrapSourceParens(tree, self?.collection === "influencers");
 
     // ---- 내부 함수 ----
     function productImageGrid(t: Root, me: IndexEntry) {
@@ -425,7 +430,8 @@ export function remarkVpWiki(options: VpWikiOptions = {}) {
           href += `#${slug}`;
         }
         links.push({ kind: "wiki", target, resolved: hh });
-        return inline(h("a", { href }, [alias ?? linkLabel(collection, entry.data, entry.id)]));
+        const a = inline(h("a", { href }, [alias ?? linkLabel(collection, entry.data, entry.id)]));
+        return collection === "posts" && !anchor ? postNode(a) : a;
       }
 
       // raw
@@ -582,6 +588,74 @@ export function gifLoop(base: string, m: ResolvedMedia, alt: string): ElementCon
   );
 }
 
+type PostMarked = PhrasingContent & { vpPost?: true };
+const postNode = (n: PhrasingContent): PhrasingContent => Object.assign(n, { vpPost: true as const });
+const isPost = (n: unknown) => !!(n as PostMarked | undefined)?.vpPost;
+const SEP = /^\s*,\s*$/;
+/** 접는 기준: 게시물 링크가 이보다 많이 이어지면 접는다 */
+export const FOLD_OVER = 6;
+
+/**
+ * 문단 안에서 ", "로만 떨어져 이어진 게시물 링크가 FOLD_OVER개를 넘으면 그 줄을 빼서 문단 바로 뒤 <details class="more-posts">로 옮긴다.
+ * 링크를 감싼 "(…)" 괄호와 링크 앞 ": "는 같이 뺀다. 링크와 순서는 그대로(표시만, 위키 원문은 그대로)
+ */
+export function foldPostRuns(tree: Root) {
+  visit(tree, "paragraph", (node: Paragraph, idx, parent: Parent | undefined) => {
+    if (!parent || idx === undefined) return;
+    const kids = node.children;
+    const folds: PhrasingContent[][] = [];
+    for (let i = 0; i < kids.length; i++) {
+      if (!isPost(kids[i])) continue;
+      let j = i;
+      let n = 1;
+      while (j + 2 < kids.length && kids[j + 1].type === "text" && SEP.test((kids[j + 1] as Text).value) && isPost(kids[j + 2])) {
+        j += 2;
+        n++;
+      }
+      if (n <= FOLD_OVER) {
+        i = j;
+        continue;
+      }
+      const run = kids.slice(i, j + 1);
+      const prev = kids[i - 1];
+      const next = kids[j + 1];
+      let from = i;
+      let to = j;
+      if (prev?.type === "text" && next?.type === "text" && /\(\s*$/.test(prev.value) && /^\s*\)/.test(next.value)) {
+        prev.value = prev.value.replace(/\(\s*$/, "");
+        next.value = next.value.replace(/^\s*\)/, "");
+      } else if (prev?.type === "text" && next?.type === "text" && /→\s*$/.test(prev.value) && /^\s*→/.test(next.value)) {
+        // "주장 → 7건 → [[…]], … → 회사 자료": 화살표가 겹치지 않게 앞 화살표를 뺀다
+        prev.value = prev.value.replace(/\s*→\s*$/, "");
+      } else if (prev?.type === "text") prev.value = prev.value.replace(/\s*:\s*$/, "");
+      const empty = (k: PhrasingContent | undefined) => k?.type === "text" && !k.value;
+      if (empty(prev)) from--;
+      if (empty(next)) to++;
+      kids.splice(from, to - from + 1);
+      folds.push(run);
+      i = from - 1;
+    }
+    if (!folds.length) return;
+    const blocks = folds.map(
+      (run) =>
+        ({
+          type: "vpBlock",
+          data: { hName: "details", hProperties: { className: ["more-posts"] } },
+          children: [
+            { type: "vpBlock", data: { hName: "summary" }, children: [{ type: "text", value: `게시물 ${(run.length + 1) / 2}건` }, inline(h("span", { className: ["ic", "i-down"], ariaHidden: "true" }))] },
+            { type: "paragraph", children: run },
+          ],
+        }) as unknown as RootContent,
+    );
+    parent.children.splice(idx + 1, 0, ...blocks);
+    if (!kids.some((k) => k.type !== "text" || k.value.trim())) {
+      parent.children.splice(idx, 1);
+      return [SKIP, idx + blocks.length];
+    }
+    return [SKIP, idx + 1 + blocks.length];
+  });
+}
+
 type RefInfo = { doc?: string; page?: string | null };
 type RefMarked = PhrasingContent & { vpRef?: RefInfo };
 const refNode = (n: PhrasingContent, info: RefInfo = {}): PhrasingContent => Object.assign(n, { vpRef: info });
@@ -616,9 +690,10 @@ export function mergeRefPages(parts: PhrasingContent[]): PhrasingContent[] {
 
 /**
  * "(" + 자료 출처들(쉼표·쌍반점으로만 떨어짐) + ")"를 span.srcs로 감싼다. 괄호 글자는 그대로 둔다.
+ * posts: 게시물 링크도 출처로 센다(인플루언서 허브의 출처 괄호, 8-3 A1).
  * 인용 위치(span.loc)는 이미 작은 글자이고 위치 단추가 있으므로 건드리지 않는다
  */
-export function wrapSourceParens(tree: Root) {
+export function wrapSourceParens(tree: Root, posts = false) {
   visit(tree, (node) => {
     const p = node as Parent & { data?: { hProperties?: Properties } };
     const type = node.type as string;
@@ -632,7 +707,7 @@ export function wrapSourceParens(tree: Root) {
       let refs = 0;
       while (j < kids.length) {
         const k = kids[j];
-        if (refOf(k)) refs++;
+        if (refOf(k) || (posts && isPost(k))) refs++;
         else if (!(k.type === "text" && /^[,;]\s*$/.test(k.value))) break;
         j++;
       }

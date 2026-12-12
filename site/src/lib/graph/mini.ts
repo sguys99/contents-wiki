@@ -1,8 +1,7 @@
 // 미니 그래프(04 12절, 지도 V1 양식). 빌드에서 정적 SVG 글자로 만들어 페이지 <main> 안에 넣는다(움직임 없음, graph.vpe 안 받음).
 // 색은 CSS 변수(--data-*)라 두 테마에서 같은 SVG가 맞는다. 노드는 <a>, aria-label에 이름과 날짜.
 //  - 게시물·인플루언서: 왼쪽 제품(사진 + 3px 색 줄) → 묶음 곡선 → 가지점(사람) → 오른쪽 게시물 열(짧은 제목 + 날짜 두 줄)
-//  - 제품: 그 갈래 펼침 축소판(제품 → 사람 가지점(이름) → 잎 점, 행 14px)
-//  - 빈칸 고리(홈·제품 빈칸 절): 제품 하나의 갈래를 글자 없이 줄인 잔가지, 그래프 링크 하나
+//  (제품 펼침 축소판과 홈 빈칸 고리는 8-3에서 뺐다: 값·이름 없는 장식으로 읽혀 빈칸을 표로 보인다, spec 04 §18-6)
 import { siteData } from "../site-data.ts";
 import { buildGraph } from "./build.ts";
 import { MAP } from "./consts.ts";
@@ -177,105 +176,6 @@ export function miniPerson(m: GraphModel, base: string, href: string): MiniResul
   const svg = `<svg class="mini-svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="group" aria-label="${esc(`${person.name}의 제품과 게시물 관계`)}"><g class="edges" aria-hidden="true">${edges}</g>${nodes}</svg>`;
   const more = all.length - rows.length;
   return { svg, more, graphHref: `${base}graph/#node=${me.id}`, moreHref: more > 0 && me.kind === "post" ? person.href : null };
-}
-
-const PROW = 14;
-/** 제품 미니(04 12절 표 3행): 그 갈래 펼침 축소판. 게시물 0건 제품은 null(안내만) */
-export function miniProduct(m: GraphModel, base: string, href: string): MiniResult | null {
-  const pr = nodeByHref(m, href);
-  if (!pr || pr.kind !== "product" || !pr.family || !pr.tone) return null;
-  const f = m.family.get(pr.family)!;
-  const posts = f.posts.map((id) => m.node.get(id) as PostNode);
-  const people = f.people.map((id) => m.node.get(id) as InfluencerNode);
-  // 사람 순서대로 그 사람의 게시물을 행으로(지도 펼침과 같은 순서)
-  const rows: PostNode[] = [];
-  const jy = new Map<string, number>();
-  const top = 36;
-  for (const who of people) {
-    const mine = posts.filter((p) => p.influencer === who.id);
-    const s = rows.length;
-    rows.push(...mine);
-    jy.set(who.id, top + ((s + rows.length - 1) / 2) * PROW);
-  }
-  const H = Math.max(200, rows.length * PROW + 60);
-  const XP = 60;
-  const XJ = 400;
-  const XL = 560;
-  const py = top + ((rows.length - 1) / 2) * PROW;
-  let edges = "";
-  let nodes = "";
-  rows.forEach((p, i) => {
-    const y = top + i * PROW;
-    const j = jy.get(p.influencer)!;
-    const pts: XY[] = [
-      [XP + 30, py],
-      [XP + 110, py],
-      [XJ - 130, j],
-      [XJ, j],
-      [XJ + 50, y],
-      [XL - 6, y],
-    ];
-    edges += strand(pts, 0, pr.tone!);
-  });
-  const img = pr.image ? `<image href="${base}m/${pr.image.m}-480.webp" x="${XP - 22}" y="${n1(py - 40)}" width="44" height="56" preserveAspectRatio="xMidYMid meet"/>` : "";
-  nodes += `<g class="prod" aria-hidden="true">${img}<rect class="tone" x="${XP - 22}" y="${n1(py + 20)}" width="44" height="3" style="fill:var(--data-${pr.tone})"/><text class="lab pn" x="${XP}" y="${n1(py + 40)}" text-anchor="middle">${esc(pr.name)}</text></g>`;
-  for (const who of people) {
-    const y = jy.get(who.id)!;
-    nodes += `<a href="${esc(who.href)}" aria-label="${esc(`인플루언서 ${who.name}, 이 갈래 게시물 ${posts.filter((p) => p.influencer === who.id).length}건`)}"><g><circle class="jt" r="2.6" cx="${XJ}" cy="${n1(y)}"/><text class="lab who sm" x="${XJ - 10}" y="${n1(y + 4)}" text-anchor="end">${esc(clip(who.name, 16))}</text><rect class="hl" x="${XJ - 150}" y="${n1(y - 9)}" width="158" height="18" rx="2"/></g></a>`;
-  }
-  rows.forEach((p, i) => {
-    const y = top + i * PROW;
-    const r = 2 + 3 * Math.sqrt(likeShare(m, p));
-    nodes += `<a href="${esc(p.href)}" aria-label="${esc(`${p.name}, ${p.date.slice(0, 10)}, ${fmtName(p.format)}`)}"><g class="leaf" transform="translate(${XL} ${n1(y)})">${leaf(p, tonesOf(m, p), r)}<circle class="hl" r="7"/></g></a>`;
-  });
-  // 오른쪽 끝 범례 한 줄: 잎 크기와 표식(글자는 페이지 글꼴)
-  const lx = XL + 30;
-  const legend = `<g class="key" aria-hidden="true"><g transform="translate(${lx} ${top})"><circle class="lf" r="3" style="--c:var(--ink-2)"/><text class="lab sub" x="10" y="4">블로그 글</text></g><g transform="translate(${lx} ${top + 18})"><circle class="lh" r="2.4" style="--c:var(--ink-2)"/><text class="lab sub" x="10" y="4">캐러셀</text></g><g transform="translate(${lx} ${top + 36})"><circle class="lh" r="2.4" style="--c:var(--ink-2)"/><circle class="pip" r="1.2"/><text class="lab sub" x="10" y="4">릴스</text></g><text class="lab sub" x="${lx - 3}" y="${top + 62}">점 크기는 좋아요</text></g>`;
-  const svg = `<svg class="mini-svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="group" aria-label="${esc(`${pr.name}의 인플루언서 ${people.length}명과 게시물 ${posts.length}건 관계`)}"><g class="edges" aria-hidden="true">${edges}</g>${nodes}${legend}</svg>`;
-  return { svg, more: 0, graphHref: `${base}graph/#node=${pr.id}`, moreHref: null };
-}
-
-/**
- * 빈칸 고리(홈 "제품별 빈칸" 행, 9rem 칸): 제품 하나의 갈래를 글자 없이 줄인 잔가지. 전체가 그래프 링크 하나.
- * 폭 144, 행 = 게시물 수에 맞춰 4~6px
- */
-export function sprig(m: GraphModel, base: string, href: string): string | null {
-  const pr = nodeByHref(m, href);
-  if (!pr || pr.kind !== "product" || !pr.family || !pr.tone) return null;
-  const f = m.family.get(pr.family)!;
-  const people = f.people;
-  const rows: PostNode[] = [];
-  const jy = new Map<string, number>();
-  const row = f.posts.length > 28 ? 4 : 5;
-  const top = 8;
-  for (const who of people) {
-    const s = rows.length;
-    rows.push(...f.posts.map((id) => m.node.get(id) as PostNode).filter((p) => p.influencer === who));
-    jy.set(who, top + ((s + rows.length - 1) / 2) * row);
-  }
-  const SW = 144;
-  const H = Math.round(top * 2 + (rows.length - 1) * row);
-  const py = top + ((rows.length - 1) / 2) * row;
-  let d = "";
-  let dots = "";
-  rows.forEach((p, i) => {
-    const y = top + i * row;
-    const j = jy.get(p.influencer)!;
-    const pts: XY[] = [
-      [10, py],
-      [34, py],
-      [70, j],
-      [92, j],
-      [108, y],
-      [124, y],
-    ];
-    d += polylinePath(basisSample(bundleControl(pts, MAP.beta), 6));
-    const r = 0.9 + 1.4 * Math.sqrt(likeShare(m, p));
-    dots += p.format === "blog-post" ? `<circle class="lf" cx="128" cy="${n1(y)}" r="${n1(r + 0.3)}"/>` : `<circle class="lh" cx="128" cy="${n1(y)}" r="${n1(r)}"/>`;
-  });
-  const joints = people.map((who) => `<circle class="jt" cx="92" cy="${n1(jy.get(who)!)}" r="1.3"/>`).join("");
-  const label = `그래프에서 ${pr.name} 갈래 보기: 인플루언서 ${people.length}명, 게시물 ${f.posts.length}건`;
-  return `<a class="sprig" href="${base}graph/#node=${pr.id}" aria-label="${esc(label)}"><svg viewBox="0 0 ${SW} ${H}" width="${SW}" height="${H}" aria-hidden="true" style="--c:var(--data-${pr.tone})"><rect class="tone" x="2" y="${n1(py - 7)}" width="3" height="14"/><path class="s" d="${d}"/>${joints}${dots}</svg></a>`;
 }
 
 /** 미니 그림 아래 줄(그래프에서 보기, 외 N건) */

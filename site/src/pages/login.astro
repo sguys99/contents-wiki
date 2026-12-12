@@ -9,14 +9,17 @@ import { pictureHtml } from "../lib/html.ts";
 const base = import.meta.env.BASE_URL;
 const r = defaultMediaResolver();
 const light = r.resolveAsset?.("site/src/assets/photos/vassilakis-pair-branch-portrait.webp");
-const dark = r.resolveAsset?.("site/src/assets/photos/trofico-100ml-dark-portrait.webp");
+// 다크 테마: 검은 바탕 Trofico 100ml 연출컷 한 장(8-3 A3). 60rem 이하 3:2 틀은 병 목부터 물방울까지가 보이게 object-position(site.css).
+// 보이는 사진은 사이트 테마(data-theme, 없으면 시스템 설정)를 따른다. 숨은 사진은 loading="lazy"라 받지 않는다
+const nightM = r.resolveAsset?.("site/src/assets/photos/trofico-100ml-dark-portrait.webp");
+const nightHtml = nightM ? pictureHtml(base, nightM, "화산석과 고목 위에 선 Trofico 4DROPS 100ml 병, 회사 연출컷", { sizes: "(min-width: 60rem) 58vw, 100vw" }) : "";
 const sizes = "(min-width: 60rem) 58vw, 100vw";
 const THEMES = [["light", "밝게", "sun"], ["dark", "어둡게", "moon"], ["system", "시스템 설정", "monitor"]] as const;
 ---
 <Base title="로그인" chrome="none" mainClass="login" page="login">
   <figure class="login-photo frame">
     {light && <Fragment set:html={pictureHtml(base, light, "올리브 가지가 걸친 Vassilakis 두 병, 회사 연출컷", { eager: true, sizes, className: ["photo-light"] })} />}
-    {dark && <Fragment set:html={pictureHtml(base, dark, "화산석과 고목 위에 선 Trofico 4DROPS 100ml 병, 회사 연출컷", { sizes, className: ["photo-dark"] })} />}
+    {nightHtml && <div class="login-night"><Fragment set:html={nightHtml} /></div>}
   </figure>
   <div class="login-side">
     <span class="wm" role="img" aria-label="VANAPLACE"></span>

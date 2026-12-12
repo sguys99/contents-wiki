@@ -3,6 +3,7 @@
 import { gunzipSync } from "node:zlib";
 import { describe, expect, it } from "vitest";
 import {
+  coverSizes,
   ariaSortOf,
   boardQueryString,
   clearPostFilters,
@@ -348,5 +349,14 @@ describe("실제 데이터 묶음(03 6.1·6.2)", async () => {
     const stems = new Set(b.json.posts.posts.map((p) => p.stem));
     expect(b.json.board.items.every((it) => stems.has(it.stem) && it.path.startsWith(`raw/`))).toBe(true);
     expect(new Set(b.json.board.items.map((it) => it.path)).size).toBe(b.json.board.count);
+  });
+});
+
+describe("cover 틀 sizes(8-3 A5)", () => {
+  it("4:5 틀의 3:2 사진은 1.875배, 세로 사진·크기 모름은 그대로, 조건 안 길이는 그대로", () => {
+    expect(coverSizes("(min-width: 80rem) 13rem, (min-width: 40rem) 30vw, 45vw", 1.25, 1500, 1000)).toBe("(min-width: 80rem) 24.4rem, (min-width: 40rem) 56.3vw, 84.4vw");
+    expect(coverSizes("13rem", 1.25, 800, 1000)).toBe("13rem");
+    expect(coverSizes("48px", 1.25, null, null)).toBe("48px");
+    expect(coverSizes("48px", 1, 1600, 900)).toBe("85.3px");
   });
 });

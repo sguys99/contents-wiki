@@ -256,6 +256,33 @@ describe("references (W8, W9)", () => {
     expect(q.html).not.toContain("srcs");
   });
 
+  it("허브의 게시물 링크가 6개를 넘게 이어지면 문단 뒤 <details>로 접는다(8-3 A1). 6개 이하·허브 밖은 그대로", async () => {
+    const L = (n: number) => Array.from({ length: n }, (_, i) => `[[wiki/posts/${i % 2 ? REEL : BLOG}]]`).join(", ");
+    const auto = "\n\n<!-- auto:start -->\n<!-- auto:end -->\n";
+    const file = "wiki/products/trofico-4drops.md";
+    const a = await render(`- **부드럽다** (7건): ${L(7)}\n  > "원문" (본문 1문단)${auto}`, { file });
+    expect(a.issues).toEqual([]);
+    expect(a.html).toMatch(/<strong>부드럽다<\/strong> \(7건\)\n?<details class="more-posts"><summary>게시물 7건<span class="ic i-down" aria-hidden="true"><\/span><\/summary><p><a /);
+    expect(a.html.match(/<a href=/g)).toHaveLength(7);
+    const b = await render(`- 여과 7건(${L(7)}). 질소 0건${auto}`, { file });
+    expect(b.html).toContain("여과 7건. 질소 0건");
+    expect(b.html).toContain("<summary>게시물 7건<span");
+    const e = await render(`- 유기농 → 7건 → ${L(7)} → 자료에 없다${auto}`, { file });
+    expect(e.html).toContain("유기농 → 7건 → 자료에 없다");
+    const c = await render(`- 여과 6건(${L(6)})${auto}`, { file });
+    expect(c.html).not.toContain("details");
+    const d = await render(`- 여과 7건(${L(7)})`);
+    expect(d.html).not.toContain("details");
+  });
+
+  it("인플루언서 허브는 게시물 링크만 든 출처 괄호를 span.srcs로 감싼다(8-3 A1)", async () => {
+    const auto = "\n\n<!-- auto:start -->\n<!-- auto:end -->\n";
+    const { html } = await render(`- 강점: 탑뷰 ([[wiki/posts/${BLOG}]], [[wiki/posts/${REEL}]]). 끝${auto}`, { file: "wiki/influencers/lalajipbop.md" });
+    expect(html).toMatch(/탑뷰 <span class="srcs">\(<a [^>]+>브루스케타와 해물 오일파스타<\/a>, <a [^>]+>토마토 샐러드<\/a>\)<\/span>\. 끝/);
+    const o = await render(`가 ([[wiki/posts/${BLOG}]])`);
+    expect(o.html).not.toContain("srcs");
+  });
+
   it("#page 형식이 틀리면 E1", async () => {
     const { issues } = await render("[[references/자료.pdf#p7]]");
     expect(rules(issues)).toEqual(["E1"]);

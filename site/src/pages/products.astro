@@ -1,11 +1,10 @@
 ---
-// 제품 목록 /products/ (01 5.7, 7-9). 홈 제품 표(.ptable)를 페이지 본문으로. 조작이 없어 빌드에서 그린다.
-// 열: 제품(사진·전체 이름) / 브랜드 / 분류 / 규격 / 정가 / 게시물 / 최근 게시일 / 빈칸. 분류 묶음(올리브오일 → 발사믹) 안에서 게시물 수 내림차순.
-// 375는 브랜드·규격·정가·최근 게시일을 숨긴다.
+// 제품 목록 /products/ (01 5.7, 7-9 → 8-3 A4). 표 대신 사진 격자: 회사 연출컷(4:5, 틀을 채움) → 이름(세리프) → 한 줄(게시물 수·빈칸 수 또는 "협찬 전").
+// 분류 묶음(올리브오일 → 발사믹)마다 절 머리 하나, 묶음 안에서 게시물 수 내림차순. 카드 상자·그림자 없음. 규격·정가·최근 게시일은 제품 페이지와 홈 제품 표에 있다.
+// 조작이 없어 빌드에서 그린다.
 import Base from "../layouts/Base.astro";
 import { siteData, nf, type ProductInfo } from "../lib/site-data.ts";
 import { pictureHtml } from "../lib/html.ts";
-import { withBase } from "../lib/routes.ts";
 
 const base = import.meta.env.BASE_URL;
 const sd = siteData(base);
@@ -17,37 +16,28 @@ for (const p of sorted) {
   if (g && g[0].category === p.category) g.push(p);
   else groups.push([p]);
 }
-const last = (p: ProductInfo) => p.posts.map((x) => x.date).sort().at(-1) ?? null;
-const photo = (p: ProductInfo) => (p.photo ? pictureHtml(base, p.photo, "", { sizes: "3rem" }) : null);
-const price = (p: ProductInfo, size: string) => {
-  const v = p.prices[size];
-  return v == null ? "기록 없음" : `${v.toLocaleString("ko-KR")}원`;
-};
+// 2:3 연출컷을 4:5 틀에 채운다(cover). 틀보다 사진이 세로로 길어 sizes는 틀 폭 그대로
+const photo = (p: ProductInfo) => (p.photo ? pictureHtml(base, p.photo, "", { sizes: "(min-width: 85rem) 18rem, (min-width: 60rem) 23vw, (min-width: 40rem) 30vw, 45vw" }) : null);
+const line = (p: ProductInfo) => (!p.posts.length ? "협찬 전" : `게시물 ${nf(p.posts.length)}건, ${p.gaps?.length ? `빈칸 ${p.gaps.length}개` : "빈칸 비교 없음"}`);
 ---
 <Base title="제품" current="products">
   <div class="wrap">
     <header class="page-head"><h1>제품</h1><p>빈칸은 회사 셀링포인트 가운데 인플루언서가 거의 말하지 않은 것입니다.</p></header>
-    <div class="table-wrap" tabindex="0" role="region" aria-label="제품 표">
-      <table class="ptable products-table">
-        <caption class="sr">제품 {sd.products.length}개, 분류별</caption>
-        <thead><tr><th scope="col">제품</th><th scope="col" class="hide-s">브랜드</th><th scope="col">분류</th><th scope="col" class="hide-s">규격</th><th scope="col" class="hide-s num">정가</th><th scope="col" class="num">게시물</th><th scope="col" class="hide-s num">최근 게시일</th><th scope="col" class="num">빈칸</th></tr></thead>
-        {groups.map((g) => (
-          <tbody>
-            {g.map((p) => (
-              <tr>
-                <td class="name"><a class="pname" href={p.href}><span class="frame">{photo(p) && <Fragment set:html={photo(p)} />}</span><b>{p.fullName}</b></a></td>
-                <td class="hide-s">{String(p.data.brand ?? "")}</td>
-                <td class="nowrap">{p.category}</td>
-                <td class="hide-s"><ul class="cell-lines">{p.sizes.map((s) => <li>{s}</li>)}</ul></td>
-                <td class="hide-s num"><ul class="cell-lines">{p.sizes.map((s) => <li>{price(p, s)}</li>)}</ul></td>
-                <td class="num">{p.posts.length ? <a href={`${withBase(base, "posts/")}?product=${p.id}`}>{nf(p.posts.length)}건</a> : <span class="none">0건</span>}</td>
-                <td class="hide-s num">{last(p) ?? <span class="none">-</span>}</td>
-                <td class="num">{p.posts.length ? (p.gaps?.length ? <a href={`${p.href}#gaps`}>{p.gaps.length}개</a> : <span class="none">비교 없음</span>) : <span class="none">협찬 전</span>}</td>
-              </tr>
-            ))}
-          </tbody>
-        ))}
-      </table>
-    </div>
+    {groups.map((g, i) => (
+      <section class="prod-group" aria-labelledby={`pg-${i}`}>
+        <h2 id={`pg-${i}`}>{g[0].category} <span class="n">{g.length}종</span></h2>
+        <ul class="prod-grid">
+          {g.map((p) => (
+            <li>
+              <a class="prod-item" href={p.href}>
+                <span class="frame r45">{photo(p) && <Fragment set:html={photo(p)} />}</span>
+                <span class="prod-name">{p.fullName}</span>
+              </a>
+              <p class:list={["prod-line", { none: !p.posts.length }]}>{line(p)}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
   </div>
 </Base>

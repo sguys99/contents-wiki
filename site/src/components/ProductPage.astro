@@ -1,6 +1,6 @@
 ---
 // 제품 페이지 (01 5.8). 머리(사진 4:5 + 이름·분류·메타 칸·내부 정보) → 목차 + 본문(제품 정보 … 제품별 빈칸) → 게시물 카드와 레시피.
-// - `### 회사 자료와 비교`는 `## 제품별 빈칸`(id gaps)으로 올려 목차에 나온다. 절 머리 아래 게시 기간 줄과 고리 자리(7-11)
+// - `### 회사 자료와 비교`는 `## 제품별 빈칸`(id gaps)으로 올려 목차에 나온다. 절 머리 아래 게시 기간 줄(고리 그림은 8-3에서 뺌)
 // - 협찬 전 제품은 같은 절에 셀링포인트 요지 목록(홈 "협찬 전" 묶음과 같은 값)
 // - 제품 이미지 표는 변환기가 사진 격자로 바꾼다(remark-vp-wiki productImageGrid)
 import { loadSiteIndex } from "../lib/wiki-index.ts";
@@ -10,14 +10,12 @@ import { renderWiki } from "../lib/render.ts";
 import { pictureHtml } from "../lib/html.ts";
 import Toc from "./Toc.astro";
 import PostCard from "./PostCard.astro";
-import { graphModel, miniFoot, miniProduct } from "../lib/graph/mini.ts";
 
 interface Props { id: string }
 const { id } = Astro.props;
 const base = import.meta.env.BASE_URL;
 const sd = siteData(base);
 const pr = sd.product.get(id)!;
-const mini = miniProduct(graphModel(base), base, pr.href);
 const entry = loadSiteIndex().byKey.get(`products/${id}`)!;
 const d = entry.data;
 const posts = pr.posts;
@@ -35,11 +33,10 @@ if (!hasCompare && !posts.length && pr.points.length) {
   body = at < 0 ? `${body}\n\n${block}` : `${body.slice(0, at)}${block}\n${body.slice(at)}`;
 }
 let { html, headings } = await renderWiki(base, body, entry.file);
-// 절 id를 홈·목록이 쓰는 #gaps로, 절 머리 아래에 게시 기간 줄과 고리 자리
+// 절 id를 홈·목록이 쓰는 #gaps로, 절 머리 아래에 게시 기간 줄
 html = html.replace(/<h2 id="제품별-빈칸">제품별 빈칸<\/h2>/, () =>
   `<h2 id="gaps" class="gaps-h">제품별 빈칸</h2>` +
-  (span ? `<p class="status gaps-span">${span}. 회사 셀링포인트 가운데 게시물에 드물게 나온 것이 자사 컨텐츠에서 채울 빈칸입니다.</p>` : "") +
-  (mini ? `<div class="ring-slot is-mini mini" data-graph-slot="ring"><div class="mini-scroll">${mini.svg}</div>${miniFoot(mini)}</div>` : ""),
+  (span ? `<p class="status gaps-span">${span}. 회사 셀링포인트 가운데 게시물에 드물게 나온 것이 자사 컨텐츠에서 채울 빈칸입니다.</p>` : ""),
 );
 headings = headings.map((x) => (x.slug === "제품별-빈칸" ? { ...x, slug: "gaps" } : x));
 const toc = headings.filter((x) => x.depth === 2);

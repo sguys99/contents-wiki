@@ -249,8 +249,8 @@ const backName = blog ? "네이버 블로그" : "인스타그램";
           )) : <p class="status">짝지어진 다른 플랫폼 게시물이 없습니다.</p>}
         </section>
         <nav class="prevnext" aria-label="게시일 순서">
-          <div><h2 class="after-h">이전 게시물</h2>{prev ? <><p class="pn-title"><a href={prev.href} rel="prev">{prev.title}</a></p><p class="status num">{prev.date}</p></> : <p class="end">가장 오래된 게시물입니다.</p>}</div>
-          <div><h2 class="after-h">다음 게시물</h2>{next ? <><p class="pn-title"><a href={next.href} rel="next">{next.title}</a></p><p class="status num">{next.date}</p></> : <p class="end">가장 최근 게시물입니다.</p>}</div>
+          <div><p class="after-h">이전 게시물</p>{prev ? <><p class="pn-title"><a href={prev.href} rel="prev">{prev.title}</a></p><p class="status num">{prev.date}</p></> : <p class="end">가장 오래된 게시물입니다.</p>}</div>
+          <div><p class="after-h">다음 게시물</p>{next ? <><p class="pn-title"><a href={next.href} rel="next">{next.title}</a></p><p class="status num">{next.date}</p></> : <p class="end">가장 최근 게시물입니다.</p>}</div>
         </nav>
       </div>
     </div>

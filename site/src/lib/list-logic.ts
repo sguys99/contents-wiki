@@ -130,8 +130,23 @@ export function distinctTitles(rows: Array<{ stem: string; short_title: string; 
   return new Map(rows.map((p) => [p.stem, (n.get(p.short_title) ?? 0) > 1 ? `${p.short_title} (${FORMAT[p.format] ?? p.format})` : p.short_title]));
 }
 
-/** 사진 <picture>. 빌드의 picture()(remark-vp-wiki.ts)와 같은 마크업을 브라우저에서 만든다 */
-export function pictureMarkup(base: string, r: PhotoRef, alt: string, opts: { sizes?: string; eager?: boolean } = {}): string {
+/**
+ * object-fit: cover 틀의 sizes(8-3 A5). 틀보다 넓은 사진은 잘리는 만큼 더 넓게 그려지므로 sizes의 각 길이에
+ * max(1, 틀 높이/폭 × 사진 폭/높이)를 곱한다. 예: 4:5 틀(1.25)에 3:2 사진이면 1.875배. 크기를 모르면 그대로
+ */
+export function coverSizes(sizes: string, frameHW: number, w: number | null | undefined, h: number | null | undefined): string {
+  if (!w || !h) return sizes;
+  const k = Math.max(1, (frameHW * w) / h);
+  if (k <= 1.001) return sizes;
+  // 조건 "(min-width: …)" 안의 길이는 그대로 두고 각 항목 끝 길이만 키운다
+  return sizes
+    .split(",")
+    .map((part) => part.replace(/(\d+(?:\.\d+)?)(rem|vw|px)\s*$/, (_, n: string, u: string) => `${Math.round(Number(n) * k * 10) / 10}${u}`))
+    .join(",");
+}
+
+/** 사진 <picture>. 빌드의 picture()(remark-vp-wiki.ts)와 같은 마크업을 브라우저에서 만든다. cover: 틀 높이/폭(4:5 = 1.25), 주면 sizes를 잘리는 만큼 키운다 */
+export function pictureMarkup(base: string, r: PhotoRef, alt: string, opts: { sizes?: string; eager?: boolean; cover?: number } = {}): string {
   const b = base.endsWith("/") ? base : `${base}/`;
   const url = (step: string, ext: string) => `${b}m/${r.m}-${step}.${ext}`;
   const dims = (step: string) => {
@@ -143,7 +158,7 @@ export function pictureMarkup(base: string, r: PhotoRef, alt: string, opts: { si
   const webp = steps("webp");
   const fb = webp.includes("960") ? "960" : (webp.at(-1) ?? "480");
   const [fw, fh] = dims(fb);
-  const sizes = opts.sizes ?? "(min-width: 60rem) 14rem, 45vw";
+  const sizes = opts.cover ? coverSizes(opts.sizes ?? "(min-width: 60rem) 14rem, 45vw", opts.cover, r.w, r.h) : (opts.sizes ?? "(min-width: 60rem) 14rem, 45vw");
   const set = (ext: string, s: string[]) => s.map((x) => `${url(x, ext)} ${dims(x)[0]}w`).join(", ");
   const source = avif.length ? `<source type="image/avif" srcset="${set("avif", avif)}"${avif.length > 1 ? ` sizes="${sizes}"` : ""}>` : "";
   const srcset = webp.length > 1 ? ` srcset="${set("webp", webp)}" sizes="${sizes}"` : "";

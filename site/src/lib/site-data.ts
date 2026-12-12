@@ -140,6 +140,28 @@ export function parseGaps(productBody: string): string[] | null {
 /** "테루아: 석회암…" → "**테루아**: 석회암…" (홈 빈칸 목록의 요지 굵게, 시안과 같음) */
 export const boldLead = (md: string) => (/^\*\*/.test(md) ? md : md.replace(/^([^:：(\[]{2,40}):\s/, "**$1**: "));
 
+/**
+ * 빈칸 한 줄 → 표의 두 칸(홈 "제품별 빈칸" 표, 8-3 A1). 글자는 그대로 나눌 뿐이다.
+ * 괄호·따옴표·위키링크 밖의 첫 ": " 앞이 포인트, 뒤가 건수와 게시물. 콜론이 없으면 첫 "N건" 앞을 포인트로("손수확 3건(…), …").
+ * 둘 다 없으면 한 칸(rest 빈 문자열)
+ */
+export function splitGap(md: string): { label: string; rest: string } {
+  const s = md.replace(/^\*\*([^*]+)\*\*/, "$1");
+  let depth = 0;
+  let quote = false;
+  for (let i = 0; i < Math.min(s.length, 90); i++) {
+    const c = s[i];
+    if (c === '"') quote = !quote;
+    else if (quote) continue;
+    else if (c === "(" || c === "[") depth++;
+    else if (c === ")" || c === "]") depth = Math.max(0, depth - 1);
+    else if ((c === ":" || c === "：") && depth === 0 && /\s/.test(s[i + 1] ?? "")) return { label: s.slice(0, i).trim(), rest: s.slice(i + 1).trim() };
+  }
+  const m = /^([^(,:：[\d]{2,40}?)\s+(\d+건[\s\S]*)$/.exec(s);
+  if (m) return { label: m[1].trim(), rest: m[2].trim() };
+  return { label: s.trim(), rest: "" };
+}
+
 /** `## 특징·셀링포인트` 최상위 목록 항목. "- **요지**: 설명"이면 요지를 label로 */
 export function parsePoints(productBody: string): SellingPoint[] {
   const sec = section(productBody, "특징·셀링포인트") ?? "";

@@ -1,10 +1,14 @@
 ---
 // 게시물 카드 사진: 대표 이미지 중 글자 없는 첫 컷(01 5.3). 사진이 없으면 빈 틀
+// sizes는 틀 폭이 아니라 잘려 그려지는 사진 폭으로 키운다(cover 크롭, 8-3 A5)
 import { pictureHtml } from "../lib/html.ts";
+import { coverSizes } from "../lib/list-logic.ts";
 import type { PostInfo } from "../lib/site-data.ts";
 interface Props { post: PostInfo; sizes?: string; ratio?: string; eager?: boolean; alt?: string }
 const { post, sizes = "(min-width: 60rem) 12rem, 45vw", ratio = "r45", eager = false, alt = "" } = Astro.props;
 const base = import.meta.env.BASE_URL;
-const html = post.cover ? pictureHtml(base, post.cover.media, alt, { sizes, eager }) : null;
+const HW: Record<string, number> = { r45: 1.25, r11: 1, r32: 2 / 3 };
+const m = post.cover?.media;
+const html = m ? pictureHtml(base, m, alt, { sizes: coverSizes(sizes, HW[ratio] ?? 1, m.width, m.height), eager }) : null;
 ---
 <span class={`frame ${ratio}`}>{html && <Fragment set:html={html} />}</span>

@@ -1,5 +1,5 @@
 // /_data/ 아래 데이터 파일 (03 6절). 페이지 src/pages/[dir]/[file].ts가 이 바이트를 그대로 내보낸다.
-// 순서: JSON(UTF-8) → gzip(level 9, 머리 mtime 0, 05 4절) → [7-12: VPE1 봉투로 암호화] → posts.vpe, board.vpe.
+// 순서: JSON(UTF-8) → gzip(level 9, 머리 mtime 0, 05 4절) → [7-12: VPE1 봉투로 암호화] → posts.vpe, board.vpe, search.vpe(7-10).
 // versions.json은 평문이고 {"posts": "<파일 SHA-256 앞 8자>", …}. 브라우저는 이것을 no-cache로 먼저 읽고 {이름}.vpe?v={해시}로 받는다.
 // 7-12는 encode()에 암호화를 더하면 된다. 해시는 최종 파일 바이트에서 계산하므로 따로 고칠 곳이 없다.
 import { createHash } from "node:crypto";
@@ -7,12 +7,14 @@ import { gzipSync } from "node:zlib";
 import { loadSiteIndex } from "./wiki-index.ts";
 import { siteData } from "./site-data.ts";
 import { siteBasis } from "./basis.ts";
-import { renderInline } from "./render.ts";
+import { renderInline, renderWiki } from "./render.ts";
 import { defaultMediaResolver } from "./media.ts";
 import { buildBoardItems, buildPostsData } from "./list-data.ts";
 import type { BoardData, PostsData } from "./list-logic.ts";
+import { buildSearchData } from "./search-data.ts";
+import type { SearchData } from "./search-core.ts";
 
-export const DATA_NAMES = ["posts", "board"] as const;
+export const DATA_NAMES = ["posts", "board", "search"] as const;
 export type DataName = (typeof DATA_NAMES)[number];
 
 /** 데이터 JSON → 싣는 바이트. 7-12: 여기서 gzip 결과를 VPE1 봉투(05 4절, 논리 경로 /_data/{name}.vpe)로 감싼다 */
@@ -23,7 +25,7 @@ export function encode(json: unknown, _logicalPath: string): Uint8Array {
 export const sha8 = (b: Uint8Array) => createHash("sha256").update(b).digest("hex").slice(0, 8);
 
 export interface DataBundle {
-  json: { posts: PostsData; board: BoardData };
+  json: { posts: PostsData; board: BoardData; search: SearchData };
   files: Map<string, Uint8Array>;
 }
 
@@ -46,13 +48,14 @@ async function make(base: string): Promise<DataBundle> {
   const posts = await buildPostsData(sd, siteBasis(index), (md, file) => renderInline(base, md, file));
   const items = buildBoardItems(index.root, sd, media);
   const board: BoardData = { v: 1, count: items.length, items };
+  const search = await buildSearchData(sd, (md, file) => renderWiki(base, md, file));
   const files = new Map<string, Uint8Array>();
   const versions: Record<string, string> = {};
-  for (const [name, json] of [["posts", posts], ["board", board]] as const) {
+  for (const [name, json] of [["posts", posts], ["board", board], ["search", search]] as const) {
     const bytes = encode(json, `/_data/${name}.vpe`);
     files.set(`${name}.vpe`, bytes);
     versions[name] = sha8(bytes);
   }
   files.set("versions.json", new TextEncoder().encode(JSON.stringify(versions)));
-  return { json: { posts, board }, files };
+  return { json: { posts, board, search }, files };
 }

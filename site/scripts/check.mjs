@@ -4,6 +4,7 @@
 //   --post: E5 생성 페이지 수, E6 인용 원문 보존, E8 출력 경로, 내부 링크(깨진 주소·base 밖 주소, srcset·poster 포함),
 //           E2 파생본 없는 미디어 자리표시, E7 미디어 id가 모두 파생본 목록·dist/m에 있음, 미디어·사이트 예산(06 4.4), 글꼴 용량(06 8절)
 //           E7 데이터 파일(/_data/posts.vpe·board.vpe의 사진 참조, versions.json 해시, 7-9)
+//           S1 검색 색인(/_data/search.vpe: 문서 수 = 페이지 수, 페이지마다 한 건, 금지 문자열 없음, 7-10)
 // E7의 그래프 부분과 E9(그래프 배치 재현성)는 7-11에서 더한다.
 // 메시지 형식: "ERROR E1 wiki/posts/x.md: ..." 한 줄씩, 끝에 요약.
 // TypeScript 모듈은 Node 24의 타입 제거로 그대로 읽는다(src/lib는 지울 수 있는 문법만 쓴다).
@@ -275,7 +276,7 @@ function dataChecks() {
   const manifest = existsSync(manifestFile) ? JSON.parse(readFileSync(manifestFile, "utf8")) : null;
   const json = {};
   const sizes = [];
-  for (const name of ["posts", "board"]) {
+  for (const name of ["posts", "board", "search"]) {
     const f = path.join(dir, `${name}.vpe`);
     if (!existsSync(f)) {
       err("E7", `dist/_data/${name}.vpe`, "데이터 파일이 없습니다");
@@ -308,6 +309,43 @@ function dataChecks() {
     else for (const v of r.v) if (!existsSync(path.join(dist, "m", `${r.m}-${v}`))) err("E7", where, `dist/m에 없는 파생본: ${r.m}-${v}`);
   }
   notes.push(`E7 데이터: ${sizes.join(", ")}, 사진 참조 ${n}개 확인${json.board ? `, 보드 ${json.board.count}장` : ""}`);
+  if (json.search) searchChecks(json.search);
+}
+
+/**
+ * S1 검색 색인(03 6.4, 7-10): 문서가 페이지(/p/{h}/)마다 정확히 한 건이고 종류가 맞는지, 글자가 비지 않았는지,
+ * 05 9.2 A등급 문자열(A2 패턴, pathSalt)이 없는지. 자료명 "VANAPLACE_IR_Deck p.22"는 W9 표시 글자라 IR_Deck만 예외(A3와 같음)
+ */
+function searchChecks(data) {
+  const KIND = { posts: "post", influencers: "influencer", products: "product", overviews: "overview", company: "company", drafts: "draft" };
+  const docs = Array.isArray(data.docs) ? data.docs : [];
+  const seen = new Map();
+  for (const d of docs) {
+    const r = index.routes.byHash.get(d.h);
+    if (!r) err("S1", "dist/_data/search.vpe", `경로 표에 없는 문서 주소: ${d.h} (${d.t})`);
+    else if (KIND[r.collection] !== d.k) err("S1", "dist/_data/search.vpe", `${d.h}의 종류 ${d.k}가 페이지 종류 ${r.collection}와 다릅니다`);
+    else if (r.id !== d.id) err("S1", "dist/_data/search.vpe", `${d.h}의 id ${d.id}가 경로 표 id ${r.id}와 다릅니다`);
+    if (seen.has(d.h)) err("S1", "dist/_data/search.vpe", `같은 페이지 문서가 둘: ${d.h}`);
+    seen.set(d.h, d);
+    if (!d.t?.trim()) err("S1", "dist/_data/search.vpe", `${d.h} 제목이 비었습니다`);
+    if (r && r.collection !== "drafts" && !d.x?.trim()) err("S1", "dist/_data/search.vpe", `${d.h} 본문 글자가 비었습니다`);
+  }
+  for (const [key, h] of index.routes.byKey) if (!seen.has(h)) err("S1", "dist/_data/search.vpe", `${key} 페이지가 색인에 없습니다`);
+  if (docs.length !== sources.length) err("S1", "dist/_data/search.vpe", `문서 ${docs.length}건, 페이지 ${sources.length}쪽`);
+  // 위키 본문이 파일 이름을 낱말로 말하는 곳("meta.json에 음성 있음으로", "references/는 git에 올리지 않는")은 페이지 본문에도
+  // 같은 글자로 있어 색인만 지울 수 없다. 이 넷은 경고로 세고(8-2 A3에서 페이지와 함께 판단), 나머지 A2 패턴은 오류다
+  const text = JSON.stringify(data);
+  const MENTION = new Set(["references/", "meta.json", "ocr.json", "scenes.json"]);
+  const A2 = /references\/|\.pdf\b|meta\.json|ocr\.json|scenes\.json|pstatic|cdninstagram|fbcdn|cookies|Chrome\/|sessionid|notion\.(so|com)|ntn_|secret_|ghp_|github_pat_|@gmail/g;
+  const hits = new Map();
+  for (const m of text.matchAll(A2)) hits.set(m[0], (hits.get(m[0]) ?? 0) + 1);
+  for (const [w, c] of hits) {
+    if (MENTION.has(w)) notes.push(`WARN S1 dist/_data/search.vpe: 본문이 파일 이름 "${w}"을 말하는 곳 ${c}건(페이지 본문과 같음, 8-2 A3에서 판단)`);
+    else err("S1", "dist/_data/search.vpe", `금지 문자열 "${w}" ${c}건(05 9.2 A2)`);
+  }
+  if (salt && text.includes(salt)) err("S1", "dist/_data/search.vpe", "pathSalt가 들어 있습니다");
+  const chars = docs.reduce((a, d) => a + d.t.length + d.s.length + d.n.length + d.h2.length + d.x.length, 0);
+  notes.push(`S1 검색: 문서 ${docs.length}건 = 페이지 ${sources.length}쪽, 글자 ${chars.toLocaleString("en-US")}자, A2 오류 ${[...hits.keys()].filter((w) => !MENTION.has(w)).length}`);
 }
 
 /** E2·E7 미디어와 예산(06 4.4·7·8절) */

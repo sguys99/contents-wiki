@@ -1,9 +1,15 @@
 // 데이터 파일 불러오기 (03 6절, 7-9). versions.json(no-cache) → {이름}.vpe?v={해시} → 열기 → JSON.
 // 지금 파일은 gzip(JSON)이다. 7-12가 VPE1 봉투(05 4절)를 씌우면 open()의 암호 단계만 채운다.
 import type { BoardData, PostsData } from "../lib/list-logic.ts";
+import type { SearchData } from "../lib/search-core.ts";
 
-type Name = "posts" | "board";
-type Shape = { posts: PostsData; board: BoardData };
+type Name = "posts" | "board" | "search";
+type Shape = { posts: PostsData; board: BoardData; search: SearchData };
+
+/** 받은 파일을 열지 못함(암호문을 풀 수 없음). 받기 실패(네트워크·404)와 화면 문장이 다르다(01 6.1 "검색 색인을 열 수 없습니다") */
+export class DataOpenError extends Error {
+  override name = "DataOpenError";
+}
 
 const base = () => {
   const b = document.body.dataset.base ?? "/";
@@ -21,8 +27,12 @@ async function gunzip(bytes: Uint8Array): Promise<string> {
 /** 싣는 바이트 → JSON 글자. logicalPath는 05 4절 AAD의 논리 경로(/_data/{이름}.vpe) */
 async function open(bytes: Uint8Array, logicalPath: string): Promise<string> {
   const magic = String.fromCharCode(...bytes.slice(0, 4));
-  if (magic === "VPE1") throw new Error(`암호화된 데이터를 여는 단계가 아직 없습니다(7-12): ${logicalPath}`);
-  return gunzip(bytes);
+  if (magic === "VPE1") throw new DataOpenError(`암호화된 데이터를 여는 단계가 아직 없습니다(7-12): ${logicalPath}`);
+  try {
+    return await gunzip(bytes);
+  } catch (e) {
+    throw new DataOpenError(`${logicalPath}: ${(e as Error).message}`);
+  }
 }
 
 export function loadData<N extends Name>(name: N): Promise<Shape[N]> {

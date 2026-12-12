@@ -40,11 +40,24 @@ export function quoteSource(src: string): string {
     .trim();
 }
 
-/** 02 7.2 인용 복사 글자. 게시물 페이지는 그 게시물 링크를 붙이고, 그 밖은 원문 그대로 */
+/**
+ * 복사 글자의 회사 자료 링크를 화면 표기로 바꾼다(05 구현 메모 7-8 결정, A3 예외 없음): 배포물에 references/ 경로를 남기지 않는다.
+ * [[references/{자료}.pdf#page=N]] → "{자료} p.N", [[references/img/…/{파일}]] → "{파일}"(폴더 없이). 별칭(|…, 표 안 \|…)은 버린다(W9)
+ */
+export function plainRefs(text: string): string {
+  return text.replace(/\[\[references\/([^\]|#\\]+)(?:#page=(\d+))?(?:\\?\|[^\]]*)?\]\]/g, (_, p: string, page?: string) => {
+    const file = p.split("/").pop() ?? p;
+    const pdf = /^(.*)\.pdf$/i.exec(file);
+    if (pdf) return page ? `${pdf[1]} p.${page}` : pdf[1];
+    return file;
+  });
+}
+
+/** 02 7.2 인용 복사 글자. 게시물 페이지는 그 게시물 링크를 붙이고, 그 밖은 원문 그대로(회사 자료 링크만 화면 표기로) */
 export function quoteCopyText(text: string, stem: string | null): string {
-  if (!stem) return text;
+  if (!stem) return plainRefs(text);
   const { body, loc } = splitQuote(text);
-  if (loc && /\[\[/.test(loc)) return text;
+  if (loc && /\[\[/.test(loc)) return plainRefs(text);
   return `${body.trim()} (${loc ? `${loc}, ` : ""}[[wiki/posts/${stem}]])`;
 }
 
@@ -52,7 +65,7 @@ export function quoteCopyText(text: string, stem: string | null): string {
 export function rowCopyText(orig: string, loc: string, postCell: string): string | null {
   const stem = /\[\[wiki\/posts\/([^\]|\\#]+)/.exec(postCell)?.[1];
   if (!stem || !orig || orig === "-") return null;
-  return `${orig} (${loc ? `${loc}, ` : ""}[[wiki/posts/${stem}]])`;
+  return plainRefs(`${orig} (${loc ? `${loc}, ` : ""}[[wiki/posts/${stem}]])`);
 }
 
 function sourceOf(file: { value?: unknown }, node: { position?: { start: { offset?: number }; end: { offset?: number } } }): string | null {

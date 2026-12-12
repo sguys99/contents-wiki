@@ -1,7 +1,8 @@
 ---
 // 공통 틀. <head> 맨 앞 인라인 스크립트가 CSS보다 먼저 테마를 정해 깜박임이 없다(02 9절).
-// 7-12: <main> 안과 제목이 암호화되고 복호화 전 <title>은 모든 페이지 "VANAPLACE 위키"가 된다(05 2절).
-//       지금은 암호화 전이라 복호화 뒤 제목(01 3.1 오른쪽 값)을 그대로 넣는다.
+// 7-12: 빌드 8단계 encrypt.mjs가 이 출력의 <main> 안과 제목을 봉투로 바꾸고(<title>은 "VANAPLACE 위키"),
+//       <head>에 CSP와 부트 스크립트(boot.ts)를 넣는다. 여기서는 평문 그대로(개발 서버·암호화 전 빌드에서 그대로 보인다).
+//       본문 스크립트는 unlock.ts의 ready를 기다린다. 머리글 동작(chrome.ts)은 따로 두어 복호화 실패 화면에서도 돈다.
 import "../styles/tokens.css";
 import "../styles/site.css";
 import Header from "../components/Header.astro";
@@ -25,7 +26,8 @@ interface Props {
   mainClass?: string;
 }
 const { title = null, description, chrome = "full", current = null, currentMode = "page", home = false, skipLabel = "본문으로 건너뛰기", page, mainClass } = Astro.props;
-const base = import.meta.env.BASE_URL;
+// 개발 서버의 BASE_URL은 끝 / 가 없다(빌드는 있음). 아이콘 주소가 깨지지 않게 맞춘다
+const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
 const docTitle = title ? `${title}, ${SITE_NAME}` : SITE_NAME;
 ---
 <!doctype html>
@@ -35,7 +37,7 @@ const docTitle = title ? `${title}, ${SITE_NAME}` : SITE_NAME;
 <script is:inline>(function(){try{var t=localStorage.getItem("vp-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<meta name="robots" content="noindex, nofollow">
+<meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="referrer" content="no-referrer">
 {description && <meta name="description" content={description}>}
 <title>{docTitle}</title>
@@ -55,15 +57,16 @@ const docTitle = title ? `${title}, ${SITE_NAME}` : SITE_NAME;
 {chrome === "full" && <Footer />}
 {chrome === "full" && (
   <>
-    {/* 상태 화면 틀(01 6.3). <main> 밖이라 암호화되지 않는다. 7-12가 states.ts의 함수로 <main> 자리에 꽂는다 */}
-    <template id="vp-state-decrypt"><div class="wrap state" role="alert"><h1>이 페이지를 열 수 없습니다.</h1><p>로그인이 끝났거나 위키가 새로 바뀌었을 수 있습니다.</p><div class="state-actions"><button class="btn" type="button" data-state-reload>새로 고침</button><a class="btn-line" data-state-login href={`${base}login/`}>다시 로그인</a></div></div></template>
+    {/* 상태 화면 틀(01 6.3). <main> 밖이라 암호화되지 않는다(데이터 글자 없음). unlock.ts가 states.ts의 함수로 <main> 자리에 꽂는다 */}
+    <template id="vp-state-decrypt"><div class="wrap state" role="alert"><h1>이 페이지를 <span class="nw">열 수 없습니다.</span></h1><p>위키가 새로 올라오는 중이었을 수 있습니다. 새로 고침하고, 그래도 안 되면 다시 로그인해 주세요.</p><div class="state-actions"><button class="btn" type="button" data-state-reload>새로 고침</button><a class="btn-line" data-state-login href={`${base}login/`}>다시 로그인</a></div></div></template>
     <template id="vp-state-loading"><p class="wrap loading state-loading">불러오는 중입니다.</p></template>
     <template id="vp-state-fail"><div class="empty" role="alert"><p data-state-what></p><button class="tbtn" type="button" data-state-reload>다시 불러오기</button></div></template>
   </>
 )}
 <p id="vp-live" class="sr" aria-live="polite"></p>
 <noscript><p class="noscript">이 위키는 자바스크립트를 켜야 보입니다.</p></noscript>
-{chrome === "full" && <script>import "../scripts/chrome.ts"; import "../scripts/page.ts"; import "../scripts/states.ts";</script>}
+{chrome === "full" && <script>import "../scripts/chrome.ts";</script>}
+{chrome === "full" && <script>import "../scripts/states.ts"; import "../scripts/page.ts";</script>}
 </body>
 </html>
 <style is:global>

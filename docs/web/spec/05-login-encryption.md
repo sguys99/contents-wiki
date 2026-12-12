@@ -95,13 +95,20 @@ AES-256-GCM, 태그 128비트(MDN `AesGcmParams` 기본값).
 
 ## 7. 비밀번호 변경 절차 (8-8에서 문서대로 실행)
 
+7-12에서 도구를 맞춰 구체화했다. 새 값은 어느 명령의 인자·파일·커밋 메시지에도 쓰지 않는다(셸 기록에 남지 않게 `read -s`로 받는다). 배포 레포는 W16 변경대로 `contents-wiki` 하나다.
+
 1. 새 비밀번호를 정한다. 권장: 무작위 단어 5개 이상 패스프레이즈 또는 무작위 16자 이상. 회사명·제품명·연도는 쓰지 않는다.
-2. `node site/scripts/new-salt.mjs`로 `site/crypto/kdf.json`의 salt·kid를 새로 만들고 커밋한다(비밀번호는 파일에 없다).
-3. `gh secret set VP_SITE_PASSWORD`(소스 레포 `contents-wiki`)와 로컬 `.env`를 바꾼다.
-4. 배포 워크플로를 수동 실행한다(06 5.1). 전 페이지가 새 키로 다시 암호화되고 Pages는 새 배포 하나만 서비스한다.
-5. 팀원 5명에게 새 비밀번호를 직접 전한다. 레포·Notion·이 문서에 적지 않는다. 기억된 옛 키는 `kid` 불일치로 다음 접속 때 로그인 화면으로 간다.
-6. 옛 빌드는 어느 레포 기록에도 없다(W16: 커밋하지 않음, 아티팩트는 배포 뒤 삭제·보관 1일). 다만 누군가 전에 받아 둔 페이지·데이터 사본은 옛 비밀번호로 계속 풀린다. 이것은 막을 수 없다(10절).
-- W5의 현재 비밀번호는 `docs/web/decisions.md`(private 레포)에 적혀 있다. 바꾼 뒤에는 새 값을 문서에 쓰지 않고 "7절 절차로 변경(날짜)"만 남긴다.
+2. 새 salt·kid: `node site/scripts/new-salt.mjs --yes`. `site/crypto/kdf.json`의 `salt`·`kid`만 바뀐다(`git diff site/crypto/kdf.json`). **반드시 한다**: kid는 salt에서만 나오므로(3절) salt를 그대로 두고 비밀번호만 바꾸면 옛 키를 가진 브라우저가 "비밀번호가 바뀌었습니다" 대신 "이 페이지를 열 수 없습니다"를 본다.
+3. 로컬 값: `site/.env`의 비밀번호 줄 값을 바꾼다(편집기로 열어 고친다. `git check-ignore site/.env`가 경로를 출력해야 한다).
+4. 로컬 확인: `cd site && npm run build`. 8단계 로그의 `kid`가 2단계 값이고 9단계 `배포물 검사: 통과`. 이어서 `node node_modules/astro/bin/astro.mjs preview --port 4329 --host 127.0.0.1`, `node docs/web/mockups/tools/auth-check.mjs http://127.0.0.1:4329/contents-wiki-site/ --crawl`(비밀번호는 `site/.env`에서 읽는다)이 모두 통과. 옛 키 확인: 2단계 전에 로그인해 둔 브라우저 탭을 새 빌드에서 새로 고치면 로그인 화면에 "비밀번호가 바뀌었습니다. 새 비밀번호로 로그인해 주세요."
+5. 새 값이 레포에 없는지: `read -s P; git grep -nF -e "$P" | wc -l; unset P` → 0. `git grep -n 'VP_SITE_PASSWORD=' -- ':!docs'` → 0(12절. 문서는 검사 명령 자체를 글로 담고 있어 뺀다).
+6. CI 값: `gh secret set VP_SITE_PASSWORD -R sguys99/contents-wiki`(인자 없이 실행하면 값을 화면에서 묻는다).
+7. `site/crypto/kdf.json`만 커밋·푸시한다. 배포 워크플로가 돌거나(7-13) 수동 실행(`gh workflow run deploy -R sguys99/contents-wiki`, 06 5.1). 끝나면 배포된 로그인 화면의 kid가 2단계 값인지: `curl -s https://sguys99.github.io/<사이트 경로>/login/ | grep -o '"kid":"[0-9a-f]*"'`. 아티팩트 0(`gh api repos/sguys99/contents-wiki/actions/artifacts --jq .total_count`).
+8. 팀원 5명에게 새 비밀번호를 직접 전한다. 레포·Notion·이 문서에 적지 않는다. 기억된 옛 키는 `kid` 불일치로 다음 접속 때 로그인 화면으로 간다.
+9. `docs/web/decisions.md` W5에 값 대신 "05 7절 절차로 변경(YYYY-MM-DD)"만 남긴다.
+10. 옛 빌드는 서버에 없다(Pages는 마지막 배포만, 아티팩트 삭제). 다만 누군가 전에 받아 둔 페이지·데이터 사본은 옛 비밀번호로 계속 풀린다. 이것은 막을 수 없다(10절).
+
+- W5의 현재 비밀번호는 `docs/web/decisions.md`에 적혀 있다. W16 변경으로 레포가 public이 되면 그 값은 git 기록에 남으므로, 바꾼 뒤의 새 값은 어디에도 쓰지 않는다.
 
 ## 8. 노출 줄이기
 
@@ -214,3 +221,27 @@ AES-256-GCM, 태그 128비트(MDN `AesGcmParams` 기본값).
 - **로그인 화면**: `site/src/pages/login.astro` + `site/src/scripts/login-ui.ts`. 화면 상태만 있고 키 유도·복호화는 없다. `window.loginUi`가 `next`(돌아갈 주소), `setBusy(bool)`, `wrong()`, `lock(초)`, `noCrypto()`, `onSubmit(fn)`(지금은 빈 처리기)를 내놓는다. 이유 문구(`#login-reason`)는 `?reason=expired|rotated|logout` 값으로 고른다.
 - **상태 화면**: `Base.astro`의 `<main>` 밖 템플릿 `#vp-state-decrypt`(복호화 실패), `#vp-state-loading`, `#vp-state-fail`. `window.vpStates.showDecryptFail()`, `showLoading()`, `failBox()`로 띄운다. 세션 만료는 로그인 화면 이유 문구로 처리한다.
 - **A3와 경로 복사의 충돌 → 결정(2026-12-12, decisions.md "7-8 뒤 정리")**: A3 예외를 두지 않고 표기를 바꾼다. 본문 출처는 03 4절대로 `{자료} p.N`(링크 없음). 인용 복사는 위치 괄호의 `[[references/{자료}.pdf#page=N]]`을 `{자료} p.N`으로 바꿔 복사한다. 제품 사진 경로 복사는 폴더 없이 파일 이름만(`{파일}.jpg`). 7-12는 이 표기를 구현한 뒤 A3를 예외 없이 0건으로 통과시킨다.
+
+## 구현 메모 (7-12)
+
+2026-12-12 기준. 명세와 다르게 정했거나 명세가 비워 둔 곳.
+
+- **파일**: 키 유도·봉투 `site/src/lib/vpe.ts`(브라우저·Node 공용, 표준 WebCrypto만), 빌드 전용 `site/src/lib/vpe-build.ts`(봉투 만들기·K_iv·gzip·비밀번호 읽기), 키 보관·실패 대기·`next` 검사 `site/src/lib/keystore.ts`, 부트 스크립트 `site/src/lib/boot.ts`, 페이지 복호화 `site/src/scripts/unlock.ts`, 데이터 복호화 `site/src/scripts/data.ts`, 로그인 `site/src/scripts/login-ui.ts`, 로그아웃 `site/src/scripts/auth.ts`. 빌드 8단계 `site/scripts/encrypt.mjs`, 9단계 `site/scripts/audit-dist.mjs`, salt `site/scripts/new-salt.mjs` → `site/crypto/kdf.json`(salt·kid·반복 600,000, 커밋 대상). 시험 `site/src/lib/crypto-7-12.test.ts`(46개), 헤드리스 점검 `docs/web/mockups/tools/auth-check.mjs`(40항목).
+- **IV 계산(4절 보충)**: 머리 22바이트에 IV 자신이 들어 있어 4절 문장 그대로는 순환한다. IV = `HMAC-SHA256(K_iv, 머리 앞 10바이트(매직·버전·플래그·kid) ‖ UTF-8(논리 경로) ‖ 0x00 ‖ 암호화할 바이트)`의 앞 12바이트. 암호화할 바이트는 gzip 결과(페이지·데이터) 또는 평문(검증값, 플래그 0). AAD는 4절 그대로 머리 22바이트 ‖ 논리 경로.
+- **gzip 머리**: Node가 쓰는 OS 바이트가 macOS 19, Linux 3으로 달라 3으로 고정했다(`gzipStable`). CI와 로컬이 같은 바이트를 만든다. 같은 입력으로 1분 간격 두 번 빌드해 페이지 봉투 110개·데이터 5개 파일이 모두 같은 바이트임을 확인했다.
+- **데이터 암호화 자리**: `data-files.ts encode()`가 아니라 8단계 `encrypt.mjs`가 `dist/_data/*.vpe`(gzip)를 봉투로 감싸고 `versions.json` 해시를 다시 쓴다(06 3절 표대로). 그래서 astro build, `check --post`(7단계), 개발 서버는 비밀번호 없이 평문 gzip을 다루고, `data.ts`는 봉투면 풀고 gzip이면 바로 푼다.
+- **페이지 변환**: `<main>` 안의 실행 스크립트(Astro가 컴포넌트 자리에 둔 `<script type="module">`)는 봉투에 넣지 않고 `</main>` 바로 뒤로 옮긴다. innerHTML로 넣은 스크립트는 실행되지 않기 때문이다. JSON 섬(`#vp-ui`, `#vp-post`)은 봉투 안. `<meta name="description">`은 지운다. 404는 평문(CSP만), 로그인은 평문 + 부트 스크립트 + `#vp-kdf`.
+- **부트 스크립트와 개발 서버**: 부트 스크립트(키 없음·만료·kid 불일치·WebCrypto 없음 → 로그인, 로그인 화면에서 이미 로그인이면 `next`로)는 `encrypt.mjs`가 넣는다. Astro 출력(개발 서버, `npm run build:astro`)에는 없어 평문 페이지가 그대로 보이고 로그인은 검증 없이 `next`로 보낸다. 규칙은 `keystore.readKey`와 같고 시험이 같은 입력으로 비교한다.
+- **본문 스크립트 기다리기**: `unlock.ts`가 `ready`(Promise)를 내놓고 본문을 다루는 모듈(`post.ts`, `posts-list.ts`, `influencers-list.ts`, `board.ts`, `graph/main.ts`, `toc.ts`, `tabs.ts`, `media.ts`, `page.ts`)이 첫 문장에서 `await ready`. `unlock.ts` 자신에는 최상위 await가 없어 공유 묶음을 막지 않고, 머리글 `chrome.ts`는 따로 둔 `<script>`라 복호화 실패 화면에서도 테마·검색·로그아웃이 된다. 실패하면 `ready`는 끝나지 않아 본문 스크립트가 돌지 않는다(콘솔 오류 0).
+- **복호화 실패 화면의 "다시 로그인"**: 키는 자동으로 지우지 않지만(6절 표) 사용자가 "다시 로그인"을 누르면 지운다. 남겨 두면 로그인 화면의 "이미 로그인" 처리가 곧바로 같은 페이지로 되돌려 보내 단추가 듣지 않는다.
+- **본문 넣은 뒤**: `document.title` 복원, `aria-busy` 제거, 해시가 요소 id면 그 자리로 스크롤, `vp:ready` 이벤트. 뒤로 가기 캐시로 되살아난 페이지(`pageshow.persisted`)는 키를 다시 보고 없으면 비우고 로그인으로.
+- **로그인**: 확인 중에는 입력·체크박스·단추를 막는다(02 13절). 성공하면 실패 기록을 지우고 `location.replace(next)`. 저장소가 막힌 브라우저는 틀린 비밀번호와 다른 문구("이 브라우저가 저장을 막아 두어 로그인할 수 없습니다. 사생활 보호 설정을 확인해 주세요."). `next`는 `base`로 시작하고 `//`·`\`·공백·스킴·로그인 화면 자신·경로 속 `//`가 없을 때만.
+- **로그아웃**: `location.replace`(뒤로 가기로 보호 페이지가 다시 열리지 않게). 다른 탭은 localStorage `vp-key` 삭제 이벤트로 `<main>`을 비우고 `?reason=logout&next={그 탭 주소}`로. sessionStorage로 로그인한 탭은 자기 키가 있으면 그대로 둔다.
+- **CSP(8절)**: Astro `security.csp`는 쓰지 않았다. 스타일에도 해시를 넣어 `'unsafe-inline'`이 무시되므로 본문의 `style` 속성이 막힌다(Context7 Astro 문서 확인). 대신 `encrypt.mjs`가 HTML마다 실행 인라인 스크립트(부트·테마)의 SHA-256을 모아 8절 정책 그대로 `<meta http-equiv>`를 `<meta charset>` 바로 뒤에 넣는다. `audit-dist`가 해시가 맞는지 다시 계산한다. 헤드리스 순회 110쪽에서 CSP 위반 0.
+- **A3 결정 적용(구현 메모 7-8)**: 인용·행 복사의 `[[references/{자료}.pdf#page=N]]` → `{자료} p.N`, `[[references/img/…/{파일}]]` → `{파일}`(`plainRefs`), 제품 사진 경로 복사 `data-path`는 파일 이름만, 안내 페이지 복사 표도 같은 표기. 위키 서술(인용 밖) 다섯 곳의 `meta.json`·`references/`는 화면에서 "수집 메타데이터"·"회사 자료 폴더"로 보인다(`maskInternalNames`, 위키 원문은 그대로, 인용 안은 건드리지 않음). 9.2 B등급인 `notion_url`(`notion.so|com`)과 자료명 표기 `VANAPLACE_IR_Deck p.N`은 A3 패턴에서 뺐다(A2 평문 검사에는 그대로). 결과 A3 0건.
+- **B1·B2 공개 낱말**: 평문 로그인 화면에 이미 보이는 낱말은 누출로 셀 수 없어 뺀다(제목이 "협찬" 한 낱말인 게시물 1건, 회사 slug `vanaplace` = 워드마크 파일 이름). 비밀번호 문자열도 같은 이유로 지금 값은 A3에서 경고만 낸다(12절).
+- **9단계 결과(2026-12-12)**: A1 허용 형식만(avif 3061, webp 2533, html 112, mp4 97, js 26, css 4, vpe 4, woff2 3, png 3, svg 2, json 1, txt 1), A2 0, A3 0, A4 0, B1 0(민감 낱말 396개, 봉투 밖 텍스트 파일 146개; 인용 원문 표본 422개 평문 0, 복호화 내용에서 422개 확인), B2 0, C1 0(이미지 40장·영상 10개), C2 0. 왕복: 페이지 110/110, 데이터 4, 검증값 1이 맞는 비밀번호로 풀리고 틀린 비밀번호·틀린 아이디(`Admin`)·다른 경로·1비트 변조 89건이 모두 실패. 8단계 0.1초, 9단계 1.8초.
+- **지연 실측(3절 요청)**: PBKDF2 600,000회 + HKDF, 5회. Chrome(헤드리스, Apple M5) 36~40ms, WebKit(Playwright 캐시의 WebKit 빌드 r2388, Safari 엔진) 64~73ms, Node 44ms(3절). Firefox는 이 PC의 Playwright Firefox 빌드가 맞지 않아 재지 못했다(8-2에서 실제 Firefox로). 로그인 제출 → `next` 페이지 본문까지 126~146ms(키 유도 포함). 페이지 복호화 + 압축 해제(110쪽, 로컬 미리보기, 1440): 중앙 0.8ms, p95 1.5~1.8ms, 최대 3.5ms(봉투 최대 29.1KB). 탐색 시작 → 본문 넣음 중앙 19~21ms, 첫 그리기(FCP) 중앙 24ms라 대부분의 페이지는 첫 그리기 전에 본문이 들어간다(본문 넣음 − FCP 중앙 −6ms, p95 +3ms). 빈 `<main>` 깜박임은 보이지 않았다.
+- **JS 무게**: 새 묶음 `unlock` 1.4KB, `vpe`(키 유도·봉투·키 보관) 2.3KB gzip. 로그인 묶음 2.0KB gzip.
+- **상태 화면 문구**: 복호화 실패 보조 문장을 "위키가 새로 올라오는 중이었을 수 있습니다. 새로 고침하고, 그래도 안 되면 다시 로그인해 주세요."로 바꿨다(7-8 문장 "로그인이 끝났거나…"는 만료가 이 화면에 오지 않아 맞지 않음). 좁은 화면에서 제목이 "열 / 수 없습니다"로 갈리지 않게 묶었다.
+- **헤드리스 점검(auth-check.mjs 40항목 통과)**: 로그인 전 직접 주소 → `next`·`reason=none`, 틀린 비밀번호·아이디 같은 문구와 키 미저장, 5번째 실패 잠금·다시 열어도 유지·풀림, 맞는 로그인 → `next`(해시 포함), `exp − iat = 604800000`, 이미 로그인, `next` 검사 3종, 복호화 실패(키 유지, 머리글 동작, "다시 로그인"은 키를 지우고 폼), 데이터·검색 색인 복호화 실패(그 영역만), kid 다른 봉투 → `rotated`, 로그아웃(두 저장소·담기 목록, 다른 탭 잠김, 뒤로 가기), 기억하지 않기(새 탭 로그인), 시계 8일 뒤 → `expired`와 복귀, WebCrypto 없음, 110쪽 순회 콘솔 오류 0. 스크린샷 `docs/web/mockups/shots/impl-7-12/` 16장(로그인 기본·틀림·만료, 복호화 실패 × 1440·375 × 라이트·다크).

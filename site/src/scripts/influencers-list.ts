@@ -18,6 +18,10 @@ import {
   type InfState,
   type PostsData,
 } from "../lib/list-logic.ts";
+import { ready } from "./unlock.ts";
+
+// 본문(<main>)이 복호화되어 들어올 때까지 기다린다(unlock.ts, 05 6절)
+await ready;
 
 const root = document.getElementById("influencers-app");
 const ic = (n: string) => `<span class="ic i-${n}" aria-hidden="true"></span>`;

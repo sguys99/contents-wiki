@@ -157,6 +157,37 @@ function scenesOf(root: string, dir: string) {
   return sceneCache.get(dir)!;
 }
 
+/**
+ * 배포물 금지 목록 A3(05 9.3, 예외 없음)에 걸리는 내부 파일 이름. 위키 서술(인용 밖)이 수집 파일·자료 폴더를 이름으로 말하는 곳만
+ * 화면 글자를 바꾼다. 위키 원문은 그대로다. 인용(blockquote) 안은 원문 보존(운영 규칙 11)이라 건드리지 않고, 남으면 audit-dist A3가 알린다
+ */
+export const INTERNAL_NAMES: ReadonlyArray<readonly [RegExp, string]> = [
+  [/\bmeta\.json\b/g, "수집 메타데이터"],
+  [/(?<!\[\[)\breferences\/(?![\w가-힣])/g, "회사 자료 폴더"],
+];
+
+export function maskInternal(text: string): string {
+  let out = text;
+  for (const [re, to] of INTERNAL_NAMES) out = out.replace(re, to);
+  return out;
+}
+
+export function maskInternalNames(tree: Root) {
+  const walk = (n: { type: string; value?: unknown; children?: unknown[] }) => {
+    if (n.type === "blockquote") return;
+    if ((n.type === "text" || n.type === "inlineCode") && typeof n.value === "string") {
+      const v = maskInternal(n.value);
+      if (v !== n.value) {
+        // 코드 글자 안에서 바뀌었으면 보통 글자로(이름이 아니라 설명이 되므로)
+        if (n.type === "inlineCode" && v !== n.value) n.type = "text";
+        n.value = v;
+      }
+    }
+    for (const c of n.children ?? []) walk(c as typeof n);
+  };
+  walk(tree as unknown as { type: string; children?: unknown[] });
+}
+
 export function remarkVpWiki(options: VpWikiOptions = {}) {
   return function transformer(tree: Root, file: VFile) {
     const root = options.index?.root ?? repoRoot();
@@ -172,6 +203,9 @@ export function remarkVpWiki(options: VpWikiOptions = {}) {
       if (options.onIssue) options.onIssue(issue);
       else file.fail(`${rule} ${srcFile}: ${message}`);
     };
+
+    // 0. 서술이 내부 파일 이름(meta.json, references/)을 말하는 곳은 일반 이름으로(05 9.3 A3, 7-12). 인용 안은 그대로
+    maskInternalNames(tree);
 
     // 1. auto 구역: 최상위 html 노드의 마커 두 줄을 지우고 사이를 div로 묶는다
     autoZones(tree, report, self?.collection ?? null, !!options.dropAutoZone);
@@ -324,7 +358,7 @@ export function remarkVpWiki(options: VpWikiOptions = {}) {
           const m = (r as unknown as { vpMedia: ResolvedMedia }).vpMedia;
           const file = target.split("/").pop() ?? target;
           links.push({ kind: "product-photo-ref", target, resolved: m.source });
-          const open = h("button", { type: "button", className: ["pimg-open"], dataMedia: m.id!, dataPath: target, dataLabel: file, ariaLabel: `${file} 크게 보기` }, [
+          const open = h("button", { type: "button", className: ["pimg-open"], dataMedia: m.id!, dataPath: file, dataLabel: file, ariaLabel: `${file} 크게 보기` }, [
             picture(base, m, `${name} 제품 사진`, { sizes: "(min-width: 48rem) 12rem, 45vw" }),
           ]);
           const cell = (k: number) => (r.children[k]?.children ?? []) as unknown as RootContent[];

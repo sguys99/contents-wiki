@@ -655,6 +655,7 @@ html:has(body.has-menu) { overflow-y: hidden; }
 .bare-head .head-in { min-height: var(--header-height); }
 .state { padding-block: var(--space-3xl) var(--space-2xl); display: grid; gap: var(--space-lg); justify-items: start; }
 .state h1 { font-size: var(--text-3xl); }
+.state h1 .nw { white-space: nowrap; } /* 좁은 화면에서 "열 / 수 없습니다"로 갈리지 않게 */
 .state p { color: var(--ink-2); max-width: var(--f-measure); }
 
 /* 읽기 화면(7-8에서 화면별로 다듬는 최소 틀) */

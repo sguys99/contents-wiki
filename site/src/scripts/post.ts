@@ -5,6 +5,10 @@
 // - 영상은 preload="none". 메타데이터 전에 장면을 누르면 시각을 기억했다가 loadedmetadata에서 옮긴다
 import { $, $$, esc, mmss, narrow, reduceMotion } from "./live.ts";
 import { openViewer, openPageFull, type ViewerItem } from "./viewer.ts";
+import { ready } from "./unlock.ts";
+
+// 본문(<main>)이 복호화되어 들어올 때까지 기다린다(unlock.ts, 05 6절)
+await ready;
 
 interface UiItem { k: number; label: string; n: string; m: string; path: string; w: number | null; h: number | null; text: boolean | null; gif: boolean; video: string | null }
 interface UiScene { id: number; start: number; end: number; ocr: string | null }

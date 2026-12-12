@@ -1,7 +1,7 @@
 ---
 // 로그인 /login/ (01 5.1, 6.2, 시안 login.html). 평문 페이지, 머리글·바닥글 없음.
-// 7-8은 화면과 상태(빈 칸, 확인 중, 틀림, 잠금, WebCrypto 없음, reason 안내 줄)까지. 비밀번호 확인과 키 저장은 7-12가
-// scripts/login-ui.ts의 loginUi 함수에 붙인다. 지금은 빈 칸만 막고 next(같은 사이트 경로) 또는 홈으로 보낸다.
+// 화면과 상태(빈 칸, 확인 중, 틀림, 잠금, WebCrypto 없음, reason 안내 줄)는 7-8, 키 유도·검증·저장은 7-12(scripts/login-ui.ts).
+// #vp-kdf는 빈 자리이고 빌드 8단계 encrypt.mjs가 salt·kid·반복 횟수·검증 암호문(05 4절)을 채운다.
 import Base from "../layouts/Base.astro";
 import { defaultMediaResolver } from "../lib/media.ts";
 import { pictureHtml } from "../lib/html.ts";
@@ -40,5 +40,6 @@ const THEMES = [["light", "밝게", "sun"], ["dark", "어둡게", "moon"], ["sys
     </div>
   </div>
   <noscript><p class="noscript">로그인하려면 자바스크립트를 켜야 합니다.</p></noscript>
+  <script type="application/json" id="vp-kdf" set:html="{}"></script>
 </Base>
 <script>import "../scripts/login-ui.ts";</script>

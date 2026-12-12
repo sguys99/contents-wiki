@@ -75,9 +75,9 @@ const fmtCount = (f: string) => sd.posts.filter((p) => p.format === f).length;
               <tbody>
                 <tr><td>stem 복사</td><td>게시물 머리</td><td><code>{"{stem}"}</code></td></tr>
                 <tr><td>인용 복사</td><td>게시물 인용</td><td><code>{"{인용 본문} ({위치}, [[wiki/posts/{stem}]])"}</code></td></tr>
-                <tr><td>인용 복사</td><td>인플루언서, 제품, 종합, 회사 인용</td><td><code>{"{인용 본문} ({위치 원문})"}</code></td></tr>
+                <tr><td>인용 복사</td><td>인플루언서, 제품, 종합, 회사 인용</td><td><code>{"{인용 본문} ({위치 원문})"}</code>, 회사 자료 위치는 <code>{"{자료} p.N"}</code></td></tr>
                 <tr><td>행 복사</td><td>종합 표의 행</td><td><code>{"{원문} ({위치}, [[wiki/posts/{stem}]])"}</code></td></tr>
-                <tr><td>경로 복사</td><td>사진 크게 보기</td><td><code>raw/blog/{"{stem}"}/images/007.jpg</code>, 제품 사진은 <code>references/img/…</code></td></tr>
+                <tr><td>경로 복사</td><td>사진 크게 보기</td><td><code>raw/blog/{"{stem}"}/images/007.jpg</code>, 제품 사진은 파일 이름만(<code>detail_08.jpg</code>)</td></tr>
                 <tr><td>캡션 복사</td><td>초안 캡션 탭</td><td>caption.txt 그대로</td></tr>
                 <tr><td>폴더 이름 복사</td><td>초안 머리</td><td><code>{"outputs/{폴더}"}</code></td></tr>
                 <tr><td>목록 복사</td><td>소재 보드 담은 목록</td><td>파일, 위치, 게시물, 인플루언서, 게시일, 협찬 표기 표</td></tr>

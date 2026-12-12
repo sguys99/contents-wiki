@@ -406,3 +406,10 @@ CI에서는 이 점검 앞에 `uv run python scripts/lint_wiki.py`를 돌려 오
 - **graph.vpe**(04 2절, 6.3): `v: 2`. 태그 노드의 갈래별 수는 `by: {갈래 키: 수}`(04 2.3의 `nT`·`nV` 대신), `common: true`(10건 이상). 게시물·제품 `image`는 `{m, w, h, disc?, loc?}`(`disc` = 160 원형 썸네일 있음, `loc` = 출처 위치 글자). 최상위 `format_max`(포맷별 최대 좋아요), `periods[{n, from, to, count}]`, `families[{key, side, products, people, posts}]`, `avoid`(피할 표현 이유 표, `site/src/data/avoid-tags.json`), `layout{sky, map, tool, input}`. 평문 74.7KB, gzip 15.4KB.
 - **피할 표현**: 이유 문구를 `list-data.ts`의 상수에서 `avoid-tags.json`으로 옮겨 목록·그래프가 같은 파일을 읽는다.
 - **versions.json**: `graph` 키가 더해졌다(`posts`·`board`·`search`·`graph`).
+
+## 구현 메모 (7-12)
+
+- **데이터 파일 암호화**: `data-files.ts encode()`는 gzip까지(머리 OS 바이트 3으로 고정, `gzipStable`)만 하고, 빌드 8단계 `encrypt.mjs`가 `dist/_data/{posts,board,search,graph}.vpe`를 VPE1 봉투(논리 경로 `/_data/{이름}.vpe`, 플래그 gzip)로 감싼 뒤 `versions.json`을 새 바이트의 SHA-256 앞 8자로 다시 쓴다. `check --post`(7단계)와 개발 서버는 평문 gzip을 그대로 읽는다. 봉투 뒤 크기: 네 파일 합 266.4KB(평문 gzip 합 + 봉투 머리·태그 38바이트씩).
+- **브라우저**: `data.ts open()`이 봉투면 저장된 K_enc로 풀고(가져온 `CryptoKey`는 페이지마다 한 번), gzip이면 바로 푼다. 실패는 모두 `DataOpenError`(그 영역만 실패, 검색은 "검색 색인을 열 수 없습니다.").
+- **복사 글자(6.5·4절)**: 인용·행 복사 글자의 `[[references/…]]`는 `{자료} p.N` 또는 파일 이름으로 바꿔 싣는다(`plainRefs`). 제품 사진 격자의 `data-path`도 파일 이름만.
+- **내부 파일 이름(4절 보충)**: 위키 서술(인용 밖)의 `meta.json`은 "수집 메타데이터", `references/`(코드 글자)는 "회사 자료 폴더"로 그린다(`maskInternalNames`, remark 0단계). 검색 색인도 같은 변환을 거쳐 S1 경고 5건이 0이 됐다. 위키 원문은 그대로다.

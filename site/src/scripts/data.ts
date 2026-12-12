@@ -1,5 +1,8 @@
 // 데이터 파일 불러오기 (03 6절, 7-9). versions.json(no-cache) → {이름}.vpe?v={해시} → 열기 → JSON.
-// 지금 파일은 gzip(JSON)이다. 7-12가 VPE1 봉투(05 4절)를 씌우면 open()의 암호 단계만 채운다.
+// 배포 파일은 VPE1 봉투(05 4절, 7-12 encrypt.mjs)이고 저장된 K_enc로 푼다. 개발 서버·암호화 전 빌드는 gzip(JSON) 그대로라 바로 푼다.
+// 풀지 못하면(키 없음, kid 다름, 태그 불일치, gzip 오류) DataOpenError: 그 영역만 "열 수 없습니다"(05 6절 표). 복호화 실패로는 키를 지우지 않는다.
+import { browserStores, readKey } from "../lib/keystore.ts";
+import { b64decode, gunzip, importDecryptKey, isEnvelope, openEnvelope, parseHead, utf8 } from "../lib/vpe.ts";
 import type { BoardData, PostsData } from "../lib/list-logic.ts";
 import type { SearchData } from "../lib/search-core.ts";
 import type { GraphData } from "../lib/graph/types.ts";
@@ -20,17 +23,17 @@ const base = () => {
 let versions: Promise<Record<string, string>> | null = null;
 const loaded = new Map<Name, Promise<unknown>>();
 
-async function gunzip(bytes: Uint8Array): Promise<string> {
-  const stream = new Blob([bytes as BlobPart]).stream().pipeThrough(new DecompressionStream("gzip"));
-  return new Response(stream).text();
-}
+let key: { k: string; p: Promise<CryptoKey> } | null = null;
 
 /** 싣는 바이트 → JSON 글자. logicalPath는 05 4절 AAD의 논리 경로(/_data/{이름}.vpe) */
 async function open(bytes: Uint8Array, logicalPath: string): Promise<string> {
-  const magic = String.fromCharCode(...bytes.slice(0, 4));
-  if (magic === "VPE1") throw new DataOpenError(`암호화된 데이터를 여는 단계가 아직 없습니다(7-12): ${logicalPath}`);
   try {
-    return await gunzip(bytes);
+    if (!isEnvelope(bytes)) return utf8(await gunzip(bytes));
+    const kid = parseHead(bytes).kid;
+    const st = readKey(browserStores(), kid, Date.now());
+    if (st.status !== "ok") throw new Error(`저장된 키 없음(${st.status})`);
+    if (key?.k !== st.rec.k) key = { k: st.rec.k, p: importDecryptKey(b64decode(st.rec.k)) };
+    return utf8(await openEnvelope(await key.p, bytes, logicalPath, kid));
   } catch (e) {
     throw new DataOpenError(`${logicalPath}: ${(e as Error).message}`);
   }

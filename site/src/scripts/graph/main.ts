@@ -10,6 +10,10 @@ import type { Insets, Motion, MountView, ViewContext, ViewHandle } from "./view-
 import { renderPanel } from "./panel.ts";
 import { renderList } from "./listview.ts";
 import { bindFind } from "./find.ts";
+import { ready } from "../unlock.ts";
+
+// 본문(<main>)이 복호화되어 들어올 때까지 기다린다(unlock.ts, 05 6절)
+await ready;
 
 const LOADERS: Record<ViewName, () => Promise<{ mount: MountView }>> = {
   sky: () => import("./views/sky.ts"),

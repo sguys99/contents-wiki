@@ -1,9 +1,10 @@
 // /_data/ 아래 데이터 파일 (03 6절). 페이지 src/pages/[dir]/[file].ts가 이 바이트를 그대로 내보낸다.
-// 순서: JSON(UTF-8) → gzip(level 9, 머리 mtime 0, 05 4절) → [7-12: VPE1 봉투로 암호화] → posts.vpe, board.vpe, search.vpe(7-10), graph.vpe(7-11).
+// 순서: JSON(UTF-8) → gzip(level 9, 머리 mtime 0·OS 바이트 고정, 05 4절) → posts.vpe, board.vpe, search.vpe(7-10), graph.vpe(7-11).
 // versions.json은 평문이고 {"posts": "<파일 SHA-256 앞 8자>", …}. 브라우저는 이것을 no-cache로 먼저 읽고 {이름}.vpe?v={해시}로 받는다.
-// 7-12는 encode()에 암호화를 더하면 된다. 해시는 최종 파일 바이트에서 계산하므로 따로 고칠 곳이 없다.
+// 암호화(VPE1 봉투)는 여기가 아니라 빌드 8단계 encrypt.mjs가 dist의 이 파일을 감싸고 versions.json을 다시 쓴다(06 3절, 7-12).
+// 그래서 astro build·check --post(7단계)·개발 서버는 비밀번호 없이 평문 gzip을 다룬다.
 import { createHash } from "node:crypto";
-import { gzipSync } from "node:zlib";
+import { gzipStable } from "./vpe-build.ts";
 import { loadSiteIndex } from "./wiki-index.ts";
 import { siteData } from "./site-data.ts";
 import { siteBasis } from "./basis.ts";
@@ -19,9 +20,9 @@ import type { GraphData } from "./graph/types.ts";
 export const DATA_NAMES = ["posts", "board", "search", "graph"] as const;
 export type DataName = (typeof DATA_NAMES)[number];
 
-/** 데이터 JSON → 싣는 바이트. 7-12: 여기서 gzip 결과를 VPE1 봉투(05 4절, 논리 경로 /_data/{name}.vpe)로 감싼다 */
+/** 데이터 JSON → 싣는 바이트(gzip). 논리 경로 /_data/{name}.vpe는 encrypt.mjs가 봉투 AAD로 쓴다 */
 export function encode(json: unknown, _logicalPath: string): Uint8Array {
-  return new Uint8Array(gzipSync(Buffer.from(JSON.stringify(json), "utf8"), { level: 9 }));
+  return gzipStable(new TextEncoder().encode(JSON.stringify(json)));
 }
 
 export const sha8 = (b: Uint8Array) => createHash("sha256").update(b).digest("hex").slice(0, 8);

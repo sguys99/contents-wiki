@@ -1,5 +1,10 @@
 // 초안 탭 (01 5.13, 02 4절 탭 규칙). 넓은 화면: 본문은 늘 보이고 옆 칸에서 "캡션" / "출처"를 고른다.
 // 960px 이하: 한 열에 "초안" / "캡션" / "출처" 셋. 화살표·Home·End로 옮기면 바로 바뀐다(자동 활성)
+import { ready } from "./unlock.ts";
+
+// 본문(<main>)이 복호화되어 들어올 때까지 기다린다(unlock.ts, 05 6절)
+await ready;
+
 const root = document.querySelector<HTMLElement>("[data-tabs]");
 if (root) {
   const tabs = [...root.querySelectorAll<HTMLButtonElement>('[role="tab"]')];

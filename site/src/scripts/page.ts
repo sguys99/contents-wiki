@@ -2,10 +2,14 @@
 import "./media.ts";
 import { bindCopy } from "./copy.ts";
 import { openViewer } from "./viewer.ts";
+import { ready } from "./unlock.ts";
+
+// 본문(<main>)이 복호화되어 들어올 때까지 기다린다(unlock.ts, 05 6절)
+await ready;
 
 bindCopy();
 
-// 제품 사진 격자: 같은 격자 안의 사진을 차례로 본다. 경로 복사는 references/img/… (02 7.2)
+// 제품 사진 격자: 같은 격자 안의 사진을 차례로 본다. 경로 복사는 파일 이름만(폴더 없이, 05 구현 메모 7-8 결정)
 document.addEventListener("click", (e) => {
   const b = (e.target as Element).closest<HTMLElement>(".pimg-open");
   if (!b) return;

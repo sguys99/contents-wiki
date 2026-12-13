@@ -2,7 +2,7 @@
 
 바나플레이스가 협찬한 인플루언서 게시물(네이버 블로그, 인스타 릴스, 인스타 캐러셀)의 원본을 수집·보존하고, 구조화한 위키로 정리하는 레포입니다. 위키는 자사 컨텐츠(블로그 글, 인스타 캐러셀/캡션, 릴스 대본, 상세페이지/광고 소재)를 다시 만들 때 재료로 씁니다.
 
-> 수집·위키 파이프라인과 웹 위키 배포까지 끝났고, 마무리 검수(Phase 8)가 남았습니다. 진행 현황은 [docs/plan.md](docs/plan.md)에 있습니다.
+> 수집·위키 파이프라인, 웹 위키 배포, 마무리 검수(Phase 8)까지 끝났습니다. 진행 현황은 [docs/plan.md](docs/plan.md)에 있습니다.
 
 ## 사용법
 
@@ -30,7 +30,7 @@ Notion에서 미수집 건 10개 처리해줘
 
 팀원이 브라우저에서 위키를 읽고, 소재를 고르고, 제품·게시물·인플루언서 관계를 그래프로 따라가는 읽기 전용 사이트입니다.
 
-- 주소: https://sguys99.github.io/contents-wiki/ (로그인 필요, 아이디 `admin`). 지금 비밀번호는 초기값이라 `docs/web/decisions.md` W5에 적혀 있어 누구나 볼 수 있습니다. 아래 절차로 바꾼 뒤의 새 값은 팀에 직접 전달하고 레포·문서에 쓰지 않습니다
+- 주소: https://sguys99.github.io/contents-wiki/ (로그인 필요, 아이디 `admin`). 비밀번호는 2026-12-13에 아래 절차로 바꿨고 팀에 직접 전달합니다(레포·문서에 쓰지 않음)
 - 본문·데이터는 빌드 때 비밀번호로 암호화되고(AES-GCM, PBKDF2) 브라우저에서 풀립니다. 페이지 주소는 의미 없는 해시(`/p/{hash}/`)이고 검색엔진 색인을 막습니다. 다만 소스 레포가 public이라 원문은 레포에서 볼 수 있습니다.
 - 설계와 명세: [docs/web/decisions.md](docs/web/decisions.md), [docs/web/spec/](docs/web/spec/) (01 화면 ~ 06 빌드·배포)
 
@@ -55,7 +55,7 @@ npm run check:pre      # 비밀번호 없이 빌드 전 점검만
 
 ### 비밀번호 변경
 
-[docs/web/spec/05-login-encryption.md](docs/web/spec/05-login-encryption.md) 7절 순서대로 합니다: 새 salt(`node site/scripts/new-salt.mjs --yes`) → `site/.env` → 로컬 빌드와 로그인 점검 → `gh secret set VP_SITE_PASSWORD` → `site/crypto/kdf.json`만 커밋 → 팀원에게 직접 전달. 새 값은 어떤 파일·커밋 메시지에도 쓰지 않습니다.
+[docs/web/spec/05-login-encryption.md](docs/web/spec/05-login-encryption.md) 7절 순서대로 합니다: 새 salt(`node site/scripts/new-salt.mjs --yes`) → `site/.env` → 로컬 빌드와 로그인 점검 → `gh secret set VP_SITE_PASSWORD`(Claude Code의 `!`가 아닌 별도 터미널에서, `!` 안에서는 빈 값이 저장됨) → `site/crypto/kdf.json`만 커밋 → 팀원에게 직접 전달. 새 값은 어떤 파일·커밋 메시지에도 쓰지 않습니다.
 
 ### 캐시와 LFS 대역폭
 

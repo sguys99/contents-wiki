@@ -4,7 +4,7 @@
 
 바나플레이스(올리브오일·발사믹 수입사) 협찬 인플루언서 게시물(네이버 블로그, 인스타 릴스/캐러셀) 원본을 `raw/`에 보존하고, `wiki/`에 게시물 단위로 정리한다. 위키는 자사 컨텐츠(블로그, 캐러셀/캡션, 릴스 대본, 상세페이지/광고 소재) 재생성 재료다.
 
-현재(2026-12-13): 수집·위키 파이프라인 완성(Phase 0~6), 게시물 57건 위키 완료. 웹 위키(Phase 7) 구현·배포 완료(사용자 검토 항목 제외): `site/` Astro 정적 사이트를 main 푸시마다 GitHub Pages로 자동 배포(https://sguys99.github.io/contents-wiki/, 로그인 필요). 다음은 Phase 8 마무리 검수. 현황·검토 대기·다음 작업은 `docs/plan.md`.
+현재(2026-12-13): 수집·위키 파이프라인 완성(Phase 0~6), 게시물 57건 위키 완료. 웹 위키(Phase 7) 구현·배포와 마무리 검수(Phase 8: 데이터·보안·디자인·문구·접근성·브라우저·성능·운영 리허설, 보고서 `docs/web/review/8-*.md`) 완료: `site/` Astro 정적 사이트를 main 푸시마다 GitHub Pages로 자동 배포(https://sguys99.github.io/contents-wiki/, 로그인 필요). 현황·검토 대기·다음 작업은 `docs/plan.md`.
 
 ## 문서 지도와 읽기 규칙
 
@@ -16,6 +16,7 @@
 | `docs/decisions.md` | "왜 이렇게 정했나", 리스크, 범위 밖 | 짧음 |
 | `docs/architecture.md` | 어느 스크립트가 어느 raw 파일을 만드는지, 사이트 빌드 단계. 세부는 스크립트 docstring·머리 주석 | 짧음 |
 | `docs/web/decisions.md`, `docs/web/design.md` | 웹 위키 결정(W1~W17)·설계. design.md는 해당 7.x 절만 | 중간 |
+| `docs/web/review/8-*.md` | Phase 8 검수 보고서(데이터·보안·디자인·문구·접근성·반응형·성능·리허설·사용자 의견). 사이트 품질 기준선과 남은 한계 | 문서마다 100~200줄 |
 | `docs/web/spec/` | 웹 위키 명세 01 화면, 02 인터랙션, 03 데이터, 04 그래프, 05 로그인·암호화(7절 비밀번호 변경), 06 빌드·미디어·배포(5절 CI·캐시·LFS). 사이트를 고칠 때 해당 절과 구현 메모만 | 문서마다 250~420줄 |
 | `README.md` | 사람용 개요, 웹 위키 배포·로컬 빌드·LFS 대역폭 | 짧음 |
 | `PRODUCT.md`, `DESIGN.md` | 웹 위키 사용자·용도, 디자인 토큰·규칙(`site/src/styles/tokens.css`와 같은 값). DESIGN.md는 절 제목으로 찾아 읽기 | 400줄 |
@@ -209,7 +210,7 @@ contents-wiki/              # 레포 루트 = Obsidian Vault
 | `npm run check:pre` | 빌드 전 점검만(링크·임베드·스키마·주소 표). 비밀번호 없이 몇 초 |
 | `npm test`, `npm run typecheck` | vitest 단위 테스트, astro check |
 | `npm run media:plan` | 필요한 미디어 파생본·받을 LFS 원본 계획(파생본은 만들지 않고 `site/.cache/`에 목록만 씀) |
-| `npm run preview` | `dist/`를 로컬 서버로 확인. 점검 도구는 `docs/web/mockups/tools/`(auth-check·shot 등) |
+| `npm run preview` | `dist/`를 로컬 서버로 확인. 점검 도구는 `docs/web/mockups/tools/`(auth-check·integrity·sec-probe·a11y·xbrowser·perf·graph-perf·shot, 머리 주석에 사용법). 사이트를 크게 고친 뒤 회귀 점검으로 돌린다 |
 | `gh workflow run site.yml` | 배포 수동 실행(평소엔 main 푸시가 자동 실행). `-f media_release=TAG`는 LFS 한도 때 파생본 씨앗(spec 06 5.5). 푸시·실행은 사용자 지시가 있을 때만 |
 
 ## 작업 진행 기록

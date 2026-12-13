@@ -5,6 +5,7 @@
 import type { MountView, Motion } from "../view-api.ts";
 import type { InfluencerNode, PostNode, ProductNode, TagNode, XY } from "../../../lib/graph/types.ts";
 import { MAP, jointId } from "../../../lib/graph/consts.ts";
+import { placeTopicLabels, type PxBox, type TopicItem } from "../../../lib/graph/tool-geom.ts";
 import { basisSample, bundleControl } from "../../../lib/graph/curves.ts";
 import { FORMAT_SHORT, familyName, likeShare, postsOf, productName, related } from "../../../lib/graph/model.ts";
 import { withJosa } from "../../../lib/josa.ts";
@@ -189,9 +190,17 @@ export const mount: MountView = (ctx) => {
     if (topPerFormat.has(p.id)) el("tspan", { class: "t-likes" }, t).textContent = `  좋아요 ${p.likes}, ${FORMAT_SHORT[p.format] ?? p.format} 중 최다`;
     el("text", { class: "t-meta" }, rec.lb).textContent = `${p.date.slice(0, 10)}, ${FORMAT_SHORT[p.format] ?? p.format}${p.likes != null ? `, 좋아요 ${p.likes}` : ""}`;
   }
-  // 주제 낱말
+  // 주제 낱말. 이름표 글자는 달 때만 만든다(syncTagLabels). 이름을 숨긴 주제는 점과 가리킴 원만 둔다(8-6 후속)
   for (const t of m.tags) {
     const rec = mkNode(t.id, t.id, "tag", `tag${t.avoid ? " is-avoid" : ""}`, 6);
+    el("circle", { class: "tdot", r: 4 }, rec.nb);
+    // 가리킴 원: 노드 크기 배율(1/√k) 뒤 화면 지름 24px 이상(맞춤 배율 0.4 기준)
+    el("circle", { class: "hit", r: 20 }, rec.nb);
+  }
+  const tagLabel = (rec: Rec, on: boolean) => {
+    if (on === rec.lb.hasChildNodes()) return;
+    if (!on) return rec.lb.replaceChildren();
+    const t = m.node.get(rec.id) as TagNode;
     const fs = LM.topicFont[t.id] ?? 14;
     const tx = el("text", { class: "t-tag", "text-anchor": "middle", dy: "0.35em" }, rec.lb) as SVGElement;
     tx.style.fontSize = `${fs}px`;
@@ -201,9 +210,12 @@ export const mount: MountView = (ctx) => {
       el("path", { class: "avoid-mark", d: "M0,-5L5,0L0,5L-5,0Z", transform: `translate(${(-tw / 2 - 10).toFixed(1)},0)` }, rec.lb);
       el("text", { class: "t-avoid", "text-anchor": "middle", dy: "2.1em" }, rec.lb).textContent = "회사 피할 표현";
     }
-  }
+  };
+  const tagRecs = m.tags.map((t) => R.get(t.id)!);
   // 주석
   const notes: Array<{ g: Element; for: Lay }> = [];
+  /** 주제 모드 축 안내 글자: 아래 둘(왼쪽·오른쪽), 위 하나. 단 이름표 바깥으로 민다(fitTags, 8-6 후속) */
+  const axisLb: SVGGElement[] = [];
   {
     const a = el("g", { class: "note" }, gAnnot);
     for (const f of fams) {
@@ -227,12 +239,13 @@ export const mount: MountView = (ctx) => {
     el("line", { class: "axis", x1: 0, y1: -450, x2: 0, y2: 446 }, c);
     const left = fams.find((f) => f.side < 0);
     const right = fams.find((f) => f.side > 0);
-    const l1 = el("g", { class: "lb", "data-x": -14, "data-y": 476 }, c);
+    const l1 = el("g", { class: "lb", "data-x": -14, "data-y": 476 }, c) as SVGGElement;
     if (left) el("text", { class: "t-note", "text-anchor": "end" }, l1).textContent = `← ${familyName(m, left.key)} 게시물에 많이`;
-    const l2 = el("g", { class: "lb", "data-x": 14, "data-y": 476 }, c);
+    const l2 = el("g", { class: "lb", "data-x": 14, "data-y": 476 }, c) as SVGGElement;
     if (right) el("text", { class: "t-note" }, l2).textContent = `${familyName(m, right.key)} 게시물에 많이 →`;
-    const l3 = el("g", { class: "lb", "data-x": 0, "data-y": -470 }, c);
+    const l3 = el("g", { class: "lb", "data-x": 0, "data-y": -470 }, c) as SVGGElement;
     el("text", { class: "t-note", "text-anchor": "middle" }, l3).textContent = "위로 갈수록 많이 붙은 주제";
+    axisLb.push(l1, l2, l3);
     notes.push({ g: c, for: "topic" });
   }
 
@@ -250,6 +263,158 @@ export const mount: MountView = (ctx) => {
   let lo = false;
   let tween = 0;
   let vineH = 0;
+
+  // ---------- 주제 이름표 고르기(8-6 후속, 04 5절)
+  // 낱말 자리는 빌드 때 배율 0.74로 겹침을 풀어 고정했는데 실제 맞춤 배율은 0.45~0.55라 화면 크기 글자가 붙는다.
+  // 도구 보기 주제 원판(8-6)과 같은 원리: 지금 배율의 낱말 띠 넓이 예산만큼 피할 표현 → 건수 많은 순으로 싣되,
+  // 이미 단 이름표와 붙으면 가까운 자리로 옮겨 보고 자리가 없으면 뺀다(tool-geom placeTopicLabels). 나머지는 빌드 자리에
+  // 점으로 두고 글자 요소를 DOM에서 뺀다. 가리키거나 초점을 주거나 고르면 이름을 단다.
+  let tagFit = new Set<string>();
+  let tagFitK = 0;
+  const tagOrder = [...m.tags].sort((a, b) => Number(!!b.avoid) - Number(!!a.avoid) || b.count - a.count || a.name.localeCompare(b.name, "ko"));
+  const fonts = () => {
+    const cs = getComputedStyle(svg);
+    return { d: cs.getPropertyValue("--font-display").trim() || "serif", b: cs.getPropertyValue("--font-body").trim() || "sans-serif" };
+  };
+  const syncTagLabels = () => {
+    const topic = lay === "topic";
+    for (const r of tagRecs) {
+      const on = topic && (tagFit.has(r.id) || r.id === hover || r.id === st.node || r.g.classList.contains("is-kf"));
+      // 이름을 다는 낱말은 노드 묶음 맨 뒤로 옮겨 다른 낱말의 점 위에 그린다
+      if (on && !r.lb.hasChildNodes()) gNode.append(r.g);
+      tagLabel(r, on);
+      r.g.classList.toggle("is-dot", !on);
+    }
+    const row = key.querySelector<HTMLElement>("[data-tdot]");
+    if (row) {
+      const n = m.tags.length - tagFit.size;
+      row.style.visibility = topic && tagFit.size && n > 0 ? "" : "hidden";
+      row.lastChild!.textContent = `이름을 숨긴 주제 ${n}개, 가리키면 보입니다`;
+    }
+  };
+  /** 주제 모드 낱말 자리(판 좌표). 실은 낱말은 다시 푼 자리, 나머지는 빌드 자리 */
+  let topicAt = new Map<string, XY>(Object.entries(LM.topic));
+  const fitTags = (k: number) => {
+    if (lay !== "topic" || narrowNow()) {
+      if (tagFit.size) {
+        tagFit = new Set();
+        tagFitK = 0;
+      }
+      syncTagLabels();
+      return false;
+    }
+    if (tagFitK && Math.abs(k - tagFitK) / k < 0.01) {
+      syncTagLabels();
+      return false;
+    }
+    tagFitK = k;
+    const f = fonts();
+    // 낱말 띠(화면 px): 가로는 가지점 열(x ±392) 12px 안, 세로는 빌드 가운데 제한(y -420~430)에서 위아래 30px
+    const rect = { x0: -392 * k + 12, x1: 392 * k - 12, y0: -420 * k - 30, y1: 430 * k + 30 };
+    const items: Array<TopicItem & { dy: number }> = tagOrder.map((t) => {
+      const [x, y] = LM.topic[t.id] ?? [0, 0];
+      const fs = LM.topicFont[t.id] ?? 14;
+      // 글자 폭은 엔진마다 조금 다르다(Firefox가 넓음). 6% 여유 + 4px. 높이는 글자 줄 상자(1.4em)
+      let w = textW(t.name, `400 ${fs}px ${f.d}`) * 1.06 + 4;
+      let h = fs * 1.4;
+      let dy = 0;
+      if (t.avoid) {
+        // 앞 마름모(글자 왼쪽 10px)와 아래 "회사 피할 표현"(기준선 2.1em × 13px)
+        w = Math.max(w + 32, textW("회사 피할 표현", `500 13px ${f.b}`) * 1.06 + 4);
+        const bottom = 27.3 + 5;
+        dy = (bottom - fs * 0.7) / 2;
+        h = fs * 0.7 + bottom;
+      }
+      return { id: t.id, x: x * k, y: y * k + dy, w, h, dy, must: !!t.avoid };
+    });
+    const at = placeTopicLabels(items, rect);
+    tagFit = new Set(at.keys());
+    topicAt = new Map<string, XY>(Object.entries(LM.topic));
+    const picked: PxBox[] = [];
+    for (const b of items) {
+      const p = at.get(b.id);
+      if (!p) continue;
+      topicAt.set(b.id, [p[0] / k, (p[1] - b.dy) / k]);
+      picked.push({ id: b.id, x0: p[0] - b.w / 2, x1: p[0] + b.w / 2, y0: p[1] - b.h / 2, y1: p[1] + b.h / 2 });
+    }
+    // 단 이름표 밑에 깔리는 점(숨긴 낱말의 빌드 자리)은 감춘다. 그 낱말은 키보드·찾기·목록으로 닿는다
+    for (const r of tagRecs) {
+      const [x, y] = LM.topic[r.id] ?? [0, 0];
+      const under = !tagFit.has(r.id) && picked.some((b) => x * k > b.x0 - 4 && x * k < b.x1 + 4 && y * k > b.y0 - 4 && y * k < b.y1 + 4);
+      r.g.classList.toggle("is-under", under);
+    }
+    // 축 안내(위 "위로 갈수록…", 아래 갈래 둘)는 실은 이름표 바깥으로 민다(빌드 자리 -470·476에서 더 바깥으로만).
+    // 1024에서 "회사 피할 표현"이 아래 안내와 붙던 것
+    const top = Math.min(...picked.map((b) => b.y0));
+    const bot = Math.max(...picked.map((b) => b.y1));
+    axisLb.forEach((g, i) => {
+      // 안내 글자 14px: 기준선 위 13px, 아래 5px. 이름표와 8px 띄움
+      g.dataset.y = (i < 2 ? Math.max(476, (bot + 8 + 13) / k) : Math.min(-470, (top - 8 - 5) / k)).toFixed(1);
+    });
+    syncTagLabels();
+    return true;
+  };
+  /**
+   * 지도에서 사람 이름(가지점 오른쪽·왼쪽, 가운데 쪽으로 뻗음)이 가운데 제품 사진·이름에 닿으면 닿지 않는 만큼 줄임표로 줄인다
+   * (8-6 후속). 768 지도에서 "4DROPS"와 긴 이름 2명이, iPad 820에서 회사 이름과 1명이 겹치던 것. 온 이름은 노드 단추 이름·상세 패널에 있다.
+   */
+  const clipPeople = (k: number) => {
+    const sq = Math.sqrt(k);
+    const f = fonts();
+    const font = `500 13px ${f.b}`;
+    const prods =
+      lay === "map"
+        ? m.products
+            .filter((p) => p.family && pos.has(p.id))
+            .map((p) => {
+              const [x, y] = pos.get(p.id)!;
+              const half = Math.max(textW(productName(p), `500 18px ${f.d}`) / 2, 33 * sq);
+              return { x0: x * k - half, x1: x * k + half, y0: y * k - 40 * sq, y1: y * k + (lo ? 59 : 77) * sq + 6 };
+            })
+        : [];
+    // 회사 이름(줄기 위 y -318, 글자 16px, 아래 "수입 제품 N종"은 의미 확대에서 숨김). iPad 820 지도에서 오른쪽 긴 이름과 닿던 것
+    if (prods.length)
+      for (const c of m.company) {
+        const half = textW(c.name, `500 16px ${f.d}`) / 2 + 2;
+        prods.push({ x0: -half, x1: half, y0: -318 * k - 15, y1: -318 * k + (lo ? 5 : 23) });
+      }
+    for (const r of R.values()) {
+      if (r.kind !== "joint") continue;
+      const t = r.lb.firstChild as SVGTextElement;
+      const full = (m.node.get(r.sel) as InfluencerNode).name;
+      let s = full;
+      const p = pos.get(r.id);
+      if (prods.length && p && !r.g.classList.contains("off")) {
+        const X = p[0] * k;
+        const Y = p[1] * k;
+        const right = r.lb.dataset.side === "jr";
+        let lim = Infinity;
+        // 이름 글자 줄: 기준선 y - 6, 위 13px·아래 4px
+        for (const b of prods) if (Y - 19 < b.y1 && Y - 2 > b.y0) lim = Math.min(lim, right ? b.x0 - 6 - (X + 9) : X - 9 - (b.x1 + 6));
+        if (lim < textW(full, font)) {
+          const cs = Array.from(full);
+          let n = cs.length - 1;
+          while (n > 1 && textW(cs.slice(0, n).join("").trimEnd() + "…", font) > lim) n--;
+          s = n > 1 ? cs.slice(0, n).join("").trimEnd() + "…" : "";
+        }
+      }
+      if (t.textContent !== s) t.textContent = s;
+    }
+  };
+  /** 확대·축소·판 크기 변경 뒤 낱말을 다시 고르고 자리를 옮긴다(끌기·굴리기 중에는 멈춘 뒤 160ms) */
+  let refitTimer = 0;
+  const refitTags = () => {
+    clearTimeout(refitTimer);
+    refitTimer = 0;
+    if (tween || !fitTags(cam.c.k)) return;
+    for (const [id, v] of topicAt) {
+      pos.set(id, v);
+      R.get(id)?.g.setAttribute("transform", `translate(${v[0].toFixed(1)},${v[1].toFixed(1)})`);
+    }
+    applyScale();
+    const n = st.node ? m.node.get(st.node) : null;
+    drawTagStrands(n?.kind === "tag" ? (n as TagNode) : null);
+  };
 
   const layoutName = (): Lay => {
     if (narrowNow()) return st.topic ? "topic" : "vine";
@@ -376,6 +541,7 @@ export const mount: MountView = (ctx) => {
         for (const t of r.lb.querySelectorAll<SVGTextElement>("text")) t.setAttribute("y", (Number(t.dataset.dy) * sq).toFixed(1));
       }
     }
+    if (!tween && lay === "topic" && !refitTimer && Math.abs(k - tagFitK) / k >= 0.01) refitTimer = window.setTimeout(refitTags, 160);
     for (const lb of world.querySelectorAll<SVGGElement>(".annot .lb, .ledger .lb")) lb.setAttribute("transform", `translate(${lb.dataset.x},${lb.dataset.y}) scale(${ik.toFixed(4)})`);
     for (const lb of [coLb, emptyCap.firstChild as SVGGElement]) lb?.setAttribute?.("transform", `scale(${ik.toFixed(4)})`);
     // 의미 확대(5절): 맞춤 배율에서 행 간격이 14.5px 아래면 게시물 이름을 숨긴다
@@ -385,6 +551,7 @@ export const mount: MountView = (ctx) => {
       svg.classList.toggle("lo", lo);
       renderKey();
     }
+    clipPeople(k);
   };
 
   // ---------- 화면 맞춤
@@ -488,6 +655,7 @@ export const mount: MountView = (ctx) => {
     };
     loop.kick();
     drawTagStrands(node?.kind === "tag" && lay === "topic" ? (node as TagNode) : null);
+    syncTagLabels();
   };
   let betaAnim: ((now: number) => boolean) | null = null;
   const drawTagStrands = (tag: TagNode | null) => {
@@ -535,7 +703,8 @@ export const mount: MountView = (ctx) => {
   const renderKey = () => {
     key.hidden = lay === "focus" || lay === "vine";
     if (lay === "topic") {
-      key.innerHTML = `<p class="gmap__krow"><span class="gmap__sw is-topic" aria-hidden="true"></span>고른 주제에서 게시물로</p><p class="gmap__krow"><span class="gmap__dia" aria-hidden="true"></span>회사 피할 표현</p><p class="gmap__krow is-muted">글자 크기는 붙은 건수</p>`;
+      key.innerHTML = `<p class="gmap__krow"><span class="gmap__sw is-topic" aria-hidden="true"></span>고른 주제에서 게시물로</p><p class="gmap__krow"><span class="gmap__dia" aria-hidden="true"></span>회사 피할 표현</p><p class="gmap__krow is-muted">글자 크기는 붙은 건수</p><p class="gmap__krow is-muted" data-tdot style="visibility:hidden"><span class="gmap__kdot" aria-hidden="true"></span><span></span></p>`;
+      syncTagLabels();
       return;
     }
     const tones = fams.flatMap((f) => f.products.map((id) => m.node.get(id) as ProductNode));
@@ -592,6 +761,8 @@ export const mount: MountView = (ctx) => {
     const target = lay === "vine" ? { x: W / 2 - 0, y: 0, k: 1, ox: W / 2, oy: 0 } : fitCam(lay, P1);
     if (lay === "vine") Object.assign(target, { x: 0, ox: 0 });
     const instant = !animate || motion.reduced || from === "vine" || lay === "vine" || !P0.size;
+    fitTags(target.k);
+    if (lay === "topic") for (const [id, v] of topicAt) P1.set(id, v);
     tween++;
     if (instant) {
       pos = P1;
@@ -715,6 +886,7 @@ export const mount: MountView = (ctx) => {
     select: (id) => ctx.select(id === st.node && !st.focus ? null : id),
     focus: (id) => {
       for (const r of R.values()) r.g.classList.toggle("is-kf", !!id && r.sel === id && !r.g.classList.contains("off"));
+      syncTagLabels();
       if (id) ensureVisible(id);
     },
   });
@@ -902,6 +1074,7 @@ export const mount: MountView = (ctx) => {
       if (lay === "vine") return;
       cam.set(fitCam(lay, pos));
       applyScale();
+      refitTags();
       // 패널이 열려 판 크기가 바뀐 뒤 다시 맞추면, 고른 노드 이웃 이름표가 패널 밑으로 들어가지 않게 한 번 더 민다(8-6)
       if (st.node && st.panel) requestAnimationFrame(() => st.node && ensureVisible(st.node));
     },
@@ -909,6 +1082,7 @@ export const mount: MountView = (ctx) => {
       loop.stop();
       unbind();
       clearTimeout(entTimer);
+      clearTimeout(refitTimer);
       stage.removeEventListener("click", onClick);
       stage.classList.remove("gmapv", "is-vine");
       delete stage.dataset.layout;

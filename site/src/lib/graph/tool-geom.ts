@@ -1,5 +1,5 @@
 // 도구 보기의 브라우저 계산 (04 3.2 표 "도구", 17절). 화면 크기에 따르는 값만: 반지름 R, 태그 글자 상자 겹침 풀기(240회),
-// 나무 행 높이·열, 감쇠 스프링. 난수 없음, 입력 순서 고정이라 같은 화면·글꼴이면 같은 결과(3.3). node 모듈 없음.
+// 나무 행 높이·열, 감쇠 스프링, 지도 주제 이름표 고르기(8-6 후속). 난수 없음, 입력 순서 고정이라 같은 화면·글꼴이면 같은 결과(3.3). node 모듈 없음.
 import type { XY } from "./types.ts";
 
 export const clampN = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v));
@@ -123,4 +123,66 @@ export function spring(t: number, k = 170, c = 22): number {
   if (z >= 1) return 1 - Math.exp(-w0 * t) * (1 + w0 * t);
   const wd = w0 * Math.sqrt(1 - z * z);
   return 1 - Math.exp(-z * w0 * t) * (Math.cos(wd * t) + ((z * w0) / wd) * Math.sin(wd * t));
+}
+
+/** 화면 px 상자(모서리) */
+export interface PxBox {
+  id: string;
+  x0: number;
+  y0: number;
+  x1: number;
+  y1: number;
+}
+export interface TopicItem {
+  id: string;
+  /** 빌드 자리(화면 px, 상자 가운데) */
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+  /** 늘 단다(회사 피할 표현) */
+  must?: boolean;
+}
+
+/**
+ * 지도 주제 모드에서 이름을 달 낱말과 자리 고르기(8-6 후속, 화면 px). 낱말 자리는 빌드 때 배율 0.74로 겹침을 풀어 고정했는데
+ * 실제 맞춤 배율은 0.45~0.55라 화면 크기 글자가 붙는다. 도구 보기 주제 원판(8-6)과 같은 원리로 낱말 띠(rect) 넓이의 budget
+ * 비율까지만 우선순위 순(items 순서: 피할 표현 → 건수 많은 순)으로 싣는다. 하나씩 빌드 자리에 놓아 보고, 이미 단 이름표와
+ * gap px 안으로 붙으면 가까운 자리(위아래 0.6h 간격 3칸, 옆 0.4w 간격 3칸, 가까운 순)를 차례로 본다. 모두 막히면 그 낱말은 뺀다(점으로 남음).
+ * 넓이 예산이 다 차면 거기서 멈춘다(건수가 적은 쪽이 숨는다). must는 예산·겹침과 상관없이 빌드 자리에 단다.
+ * 돌려주는 값: 단 낱말의 가운데 자리.
+ */
+/** 빌드 자리 둘레 후보(가운데 포함 49곳): 옆 0.4w, 위아래 0.6h 간격 ±3칸, 상자 크기로 나눈 거리 순 */
+function nearSpots(w: number, h: number): XY[] {
+  const out: Array<[number, number, number]> = [];
+  for (let i = -3; i <= 3; i++) for (let j = -3; j <= 3; j++) out.push([i * 0.4 * w, j * 0.6 * h, (i * 0.4) ** 2 + (j * 0.6) ** 2]);
+  return out.sort((a, b) => a[2] - b[2] || Math.abs(a[1]) - Math.abs(b[1]) || a[1] - b[1] || a[0] - b[0]).map(([x, y]) => [x, y]);
+}
+export function placeTopicLabels(items: TopicItem[], rect: { x0: number; y0: number; x1: number; y1: number }, budget = 0.5, gap = 4): Map<string, XY> {
+  const out = new Map<string, XY>();
+  const taken: PxBox[] = [];
+  let room = budget * (rect.x1 - rect.x0) * (rect.y1 - rect.y0);
+  const box = (id: string, x: number, y: number, w: number, h: number): PxBox => ({ id, x0: x - w / 2, x1: x + w / 2, y0: y - h / 2, y1: y + h / 2 });
+  const hit = (a: PxBox) => taken.some((b) => a.x0 < b.x1 + gap && b.x0 < a.x1 + gap && a.y0 < b.y1 + gap && b.y0 < a.y1 + gap);
+  const inside = (a: PxBox) => a.x0 >= rect.x0 && a.x1 <= rect.x1 && a.y0 >= rect.y0 && a.y1 <= rect.y1;
+  const order = [...items.filter((t) => t.must), ...items.filter((t) => !t.must)];
+  for (const t of order) {
+    const area = (t.w + gap) * (t.h + gap);
+    if (t.must) {
+      out.set(t.id, [t.x, t.y]);
+      taken.push(box(t.id, t.x, t.y, t.w, t.h));
+      room -= area;
+      continue;
+    }
+    if (area > room) break;
+    for (const [dx, dy] of nearSpots(t.w, t.h)) {
+      const b = box(t.id, t.x + dx, t.y + dy, t.w, t.h);
+      if (!inside(b) || hit(b)) continue;
+      out.set(t.id, [t.x + dx, t.y + dy]);
+      taken.push(b);
+      room -= area;
+      break;
+    }
+  }
+  return out;
 }

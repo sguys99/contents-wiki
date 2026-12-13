@@ -17,7 +17,7 @@ import { ariaSort, nextSort, passFilter, postRows, sortRows, tagRows } from "./l
 import { clipWord, miniFoot, miniPerson } from "./mini.ts";
 import { ariaLabel, buildModel, familyName, likeShare, periodLabel, postsOf, related } from "./model.ts";
 import { clip, nearestInDir, placeLabels } from "./nav.ts";
-import { relaxTags, ringRadius, spring, treeLayout } from "./tool-geom.ts";
+import { placeTopicLabels, relaxTags, ringRadius, spring, treeLayout } from "./tool-geom.ts";
 import { DEFAULT_STATE, initialView, parseHash, stateHash } from "./url.ts";
 import type { InfluencerNode, PostNode } from "./types.ts";
 
@@ -141,6 +141,28 @@ describe("지도 배치", () => {
     for (let i = 0; i < b.length; i++) for (let j = i + 1; j < b.length; j++) if (b[i].x0 < b[j].x1 && b[j].x0 < b[i].x1 && b[i].y0 < b[j].y1 && b[j].y0 < b[i].y1) bad++;
     expect(Object.keys(L.topic).length).toBe(51);
     expect(bad).toBe(0);
+  });
+  it("주제 이름표 고르기(8-6 후속): 실제 맞춤 배율에서 단 것끼리 겹침 0, 피할 표현은 늘, 건수 상위 5개는 달림", () => {
+    const order = [...m.tags].sort((a, b) => Number(!!b.avoid) - Number(!!a.avoid) || b.count - a.count || a.name.localeCompare(b.name, "ko"));
+    for (const k of [0.45, 0.55, 0.74]) {
+      const items = order.map((t) => {
+        const fs = L.topicFont[t.id];
+        return { id: t.id, x: L.topic[t.id][0] * k, y: L.topic[t.id][1] * k, w: Array.from(t.name).length * fs * 1.04 + 4, h: fs * 1.4, must: !!t.avoid };
+      });
+      const at = placeTopicLabels(items, { x0: -392 * k + 12, x1: 392 * k - 12, y0: -420 * k - 30, y1: 430 * k + 30 });
+      const box = items.filter((b) => at.has(b.id)).map((b) => ({ ...b, x: at.get(b.id)![0], y: at.get(b.id)![1] }));
+      let bad = 0;
+      for (let i = 0; i < box.length; i++)
+        for (let j = i + 1; j < box.length; j++) if (Math.abs(box[i].x - box[j].x) < (box[i].w + box[j].w) / 2 && Math.abs(box[i].y - box[j].y) < (box[i].h + box[j].h) / 2) bad++;
+      expect(bad).toBe(0);
+      for (const t of m.tags.filter((x) => x.avoid)) expect(at.has(t.id)).toBe(true);
+      for (const t of order.filter((x) => !x.avoid).slice(0, 5)) expect(at.has(t.id)).toBe(true);
+      expect(at.size).toBeLessThanOrEqual(51);
+    }
+    // 같은 입력이면 같은 결과(3.3)
+    const one = () => [...placeTopicLabels([{ id: "a", x: 0, y: 0, w: 40, h: 20 }, { id: "b", x: 5, y: 0, w: 40, h: 20 }], { x0: -100, x1: 100, y0: -100, y1: 100 })];
+    expect(one()).toEqual(one());
+    expect(one().length).toBe(2);
   });
 });
 

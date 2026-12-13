@@ -328,7 +328,7 @@ function start(data: GraphData) {
     motionBtn.setAttribute("aria-pressed", String(mo.still));
     motionBtn.textContent = mo.still ? "움직임 켜기" : "움직임 멈추기";
     motionBtn.disabled = mo.reduced;
-    motionBtn.title = mo.reduced ? "기기의 동작 줄이기 설정을 따릅니다" : "";
+    motionBtn.title = mo.reduced ? "기기의 동작 줄이기 설정 적용 중" : "";
   };
   syncMotionBtn();
   motionBtn.addEventListener("click", () => {

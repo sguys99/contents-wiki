@@ -141,7 +141,7 @@ function start(root: HTMLElement, data: PostsData, board: BoardData) {
   };
   const first = load();
   let picks: string[] = first.paths;
-  let note = first.dropped ? `사이트가 갱신되어 ${nf(first.dropped)}장이 목록에서 빠졌습니다.` : "";
+  let note = first.dropped ? `사이트 갱신으로 담은 목록에서 ${nf(first.dropped)}장 제외` : "";
   const save = () => {
     if (!storageOk) return;
     try {
@@ -185,7 +185,7 @@ function start(root: HTMLElement, data: PostsData, board: BoardData) {
     tg.setAttribute("aria-label", nOn ? `필터, ${nOn}개 적용` : "필터");
     $("[data-b-done]", root)!.textContent = `결과 ${nf(res.length)}장 보기`;
     syncFilters();
-    if (!res.length) $("#more", root)!.innerHTML = `<div class="empty"><p>조건에 맞는 소재가 없습니다.</p><button class="tbtn" type="button" data-b-clear>필터 지우기</button></div>`;
+    if (!res.length) $("#more", root)!.innerHTML = `<div class="empty"><p>조건에 맞는 소재 없음</p><button class="tbtn" type="button" data-b-clear>필터 지우기</button></div>`;
     else more();
     const qs = boardQueryString(st);
     history.replaceState(history.state, "", `${location.pathname}${qs ? `?${qs}` : ""}${location.hash}`);
@@ -232,7 +232,7 @@ function start(root: HTMLElement, data: PostsData, board: BoardData) {
     const n = picks.length;
     tray.hidden = n === 0 && !undo && !note;
     document.body.classList.toggle("has-tray", !tray.hidden);
-    $(".n", tray)!.innerHTML = undo && !n ? "목록을 비웠습니다" : `담은 소재 ${nf(n)}장<span>Obsidian에 붙일 표로 복사</span>`;
+    $(".n", tray)!.innerHTML = undo && !n ? "목록 비우기 완료" : `담은 소재 ${nf(n)}장<span>Obsidian에 붙일 표로 복사</span>`;
     const noteEl = $(".tray-note", tray)!;
     noteEl.hidden = !note;
     noteEl.textContent = note;

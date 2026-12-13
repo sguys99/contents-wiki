@@ -178,7 +178,7 @@ function start(root: HTMLElement, data: PostsData) {
           <td class="num">${nf(p.metrics.likes)}</td><td class="nowrap">${p.disclosure == null ? "확인 불가" : p.disclosure ? "있음" : "없음"}</td></tr>`;
         })
         .join("")}</tbody></table></div>
-      <p class="status table-note">좋아요는 ${esc(data.basis.latest_collected_at ?? "")}까지 수집한 값입니다. 같은 포맷끼리 비교해 주세요.</p>`;
+      <p class="status table-note">좋아요는 수집 시점 기준${data.basis.latest_collected_at ? `(최종 수집 ${esc(data.basis.latest_collected_at)})` : ""}. 같은 포맷끼리만 비교</p>`;
 
   let lastCount = -1;
   const draw = (opts: { results?: boolean } = {}) => {
@@ -198,7 +198,7 @@ function start(root: HTMLElement, data: PostsData) {
     $("[data-filters-done]", root)!.textContent = `결과 ${nf(res.length)}건 보기`;
     if (opts.results !== false) {
       const out = $("#out", root)!;
-      if (!res.length) out.innerHTML = `<div class="empty"><p>조건에 맞는 게시물이 없습니다.</p><button class="tbtn" type="button" data-clear>필터 지우기</button></div>`;
+      if (!res.length) out.innerHTML = `<div class="empty"><p>조건에 맞는 게시물 없음</p><button class="tbtn" type="button" data-clear>필터 지우기</button></div>`;
       else if (st.view === "table") out.innerHTML = table(res);
       else out.innerHTML = `<ul class="post-grid">${res.map(card).join("")}</ul>`;
     }
@@ -248,7 +248,7 @@ function start(root: HTMLElement, data: PostsData) {
     } else if (b.dataset.sort) {
       const col = b.dataset.sort as "date" | "likes";
       set({ ...st, sort: nextPostSort(st.sort, col) }, () => $(`[data-sort="${col}"]`, root));
-      announce(`${col === "date" ? "게시일" : "좋아요"} ${st.sort.endsWith("-asc") ? "오름차순" : "내림차순"}으로 정렬했습니다`);
+      announce(`${col === "date" ? "게시일" : "좋아요"} ${st.sort.endsWith("-asc") ? "오름차순" : "내림차순"} 정렬`);
     } else if (b.dataset.unset) {
       const at = $$("#active .chip", root).indexOf(b);
       set(unsetChip(st, { key: b.dataset.unset as never, value: b.dataset.v ?? "" }), () => $$("#active .chip", root)[at] ?? $$("#active .chip", root).at(-1) ?? $("#count", root));

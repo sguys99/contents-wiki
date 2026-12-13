@@ -12,7 +12,6 @@ import { defaultMediaResolver } from "../lib/media.ts";
 import { pictureHtml } from "../lib/html.ts";
 import { withBase } from "../lib/routes.ts";
 import { GAP_TERM, GAP_SHORT, GAP_DESC } from "../lib/names.ts";
-import { josa, withJosa } from "../lib/josa.ts";
 import { coverSizes } from "../lib/list-logic.ts";
 
 const base = import.meta.env.BASE_URL;
@@ -70,7 +69,7 @@ const infName = (s: string) => sd.influencer.get(s)?.name ?? s;
     <div class="intro">
       <h1>협찬 게시물 위키</h1>
       <div class="intro-text">
-        <p>인플루언서 {nf(sd.influencers.length)}명이 올린 협찬 게시물 {nf(sd.posts.length)}건의 원문 인용과 사진을 모았습니다.</p>
+        <p>인플루언서 {nf(sd.influencers.length)}명의 협찬 게시물 {nf(sd.posts.length)}건에서 모은 원문 인용과 사진</p>
         <ul class="jump">
           <li><a href={withBase(base, "posts/")}>게시물 {nf(sd.posts.length)}건</a></li>
           <li><a href={withBase(base, "board/")}>소재 {nf(boardItems)}장</a></li>
@@ -81,7 +80,7 @@ const infName = (s: string) => sd.influencer.get(s)?.name ?? s;
   </div>
 
   {sd.posts.length === 0 ? (
-    <p class="wrap block status">아직 위키에 게시물이 없습니다.</p>
+    <p class="wrap block status">등록된 게시물 없음</p>
   ) : (
     <section class="block wrap" aria-labelledby="h-recent">
       <div class="block-head">
@@ -93,7 +92,7 @@ const infName = (s: string) => sd.influencer.get(s)?.name ?? s;
   )}
 
   <section class="block wrap" aria-labelledby="h-prod">
-    <div class="block-head"><h2 id="h-prod">제품</h2><p><a href={withBase(base, "guide/#t-gap")}>{GAP_SHORT}</a>{josa(GAP_SHORT, "은/는")} {GAP_DESC}입니다.</p></div>
+    <div class="block-head"><h2 id="h-prod">제품</h2><p><a href={withBase(base, "guide/#t-gap")}>{GAP_SHORT}</a> — {GAP_DESC}</p></div>
     <div class="table-wrap" tabindex="0" role="region" aria-label="제품 표">
       <table class="ptable">
         <caption class="sr">제품 {prods.length}개</caption>
@@ -115,7 +114,7 @@ const infName = (s: string) => sd.influencer.get(s)?.name ?? s;
   </section>
 
   <section class="block wrap" id="gaps" aria-labelledby="h-gaps">
-    <div class="block-head"><h2 id="h-gaps">{GAP_TERM}</h2><p>{GAP_DESC}입니다. 목록은 제품 위키 "회사 자료와 비교" 절에서 옮겼습니다.</p></div>
+    <div class="block-head"><h2 id="h-gaps">{GAP_TERM}</h2><p>{GAP_DESC}</p></div>
     <div class="gaps">
       {withPosts.map((p) => (
         <div class="gap-prod" id={`gap-${p.id}`}>
@@ -126,12 +125,12 @@ const infName = (s: string) => sd.influencer.get(s)?.name ?? s;
               <thead><tr><th scope="col">포인트</th><th scope="col">건수와 게시물</th></tr></thead>
               <tbody>{gapRows.get(p.id)!.map((r) => <tr><th scope="row" set:html={r.label} /><td set:html={r.rest} /></tr>)}</tbody>
             </table>
-          ) : <p class="status">회사 자료와 비교한 절이 아직 위키에 없습니다.</p>}
+          ) : <p class="status">회사 자료 비교 없음</p>}
         </div>
       ))}
       {without.length > 0 && (
         <div class="gap-none" id="gap-none">
-          <div class="gap-none-head"><h3>협찬 전인 제품 {without.length}개</h3><p>게시물이 없어 {withJosa(GAP_SHORT, "을/를")} 고르지 않았습니다. 아래는 첫 협찬 브리핑에 쓸 회사 자료의 셀링포인트입니다.</p></div>
+          <div class="gap-none-head"><h3>협찬 전인 제품 {without.length}개</h3><p>첫 협찬 브리핑을 위한 회사 자료의 셀링포인트</p></div>
           <ul class="none-grid">
             {without.map((p) => (
               <li id={`gap-${p.id}`}>

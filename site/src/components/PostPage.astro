@@ -194,7 +194,7 @@ const backName = blog ? "네이버 블로그" : "인스타그램";
               </video>
             </div>
             {/* 영상의 글자 대체(1.2.1·1.2.3, 8-5): 자막 트랙 대신 장면 칸과 본문 장면 표가 글자 정리본이다. 영상에서 그 자리를 알린다 */}
-            <p class="sr" id="pv-desc">{view.kind === "reel" ? `장면마다 자막 정리와 화면 설명은 영상 아래 장면 칸에${hasScenes ? ", 전체 장면 표는 본문 구성 분석 절에" : ""} 있습니다.` : "장면마다 화면 글자 인식 결과는 영상 아래 장면 칸에 있습니다."}</p>
+            <p class="sr" id="pv-desc">{view.kind === "reel" ? `영상 아래 장면 칸에서 자막 정리와 화면 설명 확인${hasScenes ? ". 본문 구성 분석에서 전체 장면 표 확인" : ""}` : "영상 아래 장면 칸에서 화면 글자 인식 결과 확인"}</p>
             <p class="scene-now k">
               <b data-sc-label aria-live="polite">{firstScene ? `장면 ${firstScene.id}` : ""}</b>
               <span class="t num" data-sc-time>{firstScene ? `${mmss(firstScene.start)}~${mmss(firstScene.end)}` : ""}</span>
@@ -218,7 +218,7 @@ const backName = blog ? "네이버 블로그" : "인스타그램";
               {view.kind === "reel" ? (
                 <>
                   <p class="sub-text" data-sc-sub>{note1?.sub ?? ""}</p>
-                  <p class="scr" data-sc-scr>{note1 ? note1.screen : "위키에 이 장면의 자막 정리가 없습니다."}</p>
+                  <p class="scr" data-sc-scr>{note1 ? note1.screen : "이 장면의 자막 정리 없음"}</p>
                 </>
               ) : (
                 <>
@@ -226,7 +226,7 @@ const backName = blog ? "네이버 블로그" : "인스타그램";
                   <p class="scr" data-sc-scr hidden></p>
                 </>
               )}
-              <details><summary>화면 글자 인식 결과<Icon name="down" /></summary><p data-sc-ocr>{firstScene?.ocr ?? "읽힌 글자가 없습니다."}</p></details>
+              <details><summary>화면 글자 인식 결과<Icon name="down" /></summary><p data-sc-ocr>{firstScene?.ocr ?? "인식된 글자 없음"}</p></details>
             </div>
           </div>
         )}
@@ -269,11 +269,11 @@ const backName = blog ? "네이버 블로그" : "인스타그램";
               <PostCover post={q} sizes="5rem" />
               <div><p class="pair-title"><a href={q.href}>{q.title}</a></p><p class="status">{FORMAT[q.format]}, <span class="num">{q.date}</span></p></div>
             </div>
-          )) : <p class="status">짝지어진 다른 플랫폼 게시물이 없습니다.</p>}
+          )) : <p class="status">같은 협찬 번호의 다른 게시물 없음</p>}
         </section>
         <nav class="prevnext" aria-label="게시일 순서">
-          <div><p class="after-h">이전 게시물</p>{prev ? <><p class="pn-title"><a href={prev.href} rel="prev">{prev.title}</a></p><p class="status num">{prev.date}</p></> : <p class="end">가장 오래된 게시물입니다.</p>}</div>
-          <div><p class="after-h">다음 게시물</p>{next ? <><p class="pn-title"><a href={next.href} rel="next">{next.title}</a></p><p class="status num">{next.date}</p></> : <p class="end">가장 최근 게시물입니다.</p>}</div>
+          <div><p class="after-h">이전 게시물</p>{prev ? <><p class="pn-title"><a href={prev.href} rel="prev">{prev.title}</a></p><p class="status num">{prev.date}</p></> : <p class="end">가장 오래된 게시물</p>}</div>
+          <div><p class="after-h">다음 게시물</p>{next ? <><p class="pn-title"><a href={next.href} rel="next">{next.title}</a></p><p class="status num">{next.date}</p></> : <p class="end">가장 최근 게시물</p>}</div>
         </nav>
       </div>
     </div>

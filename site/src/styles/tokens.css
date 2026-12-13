@@ -106,8 +106,7 @@
   --weight-hero: 700; /* 홈 첫 화면 한 줄 */
 
   /* 크기: rem 기준 16px. 라벨은 본문보다 한 단계 작게(W13).
-   * 8-9: 산세리프 제목은 같은 px에서 Garamond보다 크게 보여 제목 단계를 줄였다. 375 → 1440 사이는 화면 폭에 따라 늘어난다
-   *      (xl 20→22, 2xl 22→28, 3xl 28→38, display 32→48px). 본문(md·read)과 lg 이하는 그대로 */
+   * 넓은 화면에서는 제목이 화면 폭에 따라 늘어난다. 40rem 이하의 제목 단계는 아래에서 별도 지정 */
   --text-xs: 0.8125rem;
   --text-sm: 0.875rem;
   --text-md: 1rem;
@@ -279,7 +278,14 @@
   :root { --gutter: 24px; --section-gap: 64px; --gap-columns: 24px; }
 }
 @media (max-width: 40rem) {
-  :root { --gutter: 16px; --section-gap: 48px; --gap-columns: 16px; --header-height: 56px; }
+  :root {
+    --gutter: 16px; --section-gap: 48px; --gap-columns: 16px; --header-height: 56px;
+    --text-lg: var(--text-md);
+    --text-xl: 1.125rem;
+    --text-2xl: 1.25rem;
+    --text-3xl: 1.375rem;
+    --text-display: 1.5rem;
+  }
 }
 
 /* 움직임 줄이기: 모든 시간 토큰을 0으로. 그래프 배치는 빌드에서 고정하므로 정지 상태가 기본 */

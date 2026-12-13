@@ -130,9 +130,9 @@ function init(ui: Ui, island: Island) {
     if (ui.kind === "reel") {
       sub.textContent = note?.sub ?? "";
       sub.hidden = !note;
-      scr.textContent = note ? note.screen : "위키에 이 장면의 자막 정리가 없습니다.";
+      scr.textContent = note ? note.screen : "이 장면의 자막 정리 없음";
     }
-    $("[data-sc-ocr]", pv)!.textContent = sc.ocr ?? "읽힌 글자가 없습니다.";
+    $("[data-sc-ocr]", pv)!.textContent = sc.ocr ?? "인식된 글자 없음";
     const strip = $(`[data-chips="${CSS.escape(curVideo.dir)}"]`, pv);
     $$("[data-scene]", strip ?? pv).forEach((b, i) => {
       b.setAttribute("aria-current", String(Number(b.dataset.scene) === sc.id));
@@ -344,7 +344,7 @@ function init(ui: Ui, island: Island) {
       <div class="viewer-photo"><video controls playsinline preload="metadata" ${v.poster ? `poster="${esc(v.poster)}"` : ""} aria-label="${esc(`장면 ${sc.id}부터, ${v.label}`)}"><source src="${esc(v.src)}#t=${t}" type="video/mp4"></video></div>
       <div class="viewer-side"><p class="status num">${mmss(sc.start)}~${mmss(sc.end)}, ${esc(v.label)}</p>
       ${note ? `<p class="sub-text">${esc(note.sub)}</p><p class="status">${esc(note.screen)}</p>` : ""}
-      <details><summary>화면 글자 인식 결과</summary><p class="ocr">${esc(sc.ocr ?? "읽힌 글자가 없습니다.")}</p></details></div></div>`;
+      <details><summary>화면 글자 인식 결과</summary><p class="ocr">${esc(sc.ocr ?? "인식된 글자 없음")}</p></details></div></div>`;
     document.body.append(dlg);
     trapTab(dlg);
     dlg.addEventListener("close", () => {

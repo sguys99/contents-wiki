@@ -15,7 +15,7 @@ const prodNames = (d: Record<string, unknown>) => (Array.isArray(d.products) ? (
 ---
 <Base title="초안" current="drafts">
   <div class="wrap">
-    <header class="page-head"><h1>초안</h1><p>위키를 근거로 쓴 자사 컨텐츠 초안과 출처 목록입니다.</p></header>
+    <header class="page-head"><h1>초안</h1><p>위키를 바탕으로 쓴 자사 컨텐츠 초안과 출처 목록</p></header>
     {drafts.length ? (
       <div class="table-wrap" tabindex="0" role="region" aria-label="초안 표">
         <table class="dtable list-table">
@@ -34,6 +34,6 @@ const prodNames = (d: Record<string, unknown>) => (Array.isArray(d.products) ? (
           </tbody>
         </table>
       </div>
-    ) : <p class="status">아직 만든 초안이 없습니다.</p>}
+    ) : <p class="status">작성된 초안 없음</p>}
   </div>
 </Base>

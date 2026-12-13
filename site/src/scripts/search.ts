@@ -35,7 +35,7 @@ const base = () => {
   return b.endsWith("/") ? b : `${b}/`;
 };
 
-const HINT_EMPTY = "한 글자는 제목과 이름에서, 두 글자부터는 본문까지 찾습니다.";
+const HINT_EMPTY = "한 글자는 제목과 이름만 검색, 두 글자부터 본문도 검색";
 
 function build(): HTMLDialogElement {
   const d = document.createElement("dialog");
@@ -89,7 +89,7 @@ function ensureIndex(): Promise<void> {
     out.setAttribute("aria-busy", "true");
     // 400ms 안에 끝나면 "불러오는 중"을 보이지 않는다(01 6.3). 글자를 이미 쳤으면 그 자리에 보인다
     const slow = window.setTimeout(() => {
-      if (!index && input.value.trim()) status("색인을 불러오는 중입니다.");
+      if (!index && input.value.trim()) status("검색 색인 불러오는 중");
     }, 400);
     loading = loadData("search")
       .then((data) => {
@@ -115,12 +115,12 @@ function status(text: string) {
 
 function failState() {
   if (failed === "open") {
-    out.innerHTML = `<div class="search-fail" role="alert"><p id="q-status">검색 색인을 열 수 없습니다. 새로 고침해 주세요.</p><button class="tbtn" type="button" data-reload>새로 고침</button></div>`;
+    out.innerHTML = `<div class="search-fail" role="alert"><p id="q-status">검색 색인 열기 실패</p><button class="tbtn" type="button" data-reload>새로 고침</button></div>`;
     out.querySelector("[data-reload]")!.addEventListener("click", () => location.reload());
   } else {
-    out.innerHTML = `<div class="search-fail" role="alert"><p id="q-status">검색 색인을 불러오지 못했습니다.</p><button class="tbtn" type="button" data-retry>다시 불러오기</button></div>`;
+    out.innerHTML = `<div class="search-fail" role="alert"><p id="q-status">검색 색인 불러오기 실패</p><button class="tbtn" type="button" data-retry>다시 불러오기</button></div>`;
     out.querySelector("[data-retry]")!.addEventListener("click", () => {
-      status("색인을 불러오는 중입니다.");
+      status("검색 색인 불러오는 중");
       input.focus();
       ensureIndex();
     });
@@ -143,7 +143,7 @@ function run(force = false) {
   if (failed) return failState();
   if (!index) {
     if (out.getAttribute("aria-busy") !== "true") ensureIndex();
-    status("색인을 불러오는 중입니다.");
+    status("검색 색인 불러오는 중");
     return;
   }
   const groups = groupHits(search(index, q));
@@ -155,8 +155,8 @@ function run(force = false) {
 function render(groups: Group[], q: string, words: string[]) {
   if (!groups.length) {
     const one = words.every((w) => w.length < 2);
-    out.innerHTML = `<div class="search-none"><p id="q-status">"${esc(q.trim())}"에 맞는 결과가 없습니다.</p>${
-      one ? `<p class="hint">한 글자는 제목과 이름에서만 찾습니다. 한 글자 더 입력해 보세요.</p>` : ""
+    out.innerHTML = `<div class="search-none"><p id="q-status">"${esc(q.trim())}" 검색 결과 없음</p>${
+      one ? `<p class="hint">본문 검색은 두 글자부터 가능</p>` : ""
     }</div>`;
     return;
   }

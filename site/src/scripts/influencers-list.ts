@@ -67,11 +67,11 @@ function start(root: HTMLElement, data: PostsData) {
     if (document.activeElement !== q) q.value = st.q;
     const out = $("#i-out", root)!;
     if (!rows.length) {
-      out.innerHTML = `<div class="empty"><p>조건에 맞는 인플루언서가 없습니다.</p><button class="tbtn" type="button" data-clear>필터 지우기</button></div>`;
+      out.innerHTML = `<div class="empty"><p>조건에 맞는 인플루언서 없음</p><button class="tbtn" type="button" data-clear>필터 지우기</button></div>`;
     } else {
       out.innerHTML = `<div class="table-wrap" tabindex="0" role="region" aria-label="인플루언서 표"><table class="dtable list-table inf-table">
         <caption class="sr">인플루언서 ${rows.length}명${st.product ? `, ${esc(products.find((p) => p.slug === st.product)?.full_name)} 게시물만 셈` : ""}</caption>
-        <thead><tr>${head("name", "이름", "first")}<th scope="col">핸들</th>${head("posts", "게시물", "num")}${COLS.map(([k, l]) => head(k, l, "num")).join("")}${head("recent", "최근 게시일", "num")}</tr></thead>
+        <thead><tr>${head("name", "이름", "first")}<th scope="col" class="handles">핸들</th>${head("posts", "게시물", "num")}${COLS.map(([k, l]) => head(k, l, "num")).join("")}${head("recent", "최근 게시일", "num")}</tr></thead>
         <tbody>${rows
           .map(
             (r) => `<tr><th scope="row" class="first t"><a href="${base}p/${r.h}/">${esc(r.name)}</a></th>
@@ -79,7 +79,7 @@ function start(root: HTMLElement, data: PostsData) {
             <td class="num nowrap">${r.recent ?? '<span class="none">-</span>'}</td></tr>`,
           )
           .join("")}</tbody></table></div>
-        <p class="status table-note">좋아요는 ${esc(data.basis.latest_collected_at ?? "")}까지 수집한 값입니다. 포맷마다 따로 평균을 냈습니다.</p>`;
+        <p class="status table-note">수집 시점의 좋아요 수로 포맷별 평균 계산${data.basis.latest_collected_at ? ` (최종 수집 ${esc(data.basis.latest_collected_at)})` : ""}</p>`;
     }
     const qs = infQueryString(st);
     history.replaceState(history.state, "", `${location.pathname}${qs ? `?${qs}` : ""}${location.hash}`);
@@ -106,7 +106,7 @@ function start(root: HTMLElement, data: PostsData) {
       const col = b.dataset.sort as InfSortKey;
       set({ ...st, sort: nextInfSort(st.sort, col) }, () => $(`[data-sort="${col}"]`, root));
       const asc = st.sort.endsWith("-asc");
-      announce(`${SORT_LABEL[col]} ${col === "name" ? (asc ? "가나다 순" : "가나다 역순") : asc ? "오름차순" : "내림차순"}으로 정렬했습니다`);
+      announce(`${SORT_LABEL[col]} ${col === "name" ? (asc ? "가나다 순" : "가나다 역순") : asc ? "오름차순" : "내림차순"} 정렬`);
     } else if (b.hasAttribute("data-clear")) set({ ...st, product: "", q: "" }, () => q);
   });
   draw();

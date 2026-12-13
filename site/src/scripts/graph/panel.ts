@@ -137,7 +137,7 @@ function body(m: GraphModel, n: GraphNode, o: PanelOpts): string {
           row("게시물", `${nf(ps.length)}건`),
           row("제품", [...new Set(ps.flatMap((p) => productsOfPost(m, p)))].map((p) => sel(p, productName(p))).join(", ")),
         ].join("")}</dl>`,
-        n.bridge ? `<p class="gp-note">두 제품을 모두 다뤘습니다.</p>` : "",
+        n.bridge ? `<p class="gp-note">두 제품을 모두 다룬 인플루언서</p>` : "",
         `<p class="gp-go"><a class="btn-line" href="${esc(n.href)}">인플루언서 페이지</a></p>`,
         sec("게시물", postList(m, ps, null)),
       ].join("");
@@ -151,7 +151,7 @@ function body(m: GraphModel, n: GraphNode, o: PanelOpts): string {
         title(n.name),
         n.avoid ? `<p class="gp-avoid"><span class="gp-avoid__mark" aria-hidden="true"></span>회사 피할 표현. ${esc(m.data.avoid[n.name] ?? "")}</p>` : "",
         `<dl class="gp-dl">${[row("게시물", `${nf(n.count)}건`), row("제품별", fams)].join("")}</dl>`,
-        n.common ? `<p class="gp-note">게시물 10건 이상에 붙은 흔한 태그입니다.</p>` : "",
+        n.common ? `<p class="gp-note">게시물 10건 이상에 붙은 태그</p>` : "",
         `<p class="gp-go"><a class="btn-line" href="${base}posts/?tag=${encodeURIComponent(n.name)}">게시물 목록에서 보기</a></p>`,
         sec("함께 붙은 태그", co.length ? `<ul class="gp-tags">${co.map((c) => `<li>${sel(c.tag, c.tag.name)}<span class="gp-sub">${nf(c.n)}</span></li>`).join("")}</ul>` : ""),
         sec(

@@ -1,6 +1,6 @@
 // 데이터 파일 불러오기 (03 6절, 7-9). versions.json(no-cache) → {이름}.vpe?v={해시} → 열기 → JSON.
 // 배포 파일은 VPE1 봉투(05 4절, 7-12 encrypt.mjs)이고 저장된 K_enc로 푼다. 개발 서버·암호화 전 빌드는 gzip(JSON) 그대로라 바로 푼다.
-// 풀지 못하면(키 없음, kid 다름, 태그 불일치, gzip 오류) DataOpenError: 그 영역만 "열 수 없습니다"(05 6절 표). 복호화 실패로는 키를 지우지 않는다.
+// 풀지 못하면(키 없음, kid 다름, 태그 불일치, gzip 오류) DataOpenError: 그 영역만 "열기 실패"(05 6절 표). 복호화 실패로는 키를 지우지 않는다.
 import { browserStores, readKey } from "../lib/keystore.ts";
 import { b64decode, gunzip, importDecryptKey, isEnvelope, openEnvelope, parseHead, utf8 } from "../lib/vpe.ts";
 import type { BoardData, PostsData } from "../lib/list-logic.ts";
@@ -11,7 +11,7 @@ import { STATE_TEXT } from "../lib/page-text.ts";
 type Name = "posts" | "board" | "search" | "graph";
 type Shape = { posts: PostsData; board: BoardData; search: SearchData; graph: GraphData };
 
-/** 받은 파일을 열지 못함(암호문을 풀 수 없음). 받기 실패(네트워크·404)와 화면 문장이 다르다(01 6.1 "검색 색인을 열 수 없습니다") */
+/** 받은 파일을 열지 못함(암호문을 풀 수 없음). 받기 실패(네트워크·404)와 화면 문장이 다르다(01 6.1 "검색 색인 열기 실패") */
 export class DataOpenError extends Error {
   override name = "DataOpenError";
 }
@@ -64,7 +64,7 @@ export function loadData<N extends Name>(name: N): Promise<Shape[N]> {
 }
 
 /**
- * 데이터 영역 불러오기 상태(02 10절, 01 6.3): 영역에 aria-busy, 400ms가 넘으면 "불러오는 중입니다.", 실패하면 failBox.
+ * 데이터 영역 불러오기 상태(02 10절, 01 6.3): 영역에 aria-busy, 400ms가 넘으면 "불러오는 중", 실패하면 failBox.
  * 성공하면 render를 부른다
  */
 export async function withData<T>(region: HTMLElement, what: string, load: () => Promise<T>, render: (data: T) => void) {
@@ -73,7 +73,7 @@ export async function withData<T>(region: HTMLElement, what: string, load: () =>
     if (region.getAttribute("aria-busy") === "true" && !region.querySelector(".loading")) {
       const p = document.createElement("p");
       p.className = "loading";
-      p.textContent = "불러오는 중입니다.";
+      p.textContent = STATE_TEXT.loading;
       region.replaceChildren(p);
     }
   }, 400);

@@ -447,7 +447,7 @@ export function remarkVpWiki(options: VpWikiOptions = {}) {
         const add: RootContent[] = [grid];
         if (rest.length) {
           n.children = [head, ...rest];
-          add.push({ type: "paragraph", children: [{ type: "text", value: `축소본이 없는 자료 ${rest.length}개는 파일 이름만 적습니다.` }] } as RootContent, n);
+          add.push({ type: "paragraph", children: [{ type: "text", value: `축소본이 없는 자료 ${rest.length}개는 파일 이름만 표시` }] } as RootContent, n);
         }
         kids.splice(i, 1, ...add);
         i += add.length - 1;

@@ -6,9 +6,10 @@
 // - reason 안내 줄: expired / rotated / logout
 // - 빈 칸: 그 칸에 aria-invalid + 안내, 초점
 // - 확인 중: 단추 aria-busy + "확인 중"
-// - 틀림: "아이디 또는 비밀번호가 맞지 않습니다. 남은 시도 N번." 비밀번호 칸 선택
+// - 틀림: "아이디 또는 비밀번호 불일치. 남은 시도 N회" 비밀번호 칸 선택
 // - 잠금: 5번 틀리면 30초, 초마다 남은 시간
 // - WebCrypto 없음: 폼 대신 안내 문장
+import { STATE_TEXT } from "../lib/page-text.ts";
 import { setTheme, syncThemeButtons, watchTheme, type ThemeChoice } from "./theme.ts";
 import { addFail, browserStores, clearFails, lockLeft, makeRecord, readFails, safeNext, saveKey } from "../lib/keystore.ts";
 import { VERIFIER_PATH, b64decode, b64url, deriveEncKey, importDecryptKey, openEnvelope, utf8, type KdfParams } from "../lib/vpe.ts";
@@ -30,9 +31,9 @@ const base = document.body.dataset.base ?? "/";
 const params = new URLSearchParams(location.search);
 
 const REASONS: Record<string, string> = {
-  expired: "로그인 기간 7일이 지났습니다. 다시 로그인하면 보던 페이지로 돌아갑니다.",
-  rotated: "비밀번호가 바뀌었습니다. 새 비밀번호로 로그인해 주세요.",
-  logout: "로그아웃했습니다.",
+  expired: "로그인 기간 7일 만료. 다시 로그인하면 보던 페이지로 이동",
+  rotated: "비밀번호 변경됨. 새 비밀번호로 로그인",
+  logout: "로그아웃 완료",
 };
 const reason = REASONS[params.get("reason") ?? ""];
 if (reason) {
@@ -54,7 +55,7 @@ const perf = { kdfMs: 0 };
 (window as unknown as { __vpLogin: typeof perf }).__vpLogin = perf;
 
 let lockTimer = 0;
-const LOCKED = "5번 틀려서 잠시 잠갔습니다.";
+const LOCKED = "로그인 5회 실패로 일시 잠금.";
 export const loginUi = {
   /** 같은 사이트 안의 돌아갈 곳. 바깥 주소·로그인 화면·이상한 값은 홈 */
   next(): string {
@@ -67,7 +68,7 @@ export const loginUi = {
     btn.textContent = on ? "확인 중" : "로그인";
   },
   wrong(left: number) {
-    say(`아이디 또는 비밀번호가 맞지 않습니다. 남은 시도 ${left}번.`);
+    say(`아이디 또는 비밀번호 불일치. 남은 시도 ${left}회`);
     pw.setAttribute("aria-invalid", "true");
     pw.select();
     pw.focus();
@@ -80,10 +81,10 @@ export const loginUi = {
       for (const el of [id, pw, remember, btn]) el.disabled = locked;
       if (locked) {
         if (alertEl.textContent !== LOCKED) say(LOCKED);
-        leftEl.textContent = ` ${left}초 뒤에 다시 시도해 주세요.`;
+        leftEl.textContent = ` ${left}초 후 다시 시도 가능`;
         lockTimer = window.setTimeout(tick, 1000);
       } else {
-        say("잠금이 풀렸습니다. 다시 로그인해 주세요.");
+        say("잠금 해제. 다시 로그인 가능");
         id.focus();
       }
     };
@@ -94,7 +95,7 @@ export const loginUi = {
     const p = document.createElement("p");
     p.className = "login-alert";
     p.setAttribute("role", "alert");
-    p.textContent = "이 브라우저에서는 열 수 없습니다. 최신 Chrome, Safari, Firefox로 열어 주세요.";
+    p.textContent = STATE_TEXT.noCrypto;
     form.replaceWith(p);
   },
   /** 확인: 맞으면 키를 저장하고 true. 틀리면 false(실패 세기·잠금은 부르는 쪽) */
@@ -128,7 +129,7 @@ form.addEventListener("submit", async (e) => {
   if (btn.disabled) return;
   if (!id.value.trim() || !pw.value) {
     const f = !id.value.trim() ? id : pw;
-    say(f === id ? "아이디를 입력해 주세요." : "비밀번호를 입력해 주세요.");
+    say(f === id ? "아이디 입력 필요" : "비밀번호 입력 필요");
     f.setAttribute("aria-invalid", "true");
     f.focus();
     return;
@@ -142,7 +143,7 @@ form.addEventListener("submit", async (e) => {
     // 저장소가 막힌 경우 등. 틀린 비밀번호와 구별해 알린다
     console.warn(err);
     loginUi.setBusy(false);
-    say("브라우저 저장소를 쓸 수 없어 로그인하지 못했습니다. 사생활 보호 설정을 확인해 주세요.");
+    say("브라우저 저장소 접근 불가. 사생활 보호 설정 확인 필요");
     return;
   }
   if (ok) {

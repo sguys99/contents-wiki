@@ -105,7 +105,7 @@ a:visited { color: var(--link); }
 .mmenu { border-top: var(--rule-hair) solid var(--rule); background: var(--surface); padding-block: var(--space-md) var(--space-xl); }
 .mmenu[hidden] { display: none; }
 .mmenu-nav { display: grid; }
-.mmenu-nav a { font-size: var(--text-xl); font-weight: 500; letter-spacing: var(--tracking-heading); color: var(--ink); text-decoration: none; padding-block: var(--space-sm); border-bottom: var(--rule-hair) solid var(--rule); }
+.mmenu-nav a { font-size: var(--text-md); font-weight: 500; color: var(--ink); text-decoration: none; padding-block: var(--space-sm); min-height: 44px; border-bottom: var(--rule-hair) solid var(--rule); }
 .mmenu-nav a:not([href]) { color: var(--ink-muted); }
 .mmenu-nav a[aria-current="page"] { text-decoration: underline; text-decoration-thickness: 1px; }
 .mmenu-label { font-size: var(--text-sm); color: var(--ink-muted); margin-top: var(--space-lg); }
@@ -152,7 +152,7 @@ a:visited { color: var(--link); }
 .check .n { margin-left: auto; color: var(--ink-muted); font-variant-numeric: tabular-nums lining-nums; }
 .frame { position: relative; display: block; background: var(--photo-well); overflow: hidden; }
 .frame img, .frame video { display: block; width: 100%; height: 100%; object-fit: cover; } /* GIF 루프 영상도 틀을 채운다(8-3 B1) */
-.frame.is-failed::after { content: "사진을 불러오지 못했습니다"; position: absolute; inset: 0; display: grid; place-items: center; font-size: var(--text-xs); color: var(--ink-muted); background: var(--surface-2); }
+.frame.is-failed::after { content: "사진 불러오기 실패"; position: absolute; inset: 0; display: grid; place-items: center; font-size: var(--text-xs); color: var(--ink-muted); background: var(--surface-2); }
 .r45 { aspect-ratio: var(--ratio-portrait); }
 .r32 { aspect-ratio: var(--ratio-landscape); }
 .r11 { aspect-ratio: var(--ratio-square); }
@@ -667,6 +667,10 @@ html:has(body.has-tray) { scroll-padding-bottom: 6rem; } /* 띠가 화면 아래
   .login-night img { object-position: 50% 42%; }
 }
 @media (max-width: 40rem) {
+  .toc-m summary, .toc-m a { font-size: var(--text-xs); }
+  .toc-m a { display: flex; align-items: center; min-height: 44px; }
+  .page-head { padding-block: var(--space-xl) var(--space-lg); gap: var(--space-xs); }
+  .page-head p, .card-title { font-size: var(--text-sm); }
   .tools > :not(.menu-btn):not([data-open-search]) { display: none; }
   .tool { min-height: 44px; min-width: 44px; justify-content: center; }
   .head-in { gap: var(--space-md); }
@@ -740,7 +744,6 @@ html:has(body.has-menu) { overflow-y: hidden; }
 .bare-head .head-in { min-height: var(--header-height); }
 .state { padding-block: var(--space-3xl) var(--space-2xl); display: grid; gap: var(--space-lg); justify-items: start; }
 .state h1 { font-size: var(--text-3xl); }
-.state h1 .nw { white-space: nowrap; } /* 좁은 화면에서 "열 / 수 없습니다"로 갈리지 않게 */
 .state p { color: var(--ink-2); max-width: var(--f-measure); }
 
 /* 읽기 화면(7-8에서 화면별로 다듬는 최소 틀) */
@@ -800,7 +803,7 @@ cite.ref { color: var(--ink-2); }
 .post-layout.no-pane { grid-template-columns: 10rem minmax(0, var(--f-measure)); }
 .pane > [hidden] { display: none; }
 .vid-pick { display: flex; flex-wrap: wrap; gap: var(--space-2xs); }
-.pv-frame.is-failed::after { content: "영상을 불러오지 못했습니다"; position: absolute; inset: 0; display: grid; place-items: center; font-size: var(--text-xs); color: var(--ink-muted); background: var(--surface-2); }
+.pv-frame.is-failed::after { content: "영상 불러오기 실패"; position: absolute; inset: 0; display: grid; place-items: center; font-size: var(--text-xs); color: var(--ink-muted); background: var(--surface-2); }
 .pv-frame { position: relative; }
 .pp-frame[hidden] { display: none; }
 .pp-of { color: var(--ink-muted); font-size: var(--text-xs); }
@@ -1131,8 +1134,22 @@ cite.ref { color: var(--ink-2); }
   .posts-table .first { position: sticky; left: 0; z-index: 1; width: 9rem; max-width: 9rem; background: var(--surface); box-shadow: inset -1px 0 0 var(--rule); padding-right: var(--space-sm); }
   .posts-table tbody tr:hover .first { background: var(--surface-2); }
   .posts-table .first + * { padding-left: var(--space-sm); }
-  .inf-table .first { position: sticky; left: 0; z-index: 1; width: 8.5rem; max-width: 8.5rem; background: var(--surface); box-shadow: inset -1px 0 0 var(--rule); padding-right: var(--space-sm); overflow-wrap: anywhere; }
-  .inf-table .first + * { padding-left: var(--space-sm); }
+  .inf-table .first {
+    position: sticky; left: 0; z-index: 1;
+    /* 좌우 여백·핸들·게시물 수에 15rem을 남기고, 표 자동 배치에도 이름 칸의 최소 폭 유지 */
+    --name-width: clamp(8.75rem, 100vw - 15rem, 10.5rem);
+    width: var(--name-width); min-width: var(--name-width);
+    background: var(--surface); box-shadow: inset -1px 0 0 var(--rule); padding-right: var(--space-xs);
+  }
+  .inf-table th.t a {
+    display: block; font-size: var(--text-sm); line-height: 1.4; text-wrap: balance; overflow-wrap: anywhere;
+    padding-block: var(--space-sm); margin-block: calc(-1 * var(--space-sm));
+  }
+  .inf-table thead th { font-size: var(--text-xs); padding-block: var(--space-2xs); }
+  .inf-table .sortbtn { min-height: 44px; min-width: 44px; gap: 0; }
+  .inf-table .sortbtn .ic { width: 14px; height: 14px; }
+  .inf-table .handles, .inf-table .handles + .num { width: 1%; padding-right: var(--space-xs); }
+  .inf-table .handles { padding-left: var(--space-xs); }
   .inf-table tbody tr:hover .first { background: var(--surface-2); }
   .ltools .field, .ltools .field:nth-child(2) { width: 100%; }
   .prod-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-lg) var(--space-md); }

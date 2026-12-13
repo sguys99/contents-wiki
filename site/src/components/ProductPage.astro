@@ -11,7 +11,6 @@ import { pictureHtml } from "../lib/html.ts";
 import Toc from "./Toc.astro";
 import PostCard from "./PostCard.astro";
 import { GAP_TERM, GAP_SHORT, GAP_DESC } from "../lib/names.ts";
-import { withJosa } from "../lib/josa.ts";
 
 interface Props { id: string }
 const { id } = Astro.props;
@@ -30,7 +29,7 @@ const hasCompare = body.split("\n").some((l) => l.trim() === `## ${GAP_TERM}`);
 if (!hasCompare && !posts.length && pr.points.length) {
   const labeled = pr.points.some((x) => x.label);
   const items = pr.points.map((x) => `- ${labeled ? (x.label ?? "") : x.md}`).filter((l) => l.trim() !== "-").join("\n");
-  const block = `## ${GAP_TERM}\n\n협찬 전인 제품이라 ${withJosa(GAP_SHORT, "을/를")} 고르지 않았습니다. 아래는 첫 협찬 브리핑에 쓸 회사 자료의 셀링포인트입니다.\n\n${items}\n`;
+  const block = `## ${GAP_TERM}\n\n협찬 전 제품으로, 첫 협찬 브리핑을 위한 회사 자료의 셀링포인트만 표시\n\n${items}\n`;
   const at = body.search(/^\[\^\d+\]:/m);
   body = at < 0 ? `${body}\n\n${block}` : `${body.slice(0, at)}${block}\n${body.slice(at)}`;
 }
@@ -39,7 +38,7 @@ let { html, headings } = await renderWiki(base, body, entry.file);
 const gapSlug = headings.find((x) => x.depth === 2 && x.text.trim() === GAP_TERM)?.slug;
 if (gapSlug)
   html = html.replace(`<h2 id="${gapSlug}">${GAP_TERM}</h2>`, () =>
-    `<h2 id="gaps" class="gaps-h">${GAP_TERM}</h2><p class="gaps-desc">${GAP_DESC}입니다.</p>` + (span ? `<p class="status gaps-span">${span}</p>` : ""),
+    `<h2 id="gaps" class="gaps-h">${GAP_TERM}</h2><p class="gaps-desc">${GAP_DESC}</p>` + (span ? `<p class="status gaps-span">${span}</p>` : ""),
   );
 headings = headings.map((x) => (x.slug === gapSlug ? { ...x, slug: "gaps" } : x));
 const toc = headings.filter((x) => x.depth === 2);
@@ -89,6 +88,6 @@ const titles = distinctTitles(posts);
           </div>
         )}
       </>
-    ) : <p class="status">이 제품의 협찬 게시물이 아직 없습니다.</p>}
+    ) : <p class="status">협찬 게시물 없음</p>}
   </section>
 </article>

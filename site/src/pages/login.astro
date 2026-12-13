@@ -24,7 +24,7 @@ const THEMES = [["light", "밝게", "sun"], ["dark", "어둡게", "moon"], ["sys
   <div class="login-side">
     <span class="wm" role="img" aria-label="VANAPLACE"></span>
     <div class="login-main">
-      <div><h1>협찬 게시물 위키</h1><p class="lede">바나플레이스 마케팅과 디자인 팀이 쓰는 내부 사이트입니다.</p></div>
+      <div><h1>협찬 게시물 위키</h1><p class="lede">바나플레이스 마케팅·디자인 팀 전용</p></div>
       <p class="login-reason" id="login-reason" hidden></p>
       <form class="login-form" id="login-form" novalidate>
         <div class="field"><label class="label" for="login-id">아이디</label><input class="input" id="login-id" name="username" autocomplete="username" required aria-describedby="login-alert"></div>
@@ -34,7 +34,7 @@ const THEMES = [["light", "밝게", "sun"], ["dark", "어둡게", "moon"], ["sys
         <p class="login-alert" id="login-alert"><span id="login-msg" role="alert"></span><span id="login-left"></span></p>
         <button class="btn" type="submit">로그인</button>
       </form>
-      <p class="login-note">기억을 끄면 이 탭을 닫을 때 로그아웃됩니다.</p>
+      <p class="login-note">선택 해제 시 탭을 닫으면 로그아웃</p>
     </div>
     <div class="login-tools theme">
       <button class="tool" type="button" data-theme-btn aria-expanded="false" aria-controls="theme-pop"><span class="ic i-monitor" aria-hidden="true"></span><span>테마</span></button>
@@ -43,7 +43,6 @@ const THEMES = [["light", "밝게", "sun"], ["dark", "어둡게", "moon"], ["sys
       </div>
     </div>
   </div>
-  <noscript><p class="noscript">로그인하려면 자바스크립트를 켜야 합니다.</p></noscript>
   <script type="application/json" id="vp-kdf" set:html="{}"></script>
 </Base>
 <script>import "../scripts/login-ui.ts";</script>

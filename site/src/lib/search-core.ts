@@ -240,7 +240,7 @@ export function groupHits(hits: Hit[]): Group[] {
 
 /** 02 10절 알림 문장 */
 export function announce(groups: Group[]): string {
-  if (!groups.length) return "결과가 없습니다";
+  if (!groups.length) return "검색 결과 없음";
   return groups.map((g) => `${g.label} ${g.hits.length}건`).join(", ");
 }
 

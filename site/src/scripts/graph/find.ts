@@ -55,7 +55,7 @@ export function bindFind(m: GraphModel, o: { getExtra(): PostsData | null; choos
               `<li id="gfind-o${i}" role="option" aria-selected="false" data-id="${esc(h.node.id)}"><span class="gfind__n">${esc(h.node.name)}${h.via ? `<span class="gfind__via">${esc(h.via)}</span>` : ""}</span><span class="gfind__k">${h.kind}</span></li>`,
           )
           .join("")
-      : `<li class="gfind__empty" role="option" aria-disabled="true" aria-selected="false">"${esc(q.trim())}"에 맞는 항목이 없습니다.</li>`;
+      : `<li class="gfind__empty" role="option" aria-disabled="true" aria-selected="false">"${esc(q.trim())}" 검색 결과 없음</li>`;
     open(true);
     paint();
   }

@@ -2,10 +2,15 @@
 import { describe, expect, it } from "vitest";
 import { splitQuote, quoteCopyText, rowCopyText, quoteSource, splitLocations } from "./remark-vp-blocks.ts";
 import { parseGaps, parsePoints, splitGap, boldLead, distinctTitles, recentPosts, boardCount, countChecks, type PostInfo, type SiteData } from "./site-data.ts";
-import { firstSentence, liftLede, dropHeading, liftGaps, sceneNotes, draftFiles, overviewBlurb, instaTitle, plainInlineCode } from "./page-text.ts";
+import { STATE_TEXT, firstSentence, liftLede, dropHeading, liftGaps, sceneNotes, draftFiles, overviewBlurb, instaTitle, plainInlineCode } from "./page-text.ts";
 import type { PostMedia } from "./post-media.ts";
 
 const STEM = "20260306-insta-lalajipbop-DVi-5NAEtK2";
+
+it("데이터 영역 실패 문장(01 6.3)", () => {
+  expect(STATE_TEXT.dataFail("그래프")).toBe("그래프 불러오기 실패");
+  expect(STATE_TEXT.dataFail("게시물")).toBe("게시물 불러오기 실패");
+});
 
 describe("인용 복사 글자(02 7.2)", () => {
   it("위치 괄호를 떼고 게시물 링크를 붙인다", () => {

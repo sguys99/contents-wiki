@@ -9,7 +9,7 @@ function bindReload(el: ParentNode) {
   el.querySelectorAll("[data-state-reload]").forEach((b) => b.addEventListener("click", () => location.reload()));
 }
 
-/** 페이지 복호화 실패: <main>을 비우고 "이 페이지를 열 수 없습니다." + 새로 고침, 다시 로그인(돌아올 곳 next, 누르면 저장된 키를 지움) */
+/** 페이지 복호화 실패: <main>을 비우고 "페이지 열기 실패" + 새로 고침, 다시 로그인(돌아올 곳 next, 누르면 저장된 키를 지움) */
 export function showDecryptFail() {
   const main = document.getElementById("main");
   const box = tpl("vp-state-decrypt");
@@ -43,7 +43,7 @@ export function showLoading(): () => void {
   };
 }
 
-/** 데이터 영역 실패(시안 failBox): "{what}을 불러오지 못했습니다." + 다시 불러오기 */
+/** 데이터 영역 실패(시안 failBox): "{what} 불러오기 실패" + 다시 불러오기 */
 export function failBox(el: Element, what: string) {
   const box = tpl("vp-state-fail");
   if (!box) return;

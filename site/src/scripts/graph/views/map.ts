@@ -228,11 +228,11 @@ export const mount: MountView = (ctx) => {
       const last = names.at(-1)!;
       const head = names.length === 2 ? withJosa(names[0], "과/와") + " " + last : names.join("·");
       el("text", { class: "t-note lo-hide", "text-anchor": "middle" }, lb).textContent = `${withJosa(head, "은/는")} ${f.posts.length}건 모두`;
-      el("text", { class: "t-note lo-hide", "text-anchor": "middle", y: 20 }, lb).textContent = "한 게시물에 함께 나옵니다";
+      el("text", { class: "t-note lo-hide", "text-anchor": "middle", y: 20 }, lb).textContent = "한 게시물에 함께 등장";
     }
     if (ferries.length) {
       const lb = el("g", { class: "lb", "data-x": 0, "data-y": 556 }, a);
-      el("text", { class: "t-note", "text-anchor": "middle" }, lb).textContent = `${ferries.length}명은 두 제품을 모두 다뤘습니다`;
+      el("text", { class: "t-note", "text-anchor": "middle" }, lb).textContent = `두 제품을 모두 다룬 인플루언서 ${ferries.length}명`;
     }
     notes.push({ g: a, for: "map" });
     const c = el("g", { class: "note" }, gAnnot);
@@ -289,7 +289,7 @@ export const mount: MountView = (ctx) => {
     if (row) {
       const n = m.tags.length - tagFit.size;
       row.style.visibility = topic && tagFit.size && n > 0 ? "" : "hidden";
-      row.lastChild!.textContent = `이름을 숨긴 주제 ${n}개, 가리키면 보입니다`;
+      row.lastChild!.textContent = `숨긴 주제 ${n}개, 가리키면 이름 표시`;
     }
   };
   /** 주제 모드 낱말 자리(판 좌표). 실은 낱말은 다시 푼 자리, 나머지는 빌드 자리 */
@@ -684,15 +684,15 @@ export const mount: MountView = (ctx) => {
     if (lay === "topic") {
       const left = fams.find((f) => f.side < 0);
       const right = fams.find((f) => f.side > 0);
-      lede.innerHTML = `<h2 class="gmap__h">주제</h2><p>게시물 2건 이상에 붙은 주제 ${m.tags.length}개입니다.${nar ? " 많이 붙은 순입니다. 누르면 그 주제가 붙은 게시물이 펼쳐집니다." : ` 왼쪽으로 갈수록 ${esc(left ? familyName(m, left.key) : "")}, 오른쪽으로 갈수록 ${esc(right ? familyName(m, right.key) : "")} 게시물에 많이 붙은 주제입니다. 위로 갈수록 건수가 많습니다.`}</p>`;
+      lede.innerHTML = `<h2 class="gmap__h">주제</h2><p>게시물 2건 이상에 붙은 주제 ${m.tags.length}개.${nar ? " 게시물 수가 많은 순. 주제를 누르면 관련 게시물 표시" : ` 왼쪽은 ${esc(left ? familyName(m, left.key) : "")}, 오른쪽은 ${esc(right ? familyName(m, right.key) : "")} 게시물에 자주 붙은 주제. 위쪽일수록 게시물 수가 많음`}</p>`;
     } else if (lay === "focus" && st.focus) {
       const f = m.family.get(st.focus)!;
-      lede.innerHTML = `<p class="gmap__crumb"><button type="button" class="gmap__out" data-out>전체 지도</button><b>${esc(familyName(m, f.key))}</b><span>${f.people.length}명이 ${f.posts.length}건을 올렸습니다. 사람별로 묶고 게시일 순으로 놓았습니다.</span></p>`;
+      lede.innerHTML = `<p class="gmap__crumb"><button type="button" class="gmap__out" data-out>전체 지도</button><b>${esc(familyName(m, f.key))}</b><span>인플루언서 ${f.people.length}명, 게시물 ${f.posts.length}건. 사람별로 묶어 게시일순 정렬</span></p>`;
     } else {
       const per = fams.map((f) => `${esc(familyName(m, f.key))} ${f.people.length}명 ${f.posts.length}건`).join(", ");
       lede.innerHTML = nar
         ? `<p class="gmap__vcap"><b>${esc(familyName(m, vineFam))}</b> ${m.family.get(vineFam)!.people.length}명 ${m.family.get(vineFam)!.posts.length}건</p>`
-        : `<h2 class="gmap__h">제품별 인플루언서와 게시물</h2><p>협찬 게시물 ${m.posts.length}건을 제품, 인플루언서, 게시물 순으로 이었습니다. ${per}.</p>`;
+        : `<h2 class="gmap__h">제품별 인플루언서와 게시물</h2><p>협찬 게시물 총 ${m.posts.length}건. ${per}</p>`;
     }
     pick.hidden = lay !== "vine";
     if (lay === "vine")
@@ -712,8 +712,8 @@ export const mount: MountView = (ctx) => {
     key.innerHTML = `<p class="gmap__krow">${tones.map((p) => `<span class="gmap__sw" style="background:var(--data-${p.tone})" aria-hidden="true"></span>${esc(productName(p))}`).join(" ")}</p>
       ${two ? `<p class="gmap__krow"><svg class="gmap__ksv" viewBox="-7 -7 14 14" aria-hidden="true">${two.products.slice(0, 2).map((id, i) => `<path d="M0,-6A6,6 0 0 ${i} 0,6Z" style="fill:var(--data-${(m.node.get(id) as ProductNode).tone})"/>`).join("")}</svg>${esc(withJosa(familyName(m, two.key), "이/가"))} 함께 나온 게시물</p>` : ""}
       <p class="gmap__krow"><svg class="gmap__ksv" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="5" class="k-fill"/></svg>블로그 <svg class="gmap__ksv" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="4.5" class="k-ring"/></svg>캐러셀 <svg class="gmap__ksv" viewBox="-7 -7 14 14" aria-hidden="true"><circle r="4.5" class="k-ring"/><circle r="1.6" class="k-fill"/></svg>릴스</p>
-      <p class="gmap__krow is-muted">점 크기는 좋아요 수입니다. 같은 포맷끼리 비교해 주세요.</p>
-      ${lay === "map" ? `<p class="gmap__krow is-muted">제품을 누르면 그 제품만 펼칩니다.${lo ? " 게시물 이름은 확대하거나 가리키면 보입니다." : ""}</p>` : ""}`;
+      <p class="gmap__krow is-muted">점이 클수록 좋아요가 많음. 같은 포맷끼리만 비교</p>
+      ${lay === "map" ? `<p class="gmap__krow is-muted">제품을 누르면 해당 제품만 표시${lo ? ". 확대하거나 가리키면 게시물 제목 표시" : ""}</p>` : ""}`;
   };
   const renderTopicList = () => {
     const on = narrowNow() && st.topic;

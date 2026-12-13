@@ -733,11 +733,11 @@ export const mount: MountView = (ctx) => {
     let html = "";
     if (st.topic && n?.kind === "tag") {
       const t = n as TagNode;
-      html = `<h2 class="gtool__h">${esc(t.name)}</h2>${t.avoid ? '<p class="gtool__avoid">회사 피할 표현</p>' : ""}<p class="gtool__lede">게시물 ${t.count}건에 붙은 주제입니다.</p>
+      html = `<h2 class="gtool__h">${esc(t.name)}</h2>${t.avoid ? '<p class="gtool__avoid">회사 피할 표현</p>' : ""}<p class="gtool__lede">관련 게시물 ${t.count}건</p>
         <dl class="gtool__dl">${fams.map((f) => `<div><dt>${esc(familyName(m, f.key))}</dt><dd>${t.by[f.key] ?? 0}건</dd></div>`).join("")}</dl>
         <h3 class="gtool__h3">함께 붙은 태그</h3><ul class="gtool__tags">${coTags(m, t.id, 10).map((c) => `<li><button type="button" class="gtool__link" data-sel="${esc(c.tag.id)}">${esc(c.tag.name)}</button> ${c.n}</li>`).join("")}</ul>`;
     } else if (st.topic) {
-      html = `<h2 class="gtool__h">주제</h2><p class="gtool__lede">게시물 2건 이상에 붙은 주제 ${m.tags.length}개${tagsShown.size < m.tags.length ? ` 중 ${tagsShown.size}개(건수가 많은 것과 회사 피할 표현)` : ""}를 원판 안에 놓았습니다.${tagsShown.size < m.tags.length ? " 나머지는 목록으로 보기에서 볼 수 있습니다." : ""} 각 주제는 해당 게시물 가까이에 있고 글자가 클수록 건수가 많습니다. 주제를 고르면 그 게시물로 선이 모입니다.</p>
+      html = `<h2 class="gtool__h">주제</h2><p class="gtool__lede">게시물 2건 이상에 붙은 주제 ${m.tags.length}개${tagsShown.size < m.tags.length ? ` 중 ${tagsShown.size}개 표시(자주 쓰인 주제와 회사가 피하는 표현)` : ""}.${tagsShown.size < m.tags.length ? " 전체 주제는 ‘목록으로 보기’에서 확인." : ""} 글자가 클수록 게시물 수가 많음. 주제를 고르면 관련 게시물과 선으로 연결</p>
         <h3 class="gtool__h3">많이 붙은 주제</h3><ul class="gtool__tags">${[...m.tags].sort((a, b) => b.count - a.count).slice(0, 12).map((t) => `<li><button type="button" class="gtool__link" data-sel="${esc(t.id)}">${esc(t.name)}</button> ${t.count}</li>`).join("")}</ul>`;
     } else if (st.focus) {
       const f = m.family.get(st.focus)!;
@@ -767,7 +767,7 @@ export const mount: MountView = (ctx) => {
         })
         .join("");
       const topics = fams.map((f) => `<li><span>${esc(familyName(m, f.key))}</span> ${topTags(m, f.key, 4).map((t) => `<button type="button" class="gtool__link" data-sel="${esc(t.id)}">${esc(t.name)}</button>`).join(", ")}</li>`).join("");
-      html = `<h2 class="gtool__h">제품별 요약</h2><p class="gtool__lede">협찬 게시물 ${m.posts.length}건입니다. 제품을 고르면 그 제품의 인플루언서와 게시물을 펼쳐 보여 줍니다.</p>
+      html = `<h2 class="gtool__h">제품별 요약</h2><p class="gtool__lede">협찬 게시물 ${m.posts.length}건. 제품을 고르면 해당 인플루언서와 게시물 표시</p>
         <ul class="gtool__prods">${rows}${empty.length ? `<li class="gtool__prod is-none"><span class="gtool__row is-static"><span class="gtool__tone is-none"></span><b>${esc([...new Set(empty.map((p) => p.category))].join(", "))} ${empty.length}종</b><span>0건</span></span></li>` : ""}</ul>
         <h3 class="gtool__h3">자주 붙은 주제</h3><ul class="gtool__plain">${topics}</ul>
         <h3 class="gtool__h3">종합 페이지</h3><ul class="gtool__plain">${m.overviews.map((o) => `<li><a href="${esc(o.href)}">${esc(o.name)}</a> <span>근거 ${o.count}건</span></li>`).join("")}</ul>`;

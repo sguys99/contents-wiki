@@ -1,7 +1,6 @@
 // 조립 문구 조사(8-4): 받침에 따라 을/를·이/가·은/는·과/와·으로/로
 import { describe, expect, it } from "vitest";
 import { coda, josa, withJosa } from "./josa.ts";
-import { STATE_TEXT } from "./page-text.ts";
 
 describe("josa", () => {
   it("한글 받침", () => {
@@ -36,10 +35,5 @@ describe("josa", () => {
   it("판단할 수 없으면 두 꼴", () => {
     expect(coda("…")).toBeNull();
     expect(josa("★", "을/를")).toBe("을(를)");
-  });
-
-  it("데이터 영역 실패 문장(01 6.3)", () => {
-    expect(STATE_TEXT.dataFail("그래프")).toBe("그래프를 불러오지 못했습니다.");
-    expect(STATE_TEXT.dataFail("게시물")).toBe("게시물을 불러오지 못했습니다.");
   });
 });

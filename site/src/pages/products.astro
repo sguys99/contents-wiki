@@ -7,7 +7,6 @@ import { siteData, nf, type ProductInfo } from "../lib/site-data.ts";
 import { pictureHtml } from "../lib/html.ts";
 import { withBase } from "../lib/routes.ts";
 import { GAP_SHORT, GAP_DESC } from "../lib/names.ts";
-import { josa } from "../lib/josa.ts";
 
 const base = import.meta.env.BASE_URL;
 const sd = siteData(base);
@@ -26,7 +25,7 @@ const line = (p: ProductInfo) => (!p.posts.length ? ["협찬 전"] : [`게시물
 ---
 <Base title="제품" current="products">
   <div class="wrap">
-    <header class="page-head"><h1>제품</h1><p><a href={withBase(base, "guide/#t-gap")}>{GAP_SHORT}</a>{josa(GAP_SHORT, "은/는")} {GAP_DESC}입니다.</p></header>
+    <header class="page-head"><h1>제품</h1><p><a href={withBase(base, "guide/#t-gap")}>{GAP_SHORT}</a> — {GAP_DESC}</p></header>
     {groups.map((g, i) => (
       <section class="prod-group" aria-labelledby={`pg-${i}`}>
         <h2 id={`pg-${i}`}>{g[0].category} <span class="n">{g.length}종</span></h2>

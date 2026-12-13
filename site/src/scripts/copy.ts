@@ -1,6 +1,6 @@
 // 복사 (02 7절). 글자는 빌드가 위키 원문에서 만들어 단추의 data-copy에 넣는다. 화면 글자에서 만들지 않는다.
 // clipboard API → 숨긴 textarea + execCommand → 그것도 안 되면 "복사 대체 상자"(글자 전체 선택된 읽기 전용 칸).
-// 성공하면 단추 자리에서 체크 아이콘 + "복사됨" 2초, 토스트 없이 #vp-live에 "복사했습니다".
+// 성공하면 단추 자리에서 체크 아이콘 + "복사됨" 2초, 토스트 없이 #vp-live에 "복사 완료".
 import { announce } from "./live.ts";
 
 function fallbackCopy(text: string): boolean {
@@ -27,7 +27,7 @@ function manualBox(text: string, back: HTMLElement | null) {
     manual = document.createElement("dialog");
     manual.className = "copybox";
     manual.setAttribute("aria-labelledby", "copybox-h");
-    manual.innerHTML = `<div class="copybox-in"><h2 id="copybox-h">아래 글자를 직접 복사해 주세요.</h2>
+    manual.innerHTML = `<div class="copybox-in"><h2 id="copybox-h">선택된 내용 직접 복사</h2>
       <textarea class="input" readonly rows="6" aria-labelledby="copybox-h"></textarea>
       <button class="btn-line" type="button" data-close>닫기</button></div>`;
     document.body.append(manual);
@@ -75,11 +75,11 @@ export async function copyText(text: string, btn: HTMLElement | null) {
   }
   (window as unknown as { __lastCopy?: string }).__lastCopy = text;
   if (!ok) {
-    announce("복사하지 못했습니다");
+    announce("복사 실패");
     manualBox(text, btn);
     return;
   }
-  announce("복사했습니다");
+  announce("복사 완료");
   if (btn) markDone(btn);
 }
 

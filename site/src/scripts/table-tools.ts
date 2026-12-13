@@ -84,7 +84,7 @@ function sortHeads(table: HTMLTableElement, tbody: HTMLTableSectionElement, rows
         return desc ? -c : c;
       });
       tbody.append(...sorted);
-      announce(`${name} ${desc ? "내림차순" : "오름차순"}으로 정렬했습니다`);
+      announce(`${name} ${desc ? "내림차순" : "오름차순"} 정렬`);
     });
   });
 }

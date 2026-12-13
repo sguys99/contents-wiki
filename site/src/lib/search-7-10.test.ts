@@ -116,7 +116,7 @@ describe("묶음과 알림(01 6.1, 02 10절)", () => {
   });
   it("알림 문장", () => {
     expect(announce(groups)).toBe("제품 1건, 게시물 10건, 종합·회사 2건");
-    expect(announce([])).toBe("결과가 없습니다");
+    expect(announce([])).toBe("검색 결과 없음");
   });
 });
 

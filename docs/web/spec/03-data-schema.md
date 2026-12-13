@@ -185,7 +185,7 @@ markdown: { processor: unified({ smartypants: false, gfm: true, remarkPlugins: [
 | `posts.vpe` | 게시물 57건 목록 행 + 인플루언서·제품·종합·회사·초안 요약 (목록·홈·필터) | 시안 `site.json` 1,355KB(gz 135KB, 미디어 포함) → 40KB 이하 |
 | `board.vpe` | 소재 보드 항목 | 시안 986KB(gz 30KB) → 40KB 이하 |
 | `graph.vpe` | 노드·엣지 + 배치(04) | 시안 163KB(gz 15KB) → 60KB 이하(`v: 2`, 갈래 `families`, 보기별 배치 `layout.sky·map·tool` 포함) |
-| `search.vpe` | 2-gram 색인 + 문서 표 | 실측 추정 200KB 이하(아래) |
+| `search.vpe` | 2-gram 색인 + 문서 표 | 300KB 이하(2026-12-13 사용자 결정으로 200→300, 8-7. 실측 196.1KB) |
 
 ### 6.1 `posts.vpe`
 

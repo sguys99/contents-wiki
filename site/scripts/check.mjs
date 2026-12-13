@@ -278,7 +278,7 @@ function dataChecks() {
   const json = {};
   const sizes = [];
   // 크기 목표(03 6절, gzip·평문 단계 기준 KB). 넘으면 경고만 한다(8-7: search가 98%라 넘는 때를 빌드 로그에서 보이게)
-  const DATA_KB = { posts: 40, board: 40, search: 200, graph: 60 };
+  const DATA_KB = { posts: 40, board: 40, search: 300, graph: 60 };
   for (const name of ["posts", "board", "search", "graph"]) {
     const f = path.join(dir, `${name}.vpe`);
     if (!existsSync(f)) {

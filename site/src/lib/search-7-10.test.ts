@@ -178,11 +178,11 @@ describe("실제 데이터(03 6.4, 11절 검색 정확성)", async () => {
     for (const d of data.docs) n[d.k] = (n[d.k] ?? 0) + 1;
     expect(n).toEqual({ post: 57, influencer: 32, product: 7, overview: 3, company: 1, draft: 1 });
   });
-  it("파일은 gzip JSON이고 200KB 이하(03 6.4 목표)", () => {
+  it("파일은 gzip JSON이고 300KB 이하(03 6.4 목표, 2026-12-13 사용자 결정으로 200→300)", () => {
     const f = b.files.get("search.vpe")!;
     expect([f[0], f[1]]).toEqual([0x1f, 0x8b]);
     expect(JSON.parse(gunzipSync(f).toString("utf8")).docs.length).toBe(data.docs.length);
-    expect(f.length).toBeLessThanOrEqual(200 * 1024);
+    expect(f.length).toBeLessThanOrEqual(300 * 1024);
   });
   it('"토마토": 제목에 토마토가 있는 게시물이 먼저', () => {
     const hits = search(ix, "토마토");

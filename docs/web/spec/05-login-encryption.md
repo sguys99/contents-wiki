@@ -102,7 +102,7 @@ AES-256-GCM, 태그 128비트(MDN `AesGcmParams` 기본값).
 3. 로컬 값: `site/.env`의 비밀번호 줄 값을 바꾼다(편집기로 열어 고친다. `git check-ignore site/.env`가 경로를 출력해야 한다).
 4. 로컬 확인: `cd site && npm run build`. 8단계 로그의 `kid`가 2단계 값이고 9단계 `배포물 검사: 통과`. 이어서 `node node_modules/astro/bin/astro.mjs preview --port 4329 --host 127.0.0.1`, `node docs/web/mockups/tools/auth-check.mjs http://127.0.0.1:4329/contents-wiki/ --crawl`(비밀번호는 `site/.env`에서 읽는다)이 모두 통과. 옛 키 확인: 2단계 전에 로그인해 둔 브라우저 탭을 새 빌드에서 새로 고치면 로그인 화면에 "비밀번호가 바뀌었습니다. 새 비밀번호로 로그인해 주세요."
 5. 새 값이 레포에 없는지: `read -s P; git grep -nF -e "$P" | wc -l; unset P` → 0. `git grep -n 'VP_SITE_PASSWORD=' -- ':!docs'` → 0(12절. 문서는 검사 명령 자체를 글로 담고 있어 뺀다).
-6. CI 값: `gh secret set VP_SITE_PASSWORD -R sguys99/contents-wiki`(인자 없이 실행하면 값을 화면에서 묻는다).
+6. CI 값: `gh secret set VP_SITE_PASSWORD -R sguys99/contents-wiki`(인자 없이 실행하면 값을 화면에서 묻는다). **Claude Code 입력창의 `!` 안에서 돌리지 말고 별도 터미널에서** 실행한다(`!`는 입력 창을 띄우지 못해 빈 값을 저장한다, 8-8에서 겪음). 끝나면 `gh secret list`의 갱신 시각을 본다.
 7. `site/crypto/kdf.json`만 커밋·푸시한다. `site/**` 경로라 배포 워크플로 `site.yml`이 돈다(06 5.1. secret만 바꿨을 때는 수동 실행 `gh workflow run site.yml -R sguys99/contents-wiki`). 끝나면(`gh run watch`) 배포된 로그인 화면의 kid가 2단계 값인지: `curl -s https://sguys99.github.io/contents-wiki/login/ | grep -o '"kid":"[0-9a-f]*"'`.
 8. 팀원 5명에게 새 비밀번호를 직접 전한다. 레포·Notion·이 문서에 적지 않는다. 기억된 옛 키는 `kid` 불일치로 다음 접속 때 로그인 화면으로 간다.
 9. `docs/web/decisions.md` W5에 값 대신 "05 7절 절차로 변경(YYYY-MM-DD)"만 남긴다.

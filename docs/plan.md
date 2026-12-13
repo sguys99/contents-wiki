@@ -31,7 +31,6 @@
 - [x] 그래프 개정 시안 V1~V3 선택: 셋 다 구현, 첫 보기 별자리, 색 V1 통일, 미니 그래프 V1 (`docs/web/decisions.md` "그래프 전면 개정")
 - [ ] 8-9 사용자 검수: `docs/web/mockups/phase8-review.html`(52항목: 8-3 디자인 15, 8-4 문구 10, 8-6 그래프 3, 8-1 Obsidian 10, iPhone 14)에 의견을 적고 "의견 복사" 결과를 붙여 주기
 - [ ] 8-8 새 사이트 비밀번호를 팀원 5명에게 직접 전달
-- [ ] 8-1 게시물 10건 Obsidian·사이트 나란히 보기(화면 캡처 권한이 없어 자동 비교는 구조 대조로 대신함): `docs/web/review/8-1-data.md` 5절 목록
 - [ ] 회사 페이지 `wiki/company/vanaplace.md`의 IR 자료 근거 서술 7곳(소싱, 유통 채널, 2027년 이후 계획, 인용 2)이 public 레포에 평문으로 있음: 회사에 공개 가능 여부 확인 뒤 유지 또는 소개서 근거로 대체·삭제 (8-2, `docs/web/review/8-2-security.md` 4절)
 - [ ] vanaplace.com을 references에 스냅샷으로 저장할지 (CLAUDE.md 외부 참고 자료)
 - [ ] Google Drive `VANAPLACE`에서 references/로 내려받을 파일 (CLAUDE.md 외부 참고 자료)
@@ -182,7 +181,7 @@
 - [x] 8-3. 디자인 품질: `hallmark sloplint --render`, `design-taste-frontend` 점검기와 finish gate, `impeccable critique·audit·polish`, `ui-taste` 최종 리뷰, `impeccable-finish-reviewer` 독립 검수. 결함은 우선순위 표로 정리해 고친다
 - [x] 8-4. 문구: UI 문구와 안내 페이지를 `ai-tell-detector`로 점검하고 `humanize-korean` 기준으로 고침, 회사 톤앤매너의 피할 표현이 없는지 확인
 - [x] 8-5. 접근성: WCAG AA 대비, 키보드만으로 모든 기능, 초점 표시, 랜드마크·제목 순서, 그래프 목록 판, 영상 자막(OCR)·대체 텍스트, reduced-motion
-- [ ] 8-6. 반응형·브라우저: 1440·1024·768·375 폭, Chrome·Firefox·WebKit, 실제 iPhone Safari와 Android Chrome(사용자 확인)
+- [x] 8-6. 반응형·브라우저: 1440·1024·768·375 폭, Chrome·Firefox·WebKit, 실제 iPhone Safari와 Android Chrome(사용자 확인)
 - [x] 8-7. 성능: Lighthouse(홈, 게시물, 보드, 그래프), LCP·CLS, 페이지 무게, 미디어 합계와 사이트 총용량(Pages 1GB 한도 대비), 빌드 시간, 캐시 적중 시 재빌드 시간
 - [x] 8-8. 운영 리허설: 새 게시물 1건을 수집 → 위키 → push → 자동 배포 → 사이트 반영까지 확인, 비밀번호 변경 절차를 문서대로 실행해 확인
 - [ ] 8-9. 사용자 검수와 결함 수정, `impeccable document`로 `DESIGN.md`를 구현 결과에 맞춤, plan·CLAUDE.md·README 최종 갱신

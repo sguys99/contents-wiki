@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>릴스 촬영본 · VANAPLACE</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0 auto;padding:2rem clamp(16px,4vw,72px);max-width:1560px;background:#f6f4ee;color:#27251e;font:15px/1.5 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif;word-break:keep-all}
+header,nav,form,.line,footer{display:flex;gap:10px 18px;align-items:center;flex-wrap:wrap}
+header{border-bottom:1px solid #ada998;padding-bottom:15px;justify-content:space-between}
+header b{font-size:18px;letter-spacing:-.5px}
+header span,small,footer{color:#625f52;font-size:13px}
+h1{font-weight:650;font-size:clamp(27px,3vw,44px);margin:32px 0 6px;letter-spacing:-.055em}
+p{margin:0 0 26px;color:#585443}
+nav{justify-content:space-between;padding:10px 0 14px;border-bottom:1px solid #ccc7b9}
+button,a,select{font:inherit;cursor:pointer;color:inherit}
+button{border:0;background:none;padding:0;text-align:left}
+select{padding:7px 10px;border:1px solid #999789;background:none;border-radius:4px}
+nav button{padding:8px 0;border-bottom:2px solid transparent;color:#656255}
+nav button[aria-pressed=true]{border-color:#42572c;font-weight:bold;color:#334c21}
+main{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:26px 18px;margin:24px 0 40px}
+main.wide{grid-template-columns:repeat(auto-fill,minmax(min(345px,100%),1fr))}
+article{min-width:0}
+.thumb{display:block;position:relative;width:100%;background:#e7e3d8;aspect-ratio:9/16;overflow:hidden;box-shadow:0 0 0 1px #312d2421}
+.thumb:hover,.thumb:focus-visible{outline:2px solid #586942;outline-offset:2px}
+.wide .thumb{aspect-ratio:16/9}
+.thumb img{display:block;width:100%;height:100%;object-fit:contain}
+.thumb span{position:absolute;right:8px;bottom:8px;font-size:12px;font-weight:600;color:white;background:#1b1c14de;padding:4px 8px;border-radius:3px}
+.line{justify-content:space-between;gap:6px;margin-top:10px}
+a{text-underline-offset:3px;font-size:13px}
+footer{padding-top:14px;border-top:1px solid #ccc7b9}
+dialog{padding:14px;background:#1b1c17;color:white;border:0;width:min(94vw,1200px);max-height:98dvh}
+dialog::backdrop{background:#10100deb}
+dialog img,dialog video{width:100%;height:76dvh;object-fit:contain;display:block}
+dialog .line{padding:4px 4px 10px;margin:0}
+dialog button{padding:5px}
+dialog small{color:#dedaca;overflow-wrap:anywhere}
+@media(max-width:680px){main{grid-template-columns:1fr 1fr;gap:18px 12px}body{padding-top:18px;font-size:14px}form{gap:10px}h1{margin-top:20px}.line{font-size:13px}}
+</style>
+<header><b>VANAPLACE</b><span>콘텐츠 위키 &nbsp; / &nbsp; 릴스 촬영본</span></header>
+<h1>릴스용 화면 모음</h1>
+<p>화면을 누르면 크게 볼 수 있습니다. 영상은 음악과 자막을 넣기 전의 무음 원본입니다.</p>
+<nav aria-label="촬영본 필터">
+<form><button type="button" aria-pressed="true">영상</button><button type="button" aria-pressed="false">이미지</button>
+<select id="ratio" aria-label="화면 비율"><option>세로 9:16</option><option>가로 16:9</option></select>
+<select id="scene" aria-label="페이지"><option>전체</option><option>별자리</option><option>지도</option><option>도구</option><option>게시물</option><option>소재 보드</option></select></form>
+<small id="stats" aria-live="polite"></small></nav>
+<main></main>
+<footer>로컬 촬영본 · 게시물과 소재 사진, 계정명이 포함되어 있습니다. 공개 전에 사용 범위를 확인해 주세요.</footer>
+<dialog aria-labelledby="label"><div class="line"><b id="label"></b><button id="close">닫기 ×</button></div><div id="media"></div>
+<div class="line"><button id="back">← 이전</button><small id="filename"></small><a id="link" download>저장</a><button id="next">다음 →</button></div></dialog>
+<script>
+const data=[{"path":"9x16/clips/01-sky-close.mp4","poster":"9x16/stills/01-sky-close.png","group":"별자리","title":"별자리만 크게 보기","duration":"9.0초","wide":false},{"path":"9x16/clips/01-sky-explore.mp4","poster":"9x16/stills/01-sky-detail.png","group":"별자리","title":"호버와 제품 선택","duration":"5.7초","wide":false},{"path":"9x16/clips/01-sky-intro.mp4","poster":"9x16/stills/01-sky-overview.png","group":"별자리","title":"첫 진입","duration":"3.6초","wide":false},{"path":"9x16/clips/02-map-close.mp4","poster":"9x16/stills/02-map-close.png","group":"지도","title":"연결선을 따라 이동","duration":"7.1초","wide":false},{"path":"9x16/clips/02-map-explore.mp4","poster":"9x16/stills/02-map-detail.png","group":"지도","title":"호버와 제품 선택","duration":"5.7초","wide":false},{"path":"9x16/clips/02-map-intro.mp4","poster":"9x16/stills/02-map-overview.png","group":"지도","title":"첫 진입","duration":"3.6초","wide":false},{"path":"9x16/clips/03-tool-explore.mp4","poster":"9x16/stills/03-tool-detail.png","group":"도구","title":"호버와 제품 선택","duration":"5.7초","wide":false},{"path":"9x16/clips/03-tool-intro.mp4","poster":"9x16/stills/03-tool-overview.png","group":"도구","title":"첫 진입","duration":"2.4초","wide":false},{"path":"9x16/clips/03-tool-topic.mp4","poster":"9x16/stills/03-tool-topic.png","group":"도구","title":"주제별 게시물 연결","duration":"6.9초","wide":false},{"path":"9x16/clips/04-posts-filter.mp4","poster":"9x16/stills/04-posts-reels.png","group":"게시물","title":"인스타 릴스 필터","duration":"8.8초","wide":false},{"path":"9x16/clips/04-posts-scroll.mp4","poster":"9x16/stills/04-posts-grid.png","group":"게시물","title":"사진 스크롤","duration":"5.0초","wide":false},{"path":"9x16/clips/05-board-pick.mp4","poster":"9x16/stills/05-board-viewer.png","group":"소재 보드","title":"담기와 사진 넘기기","duration":"7.2초","wide":false},{"path":"9x16/clips/05-board-scroll.mp4","poster":"9x16/stills/05-board-grid.png","group":"소재 보드","title":"사진 스크롤","duration":"5.0초","wide":false},{"path":"9x16/stills/01-sky-close.png","poster":"9x16/stills/01-sky-close.png","group":"별자리","title":"별자리만 크게 보기","duration":"","wide":false},{"path":"9x16/stills/01-sky-detail.png","poster":"9x16/stills/01-sky-detail.png","group":"별자리","title":"제품 상세","duration":"","wide":false},{"path":"9x16/stills/01-sky-hover.png","poster":"9x16/stills/01-sky-hover.png","group":"별자리","title":"연결 강조","duration":"","wide":false},{"path":"9x16/stills/01-sky-overview.png","poster":"9x16/stills/01-sky-overview.png","group":"별자리","title":"전체 보기","duration":"","wide":false},{"path":"9x16/stills/02-map-close.png","poster":"9x16/stills/02-map-close.png","group":"지도","title":"연결선을 따라 이동","duration":"","wide":false},{"path":"9x16/stills/02-map-detail.png","poster":"9x16/stills/02-map-detail.png","group":"지도","title":"제품 상세","duration":"","wide":false},{"path":"9x16/stills/02-map-hover.png","poster":"9x16/stills/02-map-hover.png","group":"지도","title":"연결 강조","duration":"","wide":false},{"path":"9x16/stills/02-map-overview.png","poster":"9x16/stills/02-map-overview.png","group":"지도","title":"전체 보기","duration":"","wide":false},{"path":"9x16/stills/02-map-path.png","poster":"9x16/stills/02-map-path.png","group":"지도","title":"게시물 연결 경로","duration":"","wide":false},{"path":"9x16/stills/03-tool-detail.png","poster":"9x16/stills/03-tool-detail.png","group":"도구","title":"제품 상세","duration":"","wide":false},{"path":"9x16/stills/03-tool-hover.png","poster":"9x16/stills/03-tool-hover.png","group":"도구","title":"연결 강조","duration":"","wide":false},{"path":"9x16/stills/03-tool-overview.png","poster":"9x16/stills/03-tool-overview.png","group":"도구","title":"전체 보기","duration":"","wide":false},{"path":"9x16/stills/03-tool-topic.png","poster":"9x16/stills/03-tool-topic.png","group":"도구","title":"주제별 게시물 연결","duration":"","wide":false},{"path":"9x16/stills/03-tool-topics.png","poster":"9x16/stills/03-tool-topics.png","group":"도구","title":"주제 고리","duration":"","wide":false},{"path":"9x16/stills/04-posts-filter.png","poster":"9x16/stills/04-posts-filter.png","group":"게시물","title":"인스타 릴스 필터","duration":"","wide":false},{"path":"9x16/stills/04-posts-grid.png","poster":"9x16/stills/04-posts-grid.png","group":"게시물","title":"사진 목록","duration":"","wide":false},{"path":"9x16/stills/04-posts-overview.png","poster":"9x16/stills/04-posts-overview.png","group":"게시물","title":"전체 보기","duration":"","wide":false},{"path":"9x16/stills/04-posts-reels.png","poster":"9x16/stills/04-posts-reels.png","group":"게시물","title":"릴스 검색 결과","duration":"","wide":false},{"path":"9x16/stills/05-board-grid.png","poster":"9x16/stills/05-board-grid.png","group":"소재 보드","title":"사진 목록","duration":"","wide":false},{"path":"9x16/stills/05-board-next.png","poster":"9x16/stills/05-board-next.png","group":"소재 보드","title":"다음 사진","duration":"","wide":false},{"path":"9x16/stills/05-board-overview.png","poster":"9x16/stills/05-board-overview.png","group":"소재 보드","title":"전체 보기","duration":"","wide":false},{"path":"9x16/stills/05-board-picked.png","poster":"9x16/stills/05-board-picked.png","group":"소재 보드","title":"선택한 소재","duration":"","wide":false},{"path":"9x16/stills/05-board-viewer.png","poster":"9x16/stills/05-board-viewer.png","group":"소재 보드","title":"제품 사진 확대","duration":"","wide":false},{"path":"16x9/clips/01-sky-tour.mp4","poster":"16x9/stills/01-sky-overview.png","group":"별자리","title":"첫 진입부터 상세 보기까지","duration":"9.3초","wide":true},{"path":"16x9/clips/02-map-tour.mp4","poster":"16x9/stills/02-map-overview.png","group":"지도","title":"첫 진입부터 상세 보기까지","duration":"9.3초","wide":true},{"path":"16x9/clips/03-tool-tour.mp4","poster":"16x9/stills/03-tool-overview.png","group":"도구","title":"첫 진입부터 상세 보기까지","duration":"8.1초","wide":true},{"path":"16x9/clips/04-posts-filter.mp4","poster":"16x9/stills/04-posts-reels.png","group":"게시물","title":"릴스 필터와 표 전환","duration":"5.1초","wide":true},{"path":"16x9/clips/05-board-pick.mp4","poster":"16x9/stills/05-board-viewer.png","group":"소재 보드","title":"담기와 사진 넘기기","duration":"9.0초","wide":true},{"path":"16x9/stills/01-sky-detail.png","poster":"16x9/stills/01-sky-detail.png","group":"별자리","title":"제품 상세","duration":"","wide":true},{"path":"16x9/stills/01-sky-hover.png","poster":"16x9/stills/01-sky-hover.png","group":"별자리","title":"연결 강조","duration":"","wide":true},{"path":"16x9/stills/01-sky-overview.png","poster":"16x9/stills/01-sky-overview.png","group":"별자리","title":"전체 보기","duration":"","wide":true},{"path":"16x9/stills/02-map-detail.png","poster":"16x9/stills/02-map-detail.png","group":"지도","title":"제품 상세","duration":"","wide":true},{"path":"16x9/stills/02-map-hover.png","poster":"16x9/stills/02-map-hover.png","group":"지도","title":"연결 강조","duration":"","wide":true},{"path":"16x9/stills/02-map-overview.png","poster":"16x9/stills/02-map-overview.png","group":"지도","title":"전체 보기","duration":"","wide":true},{"path":"16x9/stills/03-tool-detail.png","poster":"16x9/stills/03-tool-detail.png","group":"도구","title":"제품 상세","duration":"","wide":true},{"path":"16x9/stills/03-tool-hover.png","poster":"16x9/stills/03-tool-hover.png","group":"도구","title":"연결 강조","duration":"","wide":true},{"path":"16x9/stills/03-tool-overview.png","poster":"16x9/stills/03-tool-overview.png","group":"도구","title":"전체 보기","duration":"","wide":true},{"path":"16x9/stills/04-posts-overview.png","poster":"16x9/stills/04-posts-overview.png","group":"게시물","title":"전체 보기","duration":"","wide":true},{"path":"16x9/stills/04-posts-reels.png","poster":"16x9/stills/04-posts-reels.png","group":"게시물","title":"릴스 검색 결과","duration":"","wide":true},{"path":"16x9/stills/04-posts-table.png","poster":"16x9/stills/04-posts-table.png","group":"게시물","title":"표 보기","duration":"","wide":true},{"path":"16x9/stills/05-board-grid.png","poster":"16x9/stills/05-board-grid.png","group":"소재 보드","title":"사진 목록","duration":"","wide":true},{"path":"16x9/stills/05-board-next.png","poster":"16x9/stills/05-board-next.png","group":"소재 보드","title":"다음 사진","duration":"","wide":true},{"path":"16x9/stills/05-board-overview.png","poster":"16x9/stills/05-board-overview.png","group":"소재 보드","title":"전체 보기","duration":"","wide":true},{"path":"16x9/stills/05-board-picked.png","poster":"16x9/stills/05-board-picked.png","group":"소재 보드","title":"선택한 소재","duration":"","wide":true},{"path":"16x9/stills/05-board-viewer.png","poster":"16x9/stills/05-board-viewer.png","group":"소재 보드","title":"제품 사진 확대","duration":"","wide":true}];
+const $=s=>document.querySelector(s), grid=$('main'), modal=$('dialog'),tabs=[...document.querySelectorAll('form button')]
+let list=[],video=true,current=0
+function render(){
+ const wide=$('#ratio').selectedIndex===1,scene=$('#scene')
+ list=data.filter(d=>d.wide===wide&&!!d.duration===video&&(!scene.selectedIndex||d.group===scene.value))
+ $('#stats').textContent=list.length+'개  ·  '+(wide?'1920 × 1080':'1080 × 1920')+(video?'  ·  H.264 / 30 fps':'  ·  PNG')
+ grid.classList.toggle('wide',wide)
+ grid.innerHTML=list.map((d,i)=>'<article><button class="thumb" aria-label="'+d.group+' '+d.title+' 크게 보기" data-i="'+i+'"><img src="'+d.poster+'" alt="">'+(d.duration?'<span>▶ &nbsp;'+d.duration+'</span>':'')+'</button><div class="line"><b>'+d.group+'</b><a href="'+d.path+'" download>저장</a></div><small>'+d.title+'</small></article>').join('')
+}
+function show(i){
+ current=(i+list.length)%list.length
+ const d=list[current]
+ $('#label').textContent=d.group+' · '+d.title
+ $('#media').innerHTML=video?'<video controls autoplay loop muted playsinline src="'+d.path+'"></video>':'<img src="'+d.path+'" alt="'+d.title+'">'
+ $('#filename').textContent=d.path
+ $('#link').href=d.path
+ if(!modal.open)modal.showModal()
+}
+grid.onclick=e=>{const b=e.target.closest('button');if(b)show(+b.dataset.i)}
+tabs.forEach((b,i)=>b.onclick=()=>{video=i===0;tabs.forEach(t=>t.setAttribute('aria-pressed',t===b));render()})
+$('form').onchange=render
+$('#close').onclick=()=>modal.close()
+modal.onclose=()=>$('#media').replaceChildren()
+$('#back').onclick=()=>show(current-1)
+$('#next').onclick=()=>show(current+1)
+modal.onkeydown=e=>{if(e.target.tagName!=='VIDEO'&&['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();show(current+(e.key==='ArrowLeft'?-1:1))}}
+render()
+</script>
+</html>

@@ -65,7 +65,7 @@ CLAUDE.md 운영 규칙 3(위키 먼저, 부족하면 raw)을 따른다. 읽으�
 
 **인스타 형식 핸드오프**
 
-- `ls ~/.claude/skills/ig-carousel/SKILL.md` 등으로 스킬이 있는지 본다. 있으면 formats.md 6절대로 근거 시트·쓸 수 있는 문구·이미지 목록·문체를 넘겨 형식을 맡기고, 결과를 draft.md·caption.txt로 옮긴다.
+- 현재 세션의 스킬 목록에서 형식에 맞는 `ig-carousel`·`ig-caption`·`ig-reel`을 찾는다. 있으면 formats.md 6절대로 근거 시트·쓸 수 있는 문구·이미지 목록·문체를 넘겨 형식을 맡기고, 결과를 draft.md·caption.txt로 옮긴다.
 - 없거나 사용자가 원하지 않으면 formats.md 3~5절 폴백 규칙으로 직접 쓴다. draft.md frontmatter `handoff`에 어느 경로였는지 적는다.
 - ig 스킬의 점수 도구(`caption.py`, `hookscore.py`, `beats.py`)는 영문 기준이다. 한글은 참고만 하고 해시태그 수·요청 수·길이는 직접 센다.
 

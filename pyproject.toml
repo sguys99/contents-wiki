@@ -6,8 +6,8 @@ requires-python = ">=3.12,<3.13"
 dependencies = [
     "beautifulsoup4>=4.15.0",
     "gallery-dl>=1.32.22",
-    "mlx-whisper>=0.4.3",
-    "ocrmac>=1.0.1",
+    "mlx-whisper>=0.4.3; sys_platform == 'darwin' and platform_machine == 'arm64'",
+    "ocrmac>=1.0.1; sys_platform == 'darwin'",
     "pillow>=13.0.0",
     "playwright>=1.65.3",
     "pyyaml>=6.0.4",

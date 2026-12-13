@@ -6,7 +6,7 @@
 
 ## 사용법
 
-Claude Code에서 자연어로 요청합니다.
+Codex 또는 Claude Code에서 이 저장소를 열고 한국어로 요청합니다.
 
 ```
 이 링크 ingest 해줘 https://blog.naver.com/xxx/123
@@ -16,11 +16,26 @@ Notion에서 미수집 건 10개 처리해줘
 - 단건: 원본을 `raw/`에 저장한 뒤 `wiki/posts/`에 게시물 페이지를 쓰고, 인플루언서·제품 허브와 `index.md`를 갱신합니다.
 - 일괄: Notion DB `인플루언서 협찬 게시물`을 수집 큐로 읽어 같은 과정을 반복하고, 처리 상태를 Notion에 기록합니다.
 
-열람은 Obsidian(레포 루트를 Vault로 열기) 또는 웹 위키(아래)에서 합니다. 편집은 Obsidian과 Claude Code 스킬로만 하고, 웹은 읽기 전용입니다.
+열람은 Obsidian(레포 루트를 Vault로 열기) 또는 웹 위키(아래)에서 합니다. 편집은 Obsidian과 프로젝트 스킬로 하고, 웹은 읽기 전용입니다.
+
+### Codex로 시작하기
+
+저장소 루트에서 새 세션을 엽니다. [AGENTS.md](AGENTS.md)에 작업별 시작점과 검사 명령이 있습니다. 아래 예시 중 첫 번째 요청으로 기존 게시물의 상태를 확인하면 새로 수집하거나 파일을 바꾸지 않고 스킬을 시험할 수 있습니다.
+
+```text
+$ingest-post https://blog.naver.com/spspxm123/224054896987 수집 상태만 확인해줘
+$write-wiki 위키가 아직 없는 게시물 목록만 보여줘
+$create-content EG200과 MG200을 비교하는 인스타 캐러셀 초안을 써줘
+```
+
+- 세 요청은 각각 독립적입니다. 마지막 요청은 `outputs/`에 초안을 만듭니다.
+- `.agents/skills/`에서 기존 `.claude/skills/`의 세 폴더를 상대 심볼릭 링크로 연결합니다. 스킬은 원본 한 곳만 수정합니다. 목록에 안 보이면 `ls -l .agents/skills/`로 링크를 확인하고 세션을 다시 엽니다.
+- Notion 큐 조회와 상태 기록에는 Codex의 Notion 연결이 필요합니다. URL 단건 처리와 로컬 위키 작업은 연결 없이 할 수 있습니다.
 
 ### 사전 준비
 
-- `uv sync`: Python 의존성 설치 (yt-dlp, gallery-dl, mlx-whisper, ocrmac 등)
+- `uv sync --locked`로 Python 3.12 환경을 준비합니다. Linux에서도 위키 편집·검사와 테스트를 할 수 있도록 OCR(ocrmac)은 macOS에서, 전사(mlx-whisper)는 Apple Silicon Mac에서만 설치합니다.
+- 루트에서 `uv run pytest -q`, `uv run python scripts/build_index.py --check`, `uv run python scripts/lint_wiki.py`로 테스트와 위키 상태를 확인합니다.
 - Git LFS: `raw/`의 이미지·영상·오디오는 LFS로 관리합니다
 - ffmpeg: 영상 오디오 분리, 장면 분할, 클립 생성에 사용합니다
 - 인스타 수집은 로컬 Chrome 로그인 쿠키를 직접 읽습니다. 쿠키 파일은 레포에 저장하지 않습니다.
@@ -39,7 +54,7 @@ Notion에서 미수집 건 10개 처리해줘
 - `main`에 푸시하면 `.github/workflows/site.yml`이 빌드해 GitHub Pages로 배포합니다. 트리거 경로는 `wiki/`, `raw/`, `outputs/`, `site/`, lint가 읽는 스크립트, 워크플로 파일입니다. 평소 빌드는 약 2분입니다.
 - 수동 실행: `gh workflow run site.yml`
 - 토큰이 따로 없습니다. 같은 레포가 빌드하고 배포하므로 PAT·배포 키가 필요 없고, 워크플로 권한은 빌드 `contents: read`, 배포 `pages: write`·`id-token: write`뿐입니다. 비밀값은 Actions secret `VP_SITE_PASSWORD` 하나입니다.
-- 커밋·푸시가 곧 배포이므로 Claude는 사용자가 지시할 때만 커밋·푸시합니다.
+- Codex와 Claude Code는 사용자가 명시적으로 지시할 때만 커밋·푸시·배포합니다.
 
 ### 로컬 빌드
 
@@ -67,7 +82,8 @@ npm run check:pre      # 비밀번호 없이 빌드 전 점검만
 
 ```
 contents-wiki/          # 레포 루트 = Obsidian Vault
-├── CLAUDE.md           # 운영 규칙
+├── AGENTS.md           # Codex 작업 지침과 검증 명령
+├── CLAUDE.md           # 공통 운영 규칙, lint가 읽는 분류표·제품 목록
 ├── index.md            # 자동 생성 카탈로그 (수작업 편집 금지)
 ├── raw/                # 수집 원본, 불변 아카이브
 │   ├── blog/{stem}/    # 본문, 이미지, 스크린샷, OCR
@@ -82,7 +98,8 @@ contents-wiki/          # 레포 루트 = Obsidian Vault
 ├── outputs/            # create-content 초안 (draft.md, sources.md)
 ├── site/               # 웹 위키 Astro 프로젝트 (wiki/·outputs/·raw/를 읽기만 함)
 ├── scripts/            # 수집·미디어 처리·index 생성·lint 스크립트
-├── .claude/skills/     # ingest-post, write-wiki, create-content 스킬
+├── .agents/skills/     # Codex용 스킬 링크
+├── .claude/skills/     # ingest-post, write-wiki, create-content 공통 원본
 ├── .github/workflows/  # 웹 위키 빌드·배포, 캐시 유지
 └── docs/               # 진행 현황(plan.md), 결정, 구조 지도, 웹 위키 명세(web/spec/), 완료 기록
 ```

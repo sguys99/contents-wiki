@@ -1,7 +1,7 @@
 """운영 문서 크기 상한과 문서 지도 경로 점검 (CLAUDE.md 운영 규칙 13).
 
-매 세션 읽히는 CLAUDE.md와 작업 계획 docs/plan.md(완료 메모는 docs/archive/)가 다시 길어지지 않게 막고,
-두 문서가 가리키는 docs/ 경로가 실제로 있는지 확인한다(파일을 옮긴 뒤 참조가 깨지는 것 방지).
+AGENTS.md, CLAUDE.md와 작업 계획 docs/plan.md가 길어지지 않게 막고,
+문서 지도와 Codex 스킬이 가리키는 파일이 실제로 있는지 확인한다.
 상한을 넘으면 내용을 docs/decisions.md, docs/archive/ 등으로 옮긴다. 상한 자체를 올리지 않는다.
 """
 
@@ -9,21 +9,37 @@ import re
 from pathlib import Path
 
 import pytest
+import yaml
 
 REPO = Path(__file__).resolve().parents[2]
 
 # (경로, 최대 줄 수, 최대 바이트). 바이트 상한은 한 줄이 아주 긴 메모로 줄 수 상한을 피하는 것을 막는다.
 BUDGETS = [
+    ("AGENTS.md", 250, 24_000),
     ("CLAUDE.md", 250, 24_000),
     ("docs/plan.md", 250, 24_000),
 ]
 
-DOC_MAPS = ["CLAUDE.md", "docs/plan.md"]
+DOC_MAPS = ["AGENTS.md", "CLAUDE.md", "docs/plan.md"]
 
 # 이 레포 밖(ai-wiki 레포)의 경로. CLAUDE.md 외부 참고 자료 표에 나온다.
 EXTERNAL = {"docs/graph-design-plan.md", "docs/graph-spec/"}
 
 PATH_RE = re.compile(r"`((?:docs/|archive/|web/)[^`\s]*)`")
+
+
+@pytest.mark.parametrize("name", ["ingest-post", "write-wiki", "create-content"])
+def test_codex_skill_entrypoint(name):
+    """Codex가 공통 스킬과 그 안의 상대 경로를 같은 폴더에서 찾을 수 있어야 한다."""
+    folder = REPO / ".agents" / "skills" / name
+    assert folder.samefile(REPO / ".claude" / "skills" / name)
+    text = (folder / "SKILL.md").read_text(encoding="utf-8")
+    start, header, body = re.split(r"^---$", text, maxsplit=2, flags=re.MULTILINE)
+    assert not start and body.strip()
+    meta = yaml.safe_load(header)
+    assert meta["name"] == name and meta["description"].strip()
+    for path in re.findall(r"\]\(((?:references/|\.\./)[^)]+)\)", body):
+        assert (folder / path).is_file(), path
 
 
 @pytest.mark.parametrize("rel,max_lines,max_bytes", BUDGETS)

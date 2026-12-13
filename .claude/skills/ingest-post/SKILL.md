@@ -7,6 +7,10 @@ description: 바나플레이스 협찬 게시물(네이버 블로그, 인스타 
 
 게시물 URL을 `raw/{platform}/{stem}/` 불변 아카이브로 만든다. 수집은 `scripts/ingest.py`만 한다. raw 폴더를 손으로 만들거나 고치지 않는다 (CLAUDE.md 규칙 1).
 
+실제 수집 전에 미디어 처리 환경을 확인한다. OCR은 macOS, MLX 전사는 Apple Silicon Mac이 필요하다. 환경이 부족하면 먼저 `--check`로 기존 자료를 확인하고 빠진 조건을 보고한다. 임의로 미디어 처리를 생략하지 않는다.
+
+Codex 샌드박스에서는 macOS Vision이 오류 없이 빈 텍스트를 반환할 수 있다. 새 환경에서 처음 수집할 때는 같은 실행 환경에서 `.venv/bin/python -m pytest -q scripts/tests/test_process_media.py::test_process_images_only_real_ocr`로 한글 인식을 확인한다. 실패하거나 건너뛰면 OCR이 가능한 환경을 확보한 후 수집한다. 상태 조회에는 필요 없다.
+
 ## 1. 입력 형태
 
 | 입력 | 처리 |
@@ -30,7 +34,7 @@ uv run python scripts/ingest.py <url> [--notion-meta JSON] [--force] [--skip-med
 - `--notion-meta`: Notion 행 JSON. 영문 키(`name, campaign_no, post_type, route, sponsored_qty, product_tags, notion_url`) 또는 Notion 속성명(`이름/채널, 번호, 게시물 유형, 경로, 협찬 수량, 협찬 제품 태그, url`). 예: `--notion-meta '{"번호": 16, "이름/채널": "…", "협찬 제품 태그": ["트로피코"], "url": "https://app.notion.com/p/…"}'`
 - `--skip-media`: 미디어 처리(전사·장면·클립·컨택트 시트·OCR)를 건너뛴다. 미디어 단계가 반복 실패할 때만 쓴다(4절).
 - 실패하면 `실패: {예외}`를 stderr에 찍고 종료 코드 1. `raw/_failed.md`에 한 줄이 추가되고 작업 폴더는 남지 않는다.
-- 인스타는 도구 호출마다 3~8초 쉬고, 영상은 전사·장면 분할·OCR이 이어진다. Bash timeout을 넉넉히(예: 600000) 주고, 일괄 모드는 `run_in_background`로 돌려도 된다.
+- 인스타는 도구 호출마다 3~8초 쉬고, 영상은 전사·장면 분할·OCR이 이어진다. 오래 걸리면 실행 중인 프로세스에서 종료 코드와 마지막 출력을 확인한다. 대기 중에 같은 명령을 중복 실행하지 않는다.
 
 ## 3. 일괄 모드
 
@@ -162,7 +166,7 @@ Notion DB `인플루언서 협찬 게시물`(data source `collection://4316150b-
 | `게시일` | date | `date:게시일:start`(`YYYY-MM-DD`). 비면 이 키가 없다 |
 | `url` | (행 페이지) | `https://app.notion.com/p/{32자리 hex}` |
 
-1. 조회: `ToolSearch`로 `notion-query-data-sources`를 불러 rows 모드로 전 행을 읽는다(최대 100행, 현재 57행이라 1회). 행이 100에 가까워지면 `게시물 유형` 필터로 나눠 조회한다.
+1. 연결된 Notion 도구에서 `fetch`로 위 데이터 소스의 스키마를 확인한 뒤 `query_data_sources`(`notion-query-data-sources`)의 rows 모드로 읽는다. 한 번에 최대 100행이므로 한도에 닿으면 `게시물 유형`과 `번호` 범위로 나눠 빠짐없이 조회한다.
    ```json
    {"data": {"mode": "rows", "data_source_url": "collection://4316150b-f13c-8182-8ffe-000ba60b8a38",
              "sort": [{"property": "번호", "direction": "ascending"}], "limit": 100}}
@@ -172,7 +176,7 @@ Notion DB `인플루언서 협찬 게시물`(data source `collection://4316150b-
    {"type": "group", "operator": "and", "filters": [{"type": "property", "property": "수집 상태",
     "propertyType": "select", "operator": "enum_is", "value": {"type": "exact", "value": "미수집"}}]}
    ```
-2. 큐 만들기: 응답의 `results`를 `.queue/notion-rows.json`에 저장하고(Write) 플랫폼별 JSONL로 바꾼다. 행 객체를 그대로 `notion_meta`로 넣는다(`링크`는 무시되고 `url` = 행 페이지 URL이 `notion_url`이 된다). `.queue/`는 `.gitignore` 대상이라 커밋되지 않고 세션이 바뀌어도 이어서 실행할 수 있다.
+2. `mkdir -p .queue`로 로컬 큐 폴더를 준비한다. 조회한 행들을 `{"results": [...]}` 형태로 `.queue/notion-rows.json`에 저장하고 플랫폼별 JSONL로 바꾼다. 행 객체를 그대로 `notion_meta`로 넣는다(`링크`는 무시되고 `url` = 행 페이지 URL이 `notion_url`이 된다). `.queue/`는 git에서 제외된다.
    ```bash
    uv run python - <<'EOF'
    import json, sys; from pathlib import Path; sys.path.insert(0, "scripts"); from ingest import parse_url

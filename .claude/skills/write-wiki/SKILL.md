@@ -11,7 +11,7 @@ raw 아카이브 1건을 게시물 페이지 1개로 정리한다. 규칙의 기
 - [references/templates.md](references/templates.md): 본문 골격, 섹션별 작성 기준, 출처 위치 표기, 허브·종합 페이지 골격 (약 460줄)
 - [references/example-blog-post.md](references/example-blog-post.md): 가상 블로그 게시물 완성 예시. 형식이 헷갈릴 때만
 
-두 기준 문서는 통째로 읽지 않는다. 지금 단계에 필요한 절만 찾아 읽는다(`grep -n '^##' references/templates.md`로 위치를 보고 `offset`/`limit`). lint 메시지에 절 번호(`templates.md 1.2`, `L23`)가 나오면 그 절만 다시 연다.
+두 기준 문서는 통째로 읽지 않는다. 스킬 폴더에서 `grep -n '^##' references/templates.md`로 위치를 보고 지금 단계에 필요한 절만 읽는다. lint 메시지에 절 번호(`templates.md 1.2`, `L23`)가 나오면 그 절만 다시 연다.
 
 | 단계 (이 문서 절) | templates.md | schema.md |
 |---|---|---|
@@ -65,7 +65,7 @@ raw 아카이브 1건을 게시물 페이지 1개로 정리한다. 규칙의 기
    - `ocr.json`: `items`의 키가 이미지 경로(`images/003.jpg`, `keyframes/scene-02.jpg`, `video-01/keyframes/scene-01.jpg`)다. 이미지 속 글자, 릴스 화면 자막을 찾는 데 쓴다.
    - `transcript.srt`: meta `speech`(또는 `media[].speech`)가 `true`일 때만 읽는다. `false`면 빈 파일(음악·무음), `null`이면 전사를 생략한 것이라 음성 내용을 모른다고 적는다.
    - OCR은 검색 보조용이다. 오인식이 많으니 OCR 글자를 그대로 인용하지 않는다. 인용 전에 그 이미지·키프레임을 직접 열어 글자를 확인하고, 이미지에 보이는 대로 옮긴다 (CLAUDE.md 규칙 11).
-4. **이미지·영상 열람** (Read 도구로 이미지를 볼 수 있다. 여러 장은 한 번에 병렬로 연다)
+4. **이미지·영상 열람** (Codex의 `view_image` 등으로 로컬 이미지를 직접 연다. LFS 포인터만 있으면 해당 파일을 미확인으로 보고한다.)
    - 블로그: `images/NNN.*`를 본문 순서대로 본다. 이미지가 많으면 마커 위치와 OCR로 내용을 짐작하고, 인용·제품 확인·대표 이미지 후보·재활용 후보는 반드시 직접 본다. `page-full.png`는 레이아웃 확인이 필요할 때만. 본문 동영상은 `video-NN/contact-sheet.jpg` → 필요한 `video-NN/keyframes/`.
    - 캐러셀: `images/NN.*` 슬라이드를 모두 본다(흐름 표가 슬라이드마다 1행). 영상 슬라이드는 `slide-NN/contact-sheet.jpg`.
    - 릴스: 아래 순서로 본다. 블로그·캐러셀 속 영상도 자막이 있으면 같다.
@@ -233,7 +233,7 @@ Notion에는 `수집 상태`·`위키 stem`·`게시일`·`실패 사유` 네 �
 
    - `date_source: collected`면 stem 날짜와 `published_at`이 수집일이라 게시일로 쓰지 않는다. 보고에 "게시일 미확인"으로 적는다.
    - `실패 사유`는 `_failed.md`의 그 게시물 마지막 행(= `last_failure`)의 단계·사유를 한 줄로 요약한다(예: `fetch: 이미지 003 다운로드 실패`). `last_failure`는 나중에 수집에 성공해도 남으므로 status가 `실패`일 때만 쓴다.
-3. 기록: 먼저 `notion-fetch`로 `collection://4316150b-f13c-8182-8ffe-000ba60b8a38` 스키마를 읽어 네 속성의 이름·타입(select/text/date/text)과 select 값이 있는지 확인한다. 하나라도 없으면 쓰지 않고 보고한다. 행마다 `notion-update-page`를 한 번 호출한다. 바로 4단계에서 확인하므로 `allow_async`는 `false`로 둔다.
+3. 연결된 Notion 도구의 `fetch`로 `collection://4316150b-f13c-8182-8ffe-000ba60b8a38` 스키마를 읽어 네 속성의 이름·타입(select/text/date/text)과 select 값이 있는지 확인한다. 하나라도 없으면 쓰지 않고 보고한다. 대상 행마다 `update_page`(`notion-update-page`)를 한 번 호출한다. 바로 4단계에서 확인하므로 `allow_async`는 `false`로 둔다.
    ```json
    {"page_id": "https://app.notion.com/p/…", "command": "update_properties", "allow_async": false,
     "properties": {"수집 상태": "위키완료", "위키 stem": "20251027-blog-spspxm123-224054896987",

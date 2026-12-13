@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Phase 8 사용자 검수 (8-9)</title>
+<link rel="icon" href="../../../site/public/favicon.svg" type="image/svg+xml">
+<style>
+  /* 글꼴: 제목만 사이트와 같은 세리프(레포 안 원본 글꼴), 본문은 시스템 산세리프 */
+  @font-face { font-family: "EB Garamond"; src: url("../../../site/src/assets/fonts/EBGaramond-wght-latin.woff2") format("woff2"); font-weight: 400 800; font-display: swap; }
+  @font-face { font-family: "Noto Serif KR"; src: url("../../../site/src/assets/fonts/NotoSerifKR-wght-ksx1001.woff2") format("woff2"); font-weight: 200 900; font-display: swap; }
+
+  /* 색: site/src/styles/tokens.css와 같은 값 */
+  :root {
+    color-scheme: light;
+    --surface: #f7f4ef; --surface-2: #efe9e0; --surface-3: #e5ddd1;
+    --ink: #33291f; --ink-2: #5a4b42; --ink-muted: #695b4f; --ink-inverse: #f7f4ef;
+    --rule: #ddd4c7; --rule-strong: #85776a;
+    --link: #4f5a22; --accent: #566226; --focus: #4f5a22; --ok: #4b6a2e; --danger: #9a3a26;
+    --photo-well: #efe9e0; --scrim: rgb(51 41 31 / 0.45);
+    --font-display: "EB Garamond", "Noto Serif KR", "AppleMyungjo", serif;
+    --font-body: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  }
+  [data-theme="dark"] {
+    color-scheme: dark;
+    --surface: #191a14; --surface-2: #212219; --surface-3: #2b2b21;
+    --ink: #ece6da; --ink-2: #cfc5b4; --ink-muted: #a89d8b; --ink-inverse: #191a14;
+    --rule: #36362b; --rule-strong: #857e6c;
+    --link: #bfc58a; --accent: #b3bb76; --focus: #d2bd73; --ok: #a9c48c; --danger: #e09a84;
+    --photo-well: #12130e; --scrim: rgb(10 10 8 / 0.6);
+  }
+
+  * { box-sizing: border-box; }
+  html { background: var(--surface); color: var(--ink); scroll-padding-top: 72px; -webkit-text-size-adjust: 100%; }
+  body { margin: 0; font-family: var(--font-body); font-size: 15px; line-height: 1.65; padding-bottom: 96px; word-break: keep-all; overflow-wrap: anywhere; }
+  a { color: var(--link); text-underline-offset: 3px; }
+  a[aria-disabled] { color: var(--ink-muted); text-decoration: none; cursor: not-allowed; }
+  code { font-family: var(--font-mono); font-size: 0.86em; }
+  .wrap { max-width: 1280px; margin: 0 auto; padding: 0 32px; }
+  :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+  header.top { position: sticky; top: 0; z-index: 5; background: var(--surface); border-bottom: 1px solid var(--rule); }
+  header.top .wrap { display: flex; align-items: center; gap: 24px; height: 56px; }
+  .wm { width: 105px; height: 14px; flex: none; background: var(--ink); -webkit-mask: url(../../../site/src/assets/brand/vanaplace-wordmark.svg) no-repeat left center / contain; mask: url(../../../site/src/assets/brand/vanaplace-wordmark.svg) no-repeat left center / contain; }
+  nav.jump { display: flex; gap: 20px; font-size: 14px; overflow-x: auto; scrollbar-width: none; }
+  nav.jump a { color: var(--ink-2); text-decoration: none; white-space: nowrap; padding: 4px 0; border-bottom: 1px solid transparent; }
+  nav.jump a:hover { color: var(--ink); border-bottom-color: var(--rule-strong); }
+  nav.jump .n { color: var(--ink-muted); font-variant-numeric: tabular-nums; margin-left: 4px; }
+  .spacer { flex: 1; }
+  .theme { display: flex; border: 1px solid var(--rule-strong); border-radius: 2px; flex: none; }
+  .theme button { font: inherit; font-size: 13px; background: none; color: var(--ink-2); border: 0; padding: 3px 11px; cursor: pointer; }
+  .theme button[aria-pressed="true"] { background: var(--surface-3); color: var(--ink); }
+
+  .intro { display: grid; grid-template-columns: 7fr 5fr; gap: 56px; padding: 52px 0 40px; border-bottom: 1px solid var(--rule); }
+  h1 { font-family: var(--font-display); font-weight: 500; font-size: 40px; line-height: 1.2; margin: 0 0 16px; }
+  .intro p { margin: 0 0 10px; color: var(--ink-2); max-width: 64ch; }
+  .intro dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; font-size: 14px; align-self: end; }
+  .intro dt { color: var(--ink-muted); }
+  .intro dd { margin: 0; }
+
+  section.part { padding: 52px 0 12px; border-bottom: 1px solid var(--rule); }
+  .p-head { margin-bottom: 8px; }
+  .p-head h2 { font-family: var(--font-display); font-weight: 500; font-size: 32px; line-height: 1.25; margin: 0 0 8px; }
+  .p-head h2 .num { color: var(--ink-muted); font-size: 20px; margin-right: 12px; }
+  .p-head p { margin: 0 0 6px; color: var(--ink-2); max-width: 80ch; }
+
+  article.card { padding: 36px 0 32px; border-top: 1px solid var(--rule); }
+  .p-head + article.card { border-top: 0; }
+  .c-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 24px; align-items: baseline; }
+  .c-head h3 { font-family: var(--font-display); font-weight: 500; font-size: 23px; line-height: 1.3; margin: 0; }
+  .c-head .id { font-family: var(--font-mono); font-size: 12.5px; color: var(--ink-muted); white-space: nowrap; }
+  .what { margin: 8px 0 0; color: var(--ink-2); max-width: 82ch; }
+  .ask { margin: 12px 0 0; padding: 10px 14px; border-left: 2px solid var(--accent); background: var(--surface-2); font-size: 14px; color: var(--ink); max-width: 82ch; }
+  .ask b { font-weight: 600; }
+
+  .ba { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 18px; }
+  .ba.m { grid-template-columns: repeat(2, minmax(0, 300px)); }
+  .ba.one { grid-template-columns: 1fr; }
+  .lab { display: flex; gap: 8px; align-items: baseline; font-size: 13px; color: var(--ink-muted); margin-bottom: 5px; }
+  .lab b { font-weight: 600; color: var(--ink); }
+  .shot { display: block; width: 100%; padding: 0; border: 1px solid var(--rule); background: var(--photo-well); cursor: zoom-in; border-radius: 2px; overflow: hidden; color: inherit; font: inherit; }
+  .shot:hover { border-color: var(--rule-strong); }
+  .fr { position: relative; overflow: hidden; aspect-ratio: var(--ar, 16 / 10); }
+  .fr img { display: block; width: 100%; height: auto; }
+  .fr.contain img { height: 100%; object-fit: contain; }
+
+  .fb { margin-top: 18px; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px 24px; align-items: start; }
+  .fb fieldset { border: 0; margin: 0; padding: 6px 0 0; display: flex; flex-wrap: wrap; gap: 4px 18px; }
+  .fb legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .fb label { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; cursor: pointer; white-space: nowrap; }
+  .fb input[type="radio"] { accent-color: var(--accent); width: 16px; height: 16px; margin: 0; }
+  textarea, input[type="text"] { width: 100%; font: inherit; font-size: 14px; color: var(--ink); background: var(--surface); border: 1px solid var(--rule-strong); border-radius: 2px; padding: 6px 10px; }
+  textarea { min-height: 38px; resize: vertical; display: block; }
+
+  /* 8-4 문구 표 */
+  .copy-list { margin-top: 18px; border-top: 1px solid var(--rule-strong); }
+  .copy-head, .copy-row { display: grid; grid-template-columns: 9rem minmax(0, 1fr) minmax(0, 1fr) minmax(0, 17rem); gap: 0 20px; }
+  .copy-head { font-size: 13px; color: var(--ink-muted); padding: 8px 0; border-bottom: 1px solid var(--rule); }
+  .copy-row { padding: 16px 0; border-bottom: 1px solid var(--rule); font-size: 14px; }
+  .copy-row .where b { display: block; font-weight: 600; }
+  .copy-row .where code, .copy-row .where a { font-size: 12.5px; }
+  .copy-row .was { color: var(--ink-muted); }
+  .copy-row .was q, .copy-row .now q { quotes: none; }
+  .copy-row .note { grid-column: 2 / 4; margin-top: 6px; font-size: 13px; color: var(--ink-2); }
+  .copy-row .fb { margin: 0; grid-template-columns: 1fr; grid-row: 1 / 3; grid-column: 4; }
+  .copy-row .fb fieldset { padding: 0; }
+  .mlab { display: none; font-size: 12.5px; color: var(--ink-muted); }
+
+  /* 직접 확인 표 */
+  .check-list { margin-top: 18px; border-top: 1px solid var(--rule-strong); }
+  .check-row { display: grid; grid-template-columns: 2.5rem minmax(0, 1fr) minmax(0, 19rem); gap: 0 20px; padding: 16px 0; border-bottom: 1px solid var(--rule); font-size: 14px; }
+  .check-row .no { font-family: var(--font-display); font-size: 20px; color: var(--ink-muted); font-variant-numeric: tabular-nums; line-height: 1.3; }
+  .check-row .t { font-weight: 600; }
+  .check-row .d { color: var(--ink-2); margin: 2px 0 0; }
+  .check-row .d span { color: var(--ink-muted); }
+  .check-row .links { margin-top: 6px; display: flex; flex-wrap: wrap; gap: 4px 18px; }
+  .check-row .stem { font-family: var(--font-mono); font-size: 12px; color: var(--ink-muted); }
+  .check-row .fb { margin: 0; grid-template-columns: 1fr; }
+  .check-row .fb fieldset { padding: 0; }
+  .device { margin-top: 14px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 20px; max-width: 900px; font-size: 13px; color: var(--ink-muted); }
+  .device label { display: grid; gap: 4px; }
+  .vault { margin-top: 14px; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 14px; align-items: center; font-size: 13px; color: var(--ink-muted); max-width: 900px; }
+  .vault small { grid-column: 2; }
+  .textlink { background: none; border: 0; padding: 0; font: inherit; color: var(--link); text-decoration: underline; text-underline-offset: 3px; cursor: zoom-in; }
+
+  .bar { position: fixed; left: 0; right: 0; bottom: 0; background: var(--surface-2); border-top: 1px solid var(--rule-strong); z-index: 10; }
+  .bar .wrap { display: flex; align-items: center; gap: 16px; height: 60px; }
+  .bar .count { font-variant-numeric: tabular-nums; font-size: 14px; }
+  .btn { font: inherit; font-size: 14px; padding: 7px 16px; border-radius: 2px; cursor: pointer; border: 1px solid var(--rule-strong); background: var(--surface); color: var(--ink); white-space: nowrap; }
+  .btn.primary { background: var(--ink); color: var(--ink-inverse); border-color: var(--ink); }
+  .status { font-size: 13px; color: var(--ok); }
+
+  dialog.lb { width: min(1520px, 97vw); height: 95vh; max-height: none; padding: 0; border: 0; background: var(--surface); color: var(--ink); border-radius: 2px; }
+  dialog.lb::backdrop { background: var(--scrim); }
+  .lb-head { position: sticky; top: 0; display: flex; align-items: center; gap: 10px; padding: 8px 14px; background: var(--surface-2); border-bottom: 1px solid var(--rule); font-size: 14px; z-index: 1; }
+  .lb-head .cap { flex: 1; min-width: 0; }
+  .lb-head .pos { color: var(--ink-muted); font-variant-numeric: tabular-nums; }
+  .lb-body { padding: 14px; }
+  .lb-body img { display: block; margin: 0 auto; max-width: 100%; border: 1px solid var(--rule); }
+  .lb-body img.m { max-width: 420px; width: 100%; }
+
+  @media (max-width: 960px) {
+    .wrap { padding: 0 18px; }
+    nav.jump { display: none; }
+    .intro { grid-template-columns: 1fr; gap: 22px; padding-top: 34px; }
+    h1 { font-size: 30px; }
+    .p-head h2 { font-size: 26px; }
+    .c-head { grid-template-columns: 1fr; }
+    .c-head h3 { font-size: 20px; }
+    .ba { grid-template-columns: 1fr; }
+    .ba.m { grid-template-columns: 1fr 1fr; gap: 10px; }
+    .fb { grid-template-columns: 1fr; }
+    .copy-head { display: none; }
+    .copy-row { grid-template-columns: 1fr; gap: 6px; }
+    .copy-row .note, .copy-row .fb { grid-column: auto; grid-row: auto; }
+    .copy-row .fb { margin-top: 6px; }
+    .mlab { display: block; }
+    .check-row { grid-template-columns: 2rem minmax(0, 1fr); gap: 8px 12px; }
+    .check-row .fb { grid-column: 2; }
+    .device { grid-template-columns: 1fr; }
+    .vault { grid-template-columns: 1fr; }
+    .vault small { grid-column: auto; }
+    .bar .count .long { display: none; }
+    .lb-head .pos { display: none; }
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <span class="wm" role="img" aria-label="VANAPLACE"></span>
+    <nav class="jump" id="jump" aria-label="부분으로 이동"></nav>
+    <span class="spacer"></span>
+    <div class="theme" role="group" aria-label="이 페이지 테마">
+      <button type="button" data-t="light" aria-pressed="true">라이트</button>
+      <button type="button" data-t="dark" aria-pressed="false">다크</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="intro">
+    <div>
+      <h1>Phase 8에서 바뀐 것</h1>
+      <p>8-1~8-8 검수에서 고친 사이트를 한 곳에 모았습니다. 디자인, 문구, 그래프는 전후 스크린샷이나 문구를 보고 의견을 고릅니다. Obsidian 나란히 보기와 iPhone 확인은 직접 해 보고 결과를 적습니다.</p>
+      <p>스크린샷을 누르면 원본 크기로 열리고, 화살표 키로 같은 항목의 다른 컷으로 넘어갑니다. 입력은 이 브라우저에 저장되어 새로 고쳐도 남습니다.</p>
+      <p>다 적었으면 아래 "의견 복사"를 눌러 다음 세션에 붙여 넣어 주세요.</p>
+    </div>
+    <dl>
+      <dt>디자인 (8-3)</dt><dd>15항목, 고친 48행 가운데 대표</dd>
+      <dt>문구 (8-4)</dt><dd>10항목, 고친 52건 가운데 눈에 띄는 것</dd>
+      <dt>그래프 (8-6)</dt><dd>3항목, 이름표 넓이 예산</dd>
+      <dt>직접 확인</dt><dd>Obsidian 나란히 10건 (8-1), iPhone 14항목 (8-6)</dd>
+      <dt>기준</dt><dd>배포본 <a href="https://sguys99.github.io/contents-wiki/">sguys99.github.io/contents-wiki</a>, 로그인 필요</dd>
+    </dl>
+  </div>
+  <div id="parts"></div>
+</main>
+
+<div class="bar">
+  <div class="wrap">
+    <span class="count"><span class="long">답한 항목 </span><b id="done">0</b> / <span id="total">0</span></span>
+    <span class="status" id="status" role="status" aria-live="polite"></span>
+    <span class="spacer"></span>
+    <button class="btn" type="button" id="reset">지우기</button>
+    <button class="btn primary" type="button" id="copy">의견 복사</button>
+  </div>
+</div>
+
+<dialog class="lb" id="lb" aria-label="스크린샷 크게 보기">
+  <div class="lb-head">
+    <span class="cap" id="lb-cap"></span>
+    <span class="pos" id="lb-pos"></span>
+    <button class="btn" type="button" id="lb-prev" aria-label="이전 컷">이전</button>
+    <button class="btn" type="button" id="lb-next" aria-label="다음 컷">다음</button>
+    <button class="btn" type="button" id="lb-close">닫기</button>
+  </div>
+  <div class="lb-body"><img id="lb-img" alt=""></div>
+</dialog>
+
+<script>
+const S3 = 'shots/8-3/', S4 = 'shots/8-4/', S6 = 'shots/8-6/', S1 = 'shots/8-1/';
+const SITE = 'https://sguys99.github.io/contents-wiki';
+const GOOD_FIX = [['good', '좋음'], ['fix', '고쳐 주세요']];
+const SAME_DIFF = [['same', '같음'], ['diff', '다름']];
+const PASS = [['pass', '통과'], ['fail', '실패'], ['skip', '건너뜀']];
+
+// 전후 한 쌍. f = 긴 쪽 스크린샷에서 보여 줄 위치(0 = 맨 위, 0.5 = 쪽 가운데부터)
+const pair = (base, note, o = {}) => ({ note, m: o.m, ar: o.ar,
+  a: { src: S3 + base + '-before.webp', cap: '전', f: o.fa || 0 },
+  b: { src: S3 + base + '-after.webp', cap: '후', f: o.fb || 0 } });
+
+const DESIGN = [
+  { id: '8-3 A1', title: '홈: 제품별 빈칸을 부채꼴 대신 표로',
+    what: '값도 이름도 없는 장식 부채꼴과 항목당 링크 20~30개 더미를 걷어냈습니다. 빈칸은 제품마다 "포인트 / 건수와 게시물" 표이고, 링크가 7개 넘는 항목은 "게시물 N건"으로 접힙니다(사용자 결정).',
+    rows: [pair('A-A1-home-1440-light', '홈 1440 라이트, 제품별 빈칸 절', { fa: 0.535, fb: 0.488 })] },
+  { id: '8-3 A3', title: '다크 테마 첫 사진',
+    what: '다크에서 흰 배경 연출컷이 흰 판처럼 떠서, 다크만 Trofico 4DROPS 100ml 검은 바탕 연출컷으로 바꿨습니다. 로그인 375 다크는 병 전체가 보입니다.',
+    ask: '홈은 이 세로 사진을 21:9로 잘라 써서 <b>병 윗부분(뚜껑과 어깨)이 잘린 클로즈업</b>입니다. 상표·물방울과 양옆 잎·고목은 보입니다. 이 잘림이 괜찮은지, 병 전체가 보이는 다른 사진이나 자르기가 필요한지 적어 주세요.',
+    rows: [pair('A-A1-home-1440-dark', '홈 1440 다크, 첫 화면'), pair('A-A3-login-375-dark', '로그인 375 다크', { m: true })] },
+  { id: '8-3 A4', title: '제품 목록: 표에서 사진 격자로',
+    what: '홈 제품 표와 겹치던 목록 표를 분류별 사진 격자(4:5 사진, 세리프 이름, "게시물 N건, 빈칸 N개" 또는 "협찬 전")로 바꿨습니다(사용자 결정).',
+    rows: [pair('A-A4-products-1440-light', '제품 목록 1440 라이트')] },
+  { id: '8-3 A4 후속', title: '다크에서 밝은 제품 썸네일',
+    what: '다크에서 흰·베이지 바탕 썸네일이 스티커처럼 뜨고 Valeri는 검은 상자로 보였습니다. 어두운 사진 틀 안에 4px 여백을 두고 사진 전체가 보이게 넣었습니다.',
+    rows: [pair('D-A4-home-products-1440-dark', '홈 제품 표 1440 다크', { ar: '1264 / 599' })] },
+  { id: '8-3 B2', title: '릴스: 장면 칩 격자를 장면 띠로',
+    what: '테두리 칩 20개 격자(달력처럼 보임)가 1440×780에서 미디어 칸 스크롤 밖에 숨었습니다. 캐러셀 슬라이드 띠와 같은 키프레임 띠로 바꾸고 영상 바로 아래로 올려 첫 화면 안에 들어옵니다.',
+    rows: [pair('B-B2-reel-1440-light', '릴스 게시물 1440×780 라이트', { ar: '1440 / 780' })] },
+  { id: '8-3 B3', title: '휴대폰 사진 크게 보기·장면 창',
+    what: '375에서 닫기가 사진 위에 겹치고 이전·다음·자막이 첫 화면 아래에 있었습니다. 머리 줄(제목 + 닫기)을 두고 전체 화면으로 열며, 이전·다음을 정보 칸 맨 위로 올렸습니다.',
+    rows: [pair('B-B3-viewer-375-light', '사진 크게 보기 375', { m: true }), pair('B-B3-scene-dialog-375-light', '릴스 장면 창 375', { m: true })] },
+  { id: '8-3 B4', title: '인용 복사 단추를 흐린 글자로',
+    what: '인용마다 아이콘과 "인용 복사"가 한 쪽에 17번 넘게 반복됐습니다. 아이콘을 빼고 흐린 글자로 두었다가 인용을 가리키거나 초점이 가면 링크 색으로 보입니다. 복사 형식은 그대로입니다.',
+    rows: [pair('B-B4-quote-1440-light', '종합 훅과 카피 1440 라이트')] },
+  { id: '8-3 B5', title: '내부 정보 띠, 인플루언서 머리',
+    what: '내부 정보 띠의 금빛 바탕을 "골드는 표식에만" 규칙에 맞춰 옅은 바탕 + 위아래 선으로 바꿨습니다. 인플루언서 머리의 "캐러셀 0건·릴스 0건" 칸은 "형식" 한 칸으로 합쳤습니다(B6).',
+    rows: [pair('B-B13-influencer-1440-light', '인플루언서 1440 라이트')] },
+  { id: '8-3 C2', title: '종합: 작성 기준 절 접기',
+    what: '종합 쪽 첫 1,300px가 위키 작성 기준이었습니다. 사이트에서만 "기준" 절 본문을 "항목 N개"로 접고 항목 머리말을 한 줄로 보입니다. 위키 원문 순서는 그대로입니다. 1440에서 둘째 절이 약 1,300px에서 493px로 올라옵니다.',
+    rows: [pair('C-C2-recipes-1440-light', '종합 레시피 1440 라이트')] },
+  { id: '8-3 C4', title: '소재 보드: "담기" 단추와 375 첫 화면',
+    what: '테두리 "담기" 단추 1,351개가 사진보다 눈에 띄고 캡션을 잘랐습니다. 위치 이름 줄 오른쪽 글자 단추로 바꿨습니다. 375에서는 필터를 "필터 N" 단추 뒤 시트로 옮겨 첫 화면에 사진이 보입니다.',
+    rows: [pair('C-C4-board-1440-light', '소재 보드 1440 라이트'), pair('C-C4-board-375-light', '소재 보드 375 라이트', { m: true })] },
+  { id: '8-3 C5', title: '게시물 사진 판: 짝 표지 겹침',
+    what: '블로그·인스타 짝이 같은 표지를 써서 첫 3줄에 같은 사진이 4쌍 나왔습니다. 짝의 둘째는 같은 게시물의 다른 대표 컷을 씁니다. 첫 12장에 같은 파일 0. 홈·인플루언서·그래프 썸네일도 같은 규칙입니다.',
+    rows: [pair('C-C5-posts-1440-light', '게시물 목록 사진 판 1440 라이트')] },
+  { id: '8-3 C6', title: '그래프 도구 보기를 사이트 양식으로',
+    what: '테두리 칩, 점 격자, 기울인 이름표를 걷고 밑줄 글자 토글과 수평 이름표로 바꿨습니다(사용자 결정). 1440에서 고리 이름표 31개가 서로 겹치지 않습니다.',
+    rows: [pair('C-C6-tool-1440-light', '그래프 도구 1440 라이트')] },
+  { id: '8-3 AI1', title: '제품 "강조한 포인트"를 한 행씩',
+    what: '굵은 주장 / N건 / 인용 / 인용 복사 / 링크 묶음이 20번 넘게 반복됐습니다. 포인트마다 한 행(주장 + 오른쪽 건수)으로 두고, 펼치면 대표 인용 하나와 게시물 링크가 나옵니다. 첫 행만 열려 있습니다. EG200 쪽 높이 20,707 → 16,506px.',
+    rows: [pair('D-AI1-product-points-1440-light', 'EG200 제품 1440 라이트, 강조한 포인트 절', { ar: '752 / 1000' })] },
+  { id: '8-3 AI2', title: '날것 식별자 정리',
+    what: '성과 표 "유형" 열의 review·promo·recipe를 한글 유형 이름으로, stem 조각 링크("251025 ccma243" 같은)를 게시물 짧은 제목으로 바꿨습니다. 제품 이미지 캡션의 파일 이름 줄은 뺐습니다. 15행 이하 표에서는 "표에서 찾기" 칸을 뺐습니다(AI4).',
+    rows: [pair('D-AI2-AI4-performance-1440-light', '종합 성과 스냅샷 1440 라이트')] },
+  { id: '8-3 AI3', title: '쪽별 머리: 같은 선 메타 칸을 걷음',
+    what: '모든 머리에 같은 선 메타 칸이 반복됐습니다. 제품은 분류·규격·정가 한 줄(세리프) + "게시물 N건, 빈칸 N개" 한 줄 + "다른 이름" 작은 글자로, 종합·회사는 한 줄 상태로 바꿨습니다. 게시물 메타 칸은 그대로입니다.',
+    rows: [pair('D-AI3-product-head-1440-light', '제품 머리 1440 라이트', { ar: '1264 / 536' })] },
+];
+
+const COPY = [
+  { id: '8-4 f037', where: '그래프 별자리·지도 제목', was: '제품마다 누가 무엇을 했나', now: '제품별 인플루언서와 게시물',
+    note: '도구 "누가 무엇을" → "인플루언서별 게시물", 지도 주제 "어떤 주제로 썼나" → "주제". 질문형을 원하면 "제품마다 누가 무엇을 올렸나요"도 됩니다. 추천: 명사형.', shot: [S4 + 'graph-sky-1440.webp', '그래프 별자리 1440'] },
+  { id: '8-4 f021', where: '홈 소개 끝 문장', was: '인플루언서 32명이 올린 협찬 게시물 57건의 원문 인용과 사진을 모았습니다. 고치는 일은 Obsidian에서 하고, 여기서는 읽고 고릅니다.', now: '인플루언서 32명이 올린 협찬 게시물 57건의 원문 인용과 사진을 모았습니다.',
+    note: 'Obsidian 문장은 안내 "갱신과 기준일"에만 남겼습니다. 추천: 안내에만.' },
+  { id: '8-4 HOME-014', where: '홈 제품 절·제품 목록 머리 (빈칸 뜻)', was: '빈칸은 회사 셀링포인트 가운데 인플루언서가 거의 말하지 않은 것입니다.', now: '빈칸은 게시물에 드물게 나오거나 나오지 않은 회사 셀링포인트입니다.',
+    note: '"빈칸"은 안내 용어로 링크. 긴 정의는 안내 한 곳에만 둡니다(전에는 6곳에서 서로 다른 말로 정의).', shot: [S4 + 'home-products-1440.webp', '홈 제품 절 1440'] },
+  { id: '8-4 GRAPH-154', where: '그래프 도구 주제 설명', was: '…원판 안에 섭니다. 글자 자리는 붙은 게시물 쪽, 크기는 건수입니다. … 묶음이 그 게시물로 휩니다.', now: '…원판 안에 놓았습니다. 각 주제는 해당 게시물 가까이에 있고 글자가 클수록 건수가 많습니다. 주제를 고르면 그 게시물로 선이 모입니다.',
+    note: '의인화·비유("섭니다", "휩니다")를 걷었습니다.', shot: [S4 + 'graph-tool-topic-1440.webp', '그래프 도구 주제 1440'] },
+  { id: '8-4 GRAPH-137', where: '그래프 별자리 설명', was: '제품마다 별자리로 모였습니다. 사진 하나가 게시물, 작은 빛 하나가 인플루언서', now: '협찬 게시물 57건을 제품별 별자리로 묶었습니다. 사진은 게시물, 작은 점은 인플루언서입니다.',
+    note: '보기 이름 "별자리"는 그대로 둡니다.', shot: [S4 + 'graph-sky-1440.webp', '그래프 별자리 1440'] },
+  { id: '8-4 GRAPH-097', where: '그래프 지도 주제 설명', was: '게시물에 2건 이상 붙은 주제 … 왼쪽일수록 {A}, 오른쪽일수록 {B}', now: '게시물 2건 이상에 붙은 주제 51개입니다. 왼쪽으로 갈수록 4DROPS, 오른쪽으로 갈수록 EG200·MG200 게시물에 많이 붙은 주제입니다. 위로 갈수록 건수가 많습니다.',
+    note: '"게시물에 2건 이상"의 중의를 풀고, 다른 보기와 같은 말로 맞췄습니다.', shot: [S6 + 'graph-map-topic-1024-after.webp', '그래프 지도 주제 1024'] },
+  { id: '8-4 LOGIN', where: '로그인 잠금·저장소 오류', was: '{N}초 뒤에 다시 시도할 수 있습니다. / 다시 시도할 수 있습니다. / 이 브라우저가 저장을 막아 두어 로그인할 수 없습니다', now: '{N}초 뒤에 다시 시도해 주세요. / 잠금이 풀렸습니다. 다시 로그인해 주세요. / 브라우저 저장소를 쓸 수 없어 로그인하지 못했습니다.',
+    note: '안내 "로그인과 기억"에 "5번 틀리면 30초 동안 잠깁니다"를 더했습니다.' },
+  { id: '8-4 COM-040', where: '쪽을 불러오지 못했을 때', was: '새로 고침하고, 그래도 … 위키가 새로 올라오는 중이었을 수 있습니다.', now: '새로 고침해 보고 그래도 … 위키를 새로 올리는 중이면 잠시 열리지 않습니다.',
+    note: '추측 표현("~었을 수 있습니다")을 조건으로 바꿨습니다.' },
+  { id: '8-4 GRAPH-113', where: '좋아요 비교 안내 (그래프·게시물·인플루언서)', was: '경과일이 달라 같은 포맷끼리만 견줍니다 (다른 곳은 "나란히 비교하지 않습니다", "같은 포맷끼리만 비교합니다")', now: '점 크기는 좋아요 수입니다. 같은 포맷끼리 비교해 주세요.',
+    note: '같은 사실을 4가지로 말하던 것을 한 말로. 목록 머리는 "좋아요는 {날짜}까지 수집한 값입니다."가 앞에 붙습니다.' },
+  { id: '8-4 BOARD', where: '소재 보드 담은 목록 띠 단추', was: '마크다운 표로 복사', now: 'Obsidian에 붙일 표로 복사',
+    note: '붙여 넣을 곳을 이름으로 적었습니다.' },
+];
+
+const GRAPH = [
+  { id: '8-6 지도 주제', title: '그래프 지도 주제: 판 넓이에 맞춰 이름 달기',
+    what: '주제 51개 이름을 모두 달면 1440·1024·768에서 2~8쌍(Firefox 1024는 37쌍)이 겹쳤습니다. 사용자 결정 (가)대로 판 넓이의 50%를 예산으로 건수 많은 주제부터 이름을 달고, 나머지는 점만 둔 채 가리키거나 초점을 주면 이름이 보입니다. 회사 피할 표현(천연위고비)은 늘 답니다. 이름을 단 수 1440 47개, 1024 29개, 768 36개. 세 엔진 겹침 0.',
+    ask: '범례 "이름을 숨긴 주제 N개, 가리키면 보입니다"로 충분한지, 숨긴 수가 많게 느껴지는지 봐 주세요.',
+    rows: [{ note: '지도 주제 1024', ar: '1024 / 768', a: { src: S6 + 'graph-map-topic-1024-remaining.webp', cap: '전 (겹친 부분)', contain: true }, b: { src: S6 + 'graph-map-topic-1024-after.webp', cap: '후' } }] },
+  { id: '8-6 도구 주제', title: '그래프 도구 주제 원판: 일부만 싣기',
+    what: '태그 51개를 원판에 다 올리면 서로, 그리고 제품 배지 위에 포개졌습니다(1024에서 89쌍). 원판 넓이 60%를 예산으로 건수 많은 순으로 싣고(피할 표현은 늘), 나머지는 "목록으로 보기"에서 봅니다. 실린 수 1440 20, 1024 11, 768 14, 375 12, 320 4. 설명 첫 문장에 실린 수를 적습니다.',
+    ask: '1024에서 51개 중 11개만 원판에 오릅니다. 이 방식을 받아들일지 적어 주세요(8-6 보고서 6절 4번).',
+    rows: [{ note: '도구 주제', ar: '614 / 894', a: { src: S6 + 'graph-tool-topic-1024-before-after.webp', cap: '1024 전(위)·후(아래)', contain: true }, b: { src: S6 + 'graph-tool-topic-320-375-after.webp', cap: '320·375 후', contain: true } }] },
+  { id: '8-6 나무 768', title: '그래프 도구 나무: 768에서 위쪽 배지 잘림',
+    what: '제품을 펼친 나무가 길면 판 위쪽부터 보여 주는 기존 동작 때문에, 768에서 첫 화면의 제품 배지가 판 위로 잘려 보입니다. 고치지 않고 넘겼습니다.',
+    ask: '"맞춤"을 누르면 전체가 보입니다. 첫 화면에서도 배지가 보여야 하면 "고쳐 주세요"를 골라 주세요.', rows: [] },
+];
+
+const OBS = [
+  [1, '블로그', '20251103-blog-whiteyam-1262-224062986573', '28a4abbe4466', 's01-blog-whiteyam', '표 안 별칭 링크', '10/10 · 5/5 · 19/19 · 4/4 · 7/7'],
+  [2, '블로그', '20260628-blog-dalcomcat_-224329684176', '14e8a1c9d802', 's02-blog-dalcomcat', '', '8/8 · 3/3 · 20/20 · 5/5 · 4/4'],
+  [3, '블로그', '20251027-blog-spspxm123-224054896987', '9d8a23f9df30', 's03-blog-spspxm123', '인용 줄바꿈', '7/7 · 2/2 · 16/16 · 5/5 · 1/1'],
+  [4, '블로그', '20260227-blog-renai_jin-224198594054', '563e246e4917', 's04-blog-renai_jin', '인용 줄바꿈', '6/6 · 2/2 · 16/16 · 4/4 · 1/1'],
+  [5, '캐러셀', '20260628-insta-dive.into.u-DaIZ8qYGXVa', 'd6ab6c8fe37b', 's05-carousel-dive.into.u', '표 안 별칭 링크', '8/8 · 4/4 · 12/12 · 3/3 · 4/4'],
+  [6, '캐러셀', '20260228-insta-lovelytime5-DVSLfFckesg', '5f6f38778b1f', 's06-carousel-lovelytime5', '', '6/6 · 2/2 · 13/13 · 5/5 · 3/3'],
+  [7, '캐러셀', '20260306-insta-spoonb.home-DVieXKlD3d_', '543a5c4cc859', 's07-carousel-spoonb.home', '인용 안 주소 링크', '6/6 · 2/2 · 10/10 · 4/4 · 2/2'],
+  [8, '릴스', '20260306-insta-seryun4fun-DVjAB4bkXI8', 'e016748529d0', 's08-reel-seryun4fun', '영상 장면 링크', '8/8 · 3/3 · 17/17 · 4/4 · 5/5'],
+  [9, '릴스', '20260228-insta-i_love_living1114-DVTLWl2k6Dl', 'b01e5a3db330', 's09-reel-i_love_living1114', '표 안 별칭 링크, 영상 장면 링크', '9/9 · 4/4 · 12/12 · 5/5 · 3/3'],
+  [10, '릴스', '20260306-insta-lalajipbop-DVi-5NAEtK2', '4177c26f1aa8', 's10-reel-lalajipbop', '연속 공백 인용, 영상 장면 링크', '7/7 · 2/2 · 14/14 · 4/4 · 2/2'],
+];
+
+const IPHONE = [
+  ['Safari 주소창에 sguys99.github.io/contents-wiki 입력', '로그인 화면에서 아이디와 비밀번호를 넣고 "이 브라우저에서 7일 동안 기억"을 켠 채 로그인. 탭을 닫고 같은 주소를 다시 연다', '3초 안에 홈("협찬 게시물 위키")이 열린다. 다시 열었을 때 로그인 화면 없이 홈이 나온다. 비밀번호 칸에서 자동 확대된 화면이 로그인 뒤 원래 배율로 돌아온다'],
+  ['홈', 'iPhone 설정에서 다크로 바꾸고 사이트 ≡ > 테마 "시스템 설정"을 고른다. 이어서 "라이트", "다크"로 바꿔 본다', '시스템 설정일 때 iPhone 모드를 따라 어두워진다. 라이트·다크를 고르면 iPhone 설정과 관계없이 그 색이 된다. 새로 고칠 때 흰 화면이 번쩍이지 않고 첫 사진과 글자가 잘 보인다'],
+  ['홈, 아무 쪽', '화면을 좌우로 밀어 본다. ≡ 메뉴를 열어 메뉴 7개를 보고 하나를 누른다', '어느 쪽에서도 쪽 전체가 좌우로 흔들리지 않는다. 메뉴는 화면 전체를 덮고 누른 쪽으로 이동한다. 메뉴가 열린 동안 뒤 화면은 스크롤되지 않는다'],
+  ['≡ > 게시물', '"필터" 단추 → "인스타 릴스"를 켜고 → "결과 보기"', '필터가 화면 전체 시트로 열린다. 시트 안을 스크롤해도 뒤 목록은 움직이지 않는다. "필터 지우기·결과 보기"가 Safari 도구 막대나 홈 표시줄에 가리지 않는다. 결과가 릴스만 남는다'],
+  ['4번 결과의 릴스 게시물', '영상 재생. 장면 띠를 좌우로 밀고 장면 하나를 누른다. 본문 "장면 N"을 누른다', '재생 전에 포스터가 보인다. 영상이 화면 전체로 튀지 않고 쪽 안에서 재생된다. 장면을 누르면 그 시각으로 간다. "장면 N"은 장면 창으로 열리고 그 안 영상도 재생되며 닫기로 원래 자리로 돌아온다'],
+  ['게시물 > 필터 "인스타 캐러셀" > 게시물 하나', '사진을 눌러 크게 본다. 왼쪽으로, 오른쪽으로 민다. 닫기', '크게 보기 창이 화면에 맞게 열린다. 왼쪽으로 밀면 다음 장, 오른쪽으로 밀면 이전 장. 닫으면 보던 자리 그대로다'],
+  ['≡ > 소재 보드', '사진 3장의 "담기"를 누른다. 아래 띠 "목록 복사". 메모 앱 새 메모에 붙여넣기', '아래 띠에 "3장"이 보인다. "복사했습니다" 안내가 나온다. 메모에 |로 나뉜 표 글(제목 줄과 3줄)이 붙는다'],
+  ['★ ≡ > 그래프 (별자리)', '두 손가락으로 확대·축소. 한 손가락으로 판을 끈다. 사진 점 하나를 누른다. 시트 손잡이를 누르거나 위로 끈다', '판만 확대되고 쪽 전체는 커지지 않는다. 끌면 판이 따라 움직인다. 점을 누르면 화면 약 40% 높이 시트가 올라오고 손잡이로 약 90%까지 커진다. 시트가 열린 동안 판 단추가 숨는다'],
+  ['★ 그래프 > 지도, 도구', '지도에서 끝까지 내린다. 도구로 바꿔 판 아래 "제품별 요약"까지 내린다', '지도는 세로 한 줄(덩굴)이고 오른쪽 아래에 "움직임 멈추기" 단추만 있다. 맨 아래 게시물 줄이 단추에 가리지 않는다. 도구는 원판과 요약이 가로로 넘치지 않는다'],
+  ['오른쪽 위 돋보기', '한글 자판으로 "트로피코"를 친다. 결과 하나를 누른다', '치는 동안 결과가 나온다(받침 조합 중 글자가 깨지거나 두 번 들어가지 않음). 자판이 올라와도 입력 칸이 보인다. 결과를 누르면 그 쪽이 열린다'],
+  ['홈, 5번 릴스 게시물, 그래프 별자리', 'iPhone을 가로로 돌렸다가 다시 세로로', '가로에서 글자·메뉴가 노치 쪽에서 잘리지 않고 좌우로 밀리지 않는다. 그래프 판이 새 화면에 맞춰 다시 그려진다. 세로로 돌아오면 원래 모양이다'],
+  ['7번 소재 보드(담은 사진 있음), 8번 그래프 시트', '길게 스크롤해 Safari 주소창을 작게 한다. 아래 띠 "목록 보기"·"목록 복사"를 누른다', '주소창이 작아진 뒤에도 아래 띠와 그래프 시트 단추가 홈 표시줄에 겹치지 않고 한 번에 눌린다'],
+  ['게시물 하나(긴 글), 홈', 'Safari 주소창 "가가" > 글자를 크게(150%까지)', '글자가 겹치거나 잘리지 않는다. 쪽이 좌우로 밀리지 않는다. 메뉴·검색 단추를 누를 수 있다'],
+  ['≡ > 로그아웃', '로그아웃 뒤 Safari 뒤로 가기', '로그인 화면이 나온다. 뒤로 가도 본문 글자가 보이지 않는다'],
+];
+
+// ---------- 상태 ----------
+const KEY = 'vp-8-9-review';
+const state = JSON.parse(localStorage.getItem(KEY) || '{}');
+const save = () => localStorage.setItem(KEY, JSON.stringify(state));
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const slug = id => 'k-' + id.replace(/[^\w가-힣-]+/g, '-');
+
+const ITEMS = []; // { id, title, part, opts }
+const reg = (id, title, part, opts) => { ITEMS.push({ id, title, part, opts }); return id; };
+
+function feedback(id, title, opts, place = '고칠 점이나 바라는 점') {
+  const st = state[id] || {}; const k = slug(id);
+  return `<div class="fb">
+    <fieldset><legend>${esc(title)} 의견</legend>
+      ${opts.map(([v, t]) => `<label><input type="radio" name="${k}" data-id="${esc(id)}" value="${v}" ${st.v === v ? 'checked' : ''}>${t}</label>`).join('')}
+    </fieldset>
+    <textarea data-note="${esc(id)}" aria-label="${esc(title)} 메모" placeholder="${esc(place)}" rows="1">${esc(st.note || '')}</textarea>
+  </div>`;
+}
+
+const shotBtn = (s, group, cap, ar, m) => `<button type="button" class="shot" data-g="${esc(group)}" data-src="${s.src}" data-cap="${esc(cap)}" data-m="${m ? 1 : 0}">
+  <div class="fr ${s.contain ? 'contain' : ''}" style="--ar:${ar}"><img src="${s.src}" alt="${esc(cap)}" data-f="${s.f || 0}" loading="lazy" decoding="async"></div></button>`;
+
+function rowHtml(r, group) {
+  const ar = r.ar || (r.m ? '375 / 844' : '16 / 10');
+  const one = (s) => `<div><div class="lab"><b>${esc(s.cap)}</b><span>${esc(r.note)}</span></div>${shotBtn(s, group, `${r.note}, ${s.cap}`, ar, r.m)}</div>`;
+  return `<div class="ba ${r.m ? 'm' : ''}">${one(r.a)}${one(r.b)}</div>`;
+}
+
+function cardHtml(c, part) {
+  reg(c.id, c.title, part, GOOD_FIX);
+  return `<article class="card" id="${slug(c.id)}">
+    <div class="c-head"><h3>${esc(c.title)}</h3><span class="id">${esc(c.id)}</span></div>
+    <p class="what">${esc(c.what)}</p>
+    ${c.ask ? `<p class="ask">봐 주실 점: ${c.ask}</p>` : ''}
+    ${c.rows.map(r => rowHtml(r, c.id)).join('')}
+    ${feedback(c.id, c.title, GOOD_FIX)}
+  </article>`;
+}
+
+function copyHtml() {
+  return `<div class="copy-list">
+    <div class="copy-head"><span>자리</span><span>전</span><span>후</span><span>의견</span></div>
+    ${COPY.map(c => {
+      reg(c.id, c.where, '2', GOOD_FIX);
+      return `<div class="copy-row" id="${slug(c.id)}">
+        <div class="where"><b>${esc(c.where)}</b><code>${esc(c.id.replace('8-4 ', ''))}</code>${c.shot ? ` · <button type="button" class="textlink shotlink" data-g="${esc(c.id)}" data-src="${c.shot[0]}" data-cap="${esc(c.shot[1])}" data-m="0">화면</button>` : ''}</div>
+        <div class="was"><span class="mlab">전</span>${esc(c.was)}</div>
+        <div class="now"><span class="mlab">후</span>${esc(c.now)}</div>
+        ${feedback(c.id, c.where, GOOD_FIX)}
+        <div class="note">${esc(c.note)}</div>
+      </div>`;
+    }).join('')}
+  </div>`;
+}
+
+function vaultRoot() {
+  if (state._vault) return state._vault;
+  if (location.protocol === 'file:') return decodeURIComponent(location.pathname).replace(/\/docs\/web\/mockups\/[^/]*$/, '');
+  return '';
+}
+const obsLink = stem => {
+  const root = vaultRoot().replace(/\/$/, '');
+  return root ? `obsidian://open?path=${encodeURIComponent(root + '/wiki/posts/' + stem + '.md')}` : '';
+};
+
+function obsHtml() {
+  return `<div class="vault"><label for="vault">Vault 경로</label><input type="text" id="vault" value="${esc(vaultRoot())}" placeholder="레포 루트 절대 경로 (예: /Users/이름/…/contents-wiki)" spellcheck="false" autocomplete="off">
+    <small>파일로 열면 저절로 채워집니다. 정적 서버로 열었으면 레포 루트 경로를 한 번 넣어 주세요(이 브라우저에만 저장).</small></div>
+  <div class="check-list">
+    ${OBS.map(([n, fmt, stem, h, shot, see, nums]) => {
+      const id = `8-1 #${n}`; const title = `${fmt} ${n}`;
+      reg(id, `${title} (${stem})`, '4a', SAME_DIFF);
+      const ol = obsLink(stem);
+      return `<div class="check-row" id="${slug(id)}">
+        <div class="no">${n}</div>
+        <div>
+          <div class="t">${esc(fmt)}</div>
+          <div class="stem">${esc(stem)}</div>
+          <p class="d"><span>원본/화면 (절·표·인용·임베드·위키링크)</span> ${esc(nums)}${see ? `<br><span>볼 점</span> ${esc(see)}` : ''}</p>
+          <div class="links">
+            <a class="obs" data-stem="${esc(stem)}" ${ol ? `href="${ol}"` : 'aria-disabled="true" title="위 Vault 경로를 넣으면 열립니다"'}>Obsidian에서 열기</a>
+            <a href="${SITE}/p/${h}/" target="_blank" rel="noopener">사이트 /p/${h}/</a>
+            <button type="button" class="textlink shotlink" data-g="${esc(id)}" data-src="${S1}${shot}.webp" data-cap="${esc(title)} 사이트 1440" data-m="0">사이트 스크린샷</button>
+          </div>
+        </div>
+        ${feedback(id, title, SAME_DIFF, '다르게 보인 곳')}
+      </div>`;
+    }).join('')}
+  </div>`;
+}
+
+function iphoneHtml() {
+  const d = state._device || {};
+  return `<div class="device">
+    <label>iPhone 모델<input type="text" data-dev="model" value="${esc(d.model || '')}" autocomplete="off"></label>
+    <label>iOS 버전<input type="text" data-dev="ios" value="${esc(d.ios || '')}" autocomplete="off"></label>
+    <label>Safari 주소창 위치 (아래/위)<input type="text" data-dev="bar" value="${esc(d.bar || '')}" autocomplete="off"></label>
+  </div>
+  <div class="check-list">
+    ${IPHONE.map(([where, todo, pass], i) => {
+      const n = i + 1; const id = `8-6 iPhone ${n}`;
+      reg(id, where.replace('★ ', ''), '4b', PASS);
+      return `<div class="check-row" id="${slug(id)}">
+        <div class="no">${n}</div>
+        <div><div class="t">${esc(where)}</div>
+          <p class="d"><span>할 일</span> ${esc(todo)}</p>
+          <p class="d"><span>통과</span> ${esc(pass)}</p></div>
+        ${feedback(id, `iPhone ${n}`, PASS, '실패하거나 건너뛴 이유')}
+      </div>`;
+    }).join('')}
+  </div>`;
+}
+
+const PARTS = [
+  { key: '1', nav: '디자인', title: '디자인 변경', sub: '8-3', lead: '8-3에서 고친 48행 가운데 화면이 크게 달라진 15개입니다. 왼쪽이 전, 오른쪽이 후입니다. 긴 쪽은 해당 절 부근만 보이고, 누르면 쪽 전체가 열립니다.', html: () => DESIGN.map(c => cardHtml(c, '1')).join('') },
+  { key: '2', nav: '문구', title: '문구', sub: '8-4', lead: '사이트가 만든 글자(라벨·안내·상태 문장)만 고쳤고 위키 원문은 그대로입니다. 뜻은 바꾸지 않고 말투(합니다체), 비유, 같은 사실의 다른 말을 정리했습니다.', html: copyHtml },
+  { key: '3', nav: '그래프', title: '그래프 이름표', sub: '8-6', lead: '그래프 판 안 글자가 겹치던 것을, 판 넓이에 맞춰 실을 이름 수를 정하는 방식으로 풀었습니다.', html: () => GRAPH.map(c => cardHtml(c, '3')).join('') },
+  { key: '4a', nav: 'Obsidian', title: 'Obsidian과 나란히 보기', sub: '8-1', lead: '게시물 57건 전부 절·표·인용·임베드·위키링크 수가 원본과 화면에서 같습니다(기계 대조). 사람 눈으로 볼 10건입니다. Obsidian과 사이트를 나란히 열고 내용이 같은지 봐 주세요. 사이트 주소는 로그인 뒤 열립니다.',
+    tail: '설계상 다르게 보이는 것: 임베드는 사진 격자와 미디어 칸 버튼, <code>[[raw/…]]</code>는 미디어 칸 버튼, 회사 자료 PDF 링크는 "자료 p.N" 글자, 허브 auto 구역 표는 카드 목록입니다.', html: obsHtml },
+  { key: '4b', nav: 'iPhone', title: 'iPhone Safari 확인', sub: '8-6', lead: '배포본을 iPhone Safari로 열어 확인합니다. ★ 항목은 8-6 수정이 배포된 뒤에 봅니다. 해 볼 수 없는 항목은 "건너뜀"을 고릅니다.', html: iphoneHtml },
+];
+
+document.getElementById('parts').innerHTML = PARTS.map((p, i) => `<section class="part" id="part-${p.key}" aria-labelledby="h-${p.key}">
+  <div class="p-head"><h2 id="h-${p.key}"><span class="num">${i + 1}</span>${esc(p.title)} <span class="num">${esc(p.sub)}</span></h2>
+  <p>${esc(p.lead)}</p>${p.tail ? `<p>${p.tail}</p>` : ''}</div>
+  ${p.html()}
+</section>`).join('');
+
+// 긴 스크린샷은 지정한 위치부터 보이게(여백 % = 틀 폭 기준)
+function placeShot(img) {
+  const f = Number(img.dataset.f || 0); if (!f || !img.naturalWidth) return;
+  const fr = img.parentElement; const r = img.naturalHeight / img.naturalWidth;
+  const frR = fr.clientHeight / fr.clientWidth;
+  img.style.marginTop = `-${Math.max(0, Math.min(f * r, r - frR)) * 100}%`;
+}
+document.querySelectorAll('.fr img[data-f]').forEach(img => { if (img.complete) placeShot(img); else img.addEventListener('load', () => placeShot(img)); });
+addEventListener('resize', () => document.querySelectorAll('.fr img[data-f]').forEach(placeShot));
+
+// ---------- 진행·네비 ----------
+const answered = it => { const s = state[it.id]; return !!(s && (s.v || s.note?.trim())); };
+function renderNav() {
+  document.getElementById('jump').innerHTML = PARTS.map(p => {
+    const its = ITEMS.filter(it => it.part === p.key);
+    return `<a href="#part-${p.key}">${esc(p.nav)}<span class="n">${its.filter(answered).length}/${its.length}</span></a>`;
+  }).join('');
+  document.getElementById('done').textContent = ITEMS.filter(answered).length;
+}
+document.getElementById('total').textContent = ITEMS.length;
+renderNav();
+
+document.addEventListener('change', e => {
+  const t = e.target;
+  if (t.type !== 'radio' || !t.dataset.id) return;
+  state[t.dataset.id] = { ...state[t.dataset.id], v: t.value }; save(); renderNav();
+});
+document.addEventListener('input', e => {
+  const t = e.target;
+  if (t.dataset.note) { state[t.dataset.note] = { ...state[t.dataset.note], note: t.value }; save(); renderNav(); }
+  else if (t.dataset.dev) { state._device = { ...state._device, [t.dataset.dev]: t.value }; save(); }
+  else if (t.id === 'vault') {
+    state._vault = t.value.trim(); save();
+    document.querySelectorAll('a.obs').forEach(a => { const l = obsLink(a.dataset.stem); if (l) { a.href = l; a.removeAttribute('aria-disabled'); a.removeAttribute('title'); } else { a.removeAttribute('href'); a.setAttribute('aria-disabled', 'true'); } });
+  }
+});
+
+// ---------- 크게 보기 ----------
+const lb = document.getElementById('lb'), lbImg = document.getElementById('lb-img');
+let list = [], idx = 0, opener = null;
+function show(i) {
+  idx = (i + list.length) % list.length;
+  const b = list[idx];
+  lbImg.src = b.dataset.src; lbImg.alt = b.dataset.cap; lbImg.className = b.dataset.m === '1' ? 'm' : '';
+  document.getElementById('lb-cap').textContent = `${b.dataset.g}: ${b.dataset.cap}`;
+  document.getElementById('lb-pos').textContent = `${idx + 1} / ${list.length}`;
+  const one = list.length < 2;
+  document.getElementById('lb-prev').hidden = one; document.getElementById('lb-next').hidden = one;
+  lb.scrollTop = 0;
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('.shot, .shotlink'); if (!b) return;
+  opener = b;
+  list = [...document.querySelectorAll('.shot, .shotlink')].filter(x => x.dataset.g === b.dataset.g);
+  show(list.indexOf(b)); lb.showModal();
+});
+document.getElementById('lb-prev').onclick = () => show(idx - 1);
+document.getElementById('lb-next').onclick = () => show(idx + 1);
+document.getElementById('lb-close').onclick = () => lb.close();
+lb.addEventListener('click', e => { if (e.target === lb) lb.close(); });
+lb.addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight') { e.preventDefault(); show(idx + 1); }
+  if (e.key === 'ArrowLeft') { e.preventDefault(); show(idx - 1); }
+});
+lb.addEventListener('close', () => opener && opener.focus());
+
+// ---------- 의견 복사 ----------
+const cell = s => String(s || '').trim().replace(/\|/g, '\\|').replace(/\s*\n\s*/g, ' / ');
+function buildMarkdown() {
+  const label = it => { const v = state[it.id]?.v; return v ? it.opts.find(o => o[0] === v)[1] : '—'; };
+  const today = new Date().toISOString().slice(0, 10);
+  const out = [`# Phase 8 사용자 검수 의견 (8-9, ${today})`, '', `답한 항목 ${ITEMS.filter(answered).length} / ${ITEMS.length}`];
+  PARTS.forEach((p, i) => {
+    out.push('', `## ${i + 1}. ${p.title} (${p.sub})`, '');
+    if (p.key === '4b') {
+      const d = state._device || {};
+      out.push(`기기: iPhone ${cell(d.model) || '—'}, iOS ${cell(d.ios) || '—'}, Safari 주소창 ${cell(d.bar) || '—'}`, '');
+    }
+    out.push('| ID | 항목 | 선택 | 메모 |', '|---|---|---|---|');
+    ITEMS.filter(it => it.part === p.key).forEach(it => out.push(`| ${it.id} | ${cell(it.title)} | ${label(it)} | ${cell(state[it.id]?.note)} |`));
+  });
+  return out.join('\n');
+}
+window.buildPhase8Markdown = buildMarkdown;
+
+const status = document.getElementById('status');
+const flash = msg => { status.textContent = msg; clearTimeout(flash.t); flash.t = setTimeout(() => status.textContent = '', 2500); };
+document.getElementById('copy').onclick = async () => {
+  const text = buildMarkdown();
+  try { await navigator.clipboard.writeText(text); }
+  catch { const ta = document.createElement('textarea'); ta.value = text; document.body.append(ta); ta.select(); document.execCommand('copy'); ta.remove(); }
+  flash('복사됨');
+};
+document.getElementById('reset').onclick = () => {
+  if (!confirm('입력한 의견을 모두 지울까요?')) return;
+  const vault = state._vault;
+  Object.keys(state).forEach(k => delete state[k]);
+  if (vault) state._vault = vault;
+  save();
+  document.querySelectorAll('.fb input').forEach(r => r.checked = false);
+  document.querySelectorAll('.fb textarea, [data-dev]').forEach(t => t.value = '');
+  renderNav(); flash('지웠습니다');
+};
+
+// ---------- 테마 ----------
+const setTheme = t => {
+  document.documentElement.dataset.theme = t;
+  document.querySelectorAll('.theme button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.t === t)));
+  localStorage.setItem(KEY + '-theme', t);
+};
+document.querySelectorAll('.theme button').forEach(b => b.onclick = () => setTheme(b.dataset.t));
+setTheme(localStorage.getItem(KEY + '-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+</script>
+</body>
+</html>

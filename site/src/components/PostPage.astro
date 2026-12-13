@@ -42,28 +42,20 @@ const original = blog ? String(d.title ?? "") : instaTitle((d.title as string | 
 const mainVideo = view.videos[0] ?? null;
 const prodLinks = p.products.map((s) => sd.product.get(s)).filter(Boolean);
 
-// 메타 칸 두 줄(8-3 B6): 첫 줄 = 누구·언제·무엇, 둘째 줄(작게) = 반응·표기·원문 제목
+// 메타 칸: 모든 칸 같은 무게, 한 격자(8-9 사용자 결정으로 8-3 B6 두 줄 위계·B6 후속 열 수·N7 2열 고정을 되돌림)
 type MetaCell = { k: string; v: string; sub?: string; href?: string; html?: string; wide?: boolean };
 const meta: MetaCell[] = [];
-const meta2: MetaCell[] = [];
 meta.push({ k: "인플루언서", v: inf?.name ?? p.influencer, href: inf?.href });
 meta.push({ k: "게시일", v: dLong(p.date) });
 meta.push({ k: "플랫폼", v: FORMAT[p.format] ?? p.format });
 if (p.format === "reel" && mainVideo?.duration) meta.push({ k: "길이", v: `${mainVideo.duration.toFixed(1)}초` });
 meta.push({ k: "제품", v: "", html: prodLinks.map((x) => `<a href="${x!.href}">${x!.shortName}</a>`).join(", ") || "기록 없음" });
 meta.push({ k: "유형", v: TYPE[String(d.content_type)] ?? String(d.content_type) });
-// 넓은 화면의 열 수(8-3 B6 후속): 첫 줄 칸 수에 맞춘다. 6칸(릴스)은 3열 두 줄, 5칸은 한 줄. 둘째 줄도 같은 열
-const metaCols = meta.length === 6 ? 3 : meta.length;
-// 좁은 화면 2열에서 홀수로 남는 마지막 보통 칸은 두 칸 폭(빈 칸이 생기지 않게, 8-3 N7)
-const fillOf = (cells: MetaCell[]) => {
-  const plain = cells.filter((c) => !c.wide);
-  return plain.length % 2 ? plain.at(-1) : undefined;
-};
-meta2.push({ k: "좋아요", v: metrics.likes == null ? "기록 없음" : nf(metrics.likes), sub: `${d.collected_at} 수집` });
-meta2.push({ k: "댓글", v: metrics.comments == null ? "기록 없음" : nf(metrics.comments) });
-meta2.push({ k: "협찬 표기", v: p.disclosure == null ? "기록 없음" : p.disclosure ? "있음" : "없음" });
-// 원문 제목이 이모지뿐이면(해시태그를 뺀 "🫒") 칸을 두지 않는다
-if (original && original !== p.title && /[\p{L}\p{N}]/u.test(original)) meta2.push({ k: "원문 제목", v: original, wide: true });
+meta.push({ k: "좋아요", v: metrics.likes == null ? "기록 없음" : nf(metrics.likes), sub: `${d.collected_at} 수집` });
+meta.push({ k: "댓글", v: metrics.comments == null ? "기록 없음" : nf(metrics.comments) });
+meta.push({ k: "협찬 표기", v: p.disclosure == null ? "기록 없음" : p.disclosure ? "있음" : "없음" });
+// 원문 제목이 이모지뿐이면(해시태그를 뺀 "🫒") 칸을 두지 않는다(8-3 B6에서 남긴 것: 칸 모양과 상관없는 글자 규칙)
+if (original && original !== p.title && /[\p{L}\p{N}]/u.test(original)) meta.push({ k: "원문 제목", v: original, wide: true });
 
 // 이전·다음(게시일 순), 같은 협찬 번호의 짝
 const at = sd.byDate.findIndex((x) => x.id === id);
@@ -138,16 +130,14 @@ const backName = blog ? "네이버 블로그" : "인스타그램";
         <button class="btn-line copy" type="button" data-copy={id}><Icon name="copy" />stem 복사</button>
         <span class="stem">{id}</span>
       </div>
-      {[meta, meta2].map((cells, row) => (
-        <dl class:list={["meta", `cols-${metaCols}`, { "meta-2": row === 1 }]}>
-          {cells.map((c) => (
-            <div class:list={{ wide: c.wide, fill: c === fillOf(cells) }}>
-              <dt>{c.k}</dt>
-              <dd>{c.html ? <Fragment set:html={c.html} /> : c.href ? <a href={c.href}>{c.v}</a> : c.v}{c.sub && <span class="sub">{c.sub}</span>}</dd>
-            </div>
-          ))}
-        </dl>
-      ))}
+      <dl class="meta">
+        {meta.map((c) => (
+          <div class:list={{ wide: c.wide }}>
+            <dt>{c.k}</dt>
+            <dd>{c.html ? <Fragment set:html={c.html} /> : c.href ? <a href={c.href}>{c.v}</a> : c.v}{c.sub && <span class="sub">{c.sub}</span>}</dd>
+          </div>
+        ))}
+      </dl>
       <div class="internal" role="group" aria-labelledby="h-internal">
         <p id="h-internal">내부 정보</p>
         <dl>

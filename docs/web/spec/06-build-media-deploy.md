@@ -252,6 +252,8 @@ gh release delete "$tag" --yes --cleanup-tag
 | 영문 제목 EB Garamond 1.003 | 영문 제목 | 지금 라틴 서브셋 그대로 | 111KB |
 | 합계 | | | 643KB |
 
+8-9(2026-12-13, 사용자 결정 "제목·목차 글꼴 통일"): 제목도 Pretendard(`VP Sans`)로 바꾸고 세리프는 인플루언서 원문 인용에만 남겼다. EB Garamond는 지웠고, Noto Serif KR은 인용 문단(`>` 줄이 있는 문단) 글자 + ASCII로만 서브셋해 라틴까지 그린다(`unicode-range` 없음, `subset_fonts.py --serif-text-file`), 굵기 축 380~400. 실측 VP Sans 213KB + Noto Serif KR 203KB = 416KB. 위 표는 7-7 기록이다.
+
 - 글자 집합: `wiki/**/*.md`, `outputs/**`, `site/src/**`의 화면 문구, ASCII 전체. 2026-12-12 위키·초안 기준 1,158자(한글 976자). 측정: `pyftsubset --text-file=… --flavor=woff2 --layout-features='*'`(fonttools, 굵기 축 유지).
 - 빌드 점검: 렌더된 글자 중 서브셋에 없는 글자는 경고로 목록을 낸다(시스템 글꼴로 대체됨). 새 게시물이 새 글자를 쓰면 다음 빌드의 서브셋에 자동으로 들어간다.
 - Pretendard는 예약 글꼴 이름(RFN "Pretendard")이 있는 OFL이라(`site/src/assets/fonts/LICENSE-Pretendard.txt`) 서브셋하면 같은 이름으로 배포할 수 없다. 서브셋 파일의 이름 표와 CSS `font-family`를 `VP Sans`로 바꾸고 OFL 원문을 함께 싣는다. 그래서 7-7에서 `tokens.css`의 `--font-body` 첫 값과 `DESIGN.md` Typography 글꼴 이름을 함께 고친다. 대안(이름을 안 바꿈)은 공식 dynamic subset(유니코드 범위로 나눈 원본 파일 묶음)이지만 요청 수가 많아 택하지 않는다. Noto Serif KR·EB Garamond는 RFN이 없다.

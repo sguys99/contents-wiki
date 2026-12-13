@@ -62,3 +62,11 @@ export function navOf(collection: Collection): NavKey {
 }
 
 export const SITE_NAME = "VANAPLACE 위키";
+
+/**
+ * 제품 비교 용어(8-9 사용자 결정, 옛 "빈칸"). 사이트가 만든 글자는 모두 이 셋을 쓴다. 위키 원문 절 이름("회사 자료와 비교")은 그대로.
+ * GAP_TERM: 절 제목·링크, GAP_SHORT: 표 열처럼 좁은 곳, GAP_DESC: 제목 바로 옆 설명(조사·마침표 없음)
+ */
+export const GAP_TERM = "인플루언서가 놓친 포인트";
+export const GAP_SHORT = "놓친 포인트";
+export const GAP_DESC = "회사가 내세우는 셀링포인트 중 게시물에 거의 안 나온 것";

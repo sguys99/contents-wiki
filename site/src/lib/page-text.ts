@@ -1,6 +1,7 @@
 // 페이지 머리·본문을 만들 때 위키 마크다운을 조금 고치는 순수 함수들 (7-8, 시험 대상).
-// 글자를 바꾸지 않고 자리만 옮긴다(요약 첫 문장 → 머리, 허브의 auto 절 머리 빼기, 제품 "회사 자료와 비교" → "제품별 빈칸").
+// 글자를 바꾸지 않고 자리만 옮긴다(요약 첫 문장 → 머리, 허브의 auto 절 머리 빼기, 제품 "회사 자료와 비교" → "인플루언서가 놓친 포인트", 8-9 용어).
 import { withJosa } from "./josa.ts";
+import { GAP_TERM } from "./names.ts";
 
 /** 문단의 첫 문장. 마침표·물음표 뒤에 공백이나 끝이 오는 첫 자리까지 */
 export function firstSentence(para: string): string {
@@ -51,9 +52,9 @@ export function dropHeading(body: string, title: string): string {
     .join("\n");
 }
 
-/** 제품: `### 회사 자료와 비교`를 `## 제품별 빈칸` 절로 올린다(01 5.8 8번). 목차에 나오고 #gaps로 온다 */
+/** 제품: `### 회사 자료와 비교`를 `## 인플루언서가 놓친 포인트`(GAP_TERM, 옛 "제품별 빈칸") 절로 올린다(01 5.8 8번). 목차에 나오고 #gaps로 온다 */
 export function liftGaps(body: string): string {
-  return body.replace(/^### 회사 자료와 비교\s*$/m, "## 제품별 빈칸");
+  return body.replace(/^### 회사 자료와 비교\s*$/m, `## ${GAP_TERM}`);
 }
 
 export interface SceneNote {

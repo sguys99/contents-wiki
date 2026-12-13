@@ -120,7 +120,7 @@ function body(m: GraphModel, n: GraphNode, o: PanelOpts): string {
         `<p class="gp-go">${
           ps.length
             ? `<a class="btn-line" href="${base}posts/?product=${encodeURIComponent((n as ProductNode).slug)}">게시물 ${nf(ps.length)}건 목록</a>`
-            : `<a class="btn-line" href="${base}#gap-none">홈의 제품별 빈칸</a>`
+            : `<a class="btn-line" href="${base}#gap-none">홈의 협찬 전인 제품</a>`
         } <a class="tbtn" href="${esc(n.href)}">제품 페이지</a></p>`,
         out,
         sec(`게시물 ${nf(ps.length)}건, 오래된 것부터`, postList(m, ps, null)),

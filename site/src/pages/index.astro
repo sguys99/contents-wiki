@@ -1,6 +1,7 @@
 ---
-// 홈 / (01 5.2, 시안 home.html·pageHome). 첫 사진 21:9 → 소개 → 최근 게시물 → 제품 표 → 제품별 빈칸 → 소재 보드 미리보기.
-// 8-3: 빈칸은 제품마다 표(포인트 / 건수와 게시물), 고리 그림은 뺐다(A1). 다크 테마 첫 사진은 어두운 회사 연출컷 한 장(A3, data-theme을 따름).
+// 홈 / (01 5.2, 시안 home.html·pageHome). 첫 사진 21:9 → 소개 → 최근 게시물 → 제품 표 → 인플루언서가 놓친 포인트 → 소재 보드 미리보기.
+// 8-3: 놓친 포인트(옛 "빈칸", 8-9 용어)는 제품마다 표(포인트 / 건수와 게시물), 고리 그림은 뺐다(A1).
+// 8-9: 첫 사진은 라이트·다크 모두 같은 밝은 연출컷(8-3 A3의 다크 전용 컷을 사용자 결정으로 되돌림, S12).
 //      소재 보드 띠는 최근 게시물 표지와 같은 사진을 빼고 고른다(A2).
 import Base from "../layouts/Base.astro";
 import PostCard from "../components/PostCard.astro";
@@ -10,6 +11,8 @@ import { renderInline } from "../lib/render.ts";
 import { defaultMediaResolver } from "../lib/media.ts";
 import { pictureHtml } from "../lib/html.ts";
 import { withBase } from "../lib/routes.ts";
+import { GAP_TERM, GAP_SHORT, GAP_DESC } from "../lib/names.ts";
+import { josa, withJosa } from "../lib/josa.ts";
 import { coverSizes } from "../lib/list-logic.ts";
 
 const base = import.meta.env.BASE_URL;
@@ -18,9 +21,6 @@ const resolver = defaultMediaResolver();
 const asset = (f: string) => resolver.resolveAsset?.(`site/src/assets/photos/${f}`) ?? null;
 const lead = asset("vassilakis-pair-landscape.webp");
 const leadHtml = lead ? pictureHtml(base, lead, "크림색 돌 받침 위에 놓인 Vassilakis EG200과 MG200 두 병, 올리브 가지와 열매", { eager: true, sizes: "(min-width: 85rem) 77rem, 100vw" }) : null;
-// 다크 테마: 검은 바탕 Trofico 100ml 연출컷 한 장(8-3 A3). 2:3 사진을 21:9 틀에 cover, 병 어깨에서 물방울까지가 보이게 object-position(site.css)
-const night = asset("trofico-100ml-dark-portrait.webp");
-const nightHtml = night ? pictureHtml(base, night, "검은 바탕 고목과 잎 앞에 선 Trofico 4DROPS 100ml 병의 상표와 물방울 무늬, 회사 연출컷", { sizes: "(min-width: 85rem) 77rem, 100vw" }) : null;
 
 const recent = recentPosts(sd, 6);
 const recentTitles = distinctTitles(recent);
@@ -30,7 +30,7 @@ const without = prods.filter((p) => !p.posts.length);
 const lastOf = (p: ProductInfo) => p.posts.map((x) => x.date).sort().at(-1) ?? null;
 const firstOf = (p: ProductInfo) => p.posts.map((x) => x.date).sort()[0] ?? null;
 const productFile = (p: ProductInfo) => `wiki/products/${p.id}.md`;
-// 빈칸 표: 한 줄을 포인트 / 건수와 게시물 두 칸으로(글자는 그대로)
+// 놓친 포인트 표: 한 줄을 포인트 / 건수와 게시물 두 칸으로(글자는 그대로)
 const gapRows = new Map<string, Array<{ label: string; rest: string }>>();
 for (const p of withPosts)
   gapRows.set(
@@ -66,10 +66,7 @@ const infName = (s: string) => sd.influencer.get(s)?.name ?? s;
 ---
 <Base home description="협찬 게시물 위키 홈">
   <div class="wrap">
-    <figure class="lead-photo frame">
-      {leadHtml && <div class="lead-day"><Fragment set:html={leadHtml} /></div>}
-      {nightHtml && <div class="lead-night"><Fragment set:html={nightHtml} /></div>}
-    </figure>
+    <figure class="lead-photo frame">{leadHtml && <Fragment set:html={leadHtml} />}</figure>
     <div class="intro">
       <h1>협찬 게시물 위키</h1>
       <div class="intro-text">
@@ -77,7 +74,7 @@ const infName = (s: string) => sd.influencer.get(s)?.name ?? s;
         <ul class="jump">
           <li><a href={withBase(base, "posts/")}>게시물 {nf(sd.posts.length)}건</a></li>
           <li><a href={withBase(base, "board/")}>소재 {nf(boardItems)}장</a></li>
-          <li><a href="#gaps">제품별 빈칸</a></li>
+          <li><a href="#gaps">{GAP_TERM}</a></li>
         </ul>
       </div>
     </div>
@@ -96,11 +93,11 @@ const infName = (s: string) => sd.influencer.get(s)?.name ?? s;
   )}
 
   <section class="block wrap" aria-labelledby="h-prod">
-    <div class="block-head"><h2 id="h-prod">제품</h2><p><a href={withBase(base, "guide/#t-gap")}>빈칸</a>은 게시물에 드물게 나오거나 나오지 않은 회사 셀링포인트입니다.</p></div>
+    <div class="block-head"><h2 id="h-prod">제품</h2><p><a href={withBase(base, "guide/#t-gap")}>{GAP_SHORT}</a>{josa(GAP_SHORT, "은/는")} {GAP_DESC}입니다.</p></div>
     <div class="table-wrap" tabindex="0" role="region" aria-label="제품 표">
       <table class="ptable">
         <caption class="sr">제품 {prods.length}개</caption>
-        <thead><tr><th scope="col">제품</th><th scope="col" class="hide-s">분류</th><th scope="col" class="hide-s">규격</th><th scope="col" class="num">게시물</th><th scope="col" class="hide-s num">최근 게시일</th><th scope="col" class="num">빈칸</th></tr></thead>
+        <thead><tr><th scope="col">제품</th><th scope="col" class="hide-s">분류</th><th scope="col" class="hide-s">규격</th><th scope="col" class="num">게시물</th><th scope="col" class="hide-s num">최근 게시일</th><th scope="col" class="num">{GAP_SHORT}</th></tr></thead>
         <tbody>
           {prods.map((p) => (
             <tr>
@@ -118,23 +115,23 @@ const infName = (s: string) => sd.influencer.get(s)?.name ?? s;
   </section>
 
   <section class="block wrap" id="gaps" aria-labelledby="h-gaps">
-    <div class="block-head"><h2 id="h-gaps">제품별 빈칸</h2><p>목록은 제품 위키 "회사 자료와 비교" 절에서 옮겼습니다.</p></div>
+    <div class="block-head"><h2 id="h-gaps">{GAP_TERM}</h2><p>{GAP_DESC}입니다. 목록은 제품 위키 "회사 자료와 비교" 절에서 옮겼습니다.</p></div>
     <div class="gaps">
       {withPosts.map((p) => (
         <div class="gap-prod" id={`gap-${p.id}`}>
           <div class="gap-prod-head"><h3><a href={p.href}>{p.fullName}</a></h3><p class="status">게시물 {p.posts.length}건, <span class="nw">{firstOf(p)}부터</span> <span class="nw">{lastOf(p)}까지</span></p></div>
           {p.gaps?.length ? (
             <table class="gtable">
-              <caption class="sr">{p.fullName} 빈칸 {p.gaps.length}개</caption>
+              <caption class="sr">{p.fullName} {GAP_SHORT} {p.gaps.length}개</caption>
               <thead><tr><th scope="col">포인트</th><th scope="col">건수와 게시물</th></tr></thead>
               <tbody>{gapRows.get(p.id)!.map((r) => <tr><th scope="row" set:html={r.label} /><td set:html={r.rest} /></tr>)}</tbody>
             </table>
-          ) : <p class="status">빈칸 비교가 아직 위키에 없습니다.</p>}
+          ) : <p class="status">회사 자료와 비교한 절이 아직 위키에 없습니다.</p>}
         </div>
       ))}
       {without.length > 0 && (
         <div class="gap-none" id="gap-none">
-          <div class="gap-none-head"><h3>협찬 전인 제품 {without.length}개</h3><p>게시물이 없어 빈칸을 고르지 않았습니다. 아래는 첫 협찬 브리핑에 쓸 회사 자료의 셀링포인트입니다.</p></div>
+          <div class="gap-none-head"><h3>협찬 전인 제품 {without.length}개</h3><p>게시물이 없어 {withJosa(GAP_SHORT, "을/를")} 고르지 않았습니다. 아래는 첫 협찬 브리핑에 쓸 회사 자료의 셀링포인트입니다.</p></div>
           <ul class="none-grid">
             {without.map((p) => (
               <li id={`gap-${p.id}`}>

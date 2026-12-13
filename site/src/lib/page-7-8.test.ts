@@ -116,8 +116,8 @@ describe("제품별 빈칸·셀링포인트", () => {
     expect(boldLead("정밀 여과: 2건")).toBe("**정밀 여과**: 2건");
     expect(boldLead("**이미**: 굵음")).toBe("**이미**: 굵음");
   });
-  it("비교 절을 ## 제품별 빈칸으로 올린다", () => {
-    expect(liftGaps(PRODUCT)).toContain("\n## 제품별 빈칸\n");
+  it("비교 절을 ## 인플루언서가 놓친 포인트로 올린다(8-9 용어)", () => {
+    expect(liftGaps(PRODUCT)).toContain("\n## 인플루언서가 놓친 포인트\n");
     expect(liftGaps(PRODUCT)).not.toContain("### 회사 자료와 비교");
   });
 });

@@ -1,7 +1,7 @@
 /* Hallmark · shape: app screen · genre: editorial · theme: custom (pinned by user decisions W12 W13 S1-S13 and DESIGN.md)
- * paper: #f7f4ef / dark #191a14 · accent: olive #566226 / dark #b3bb76 · display: EB Garamond + Noto Serif KR · body: VP Sans (Pretendard subset, S7)
+ * paper: #f7f4ef / dark #191a14 · accent: olive #566226 / dark #b3bb76 · display: VP Sans (8-9, was EB Garamond + Noto Serif KR) · quote: Noto Serif KR · body: VP Sans (Pretendard subset, S7)
  * nav: bg-coloured header, one theme menu (S6) · signature: photograph first, words under it · states: decided in 7-5
- * axes: light/roman-serif/chromatic-olive · posture: restrained · modes: light+dark · contrast: pass (DESIGN.md 대비 표) · v2.0.0 */
+ * axes: light/sans-headings-serif-quotes/chromatic-olive · posture: restrained · modes: light+dark · contrast: pass (DESIGN.md 대비 표) · v2.0.0 */
 /* Hallmark · pre-emit critique: tokens only, no page yet · weakest: S, the page shape is chosen in 7-2 mockups */
 
 /* 바나플레이스 웹 위키 디자인 토큰 (7-1 초안, 7-4 확정: 본문 글꼴 S7, 사진 틀 S4, 데이터 색 G4)
@@ -11,24 +11,16 @@
  */
 
 /* 글꼴: 모두 자체 호스팅, OFL. 출처·라이선스는 site/src/assets/SOURCES.md
- * subset/의 두 파일은 빌드 4단계(site/scripts/fonts.mjs)가 위키·초안·화면 문구에 쓰인 글자만 남겨 만든다(git 미추적, 06 8절).
- * VP Sans = Pretendard Variable 서브셋. Pretendard는 예약 글꼴 이름(RFN)이 있는 OFL이라 서브셋 파일은 이름을 바꿔 싣는다. */
-@font-face {
-  font-family: "EB Garamond";
-  src: url("../assets/fonts/EBGaramond-wght-latin.woff2") format("woff2");
-  font-weight: 400 800;
-  font-style: normal;
-  font-display: swap;
-  /* 따옴표(U+0022, U+0027, U+2018~201D)와 가운뎃점(U+00B7)은 빼서 한글 제목 안에서 Noto Serif KR로 그린다(7-4 검토: "당근라페·라구파스타"의 ·가 마침표처럼 보임) */
-  unicode-range: U+0000-0021, U+0023-0026, U+0028-00B6, U+00B8-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-2017, U+201E-206F, U+20A9, U+20AC, U+2122, U+2190-2193, U+2212, U+2215;
-}
+ * subset/의 두 파일은 빌드 4단계(site/scripts/fonts.mjs)가 만든다(git 미추적, 06 8절).
+ * VP Sans = Pretendard Variable 서브셋(위키·초안·화면 문구의 글자). Pretendard는 예약 글꼴 이름(RFN)이 있는 OFL이라 서브셋 파일은 이름을 바꿔 싣는다.
+ * 8-9(사용자 결정): 제목·목차·메뉴·카드 제목·제품 이름까지 모두 VP Sans. 세리프는 인플루언서 원문 인용(blockquote)에만 남는다.
+ * 그래서 Noto Serif KR은 인용 글자만으로 서브셋하고 라틴·숫자도 이 글꼴로 그린다(unicode-range 없음). EB Garamond는 뺐다. */
 @font-face {
   font-family: "Noto Serif KR";
   src: url("../assets/fonts/subset/NotoSerifKR-wght-subset.woff2") format("woff2");
-  font-weight: 200 900;
+  font-weight: 380 400; /* 인용 본문 굵기만 남긴 서브셋(라이트 400, 다크 380), subset_fonts.py */
   font-style: normal;
   font-display: swap;
-  unicode-range: U+0022, U+0027, U+00B7, U+2018-201D, U+1100-11FF, U+3000-303F, U+3130-318F, U+AC00-D7A3, U+FF01-FF5E;
 }
 @font-face {
   font-family: "VP Sans";
@@ -101,30 +93,36 @@
   --g-room-surface-2: #1f2018;
   --g-room-well: #0b0c09;
 
-  /* 글꼴 */
-  --font-display: "EB Garamond", "Noto Serif KR", "AppleMyungjo", serif;
+  /* 글꼴(8-9): 제목도 본문과 같은 산세리프. --font-display는 제목 자리 이름으로 남겨 두고 값만 본문 글꼴.
+   * 세리프(--font-quote)는 인플루언서 원문 인용에만 쓴다 */
   --font-body: "VP Sans", -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --font-display: var(--font-body);
+  --font-quote: "Noto Serif KR", "AppleMyungjo", serif;
   --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-  --font-outlier: var(--font-display);
   --weight-body: 400;
   --weight-strong: 600;
-  --weight-display: 500;
+  --weight-display: 600; /* 절 제목·항목 제목·패널 제목 */
+  --weight-headline: 650; /* 페이지 제목(h1) */
+  --weight-hero: 700; /* 홈 첫 화면 한 줄 */
 
-  /* 크기: rem 기준 16px. 라벨은 본문보다 한 단계 작게(W13) */
+  /* 크기: rem 기준 16px. 라벨은 본문보다 한 단계 작게(W13).
+   * 8-9: 산세리프 제목은 같은 px에서 Garamond보다 크게 보여 제목 단계를 줄였다. 375 → 1440 사이는 화면 폭에 따라 늘어난다
+   *      (xl 20→22, 2xl 22→28, 3xl 28→38, display 32→48px). 본문(md·read)과 lg 이하는 그대로 */
   --text-xs: 0.8125rem;
   --text-sm: 0.875rem;
   --text-md: 1rem;
   --text-read: 1.0625rem;
   --text-lg: 1.25rem;
-  --text-xl: 1.5rem;
-  --text-2xl: 2rem;
-  --text-3xl: clamp(2.25rem, 1.8rem + 1.6vw, 3rem);
-  --text-display: clamp(2.5rem, 1.6rem + 3vw, 4rem);
-  --leading-display: 1.15;
-  --leading-heading: 1.3;
+  --text-xl: clamp(1.25rem, 1.2rem + 0.19vw, 1.375rem);
+  --text-2xl: clamp(1.375rem, 1.24rem + 0.56vw, 1.75rem);
+  --text-3xl: clamp(1.75rem, 1.53rem + 0.94vw, 2.375rem);
+  --text-display: clamp(2rem, 1.65rem + 1.5vw, 3rem);
+  --leading-display: 1.2;
+  --leading-heading: 1.35;
   --leading-ui: 1.5;
   --leading-read: 1.75;
-  --tracking-display: -0.01em;
+  --tracking-display: -0.02em;
+  --tracking-heading: -0.01em;
 
   /* 간격: 4px 단위 */
   --space-3xs: 2px;

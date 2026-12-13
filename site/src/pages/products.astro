@@ -1,11 +1,13 @@
 ---
-// 제품 목록 /products/ (01 5.7, 7-9 → 8-3 A4). 표 대신 사진 격자: 회사 연출컷(4:5, 틀을 채움) → 이름(세리프) → 한 줄(게시물 수·빈칸 수 또는 "협찬 전").
+// 제품 목록 /products/ (01 5.7, 7-9 → 8-3 A4). 표 대신 사진 격자: 회사 연출컷(4:5, 틀을 채움) → 이름 → 한 줄(게시물 수·놓친 포인트 수 또는 "협찬 전"). 용어는 8-9(옛 "빈칸").
 // 분류 묶음(올리브오일 → 발사믹)마다 절 머리 하나, 묶음 안에서 게시물 수 내림차순. 카드 상자·그림자 없음. 규격·정가·최근 게시일은 제품 페이지와 홈 제품 표에 있다.
 // 조작이 없어 빌드에서 그린다.
 import Base from "../layouts/Base.astro";
 import { siteData, nf, type ProductInfo } from "../lib/site-data.ts";
 import { pictureHtml } from "../lib/html.ts";
 import { withBase } from "../lib/routes.ts";
+import { GAP_SHORT, GAP_DESC } from "../lib/names.ts";
+import { josa } from "../lib/josa.ts";
 
 const base = import.meta.env.BASE_URL;
 const sd = siteData(base);
@@ -19,11 +21,12 @@ for (const p of sorted) {
 }
 // 2:3 연출컷을 4:5 틀에 채운다(cover). 틀보다 사진이 세로로 길어 sizes는 틀 폭 그대로
 const photo = (p: ProductInfo) => (p.photo ? pictureHtml(base, p.photo, "", { sizes: "(min-width: 85rem) 18rem, (min-width: 60rem) 23vw, (min-width: 40rem) 30vw, 45vw" }) : null);
-const line = (p: ProductInfo) => (!p.posts.length ? "협찬 전" : `게시물 ${nf(p.posts.length)}건, ${p.gaps?.length ? `빈칸 ${p.gaps.length}개` : "빈칸 비교 없음"}`);
+// 한 줄을 두 덩이로: 좁은 칸에서 "놓친 포인트 N개"가 "N개"만 따로 줄을 넘지 않게(8-9)
+const line = (p: ProductInfo) => (!p.posts.length ? ["협찬 전"] : [`게시물 ${nf(p.posts.length)}건,`, p.gaps?.length ? `${GAP_SHORT} ${p.gaps.length}개` : "회사 자료 비교 없음"]);
 ---
 <Base title="제품" current="products">
   <div class="wrap">
-    <header class="page-head"><h1>제품</h1><p><a href={withBase(base, "guide/#t-gap")}>빈칸</a>은 게시물에 드물게 나오거나 나오지 않은 회사 셀링포인트입니다.</p></header>
+    <header class="page-head"><h1>제품</h1><p><a href={withBase(base, "guide/#t-gap")}>{GAP_SHORT}</a>{josa(GAP_SHORT, "은/는")} {GAP_DESC}입니다.</p></header>
     {groups.map((g, i) => (
       <section class="prod-group" aria-labelledby={`pg-${i}`}>
         <h2 id={`pg-${i}`}>{g[0].category} <span class="n">{g.length}종</span></h2>
@@ -34,7 +37,7 @@ const line = (p: ProductInfo) => (!p.posts.length ? "협찬 전" : `게시물 ${
                 <span class="frame r45">{photo(p) && <Fragment set:html={photo(p)} />}</span>
                 <span class="prod-name">{p.fullName}</span>
               </a>
-              <p class:list={["prod-line", { none: !p.posts.length }]}>{line(p)}</p>
+              <p class:list={["prod-line", { none: !p.posts.length }]}>{line(p).map((x, i) => <>{i > 0 && " "}<span class="nw">{x}</span></>)}</p>
             </li>
           ))}
         </ul>

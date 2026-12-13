@@ -1,6 +1,6 @@
 ---
-// 제품 페이지 (01 5.8). 머리(사진 4:5 + 이름·분류·메타 칸·내부 정보) → 목차 + 본문(제품 정보 … 제품별 빈칸) → 게시물 카드와 레시피.
-// - `### 회사 자료와 비교`는 `## 제품별 빈칸`(id gaps)으로 올려 목차에 나온다. 절 머리 아래 게시 기간 줄(고리 그림은 8-3에서 뺌)
+// 제품 페이지 (01 5.8). 머리(사진 4:5 + 이름·분류·메타 칸·내부 정보) → 목차 + 본문(제품 정보 … 인플루언서가 놓친 포인트) → 게시물 카드와 레시피.
+// - `### 회사 자료와 비교`는 `## 인플루언서가 놓친 포인트`(GAP_TERM, id gaps, 8-9 용어. 옛 "제품별 빈칸")으로 올려 목차에 나온다. 절 머리 아래 용어 설명 + 게시 기간 줄(고리 그림은 8-3에서 뺌)
 // - 협찬 전 제품은 같은 절에 셀링포인트 요지 목록(홈 "협찬 전" 묶음과 같은 값)
 // - 제품 이미지 표는 변환기가 사진 격자로 바꾼다(remark-vp-wiki productImageGrid)
 import { loadSiteIndex } from "../lib/wiki-index.ts";
@@ -10,6 +10,8 @@ import { renderWiki } from "../lib/render.ts";
 import { pictureHtml } from "../lib/html.ts";
 import Toc from "./Toc.astro";
 import PostCard from "./PostCard.astro";
+import { GAP_TERM, GAP_SHORT, GAP_DESC } from "../lib/names.ts";
+import { withJosa } from "../lib/josa.ts";
 
 interface Props { id: string }
 const { id } = Astro.props;
@@ -22,23 +24,24 @@ const posts = pr.posts;
 const dates = posts.map((p) => p.date).sort();
 const span = dates.length ? `게시물 ${posts.length}건, ${dates[0]}부터 ${dates.at(-1)}까지` : "";
 
-// 본문: 비교 절을 "제품별 빈칸"으로 올리고, 협찬 전 제품은 셀링포인트 요지로 같은 절을 만든다
+// 본문: 비교 절을 GAP_TERM으로 올리고, 협찬 전 제품은 셀링포인트 요지로 같은 절을 만든다
 let body = dropHeading(liftGaps(entry.body), "게시물과 레시피");
-const hasCompare = /^## 제품별 빈칸\s*$/m.test(body);
+const hasCompare = body.split("\n").some((l) => l.trim() === `## ${GAP_TERM}`);
 if (!hasCompare && !posts.length && pr.points.length) {
   const labeled = pr.points.some((x) => x.label);
   const items = pr.points.map((x) => `- ${labeled ? (x.label ?? "") : x.md}`).filter((l) => l.trim() !== "-").join("\n");
-  const block = `## 제품별 빈칸\n\n협찬 전인 제품이라 빈칸을 고르지 않았습니다. 아래는 첫 협찬 브리핑에 쓸 회사 자료의 셀링포인트입니다.\n\n${items}\n`;
+  const block = `## ${GAP_TERM}\n\n협찬 전인 제품이라 ${withJosa(GAP_SHORT, "을/를")} 고르지 않았습니다. 아래는 첫 협찬 브리핑에 쓸 회사 자료의 셀링포인트입니다.\n\n${items}\n`;
   const at = body.search(/^\[\^\d+\]:/m);
   body = at < 0 ? `${body}\n\n${block}` : `${body.slice(0, at)}${block}\n${body.slice(at)}`;
 }
 let { html, headings } = await renderWiki(base, body, entry.file);
-// 절 id를 홈·목록이 쓰는 #gaps로, 절 머리 아래에 게시 기간 줄
-html = html.replace(/<h2 id="제품별-빈칸">제품별 빈칸<\/h2>/, () =>
-  `<h2 id="gaps" class="gaps-h">제품별 빈칸</h2>` +
-  (span ? `<p class="status gaps-span">${span}</p>` : ""), // 빈칸 정의는 사용 안내 용어 한 곳(8-4)
-);
-headings = headings.map((x) => (x.slug === "제품별-빈칸" ? { ...x, slug: "gaps" } : x));
+// 절 id를 홈·목록이 쓰는 #gaps로, 절 머리 바로 아래에 용어 설명(8-9 사용자 결정) + 게시 기간 줄. 자세한 정의는 사용 안내 용어(8-4)
+const gapSlug = headings.find((x) => x.depth === 2 && x.text.trim() === GAP_TERM)?.slug;
+if (gapSlug)
+  html = html.replace(`<h2 id="${gapSlug}">${GAP_TERM}</h2>`, () =>
+    `<h2 id="gaps" class="gaps-h">${GAP_TERM}</h2><p class="gaps-desc">${GAP_DESC}입니다.</p>` + (span ? `<p class="status gaps-span">${span}</p>` : ""),
+  );
+headings = headings.map((x) => (x.slug === gapSlug ? { ...x, slug: "gaps" } : x));
 const toc = headings.filter((x) => x.depth === 2);
 
 const photo = pr.photo ? pictureHtml(base, pr.photo, `${pr.fullName} 제품 사진`, { eager: true, sizes: "(min-width: 60rem) 22rem, 100vw" }) : null;
@@ -58,7 +61,7 @@ const titles = distinctTitles(posts);
         <h1>{pr.fullName}</h1>
         {/* 머리는 칸 격자 대신 규격 한 줄 + 건수 한 줄(8-3 AI 티 3: 쪽 종류마다 머리를 다르게. 게시물 상세만 메타 칸) */}
         <p class="sub spec-line">{specLine}</p>
-        <p class="count-line">게시물 {posts.length ? <a href="#posts">{posts.length}건</a> : "0건"}, {pr.gaps ? <>빈칸 <a href="#gaps">{gapN}개</a></> : posts.length ? "빈칸 비교 없음" : <a href="#gaps">협찬 전</a>}</p>
+        <p class="count-line">게시물 {posts.length ? <a href="#posts">{posts.length}건</a> : "0건"}, {pr.gaps ? <>{GAP_SHORT} <a href="#gaps">{gapN}개</a></> : posts.length ? "회사 자료 비교 없음" : <a href="#gaps">협찬 전</a>}</p>
         {aliases.length > 0 && <p class="aka">다른 이름 {aliases.join(", ")}</p>}
         <div class="internal" role="group" aria-labelledby="h-internal">
           <p id="h-internal">내부 정보</p>

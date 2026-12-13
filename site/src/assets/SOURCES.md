@@ -16,14 +16,14 @@
 
 | 파일 | 원본 | 버전 | 라이선스 | 크기 | 가공 |
 |---|---|---|---|---|---|
-| `EBGaramond-wght-latin.woff2` | github.com/google/fonts `ofl/ebgaramond/EBGaramond[wght].ttf` | 1.003 | OFL 1.1, RFN 없음 (`OFL-EBGaramond.txt`) | 111KB | 라틴 서브셋, 굵기 축 400~800 유지 |
 | `NotoSerifKR-wght-ksx1001.woff2` | github.com/google/fonts `ofl/notoserifkr/NotoSerifKR[wght].ttf` | 2.003 | OFL 1.1, RFN 없음 (`OFL-NotoSerifKR.txt`) | 1,766KB | KS X 1001 한글 2,350자 + 호환 자모 + 라틴 + CJK 문장부호, 굵기 축 200~900 유지 |
 | `PretendardVariable.woff2` | github.com/orioncactus/pretendard v1.3.9 `packages/pretendard/dist/web/variable/woff2/` | 1.309 | OFL 1.1, RFN "Pretendard" (`LICENSE-Pretendard.txt`) | 2,009KB | 배포본 그대로. 서브셋 입력으로만 쓰고 dist에 싣지 않는다 |
 | `subset/VPSans-wght.woff2` (빌드 생성, git 미추적) | 위 Pretendard | 1.309 | OFL 1.1. RFN 때문에 이름 표(패밀리·전체·PostScript·고유 ID·인스턴스 이름)를 `VP Sans`로 바꿈, 저작권·라이선스 항목은 그대로 | 209KB(7-7) | `site/scripts/fonts.mjs` → `subset_fonts.py`: 위키·초안·화면 문구 글자 + ASCII, 굵기 축·OpenType 기능 유지 |
-| `subset/NotoSerifKR-wght-subset.woff2` (빌드 생성, git 미추적) | 위 Noto Serif KR KS X 1001 서브셋 | 2.003 | OFL 1.1, RFN 없음 | 325KB(7-7) | 같은 글자 집합으로 다시 서브셋 |
+| `subset/NotoSerifKR-wght-subset.woff2` (빌드 생성, git 미추적) | 위 Noto Serif KR KS X 1001 서브셋 | 2.003 | OFL 1.1, RFN 없음 | 203KB(8-9) | 8-9부터 인용 문단 글자 + ASCII만, 굵기 축 380~400(인용 본문 굵기)으로 좁힘 |
 
-- `EBGaramond-wght-latin.woff2`, `NotoSerifKR-wght-ksx1001.woff2`는 7-1에서 google/fonts 원본 TTF로 만든 서브셋이다(원본 TTF는 레포에 두지 않는다). 7-1 스크립트는 7-7에서 빌드 서브셋 스크립트로 바뀌었다(`site/scripts/subset_fonts.py`, git 기록에 7-1 판이 있다).
+- `NotoSerifKR-wght-ksx1001.woff2`는 7-1에서 google/fonts 원본 TTF로 만든 서브셋이다(원본 TTF는 레포에 두지 않는다). 7-1 스크립트는 7-7에서 빌드 서브셋 스크립트로 바뀌었다(`site/scripts/subset_fonts.py`, git 기록에 7-1 판이 있다).
 - 7-7: 빌드 4단계 `site/scripts/fonts.mjs`가 위키(`wiki/`)·초안(`outputs/`)·화면 문구(`site/src/`, 주석 제외)에 쓰인 글자와 ASCII 전체로 VP Sans·Noto Serif KR 서브셋을 만든다(fonttools 4.69.1, `uv run --no-project`). 글자 집합이 같으면 건너뛴다. 2026-12-12: 1,163자(한글 980자), 세 파일 합계 646KB.
+- 8-9(2026-12-13, 사용자 결정 "제목·목차 글꼴 통일"): 제목·목차·메뉴·카드 제목·제품 이름을 모두 VP Sans로 바꾸고 세리프는 인플루언서 원문 인용에만 남겼다. EB Garamond(`EBGaramond-wght-latin.woff2`, 111KB)와 `OFL-EBGaramond.txt`를 지웠다(git 기록에 있다). Noto Serif KR은 인용 문단(`>` 줄이 있는 문단)의 글자 936자(한글 784) + ASCII로만 서브셋하고 라틴도 이 글꼴로 그린다(unicode-range 없음). 두 파일 합계 416KB(VP Sans 213KB, Noto Serif KR 203KB). 세리프 파일은 인용이 있는 쪽에서만 받는다.
 - Pretendard는 RFN이 있어 서브셋 파일을 같은 이름으로 배포할 수 없다. 그래서 이름을 `VP Sans`로 바꾼다(06 8절). 공식 dynamic subset(유니코드 범위로 나눈 원본 묶음)은 요청 수가 많아 택하지 않았다.
 - SUITE(자사몰 본문 글꼴)는 쓰지 않기로 해서(S7) 7-7에서 파일과 라이선스를 지웠다.
 - 입력 글꼴에 없는 글자(이모지, 한자 "無·秋", 싱할라 "ෆ", 이집트 상형 "𓇼")는 시스템 글꼴로 그린다. fonts.mjs가 이모지가 아닌 것만 경고한다.

@@ -31,10 +31,11 @@ if (pop && themeBtn) {
   pop.addEventListener("click", (e) => {
     if ((e.target as Element).closest("[data-set-theme]")) closePop(true);
   });
-  // Tab으로 팝오버 밖으로 나가면 닫는다(초점은 옮겨 간 곳에 둔다)
+  // Tab으로 팝오버 밖으로 나가면 닫는다(초점은 옮겨 간 곳에 둔다). 옮겨 간 곳이 없으면(relatedTarget null) 닫지 않는다:
+  // Safari는 단추를 눌러도 초점을 주지 않아 선택지를 누르는 순간 focusout(null)이 먼저 와서 클릭 전에 닫혔다(8-6). 바깥 클릭은 위 click이 닫는다
   themeBtn.closest(".theme")!.addEventListener("focusout", (e) => {
     const next = (e as FocusEvent).relatedTarget as Node | null;
-    if (popOpen() && !(e.currentTarget as Element).contains(next)) closePop(false);
+    if (popOpen() && next && !(e.currentTarget as Element).contains(next)) closePop(false);
   });
 }
 

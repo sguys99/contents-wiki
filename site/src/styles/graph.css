@@ -22,6 +22,8 @@
 .gfind:focus-within { outline: 2px solid var(--focus); outline-offset: 2px; }
 .gfind input { flex: 1; min-width: 0; height: 100%; padding: 0; border: 0; background: none; color: var(--ink); font: inherit; font-size: var(--text-sm); outline: none; }
 .gfind input::placeholder { color: var(--ink-muted); }
+/* 터치 기기: 16px 미만 입력 칸은 iOS Safari가 초점 때 쪽을 확대한다(8-6). 다른 입력 칸(필터·검색·로그인)은 16px 이상 */
+@media (pointer: coarse) { .gfind input { font-size: max(16px, var(--text-sm)); } }
 .gfind input::-webkit-search-cancel-button { display: none; }
 .gfind__key { min-width: 20px; padding: 1px 5px; border: var(--rule-hair) solid var(--rule-strong); border-radius: 3px; color: var(--ink-muted); font: 12px/1.3 var(--font-mono); text-align: center; }
 .gfind:focus-within .gfind__key { visibility: hidden; }
@@ -96,7 +98,7 @@
 .gp-plain { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--space-2xs); font-size: var(--text-sm); }
 .gp-per { margin: var(--space-sm) 0 var(--space-2xs); color: var(--ink-muted); font-size: var(--text-xs); }
 .gp-posts { margin: 0; padding: 0; list-style: none; }
-.gp-post { display: grid; width: 100%; min-height: 44px; padding: var(--space-2xs) var(--space-xs); margin: 0 calc(-1 * var(--space-xs)); border: 0; background: none; color: var(--ink); font: inherit; text-align: left; cursor: pointer; }
+.gp-post { display: grid; width: calc(100% + 2 * var(--space-xs)); min-height: 44px; padding: var(--space-2xs) var(--space-xs); margin: 0 calc(-1 * var(--space-xs)); border: 0; background: none; color: var(--ink); font: inherit; text-align: left; cursor: pointer; }
 .gp-post:hover, .gp-post[aria-current="true"] { background: var(--surface-2); }
 .gp-post__t { font-size: var(--text-sm); }
 .gp-post__m { color: var(--ink-muted); font-size: var(--text-xs); }

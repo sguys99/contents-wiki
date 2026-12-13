@@ -47,6 +47,8 @@ a { color: var(--link); text-decoration: underline; text-decoration-thickness: 1
 a:hover { text-decoration-thickness: 2px; }
 a:visited { color: var(--link); }
 .ext { display: inline-flex; align-items: center; gap: var(--space-2xs); white-space: nowrap; }
+/* 본문·인용 안 바깥 링크는 긴 주소(스마트스토어 URL 등)가 줄을 넘지 않게 접는다. 단추 모양 링크(.ext 단독)는 한 줄 그대로(8-6) */
+.prose .ext, .quote .ext { white-space: normal; overflow-wrap: anywhere; }
 
 .skip { position: absolute; left: var(--space-md); top: -100px; z-index: var(--z-tooltip); background: var(--ink); color: var(--ink-inverse); padding: var(--space-xs) var(--space-md); }
 .skip:focus-visible { top: var(--space-xs); color: var(--ink-inverse); }
@@ -447,8 +449,8 @@ a:visited { color: var(--link); }
 /* 인라인 코드(stem·경로·키): 줄 높이를 늘리지 않는다(line-height 1, 세로 여백 0). 하이픈에서만 줄을 바꾸고, 좁은 폭(40rem 이하)에서만 아무 곳에서나 끊는다 */
 .prose code { font-size: 0.875em; line-height: 1; padding: 0 0.25em; background: var(--surface-3); border-radius: var(--radius-control); overflow-wrap: normal; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 @media (max-width: 40rem) { .prose code { overflow-wrap: anywhere; } }
-.quote { margin: var(--space-lg) 0 0; padding: 0 0 0 var(--space-lg); border-left: var(--rule-hair) solid var(--rule-strong); display: grid; gap: var(--space-xs); }
-.quote blockquote { margin: 0; font-variant-numeric: lining-nums; font-family: var(--f-quote-face); font-size: var(--text-read); line-height: 1.85; color: var(--ink-2); }
+.quote { margin: var(--space-lg) 0 0; padding: 0 0 0 var(--space-lg); border-left: var(--rule-hair) solid var(--rule-strong); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-xs); }
+.quote blockquote { margin: 0; overflow-wrap: anywhere; font-variant-numeric: lining-nums; font-family: var(--f-quote-face); font-size: var(--text-read); line-height: 1.85; color: var(--ink-2); }
 .quote figcaption { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2xs) var(--space-md); font-size: var(--text-xs); color: var(--ink-muted); }
 .quote figcaption .tbtn { font-size: var(--text-xs); }
 /* 인용 복사(8-3 B4): 한 쪽에 17번 이상 나오므로 평소엔 흐린 글자·밑줄 없음, 인용을 가리키거나 초점이면 링크 모양 */
@@ -923,7 +925,7 @@ cite.ref { color: var(--ink-2); }
 /* 제품 이미지 격자(8-3 N2): 본문 폭 안에서 칸 수를 사진 수에 맞춘다(4장이면 한 줄 4칸, 빈 칸 없음).
    틀은 4:5로 고정하고 사진은 바탕 없이 contain + 아래 맞춤: 세로·가로 사진이 섞여도 캡션 시작선이 같고 띠가 생기지 않는다 */
 .pgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr)); gap: var(--space-lg) var(--space-md); margin: var(--space-md) 0 0; padding: 0; list-style: none; max-width: var(--f-measure); }
-.pimg { display: grid; gap: var(--space-2xs); align-content: start; min-width: 0; }
+.pimg { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-2xs); align-content: start; min-width: 0; }
 .pimg > * + * { margin: 0; }
 .pimg-open { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
 .pimg-open picture { display: block; aspect-ratio: var(--ratio-portrait); background: none; }
@@ -931,6 +933,8 @@ cite.ref { color: var(--ink-2); }
 .pimg-what { margin-top: var(--space-2xs); }
 .pimg-what { font-size: var(--text-sm); color: var(--ink); line-height: 1.55; }
 .pimg-use { font-size: var(--text-xs); color: var(--ink-muted); line-height: 1.55; }
+/* 가운뎃점으로 이은 긴 낱말("스테이크·마늘·통후추·소스보트")은 keep-all에서 Safari·Firefox가 자르지 못해 칸 밖으로 나갔다(8-6) */
+.pimg-what, .pimg-use { overflow-wrap: anywhere; }
 .prose .gaps-h { padding-top: var(--space-md); border-top: var(--rule-hair) solid var(--rule-strong); }
 .prose .gaps-span { color: var(--ink-2); }
 .prod-posts .post-grid { padding-top: 0; }

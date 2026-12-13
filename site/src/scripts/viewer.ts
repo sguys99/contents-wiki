@@ -4,7 +4,7 @@
 // - "경로 복사"는 레포 기준 경로(02 7.2)
 // - 움직이는 GIF는 "움직임 켜기/멈추기" 단추(8-5)
 import { copyText } from "./copy.ts";
-import { $, esc } from "./live.ts";
+import { $, esc, trapTab } from "./live.ts";
 
 export interface ViewerItem {
   label: string;
@@ -82,6 +82,7 @@ export function openViewer(items: ViewerItem[], index: number, opts: ViewerOpts 
     dlg = document.createElement("dialog");
     dlg.className = "viewer";
     document.body.append(dlg);
+    trapTab(dlg);
     dlg.addEventListener("click", (e) => {
       if (e.target === dlg) dlg!.close();
     });
@@ -159,6 +160,7 @@ export function openPageFull(base: string, id: string, tiles: number, title: str
     capDlg = document.createElement("dialog");
     capDlg.className = "capture";
     document.body.append(capDlg);
+    trapTab(capDlg);
     capDlg.addEventListener("click", (e) => {
       if (e.target === capDlg) capDlg!.close();
     });

@@ -17,3 +17,26 @@ export const mmss = (t: number) => {
   const s = Math.floor(t || 0);
   return `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
 };
+/**
+ * 원생 모달 <dialog> 안에서 Tab·Shift+Tab을 돌린다(02 4절, 8-6). showModal만으로는 마지막 요소 다음 Tab이
+ * 브라우저 주소 칸으로 빠진다. 보이는 초점 대상만 센다(접힌 details 안 제외). 영상 기본 조작 단추(그림자 DOM) 안에서는
+ * 초점이 고리 밖이라 브라우저에 맡긴다.
+ */
+export function trapTab(dlg: HTMLElement) {
+  dlg.addEventListener("keydown", (e) => {
+    if (e.key !== "Tab" || e.isComposing) return;
+    const ring = [...dlg.querySelectorAll<HTMLElement>("a[href], button, input, select, textarea, summary, [tabindex]")].filter(
+      (el) => el.tabIndex >= 0 && !(el as HTMLButtonElement).disabled && el.getClientRects().length > 0 && !el.closest("[hidden], [inert]"),
+    );
+    if (!ring.length) return;
+    const k = ring.indexOf(document.activeElement as HTMLElement);
+    if (k < 0 && document.activeElement !== dlg) return;
+    if (e.shiftKey && k <= 0) {
+      e.preventDefault();
+      ring.at(-1)!.focus();
+    } else if (!e.shiftKey && (k === ring.length - 1 || k < 0)) {
+      e.preventDefault();
+      ring[0].focus();
+    }
+  });
+}

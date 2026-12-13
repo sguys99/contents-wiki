@@ -3,7 +3,7 @@
 // - 960px 이하: 이미지·슬라이드는 사진 크게 보기, 장면은 장면 대화상자(02 4절)
 // - 칸 상태는 해시(#img-007, #slide-3, #scene-6)에 replaceState로 남고, 그 해시로 들어오면 칸만 맞춘다(02 6.2)
 // - 영상은 preload="none". 메타데이터 전에 장면을 누르면 시각을 기억했다가 loadedmetadata에서 옮긴다
-import { $, $$, esc, mmss, narrow, reduceMotion } from "./live.ts";
+import { $, $$, esc, mmss, narrow, reduceMotion, trapTab } from "./live.ts";
 import { openViewer, openPageFull, type ViewerItem } from "./viewer.ts";
 import { ready } from "./unlock.ts";
 
@@ -346,6 +346,7 @@ function init(ui: Ui, island: Island) {
       ${note ? `<p class="sub-text">${esc(note.sub)}</p><p class="status">${esc(note.screen)}</p>` : ""}
       <details><summary>화면 글자 인식 결과</summary><p class="ocr">${esc(sc.ocr ?? "읽힌 글자가 없습니다.")}</p></details></div></div>`;
     document.body.append(dlg);
+    trapTab(dlg);
     dlg.addEventListener("close", () => {
       $<HTMLVideoElement>("video", dlg)?.pause();
       dlg.remove();

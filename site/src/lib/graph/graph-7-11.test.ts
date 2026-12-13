@@ -282,6 +282,18 @@ describe("도구 브라우저 계산", () => {
     expect(a).toEqual(b);
     for (const t of a) expect(Math.hypot(t.x + (Math.sign(t.x) * t.w) / 2, t.y)).toBeLessThanOrEqual(180.0001);
   });
+  it("태그 겹침 풀기: 고정 상자(제품 배지)는 그대로, 태그만 비켜 간다(8-6)", () => {
+    const boxes = [
+      { id: "p", x: 0, y: 0, w: 80, h: 24, fixed: true },
+      { id: "t", x: 10, y: 4, w: 50, h: 18 },
+    ];
+    relaxTags(boxes, 200);
+    expect([boxes[0].x, boxes[0].y]).toEqual([0, 0]);
+    const [p, t] = boxes;
+    const ox = (p.w + t.w) / 2 - Math.abs(p.x - t.x);
+    const oy = (p.h + t.h) / 2 - Math.abs(p.y - t.y);
+    expect(ox <= 0.001 || oy <= 0.001).toBe(true);
+  });
   it("나무: 행 높이 18~30, 좁은 판 26", () => {
     const groups = [
       { id: "g1", posts: ["a", "b"] },
@@ -291,6 +303,13 @@ describe("도구 브라우저 계산", () => {
     expect(t.row).toBe(30);
     expect(t.pos.get("b")![1] - t.pos.get("a")![1]).toBe(30);
     expect(treeLayout(375, 600, groups).row).toBe(26);
+  });
+  it("나무: 넓은 판은 사람 점이 묶음 가운데, 좁은 판은 첫 게시물 줄(이름표가 위에 붙어 게시물 줄과 겹치지 않게, 8-6)", () => {
+    const groups = [{ id: "g1", posts: ["a", "b", "c"] }];
+    const w = treeLayout(1000, 800, groups);
+    expect(w.pos.get("g1")![1]).toBe(w.pos.get("b")![1]);
+    const n = treeLayout(375, 600, groups);
+    expect(n.pos.get("g1")![1]).toBe(n.pos.get("a")![1]);
   });
 });
 

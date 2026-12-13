@@ -188,9 +188,10 @@ document.addEventListener("keydown", (e) => {
 document.addEventListener("click", (e) => {
   if (!pop.hidden && !(e.target as Element).closest(".theme")) closePop(false);
 });
+// 옮겨 간 곳이 없는 focusout(Safari의 단추 클릭)은 닫지 않는다(chrome.ts와 같음, 8-6)
 themeBtn.closest(".theme")!.addEventListener("focusout", (e) => {
   const next = (e as FocusEvent).relatedTarget as Node | null;
-  if (!pop.hidden && !(e.currentTarget as Element).contains(next)) closePop(false);
+  if (!pop.hidden && next && !(e.currentTarget as Element).contains(next)) closePop(false);
 });
 syncThemeButtons();
 watchTheme();

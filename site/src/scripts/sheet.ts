@@ -51,6 +51,13 @@ export function filterSheet(sheet: HTMLElement, toggle: HTMLButtonElement): Shee
   sheet.addEventListener("click", (e) => {
     if ((e.target as Element).closest("[data-sheet-close]")) close(true);
   });
+  // Safari는 시트 안 단추·체크 상자를 눌러도 초점을 주지 않아 초점이 body로 빠진다. 그때도 Esc로 닫히게 문서에서 받는다(8-6)
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "Escape" || !isOpen() || e.isComposing || e.defaultPrevented || sheet.contains(document.activeElement)) return;
+    if (document.querySelector("dialog[open]")) return;
+    e.preventDefault();
+    close(true);
+  });
   sheet.addEventListener("keydown", (e) => {
     if (!isOpen() || e.isComposing) return;
     if (e.key === "Escape") {

@@ -164,7 +164,12 @@ export function bindPointer(
       const dy = p.y - drag.y;
       if (!drag.moved && Math.hypot(dx, dy) > (drag.touch ? 8 : 4) && opts.pan !== false) {
         drag.moved = true;
-        el.setPointerCapture?.(e.pointerId);
+        // 포인터가 이미 끝났으면(빠른 손가락 떼기, 합성 이벤트) 브라우저가 NotFoundError를 던진다. 잡지 못해도 끌기는 이어진다(8-6)
+        try {
+          el.setPointerCapture?.(e.pointerId);
+        } catch {
+          /* 포인터 없음 */
+        }
         el.classList.add("is-dragging");
       }
       if (drag.moved) {

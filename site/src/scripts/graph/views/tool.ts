@@ -10,7 +10,7 @@ import { passFilter } from "../../../lib/graph/list.ts";
 import { FILTER_FORMATS } from "../../../lib/graph/url.ts";
 import { FORMAT_SHORT, coTags, familyName, likeShare, pairOf, periodLabel, postsOf, productName, related, topTags } from "../../../lib/graph/model.ts";
 import { relaxTags, ringRadius, spring, treeLayout, type TagBox } from "../../../lib/graph/tool-geom.ts";
-import { Camera, NodeButtons, bindPointer, clamp, esc, fitText, frameLoop, narrowNow, resetTextW, textW, type Bounds } from "./kit.ts";
+import { Camera, NodeButtons, bindPointer, clamp, esc, fitText, frameLoop, narrowNow, resetTextW, textW } from "./kit.ts";
 
 const NS = "http://www.w3.org/2000/svg";
 const el = (tag: string, attrs: Record<string, string | number> = {}, parent?: Element) => {
@@ -224,13 +224,17 @@ export const mount: MountView = (ctx) => {
       T.set(`fam:${f.key}`, pol(R * 0.66, a));
       const c = pol(R * 0.44, a);
       T.set(`anc:${f.key}`, c);
+      // 작은 고리(320)에서 0.44R은 배지 폭의 절반보다 가까워 왼쪽·오른쪽 갈래 배지가 가운데서 겹친다. 가운데 선에서 6px 떨어질 때까지 바깥으로 민다(화면 px, 8-6)
+      const kf = ringFit().k;
+      const half = Math.max(...f.products.map((id) => chipW(m.node.get(id) as ProductNode))) / 2 + 6;
+      const sx = Math.abs(c[0]) * kf < half ? Math.sign(c[0] || 1) * (half - Math.abs(c[0]) * kf) : 0;
       f.products.forEach((id, i) => {
         T.set(id, c);
-        OFF.set(id, [0, (i - (f.products.length - 1) / 2) * 27]);
+        OFF.set(id, [sx, (i - (f.products.length - 1) / 2) * 27]);
       });
       if (notes.some((n) => n.id === `note:${f.key}`)) {
         T.set(`note:${f.key}`, c);
-        OFF.set(`note:${f.key}`, [0, f.products.length * 13.5 + 18]);
+        OFF.set(`note:${f.key}`, [sx, f.products.length * 13.5 + 18]);
       }
     }
     const ey = R * 0.62;
@@ -242,25 +246,47 @@ export const mount: MountView = (ctx) => {
     });
     T.set("note:empty", [0, R + 22]);
     T.set(company, [0, 0]);
-    // 태그: 평균 방향 × 0.74R, 겹침 풀기 240회(좁은 판은 6건 이상 + 피할 표현만)
+    // 태그: 평균 방향 × 0.74R, 겹침 풀기 240회(좁은 판은 6건 이상 + 피할 표현만).
+    // 글자는 화면 크기, 자리는 맞춤 배율 k로 줄어드므로 상자를 1/k로 키워 판 좌표에서 푼다. 제품 배지·안내 글자는 고정 장애물(8-6)
     tagsShown.clear();
+    const kf = ringFit().k;
     const boxes: TagBox[] = [];
-    for (const t of m.tags) {
+    for (const [id, [x, y]] of T) {
+      const n = m.node.get(id);
+      const [dx, dy] = OFF.get(id) ?? [0, 0];
+      // 빈 제품 배지는 넓은 판에서만 보인다(visible 규칙과 같게)
+      if (n?.kind === "product" && ((n as ProductNode).family || W >= 640)) boxes.push({ id, x: x + dx / kf, y: y + dy / kf, w: (chipW(n as ProductNode) + 8) / kf, h: 30 / kf, fixed: true });
+      else if (id.startsWith("note:") && id !== "note:empty") {
+        const t = notes.find((x) => x.id === id)!.el.textContent ?? "";
+        boxes.push({ id, x: x + dx / kf, y: y + dy / kf, w: (textW(t, `400 13px ${FONT}`) + 12) / kf, h: 24 / kf, fixed: true });
+      }
+    }
+    // 원판(0.9R) 넓이의 60%에서 고정 상자 넓이를 뺀 만큼만 태그를 싣는다. 건수 많은 순, 피할 표현은 늘 싣는다.
+    // 좁은 판의 "6건 이상 + 피할 표현"을 넓은 판에도 넓이로 일반화한 것(1024에서 51개가 다 들어가지 않아 글자가 포개지던 것, 8-6).
+    // 빠진 태그는 목록 판(태그 표)과 그래프 찾기에 그대로 있다
+    let room = 0.6 * Math.PI * (0.9 * R) ** 2 - boxes.reduce((a, b) => a + b.w * b.h, 0);
+    const cand = m.tags.map((t, i) => {
       const [vx, vy] = LT.tagDir[t.id] ?? [0, 0];
       const fs = tagFs(t, nar);
       const w = textW(t.name, `${t.count >= 10 ? 600 : 400} ${fs}px ${FONT}`) + (t.avoid ? 14 : 0);
-      const b = { id: t.id, x: vx * R * 0.74, y: vy * R * 0.74, w: w + 8, h: fs + 6 };
+      const b = { id: t.id, x: vx * R * 0.74, y: vy * R * 0.74, w: (w + 8) / kf, h: (fs * 1.35 + 4) / kf };
       T.set(t.id, [b.x, b.y]);
       (NODE.get(t.id)!.el.querySelector("text") as SVGTextElement).style.fontSize = `${fs}px`;
       const av = NODE.get(t.id)!.el.querySelector(".avoid");
       av?.setAttribute("transform", `translate(${(w / 2 + 3).toFixed(1)} 0)`);
-      if (!nar || t.count >= 6 || t.avoid) {
-        boxes.push(b);
-        tagsShown.add(t.id);
-      }
+      return { t, b, i };
+    });
+    const order = [...cand].sort((a, b) => Number(b.t.avoid) - Number(a.t.avoid) || b.t.count - a.t.count || a.i - b.i);
+    for (const { t, b } of order) {
+      if (nar && t.count < 6 && !t.avoid) continue;
+      const area = b.w * b.h;
+      if (!t.avoid && area > room) continue;
+      room -= area;
+      tagsShown.add(t.id);
     }
+    for (const { t, b } of cand) if (tagsShown.has(t.id)) boxes.push(b);
     relaxTags(boxes, R);
-    for (const b of boxes) T.set(b.id, [b.x, b.y]);
+    for (const b of boxes) if (!b.fixed) T.set(b.id, [b.x, b.y]);
     return T;
   };
   const treeFor = (fk: string) => {
@@ -563,7 +589,7 @@ export const mount: MountView = (ctx) => {
         <dl class="gtool__dl">${fams.map((f) => `<div><dt>${esc(familyName(m, f.key))}</dt><dd>${t.by[f.key] ?? 0}건</dd></div>`).join("")}</dl>
         <h3 class="gtool__h3">함께 붙은 태그</h3><ul class="gtool__tags">${coTags(m, t.id, 10).map((c) => `<li><button type="button" class="gtool__link" data-sel="${esc(c.tag.id)}">${esc(c.tag.name)}</button> ${c.n}</li>`).join("")}</ul>`;
     } else if (st.topic) {
-      html = `<h2 class="gtool__h">주제</h2><p class="gtool__lede">게시물 2건 이상에 붙은 주제 ${m.tags.length}개를 원판 안에 놓았습니다. 각 주제는 해당 게시물 가까이에 있고 글자가 클수록 건수가 많습니다. 주제를 고르면 그 게시물로 선이 모입니다.</p>
+      html = `<h2 class="gtool__h">주제</h2><p class="gtool__lede">게시물 2건 이상에 붙은 주제 ${m.tags.length}개${tagsShown.size < m.tags.length ? ` 중 ${tagsShown.size}개(건수가 많은 것과 회사 피할 표현)` : ""}를 원판 안에 놓았습니다.${tagsShown.size < m.tags.length ? " 나머지는 목록으로 보기에서 볼 수 있습니다." : ""} 각 주제는 해당 게시물 가까이에 있고 글자가 클수록 건수가 많습니다. 주제를 고르면 그 게시물로 선이 모입니다.</p>
         <h3 class="gtool__h3">많이 붙은 주제</h3><ul class="gtool__tags">${[...m.tags].sort((a, b) => b.count - a.count).slice(0, 12).map((t) => `<li><button type="button" class="gtool__link" data-sel="${esc(t.id)}">${esc(t.name)}</button> ${t.count}</li>`).join("")}</ul>`;
     } else if (st.focus) {
       const f = m.family.get(st.focus)!;
@@ -713,36 +739,43 @@ export const mount: MountView = (ctx) => {
   });
 
   // ---------- 맞춤
-  const fitCam = (): ReturnType<typeof Camera.fit> => {
+  // 고리 보기의 맞춤 배율. 판의 좌표는 배율을 따라 줄지만 글자는 화면 크기라 태그 겹침 풀기도 이 배율로 잰다(ringLayout, 8-6)
+  const ringFit = () => {
     const bw = boardW();
     const bh = boardH();
     const ins = ctx.insets();
     const narrow = narrowNow();
-    // 판(board)은 칸을 뺀 폭. 패널이 판을 덮으면 그만큼 오른쪽 여백
     const paneRight = narrow ? 0 : stage.getBoundingClientRect().right - board.getBoundingClientRect().right;
     const right = Math.max(0, ins.right - paneRight);
-    if (st.focus && tree) {
-      const b: Bounds = { x0: -bw / 2, x1: bw / 2, y0: tree.top - 40, y1: tree.bottom };
-      const c = Camera.fit(b, bw, bh, { left: 0, right, top: 0, bottom: narrow ? 0 : ins.bottom }, 0, 1);
-      void c;
-      const tall = tree.bottom - (tree.top - 40) > bh;
-      return { k: 1, x: 0, y: tall ? tree.top - 40 + bh / 2 : 0, ox: bw / 2, oy: bh / 2 };
-    }
-    // 고리 바깥 이름표는 화면 글자 크기라 배율과 따로 자리를 남긴다(가로 170px, 세로 150px, 좁은 판 36px)
-    const lx = narrow ? 36 : 170;
-    const ly = narrow ? 36 : 150;
-    const pad = narrow ? 14 : 28;
+    // 고리 바깥 이름표는 화면 글자 크기라 배율과 따로 자리를 남긴다(가로 170px, 세로 150px, 좁은 판 36px).
+    // 좁은 판은 화면 폭이 아니라 판 폭(< 640, ringRadius·ringLayout과 같은 기준)으로 본다. 768·820 세로 태블릿에서 판이 480~532px인데
+    // 넓은 판 여백(170px)을 남겨 고리가 지름 84~136px로 작아지고 제품 배지가 겹치던 것(8-6)
+    const tight = narrow || bw < 640;
+    const lx = tight ? 36 : 170;
+    const ly = tight ? 36 : 150;
+    const pad = tight ? 14 : 28;
     const aw = bw - right - 2 * pad;
     const ah = bh - (narrow ? 0 : ins.bottom) - 2 * pad;
     const k = clamp(Math.min((aw / 2 - lx) / R, (ah / 2 - ly) / R, 1), 0.2, 1);
-    void ({} as Bounds);
-    return { k, x: 0, y: 0, ox: pad + aw / 2, oy: pad + ah / 2 };
+    return { k, ox: pad + aw / 2, oy: pad + ah / 2 };
+  };
+  const fitCam = (): ReturnType<typeof Camera.fit> => {
+    const bw = boardW();
+    const bh = boardH();
+    if (st.focus && tree) {
+      const tall = tree.bottom - (tree.top - 40) > bh;
+      return { k: 1, x: 0, y: tall ? tree.top - 40 + bh / 2 : 0, ox: bw / 2, oy: bh / 2 };
+    }
+    const { k, ox, oy } = ringFit();
+    return { k, x: 0, y: 0, ox, oy };
   };
   const resize = () => {
     W = boardW();
     H = boardH();
     applyLayout(layoutNow(), false);
     cam.set(fitCam());
+    // 원판에 싣는 태그 수가 판 크기를 따르므로 주제 설명도 다시 쓴다(8-6)
+    if (st.topic && !st.node) renderPane();
     loop.kick();
   };
 

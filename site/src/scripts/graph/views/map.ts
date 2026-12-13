@@ -277,7 +277,8 @@ export const mount: MountView = (ctx) => {
       }
       y += 6;
     }
-    vineH = y + 24;
+    // 아래 56px: 판 조작 단추(움직임 멈추기, 44px)가 마지막 줄을 덮지 않게 스크롤 여유(8-6)
+    vineH = y + 24 + 56;
     f.products.forEach((id, i) => P.set(id, [44 + i * 68, 52]));
     return P;
   };
@@ -734,7 +735,8 @@ export const mount: MountView = (ctx) => {
       r?.g.scrollIntoView?.({ block: "nearest" });
       return;
     }
-    const r = [...R.values()].find((x) => x.sel === id && !x.g.classList.contains("off"));
+    // 사람은 기록이 여럿(갈래마다 이음점 등)이라 지금 배치에 자리가 있는 것을 고른다. 첫 기록만 보면 자리가 없어 그냥 돌아갔다(8-6)
+    const r = [...R.values()].find((x) => x.sel === id && !x.g.classList.contains("off") && pos.has(x.id));
     const p = r ? pos.get(r.id) : null;
     if (!p) return;
     const ins = ctx.insets();
@@ -744,12 +746,25 @@ export const mount: MountView = (ctx) => {
     const x1 = W - ins.right - 24;
     const y0 = 24;
     const y1 = H - ins.bottom - 24;
-    if (X >= x0 && X <= x1 && Y >= y0 && Y <= y1) return;
+    // 이웃 이름표(게시물 이름은 점 오른쪽에 붙음)가 패널 밑으로 들어가면 그만큼 왼쪽으로 민다(8-6). 고른 점은 왼쪽 가장자리 안에 둔다
+    let dx = 0;
+    if (ins.right > 0) {
+      const s = stage.getBoundingClientRect();
+      let right = -Infinity;
+      for (const t of svg.querySelectorAll<SVGGraphicsElement>(".node.hot text, .node.is-sel text")) {
+        const b = t.getBoundingClientRect();
+        if (b.width > 0 && getComputedStyle(t).opacity !== "0") right = Math.max(right, b.right - s.left);
+      }
+      if (right > x1) dx = -Math.min(right - x1, Math.max(0, X - x0));
+    }
+    if (X >= x0 && X <= x1 && Y >= y0 && Y <= y1 && !dx) return;
     const c = { ...cam.c };
-    c.ox += X < x0 ? x0 - X + 60 : X > x1 ? x1 - X - 60 : 0;
+    c.ox += X < x0 ? x0 - X + 60 : X > x1 ? x1 - X - 60 : dx;
     c.oy += Y < y0 ? y0 - Y + 60 : Y > y1 ? y1 - Y - 60 : 0;
     cam.set(c, motion.reduced ? 0 : 420);
     loop.kick();
+    // 움직임 줄이기면 카메라가 바로 옮겨져 프레임 루프의 cam.step이 false라 그려지지 않았다(확대·축소·맞춤 단추가 듣지 않음, 8-6)
+    if (motion.reduced) applyScale();
   };
   const unbind = bindPointer(
     svg as unknown as HTMLElement,
@@ -860,7 +875,7 @@ export const mount: MountView = (ctx) => {
         if (lay === "topic" && narrowNow() && state.node !== prev.node) renderTopicList();
         refreshHot();
         syncButtons();
-        if (state.node && state.panel && !prev.panel) requestAnimationFrame(() => state.node && ensureVisible(state.node));
+        if (state.node && state.panel && (!prev.panel || state.node !== prev.node)) requestAnimationFrame(() => state.node && ensureVisible(state.node));
       }
     },
     focusNode(id) {
@@ -870,11 +885,15 @@ export const mount: MountView = (ctx) => {
       if (lay === "vine") return;
       cam.set(cam.zoomAt(f, W / 2, H / 2), motion.reduced ? 0 : 420);
       loop.kick();
+      // 움직임 줄이기면 카메라가 바로 옮겨져 프레임 루프의 cam.step이 false라 그려지지 않았다(확대·축소·맞춤 단추가 듣지 않음, 8-6)
+      if (motion.reduced) applyScale();
     },
     fit() {
       if (lay === "vine") return;
       cam.set(fitCam(lay, pos), motion.reduced ? 0 : 420);
       loop.kick();
+      // 움직임 줄이기면 카메라가 바로 옮겨져 프레임 루프의 cam.step이 false라 그려지지 않았다(확대·축소·맞춤 단추가 듣지 않음, 8-6)
+      if (motion.reduced) applyScale();
     },
     resize() {
       const was = lay;
@@ -883,6 +902,8 @@ export const mount: MountView = (ctx) => {
       if (lay === "vine") return;
       cam.set(fitCam(lay, pos));
       applyScale();
+      // 패널이 열려 판 크기가 바뀐 뒤 다시 맞추면, 고른 노드 이웃 이름표가 패널 밑으로 들어가지 않게 한 번 더 민다(8-6)
+      if (st.node && st.panel) requestAnimationFrame(() => st.node && ensureVisible(st.node));
     },
     destroy() {
       loop.stop();

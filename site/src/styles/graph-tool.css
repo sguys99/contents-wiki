@@ -1,5 +1,5 @@
-/* 도구 보기 (04 4.2·6.1·8·11·17절, 시안 graph-v2/v2 graph.css). 판은 --surface(점 격자 없음, 8-3 C6), 표식은 잉크 세 단계.
- * 제품 색은 가리키거나 고른 갈래에만. 오른쪽 칸은 머리줄·가는 선으로만 나눈다(카드·그림자 없음) */
+/* 도구 보기 (04 4.2·6.1·8·11·17절, 시안 graph-v2/v2 graph.css). 판은 --surface(점 격자 없음, 8-3 C6).
+ * 선·표식은 제품 데이터 색(8-9). 오른쪽 칸은 머리줄·가는 선으로만 나눈다(카드·그림자 없음) */
 .gtool { display: grid; grid-template-columns: minmax(0, 1fr) 22rem; }
 .gtool__board { position: relative; min-width: 0; overflow: hidden; background-color: var(--surface); touch-action: none; }
 .gtool__svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; user-select: none; -webkit-user-select: none; }
@@ -48,71 +48,93 @@
 .gchips + .gchips { margin-left: var(--space-xs); padding-left: var(--space-md); border-left: var(--rule-hair) solid var(--rule); }
 .gchips__n { margin-left: var(--space-md); color: var(--ink-2); font-size: var(--text-sm); white-space: nowrap; font-variant-numeric: tabular-nums; }
 .gchips__clear { min-height: 36px; margin-left: var(--space-xs); padding: 0; border: 0; background: none; color: var(--link); font: inherit; font-size: var(--text-sm); text-decoration: underline; text-underline-offset: 0.22em; cursor: pointer; }
-/* SVG */
-.gtool__svg .e { fill: none; stroke: var(--ink-2); stroke-width: 1; opacity: 0.34; transition: opacity var(--dur-short) var(--ease-out); }
-.gtool__svg .e--carry { stroke: var(--rule-strong); stroke-dasharray: 2 3; opacity: 0.8; }
+/* SVG (8-9): 가지 선·사람 고리·게시물 표식은 제품 데이터 색(--tone·--fill은 tool.ts가 노드·선마다 단다). 모양(원·네모·세모)은 포맷, 크기는 좋아요 */
+.gtool__svg .e { fill: none; stroke: var(--tone, var(--ink-2)); stroke-width: 1.1; opacity: 0.55; transition: opacity var(--dur-short) var(--ease-out), stroke-width var(--dur-short) var(--ease-out); }
+.gtool__svg .e--carry { stroke: var(--tone, var(--rule-strong)); stroke-dasharray: 2 3; opacity: 0.7; }
 .gtool__svg .e--tag { stroke: var(--data-topic); opacity: 0.7; }
 .gtool__svg .e--pair { stroke: var(--ink); stroke-dasharray: 3 3; opacity: 0.8; }
 .gtool__svg .e.is-off, .gtool__svg .n.is-off, .gtool__svg .t.is-off, .gtool__svg .arc.is-off { display: none; }
-.gtool__svg.has-hot .e:not(.is-hot) { opacity: 0.18; }
-.gtool__svg .e.is-hot { opacity: 0.9; stroke: var(--ink); stroke-width: 1.4; }
-.gtool__svg .e.is-tone { stroke: var(--tone); }
+/* 가리킴: 경로(회사 → 제품 → 사람 → 게시물)만 진하게, 나머지는 흐리게 */
+.gtool__svg.has-hot .e:not(.is-hot) { opacity: 0.07; }
+.gtool__svg .e.is-hot { opacity: 0.95; stroke-width: 1.8; }
+.gtool__svg .e--pair.is-hot { stroke: var(--ink); }
+.gtool__svg.is-fam .e--feat.is-hot { opacity: 0.7; stroke-width: 1.1; }
 .gtool__svg .e.is-flow { stroke-dasharray: 10 6; animation: gt-flow 1.8s linear infinite; }
 @keyframes gt-flow { to { stroke-dashoffset: -32; } }
-.gtool__svg .arc { fill: none; stroke: var(--ink-muted); stroke-width: 1.5; opacity: 0.55; }
-.gtool__svg .arc.is-hot { stroke: var(--ink); opacity: 1; }
+.gtool__svg .arc { fill: none; stroke: var(--tone, var(--ink-muted)); stroke-width: 1.5; opacity: 0.5; }
+.gtool__svg .arc.is-hot { opacity: 1; stroke-width: 2; }
+.gtool__svg.has-hot .arc:not(.is-hot):not(.arc--empty) { opacity: 0.08; }
 .gtool__svg .arc--empty { stroke: var(--rule-strong); stroke-width: 1; opacity: 1; }
 .gtool__svg .n { cursor: pointer; transition: opacity var(--dur-short) var(--ease-out); }
 .gtool__svg .famhub { cursor: default; pointer-events: none; }
-.gtool__svg .famhub circle { fill: var(--ink-muted); }
+.gtool__svg .famhub circle { fill: var(--tone, var(--ink-muted)); }
 .gtool__svg .hit { fill: transparent; }
-.gtool__svg.has-hot .n:not(.is-hot):not(.famhub):not(.is-sel) { opacity: 0.2; }
-.gtool__svg .co circle { fill: none; stroke: var(--ink-2); stroke-width: 1.2; }
+.gtool__svg.has-hot .n:not(.is-hot):not(.is-sel) { opacity: 0.16; }
+.gtool__svg .co circle { fill: var(--surface); stroke: var(--ink-2); stroke-width: 1.2; }
 .gtool__svg .co .in { fill: var(--ink-2); stroke: none; }
-.gtool__svg .co .hit { stroke: none; }
-.gtool__svg .badge .b { fill: var(--ink); }
-.gtool__svg .badge text { font: 600 13px var(--font-body); fill: var(--ink-inverse); dominant-baseline: middle; }
-.gtool__svg .badge .c { font-weight: 450; }
-.gtool__svg .badge line { stroke: var(--ink-inverse); opacity: 0.35; }
-/* 협찬 전 제품: 점선 상자 대신 바탕색 판(지나가는 선을 가린다) + 흐린 글자(8-3 N11) */
+.gtool__svg .co .hit { fill: transparent; stroke: none; }
+/* 제품 이름표: 판 색 알약(지나가는 선을 가린다) + 제품 색 점 + 굵은 이름 + 건수. 먹 바탕 상자는 쓰지 않는다(8-9) */
+.gtool__svg .badge .b { fill: var(--surface); stroke: var(--rule-strong); stroke-width: 1; transition: stroke var(--dur-short) var(--ease-out); }
+.gtool__svg .badge .tone { fill: var(--tone); }
+.gtool__svg .badge text { font: 600 13px var(--font-body); fill: var(--ink); dominant-baseline: middle; }
+.gtool__svg .badge .c { font-weight: 500; fill: var(--ink-2); font-variant-numeric: tabular-nums; }
+.gtool__svg .badge.is-hot .b, .gtool__svg .badge.is-tone .b { stroke: var(--tone); stroke-width: 1.5; }
+/* 협찬 전 제품: 테두리 없는 바탕색 판 + 흐린 글자(8-3 N11) */
 .gtool__svg .badge--empty .b { fill: var(--surface); stroke: none; }
 .gtool__svg .badge--empty text { fill: var(--ink-muted); font-weight: 500; }
-.gtool__svg .badge.is-sel .b { stroke: var(--focus); stroke-width: 2; }
-.gtool__svg .hub .dot { fill: var(--ink-2); }
-.gtool__svg .post .gly { stroke: none; transition: fill var(--dur-short); }
-.gtool__svg .gly.s1 { fill: var(--ink); }
-.gtool__svg .gly.s2 { fill: var(--ink-2); }
-.gtool__svg .gly.s3 { fill: var(--ink-muted); }
-.gtool__svg .post.is-tone .gly { fill: var(--tone); }
+.gtool__svg .badge.is-sel .b { stroke: var(--ink); stroke-width: 2; }
+/* 사람: 갈래 색 테두리 고리(속은 판 색), 가리키거나 고르면 채움. 게시물: 제품 색 채움(두 제품은 반반 --fill) */
+.gtool__svg .hub .dot { fill: var(--surface); stroke: var(--tone, var(--ink-2)); stroke-width: 1.6; transition: fill var(--dur-short); }
+.gtool__svg .hub.is-hot .dot, .gtool__svg .hub.is-sel .dot { fill: var(--tone, var(--ink-2)); }
+.gtool__svg .post .gly { fill: var(--fill, var(--ink-2)); stroke: var(--surface); stroke-width: 0.8; }
 .gtool__svg .post.is-out { opacity: 0.22; }
 .gtool__svg .post.is-sel .mk { outline: none; }
 .gtool__svg .n.is-sel .gly { stroke: var(--ink); stroke-width: 2; paint-order: stroke; }
+/* 광채: 가리킨·고른 게시물과 사람 뒤 제품 색 원. 2.6초 주기로 숨 쉬고 60초 입력 없음·탭 숨김·멈추기면 멈춘다 */
+.gtool__svg .halo-at { display: none; pointer-events: none; }
+.gtool__svg .halo-at.is-on { display: inline; }
+.gtool__svg .halo { fill: var(--tone, var(--ink-2)); opacity: 0.2; transform-box: fill-box; transform-origin: center; animation: gt-breathe 2.6s ease-in-out infinite alternate; }
+@keyframes gt-breathe { from { transform: scale(0.85); opacity: 0.28; } to { transform: scale(1.3); opacity: 0.1; } }
+.gtool__svg.is-idle .halo, .gtool__svg.is-idle .e.is-flow { animation-play-state: paused; }
+.gtool__svg.is-still .halo { animation: none; }
 .gtool__svg .tag text { font-family: var(--font-body); fill: var(--ink-2); paint-order: stroke; stroke: var(--surface); stroke-width: 4px; stroke-linejoin: round; }
 .gtool__svg .tag .is-common { font-weight: 600; fill: var(--ink); }
 .gtool__svg .tag.is-hot text, .gtool__svg .tag.is-sel text { fill: var(--ink); font-weight: 600; }
 .gtool__svg .tag .avoid { fill: none; stroke: var(--danger); stroke-width: 1.5; }
-.gtool__svg .t { font: 400 13px var(--font-body); fill: var(--ink-2); paint-order: stroke; stroke: var(--surface); stroke-width: 4px; stroke-linejoin: round; pointer-events: none; }
+/* 이름표는 나타날 때 짧게 떠오른다(표시가 꺼졌다 켜질 때마다) */
+.gtool__svg .t { font: 400 13px var(--font-body); fill: var(--ink-2); paint-order: stroke; stroke: var(--surface); stroke-width: 4px; stroke-linejoin: round; pointer-events: none; animation: gt-from0 200ms var(--ease-out) both; }
 .gtool__svg .t--inf { font-weight: 500; fill: var(--ink); }
 .gtool__svg .t--post { fill: var(--ink); }
 .gtool__svg .t--meta { fill: var(--ink-muted); font-variant-numeric: tabular-nums; }
 /* 묶음 메모("34건 모두 함께")는 선 다발 위에 놓이므로 바탕색 테두리를 넓혀 선을 끊는다(8-3 N11) */
 .gtool__svg .t--note { fill: var(--ink-muted); font-size: var(--text-xs); stroke-width: 8px; }
 .gtool__svg.is-moving .t { opacity: 0; }
+.gtool__svg.is-tight .t { font-size: 12px; }
+.gtool__svg .t.is-dim { opacity: 0.32; }
+.gtool__svg.is-still .t { animation: none; }
 .gtool__svg .kfocus { fill: none; stroke: var(--focus); stroke-width: 2; opacity: 0; pointer-events: none; }
 .gtool__svg .kfocus.is-on { opacity: 1; }
-/* 들어오기: 점이 12시부터 시계 방향, 글자 760ms부터 */
-.gtool__svg.enter .post { opacity: 0; animation: gt-in 300ms var(--ease-out) var(--d, 0ms) forwards; }
-.gtool__svg.enter .e--feat, .gtool__svg.enter .arc { opacity: 0; animation: gt-in 380ms var(--ease-out) 320ms forwards; }
-.gtool__svg.enter .t, .gtool__svg.enter .tag { opacity: 0; animation: gt-in 400ms var(--ease-out) 760ms forwards; }
-@keyframes gt-in { to { opacity: 1; } }
+/* 들어오기(약 1.2초, 8-9): 제품 이름표(0~300ms) → 가지가 가운데에서 시계 방향으로 자람(--dd, 80~1000ms) → 사람 고리·게시물 표식이 피어남(--d) → 이름(900ms~) */
+.gtool__svg.enter .badge, .gtool__svg.enter .co, .gtool__svg.enter .e--carry { animation: gt-from0 300ms var(--ease-out) both; }
+.gtool__svg .e.is-grow, .gtool__svg .arc.is-grow { stroke-dasharray: 1 1; animation: gt-draw 540ms cubic-bezier(0.3, 0.7, 0.2, 1) var(--dd, 0ms) both; }
+.gtool__svg.enter .post .mk, .gtool__svg.enter .hub .dot { transform-box: fill-box; transform-origin: center; animation: gt-pop 320ms cubic-bezier(0.34, 1.56, 0.64, 1) var(--d, 0ms) both; }
+.gtool__svg.enter .t, .gtool__svg.enter .tag { animation: gt-from0 300ms var(--ease-out) 900ms both; }
+/* 갈래 펼침·복귀: 가지를 다시 그린다 */
+.gtool__svg .e.is-draw { stroke-dasharray: 1 1; animation: gt-draw 620ms var(--ease-out) var(--dd, 0ms) both; }
+@keyframes gt-draw { from { stroke-dashoffset: 1; } }
+@keyframes gt-pop { from { transform: scale(0); } 60% { transform: scale(1.25); } }
+@keyframes gt-from0 { from { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) {
   .gtool__svg .e.is-flow { animation: none; stroke-dasharray: none; }
-  .gtool__svg.enter * { animation: none !important; opacity: 1 !important; }
+  .gtool__svg *, .gtool__svg.enter * { animation: none !important; }
   .gtool__svg .n, .gtool__svg .e { transition: none !important; }
 }
 @media (forced-colors: active) {
-  .gtool__svg .gly, .gtool__svg .badge .b { fill: CanvasText; }
-  .gtool__svg .e { stroke: CanvasText; }
+  .gtool__svg .gly { fill: CanvasText; }
+  .gtool__svg .badge .b, .gtool__svg .hub .dot { fill: Canvas; stroke: CanvasText; }
+  .gtool__svg .badge text, .gtool__svg .badge .tone { fill: CanvasText; }
+  .gtool__svg .e, .gtool__svg .arc { stroke: CanvasText; }
+  .gtool__svg .halo-at { display: none; }
 }
 @media (max-width: 64rem) { .gtool { grid-template-columns: minmax(0, 1fr) 18rem; } }
 @media (max-width: 45rem) {

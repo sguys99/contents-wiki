@@ -653,7 +653,8 @@ export function gifLoop(base: string, m: ResolvedMedia, alt: string): ElementCon
   return h(
     "video",
     // 대체 텍스트가 빈 곳(카드 썸네일처럼 옆에 제목이 있는 장식)은 이름 없는 영상 대신 낭독에서 뺀다(8-5)
-    { className: ["frame", "gif"], muted: true, loop: true, playsInline: true, preload: "none", poster, width: w, height: h2, ...(alt ? { ariaLabel: alt } : { ariaHidden: "true" }), dataGif: "", dataMedia: id },
+    // --vw: 미디어 칸(.pp-frame)이 포스터를 받기 전부터 같은 폭으로 자리를 잡게 한다(8-7 CLS)
+    { className: ["frame", "gif"], muted: true, loop: true, playsInline: true, preload: "none", poster, width: w, height: h2, style: `--vw:${w}px`, ...(alt ? { ariaLabel: alt } : { ariaHidden: "true" }), dataGif: "", dataMedia: id },
     [h("source", { src: mediaUrl(base, id, loop.replace(/\.mp4$/, ""), "mp4"), type: "video/mp4" })],
   );
 }

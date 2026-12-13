@@ -9,6 +9,7 @@
 - Pretendard는 예약 글꼴 이름(RFN "Pretendard")이 있는 OFL이라 서브셋한 파일의 이름 표를 `VP Sans`로 바꾼다
   (패밀리·전체 이름·PostScript 이름·고유 ID·변형 인스턴스 이름). 저작권(0)·상표 고지(7)·라이선스(13, 14)는 그대로 둔다.
 - Noto Serif KR은 RFN이 없어 이름을 그대로 둔다. EB Garamond는 지금 라틴 서브셋 그대로 쓴다(이 스크립트 밖).
+- Noto Serif KR은 `--noto-range`(tokens.css의 unicode-range) 안의 글자만 남긴다. 범위 밖 글자는 그 글꼴로 그려지지 않는다(8-7).
 - 출력: 파일 크기와, 글자 집합 중 입력 글꼴에 없는 글자(시스템 글꼴로 대체됨)를 JSON 한 줄로 stdout에.
 """
 import argparse
@@ -18,11 +19,24 @@ import os
 from fontTools import subset
 from fontTools.ttLib import TTFont
 
-# (입력, 출력, 이름 바꾸기)
+# (입력, 출력, 이름 바꾸기, unicode-range를 따르는지)
 FONTS = [
-    ("PretendardVariable.woff2", "VPSans-wght.woff2", True),
-    ("NotoSerifKR-wght-ksx1001.woff2", "NotoSerifKR-wght-subset.woff2", False),
+    ("PretendardVariable.woff2", "VPSans-wght.woff2", True, False),
+    ("NotoSerifKR-wght-ksx1001.woff2", "NotoSerifKR-wght-subset.woff2", False, True),
 ]
+
+
+def parse_range(css_range):
+    """CSS unicode-range 값("U+0022,U+2018-201D,…")을 (시작, 끝) 목록으로"""
+    out = []
+    for part in filter(None, css_range.replace(" ", "").split(",")):
+        a, _, b = part.upper().removeprefix("U+").partition("-")
+        out.append((int(a, 16), int(b or a, 16)))
+    return out
+
+
+def in_range(text, ranges):
+    return "".join(c for c in text if any(a <= ord(c) <= b for a, b in ranges))
 RENAME_IDS = {1, 3, 4, 6, 16, 25}
 
 
@@ -68,11 +82,17 @@ def main():
     ap.add_argument("--text-file", required=True)
     ap.add_argument("--fonts-dir", required=True)
     ap.add_argument("--out", required=True)
+    # Noto Serif KR @font-face의 unicode-range(tokens.css). 범위 밖 글자는 그 글꼴로 그려지지 않으므로 서브셋에서 뺀다(8-7)
+    ap.add_argument("--noto-range", default="")
     a = ap.parse_args()
     with open(a.text_file, encoding="utf-8") as f:
         text = f.read()
     os.makedirs(a.out, exist_ok=True)
-    result = [make(os.path.join(a.fonts_dir, s), os.path.join(a.out, d), text, r) for s, d, r in FONTS]
+    ranges = parse_range(a.noto_range)
+    result = [
+        make(os.path.join(a.fonts_dir, s), os.path.join(a.out, d), in_range(text, ranges) if ranged and ranges else text, r)
+        for s, d, r, ranged in FONTS
+    ]
     print(json.dumps(result, ensure_ascii=False))
 
 

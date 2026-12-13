@@ -93,7 +93,7 @@ export default defineConfig({
 ### 4.3 캐시와 바뀐 것만 다시 만들기
 
 - 파생본 저장소: `site/.cache/media/{id}-{변형}.{확장자}` + `site/.cache/media/index.json`(`{id: {kind, oid, recipe, variants: {변형: {w, h, bytes}}, tools: {sharp, ffmpeg}}}`).
-- `media.mjs --plan`: 필요한 id 목록과, 그중 캐시에 없는 id의 원본 raw 경로를 출력한다(LFS 내려받기 없이). 출력 `site/.cache/media-plan.txt`(id 정렬 목록)는 CI 캐시 키에 쓴다.
+- `media.mjs --plan`: 필요한 id 목록과, 그중 캐시에 없는 id의 원본 raw 경로를 출력한다(LFS 내려받기 없이). 출력 `site/.cache/media-plan.txt`(id 정렬 목록 + 원형 썸네일 줄 `{id}-d160.webp disc@1`, 8-7)는 CI 캐시 키에 쓴다.
 - 본 실행: 캐시에 없는 id만 만든다. 이미지는 동시 작업 = CPU 수, 영상은 2개씩. 끝나면 목록에 없는 id 파일을 지워(정리) 캐시가 계속 커지지 않게 한다.
 - `encrypt.mjs`가 페이지·데이터에서 실제로 쓰인 변형만 `dist/m/`로 복사한다.
 
@@ -169,7 +169,7 @@ export default defineConfig({
 | LFS 객체 | `.git/lfs/objects` | `lfs-v1-{sha256(lfs-oids.txt)}`, 사이트가 쓰는 원본이 모두 있을 때만 | `lfs-v1-` | 1,432객체 1,852.7MB |
 | npm | setup-node 기본(`~/.npm`) | `package-lock.json` 해시(액션이 정함) | | 수십 MB |
 
-- 파생본 id는 원본 oid + 레시피 버전으로 정해지므로(4.1) 원본·레시피가 같으면 `media-plan.txt`도 같아 키가 정확히 맞고, 저장 단계를 건너뛴다. 원본이 바뀌면 이전 캐시를 복원 키로 받아 빠진 것만 만들고 새 키로 저장한다. `media.mjs`는 성공한 실행 끝에서만 목록 밖 파일을 지우므로, 실패한 실행의 partial 캐시는 이전 캐시 + 그때까지 만든 것이다. 복원 키는 가장 최근에 만든 항목을 고르므로 다음 실행이 이어서 만든다.
+- 파생본 id는 원본 oid + 레시피 버전으로 정해지므로(4.1) 원본·레시피가 같으면 `media-plan.txt`도 같아 키가 정확히 맞고, 저장 단계를 건너뛴다. 원형 썸네일은 같은 원본에서 카드 사진 고르기만 바뀌어도 달라지므로 그 줄도 키에 넣는다(8-7. 빠져 있을 때 8-3 표지 규칙 변경 뒤 실행마다 원본 22개 15MB를 LFS로 받았다). 원본이 바뀌면 이전 캐시를 복원 키로 받아 빠진 것만 만들고 새 키로 저장한다. `media.mjs`는 성공한 실행 끝에서만 목록 밖 파일을 지우므로, 실패한 실행의 partial 캐시는 이전 캐시 + 그때까지 만든 것이다. 복원 키는 가장 최근에 만든 항목을 고르므로 다음 실행이 이어서 만든다.
 - LFS 객체 캐시는 파생본 캐시가 사라졌거나 레시피 버전을 올려 다시 만들어야 할 때 원본 1.85GB를 다시 받지 않게 하는 보험이다. 받을 원본이 없는 실행(평소)에는 복원도 저장도 하지 않는다.
 - 한도: 레포당 10GB, 7일 동안 접근이 없으면 지워지고, 넘으면 오래 쓰지 않은 것부터 지운다(Actions 문서). 첫 빌드 뒤 약 2.2GB. 새 게시물 빌드마다 새 키로 약 2.2GB가 더해지고 옛 항목은 LRU로 밀려난다.
 - 7일 규칙 대응: `.github/workflows/site-cache-keepalive.yml`이 5일마다(`cron: "23 18 */5 * *"`, 매월 1·6·…·31일 03:23 KST)와 수동 실행으로 두 캐시를 복원 키로 복원만 한다. 경로 글자가 `site.yml`과 같아야 같은 캐시다. 복원은 Actions 캐시 전송이라 LFS 대역폭을 쓰지 않고, public 레포라 실행 시간도 과금되지 않는다. public 레포의 schedule 실행은 레포 활동이 60일 없으면 GitHub가 끈다.
@@ -223,7 +223,7 @@ gh release delete "$tag" --yes --cleanup-tag
 | CI 새 게시물 1건(사진 40장 + 영상 1개) | 15분 이하 | 위 + 그 원본 LFS 받기·LFS 캐시 저장(약 1.85GB 올림)·파생본 41개·파생본 캐시 저장 |
 | 로컬 첫 빌드(M5) | 30분 이하 | 위 실측의 합 + 여유 |
 
-8-7에서 실제 시간을 재서 이 표 옆에 적는다.
+8-7 실측은 끝의 "구현 메모 (8-7)" 빌드 시간 표.
 
 ## 7. 성능 예산 (8-7 Lighthouse 데스크톱, D5: 노트북·데스크톱 위주)
 
@@ -426,3 +426,27 @@ gh release delete "$tag" --yes --cleanup-tag
 
 - **GIF 루프 5초 멈춤**: 84행 표의 `<video autoplay muted loop>` 동작을 바꿨다. 화면에 들어오면 재생하고 5초 뒤 멈춘다(WCAG 2.2.2 움직이는 내용 5초). 화면에서 벗어나면 멈추고 시간도 지우며, 다시 들어오면 5초 더 재생한다. 사진 보기에서는 "움직임 켜기/멈추기" 단추(`tbtn`)로 끝까지 반복 재생하거나 멈춘다. 열면 재생으로 시작하고, 움직임 줄이기 설정이면 정지로 시작한다(`scripts/viewer.ts` `gifControl`). 사진 칸 미리보기 복제본도 같다. 움직임 줄이기 설정이면 처음부터 재생하지 않는다(그대로). `scripts/media.ts` `AUTO_MS`, `scripts/post.ts`.
 - **GIF 루프 이름**: 대체 텍스트가 있으면 `aria-label`, 없으면 `aria-hidden="true"`(빈 이름 영상이 남지 않게). `remark-vp-wiki.ts`.
+
+## 구현 메모 (8-7)
+
+성능 검수(`docs/web/review/8-7-performance.md`). 도구 `docs/web/mockups/tools/perf.mjs`(Lighthouse 13.8.0, 로그인 뒤 쪽, 첫 방문·재방문 전송량), `graph-perf.mjs`(04 13절).
+
+- **글꼴**: Noto Serif KR 서브셋을 `tokens.css` @font-face `unicode-range` 안의 글자로만 만든다(`fonts.mjs`가 범위를 읽어 `subset_fonts.py --noto-range`로 넘기고 캐시 지문에 넣음). 범위 밖 글자(라틴·숫자·기호·한자)는 EB Garamond·VP Sans·시스템 글꼴이 그리므로 받기만 하고 쓰이지 않았다. Noto 329KB(글리프 1,526) → 262KB(1,052), 합계 653KB → 586KB(예산 650KB, 64KB 남음). 보이는 글자는 같다.
+- **본문 글꼴 preload**: 7절 "본문 글꼴만 preload"가 빠져 있었다. `Base.astro`가 `VPSans-wght.woff2?url`로 같은 해시 주소를 `<link rel="preload" as="font" crossorigin>`로 건다.
+- **바닥글 CLS**: 복호화·데이터 불러오기 동안 `<main>`이 비어 바닥글이 첫 화면에 보였다가 밀려 내려가 Lighthouse 데스크톱 CLS 0.055~0.092(모바일 0.11~0.20)였다. `<main>`이나 그 안 영역에 `aria-busy="true"`가 있는 동안 `.foot`를 `visibility: hidden`으로 둔다(`site.css`). 고친 뒤 9쪽 모두 0(GIF 게시물만 3번 중 1번 0.028 → 아래).
+- **미디어 칸 첫 사진 자리**: `.pp-frame img`가 `width: auto`라 받기 전 폭 0이었다가 받은 뒤 자리를 잡아 아래 띠를 밀었다(GIF 게시물 0.028). `<picture>`를 칸 폭으로 펴고(그래야 사진의 % 폭이 순환하지 않는다) 사진에 받은 뒤 폭과 같은 값(sizes `paneSizes`와 칸 폭 중 작은 값)을 처음부터 준다. 사진이 그 폭보다 좁게 그려질 때(높이 상한)는 `object-fit: contain`이라 보이는 그림이 같다. GIF 루프 `<video>`는 `style="--vw:{폭}px"`(`gifLoop`)로 `min(100%, var(--vw))`. 1440·1280·1024·375에서 배포본과 칸 크기·화면 픽셀 같음(띠 썸네일 받는 시점 차이만).
+- **미디어 캐시 키**(5.3): `media-plan.txt`에 원형 썸네일 줄을 넣었다. 8-3 C5로 카드 사진 고르기가 바뀐 뒤 id 목록이 같아 키가 맞고 저장을 건너뛰어, 실행마다 원본 22개(15MB)를 LFS로 받아 썸네일을 다시 만들었다(dfead35 뒤 5회). 다음 push에서 키가 바뀌어 한 번 더 받고 새 키로 저장한 뒤로는 0이어야 한다(8-8에서 확인).
+- **데이터 크기 경고**: `check.mjs` E7이 `.vpe`가 03 6절 목표(posts 40, board 40, search 200, graph 60KB)를 넘으면 WARN을 낸다. 지금 search 196.1KB(98%).
+- **Range**: Pages가 영상에 `206 Partial Content`·`accept-ranges: bytes`로 답한다(7절 확인 항목).
+- **빌드 시간**(6절):
+
+| 경우 | 목표 | 실측 |
+|---|---|---|
+| CI 첫 빌드(캐시 없음) | 150분 | 재지 않음. 첫 배포를 씨앗(5.5)으로 해서 캐시 없는 실행이 없다(7-13) |
+| CI 캐시 적중 | 10분 | 2분 6초(461301a: build 잡 100초 중 빌드 단계 38초·ffmpeg 설치 16초·아티팩트 13초, deploy 19초). 이전 세 실행 1분 50초~2분 |
+| CI 새 게시물 1건 | 15분 | 8-8 운영 리허설에서 잰다 |
+| 로컬 첫 빌드(M5) | 30분 | 7-7 실측 미디어 702초(약 12분) |
+| 로컬 캐시 적중 | | 8.5초(3회 9.4·8.5·8.5초. astro 3.1, 6b 복사 1.9, 배포물 검사 1.3, 빌드 전 점검 0.8, lint 0.4초) |
+| 로컬 원본 하나 바뀜 | | 사진 1장 11.0초(미디어 2.4초, "새로 1"), 영상 1개 10.8초(미디어 2.6초) |
+
+- **크기**(4.4·7절): 미디어 336.1MB / 500MB(파일 5,691개, 영상 97개 157MB·AVIF 3,061개 90MB·WebP 2,533개 89MB, 가장 큰 파일 10.5MB), 사이트 339.2MB / 600MB(Pages 1GB의 33%), 파일 5,851개, HTML 112쪽 2.0MB, `_astro` 1.1MB, `_data` 276KB.

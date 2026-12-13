@@ -38,7 +38,15 @@ chars.add(" ");
 
 const text = [...chars].sort((a, b) => a.codePointAt(0) - b.codePointAt(0)).join("");
 const hangul = [...text].filter((c) => c >= "가" && c <= "힣").length;
-const hash = createHash("sha256").update(text).digest("hex");
+// Noto Serif KR은 @font-face unicode-range(tokens.css) 안의 글자만 쓰이므로 그 범위의 글자만 남긴다(8-7).
+// 범위 밖 글자(라틴·숫자·기호·한자)는 EB Garamond·VP Sans·시스템 글꼴이 그려 서브셋에 있어도 받기만 하고 쓰이지 않았다
+const tokensCss = readFileSync(path.join(site, "src", "styles", "tokens.css"), "utf8");
+const notoRange = /@font-face\s*{[^}]*NotoSerifKR-wght-subset[^}]*unicode-range:\s*([^;]+);/.exec(tokensCss)?.[1].replace(/\s+/g, "") ?? "";
+if (!notoRange) {
+  console.error("ERROR 글꼴: tokens.css에서 Noto Serif KR의 unicode-range를 찾지 못했습니다");
+  process.exit(1);
+}
+const hash = createHash("sha256").update(text).update("\0").update(notoRange).digest("hex");
 mkdirSync(cache, { recursive: true });
 const textFile = path.join(cache, "chars.txt");
 const stampFile = path.join(cache, "stamp.json");
@@ -50,7 +58,7 @@ if (!fresh) {
   writeFileSync(textFile, text);
   const r = spawnSync(
     "uv",
-    ["run", "--no-project", "--with", FONTTOOLS, "--with", BROTLI, "python", path.join(site, "scripts", "subset_fonts.py"), "--text-file", textFile, "--fonts-dir", fontsDir, "--out", outDir],
+    ["run", "--no-project", "--with", FONTTOOLS, "--with", BROTLI, "python", path.join(site, "scripts", "subset_fonts.py"), "--text-file", textFile, "--fonts-dir", fontsDir, "--out", outDir, "--noto-range", notoRange],
     { cwd: root, encoding: "utf8" },
   );
   if (r.status !== 0) {

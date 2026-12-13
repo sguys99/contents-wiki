@@ -11,14 +11,29 @@ import { renderPanel } from "./panel.ts";
 import { renderList } from "./listview.ts";
 import { bindFind } from "./find.ts";
 import { ready } from "../unlock.ts";
+import mapCss from "../../styles/graph-map.css?url";
+import toolCss from "../../styles/graph-tool.css?url";
 
 // 본문(<main>)이 복호화되어 들어올 때까지 기다린다(unlock.ts, 05 6절)
 await ready;
 
+// 지도·도구 CSS는 그 보기를 열 때 받는다(8-7: 보기 모듈에서 import하면 Astro가 페이지에 처음부터 걸어 첫 로딩 CSS가 27KB로 예산 25KB를 넘었다).
+// 첫 보기 별자리 CSS는 sky.ts가 그대로 import한다. 스타일시트가 붙은 뒤 그려야 맨 글자가 한 번 보이지 않는다
+const sheet = (href: string) =>
+  new Promise<void>((res) => {
+    const had = document.head.querySelector<HTMLLinkElement>(`link[rel="stylesheet"][href="${href}"]`);
+    if (had) return void (had.sheet ? res() : had.addEventListener("load", () => res(), { once: true }));
+    const l = Object.assign(document.createElement("link"), { rel: "stylesheet", href });
+    l.addEventListener("load", () => res(), { once: true });
+    // 못 받아도 보기는 연다(모양만 빠짐). 보기 JS를 못 받은 경우는 아래 실패 상자가 맡는다
+    l.addEventListener("error", () => res(), { once: true });
+    document.head.append(l);
+  });
+const withSheet = <T>(mod: Promise<T>, href: string) => Promise.all([mod, sheet(href)]).then(([m]) => m);
 const LOADERS: Record<ViewName, () => Promise<{ mount: MountView }>> = {
   sky: () => import("./views/sky.ts"),
-  map: () => import("./views/map.ts"),
-  tool: () => import("./views/tool.ts"),
+  map: () => withSheet(import("./views/map.ts"), mapCss),
+  tool: () => withSheet(import("./views/tool.ts"), toolCss),
 };
 
 const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;

@@ -1,7 +1,7 @@
 // 지도 보기 (04 6.1 "지도", 4.2, 5, 10, 11, 13, 17절. 시안 graph-v2/v1 ink.js). SVG 잉크 지도, 사이트 테마를 따른다.
 // 배치는 빌드 값(layout.map: 관계 지도·갈래 펼침·주제 낱말·줄기 조절점). 375 덩굴과 의미 확대만 브라우저가 계산한다.
 // 노드 크기는 √k로만, 이름표는 늘 화면 글자 크기(이름표 묶음에 1/k 배율). 데이터 글자는 모델에서만(14절).
-import "../../../styles/graph-map.css";
+// CSS(graph-map.css)는 main.ts가 이 보기를 열 때 붙인다(8-7)
 import type { MountView, Motion } from "../view-api.ts";
 import type { InfluencerNode, PostNode, ProductNode, TagNode, XY } from "../../../lib/graph/types.ts";
 import { MAP, jointId } from "../../../lib/graph/consts.ts";

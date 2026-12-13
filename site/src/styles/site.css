@@ -181,6 +181,9 @@ a:visited { color: var(--link); }
 
 /* 바닥글 */
 .foot { margin-top: var(--section-gap); border-top: var(--rule-hair) solid var(--rule); }
+/* 복호화·데이터 불러오기 중에는 <main>이 비어 바닥글이 첫 화면에 보였다가 본문이 들어오면 밀려 내려갔다(Lighthouse CLS 0.09, 8-7).
+   그동안 숨겨 두면 나타날 때 이미 제자리라 이동으로 세지 않는다 */
+body:has(#main[aria-busy="true"], #main [aria-busy="true"]) > .foot { visibility: hidden; }
 .foot-in { display: flex; flex-wrap: wrap; gap: var(--space-sm) var(--space-xl); align-items: baseline; padding-block: var(--space-lg) var(--space-xl); font-size: var(--text-sm); color: var(--ink-muted); }
 .foot .wm { height: 11px; color: var(--ink-2); }
 .foot dl { display: flex; flex-wrap: wrap; gap: var(--space-2xs) var(--space-lg); margin: 0; }
@@ -413,6 +416,16 @@ a:visited { color: var(--link); }
 .scene-notes details p { white-space: pre-line; line-height: 1.6; padding-bottom: var(--space-xs); }
 .pp-frame { background: var(--photo-well); display: grid; grid-template-columns: minmax(0, 1fr); place-items: center; padding: 0; border: 0; width: 100%; cursor: zoom-in; }
 .pp-frame img, .pp-frame video { max-height: min(56vh, 32rem); width: auto; height: auto; max-width: 100%; object-fit: contain; }
+/* GIF 루프(video, preload="none")는 포스터를 받기 전 기본 크기 300×150으로 그렸다가 포스터 크기로 바뀌어 아래 띠를 밀 수 있다(8-7).
+   폭을 원래 폭(--vw, gifLoop)과 칸 폭 중 작은 값으로 정해 width·height 속성 비율로 처음부터 자리를 잡는다. 넘치는 높이는 contain(보이는 그림은 같다) */
+.pp-frame video[style*="--vw"] { width: min(100%, var(--vw)); }
+/* 사진도 받기 전에는 폭 0으로 그렸다가 받은 뒤 자리를 잡아 아래 띠를 밀었다(Lighthouse CLS 0.028, 실행 3번 중 1번, 8-7).
+   받은 뒤 폭은 sizes 값(paneSizes, PostPage.astro·post.ts)과 칸 폭 중 작은 값이라 같은 값을 처음부터 준다.
+   % 폭이 내용 크기 <picture>에 걸리면 순환이라 0이 되므로 <picture>를 칸 폭으로 펴고 가운데 맞춤은 그 안에서 한다 */
+.pp-frame > picture { width: 100%; display: grid; justify-items: center; }
+.pp-frame img { width: min(100%, 100vw); }
+@media (min-width: 60rem) { .pp-frame img { width: min(100%, 24rem); } }
+@media (min-width: 80rem) { .pp-frame img { width: min(100%, 30rem); } }
 .pp-bar { display: flex; align-items: center; gap: var(--space-xs); font-size: var(--text-sm); }
 .pp-bar b { font-weight: 600; font-variant-numeric: tabular-nums lining-nums; }
 .pp-bar .s { color: var(--ink-muted); margin-right: auto; }

@@ -1,7 +1,7 @@
 // 도구 보기 (04 6.1 "도구", 4.2, 5, 8, 10, 11, 13, 17절. 시안 graph-v2/v2 graph.js). 무채 고리 + 오른쪽 칸, 사이트 테마.
 // 칸 위치(비율)·사람 칸·태그 방향은 빌드 값(layout.tool), 반지름 R·태그 겹침 풀기·나무는 tool-geom.ts.
 // 표식은 잉크 세 단계, 제품 색은 가리키거나 고른 갈래에만(15절 11). 형식·구간 필터는 이 보기에서만 적용(8절).
-import "../../../styles/graph-tool.css";
+// CSS(graph-tool.css)는 main.ts가 이 보기를 열 때 붙인다(8-7)
 import type { MountView, Motion } from "../view-api.ts";
 import type { PostNode, ProductNode, TagNode, XY } from "../../../lib/graph/types.ts";
 import { jointId, toolAngle } from "../../../lib/graph/consts.ts";

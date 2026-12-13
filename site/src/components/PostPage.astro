@@ -74,6 +74,7 @@ const pairs = p.pair.map((x) => sd.post.get(x)!).filter(Boolean);
 // 미디어 칸
 const hasPane = view.items.length > 0 || view.videos.length > 0;
 const startItem = view.items[view.start] ?? null;
+// 바꾸면 scripts/post.ts PANE_SIZES와 site.css .pp-frame img 폭(8-7)도 같이
 const paneSizes = "(min-width: 80rem) 30rem, (min-width: 60rem) 24rem, 100vw";
 const paneLabel = view.kind === "reel" ? "영상과 장면" : view.kind === "blog" ? "사진과 영상" : "슬라이드";
 const unit = view.kind === "blog" ? "사진" : "슬라이드";

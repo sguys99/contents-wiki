@@ -277,6 +277,8 @@ function dataChecks() {
   const manifest = existsSync(manifestFile) ? JSON.parse(readFileSync(manifestFile, "utf8")) : null;
   const json = {};
   const sizes = [];
+  // 크기 목표(03 6절, gzip·평문 단계 기준 KB). 넘으면 경고만 한다(8-7: search가 98%라 넘는 때를 빌드 로그에서 보이게)
+  const DATA_KB = { posts: 40, board: 40, search: 200, graph: 60 };
   for (const name of ["posts", "board", "search", "graph"]) {
     const f = path.join(dir, `${name}.vpe`);
     if (!existsSync(f)) {
@@ -285,6 +287,7 @@ function dataChecks() {
     }
     const bytes = readFileSync(f);
     sizes.push(`${name} ${(bytes.length / 1024).toFixed(1)}KB`);
+    if (bytes.length > DATA_KB[name] * 1024) notes.push(`WARN E7 dist/_data/${name}.vpe: ${(bytes.length / 1024).toFixed(1)}KB가 목표 ${DATA_KB[name]}KB를 넘습니다(03 6절)`);
     if (versions[name] !== createHash("sha256").update(bytes).digest("hex").slice(0, 8)) err("E7", `dist/_data/${name}.vpe`, "versions.json의 해시와 다릅니다");
     if (bytes.subarray(0, 4).toString("latin1") === "VPE1") {
       notes.push(`E7 데이터: ${name}.vpe는 암호화되어 있어 내용 점검은 암호화 단계에서 합니다`);

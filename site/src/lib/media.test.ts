@@ -157,7 +157,7 @@ describe("변환기 출력 (파생본 목록 해석기)", () => {
   it("움직이는 GIF: <video> 루프(소리 없음, preload none, 포스터 = 정지 화면), autoplay 대신 data-gif", async () => {
     const { html, issues } = await render(`![[${BRAW}/images/013.gif]]`);
     expect(issues).toEqual([]);
-    expect(html).toMatch(/<video class="frame gif" muted loop playsinline preload="none" poster="[^"]+-480\.webp" width="640" height="480" aria-label="이미지 013, 브런치" data-gif="" data-media="[0-9a-f]{20}">/);
+    expect(html).toMatch(/<video class="frame gif" muted loop playsinline preload="none" poster="[^"]+-480\.webp" width="640" height="480" style="--vw:640px" aria-label="이미지 013, 브런치" data-gif="" data-media="[0-9a-f]{20}">/);
     expect(html).toContain(`<source src="${BASE}m/${ID(5)}-960.mp4" type="video/mp4">`);
     expect(html).not.toContain("autoplay");
   });

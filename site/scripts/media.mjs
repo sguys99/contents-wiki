@@ -81,7 +81,9 @@ const missing = [...needed.values()].filter((n) => !isCached(n.id));
 
 if (args.has("--plan")) {
   const ids = [...needed.keys()].sort();
-  writeFileSync(path.join(site, ".cache", "media-plan.txt"), ids.join("\n") + "\n");
+  // 캐시 키(5.3)에는 원형 썸네일도 넣는다(8-7): 카드 사진만 바뀌면 id 목록이 같아 키가 맞고 저장을 건너뛰어, 실행마다 그 원본을 LFS로 받아 다시 만들었다
+  const discLines = [...discSources().keys()].sort().map((id) => `${id}-${DISC.variant} ${DISC_TAG}`);
+  writeFileSync(path.join(site, ".cache", "media-plan.txt"), [...ids, ...discLines].join("\n") + "\n");
   // CI 5.2: 캐시에 없는 id의 raw 원본만 git lfs pull --include로 받는다(커밋된 제품·사이트 사진은 LFS가 아님).
   // 원형 썸네일(d160)도 원본에서 만드므로, 그 변형이 캐시에 없는 카드 사진의 원본을 더한다
   const discMissing = [...discSources()].filter(([id]) => {

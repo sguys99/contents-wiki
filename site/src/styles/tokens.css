@@ -5,7 +5,7 @@
 /* Hallmark · pre-emit critique: tokens only, no page yet · weakest: S, the page shape is chosen in 7-2 mockups */
 
 /* 바나플레이스 웹 위키 디자인 토큰 (7-1 초안, 7-4 확정: 본문 글꼴 S7, 사진 틀 S4, 데이터 색 G4)
- * 값의 기준은 레포 루트 DESIGN.md. 이 파일과 DESIGN.md가 어긋나면 DESIGN.md를 먼저 고치고 여기에 옮긴다.
+ * 값은 이 파일이 기준이고 DESIGN.md는 이 값을 기록한다(8-9 impeccable document 이후). 값을 바꾸면 DESIGN.md 토큰 표·대비 표를 같이 고친다.
  * 테마: 라이트(크림)가 기본. [data-theme="dark"]가 우선하고, data-theme이 없을 때만 시스템 설정을 따른다(W12).
  * 토큰은 의미 이름 하나에 테마별 값. 페이지 CSS에는 색·글꼴 리터럴을 쓰지 않는다(Hallmark Floor 1).
  */

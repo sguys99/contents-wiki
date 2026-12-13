@@ -4,7 +4,7 @@
 
 ## 여는 법
 
-레포 루트에서 정적 서버를 띄운 뒤 `http://localhost:PORT/docs/web/mockups/site-c/login.html`을 연다. 아이디는 `admin`, 비밀번호는 `vanaplace`다.
+레포 루트에서 정적 서버를 띄운 뒤 `http://localhost:PORT/docs/web/mockups/site-c/login.html`을 연다. 아이디는 `admin`, 비밀번호는 시안 당시 값 `vanaplace`다(시안 전용, 배포 사이트 비밀번호는 2026-12-13에 바뀜).
 
 ```
 python3 -m http.server 8723 --bind 127.0.0.1

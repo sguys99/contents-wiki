@@ -2,6 +2,6 @@
   "v": 1,
   "kdf": "PBKDF2-SHA256",
   "iter": 600000,
-  "salt": "WomkCK7hSjcWHTldO3iTmw==",
-  "kid": "fb62e4af"
+  "salt": "fQAb5ZhdDEjSbZHID0X5YA==",
+  "kid": "e04b0b9b"
 }

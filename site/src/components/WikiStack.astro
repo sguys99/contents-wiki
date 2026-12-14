@@ -1,0 +1,76 @@
+---
+const layers = [
+  ["웹 대시보드", "site/dist/", "게시물, 소재 보드, 그래프"],
+  ["웹 인덱스", "site/dist/_data/", "검색어와 문서의 연결 정보"],
+  ["위키 문서", "wiki/", "게시물 요약, 인용과 출처"],
+  ["원본 자료", "raw/", "블로그와 인스타그램의 글, 사진, 영상"],
+];
+---
+<figure class="stack" aria-label="위키의 네 단계">
+  <svg viewBox="0 0 284 456" role="img" aria-labelledby="stack-title stack-desc">
+    <title id="stack-title">위키의 구조</title>
+    <desc id="stack-desc">아래에서부터 원본 자료, 위키 문서, 웹 인덱스, 웹 대시보드 순으로 쌓입니다.</desc>
+    <defs>
+      <g id="sheet" stroke-linejoin="round">
+        <path d="M16 52l96 48 96-48v8l-96 48-96-48z" fill="var(--surface-3)" />
+        <path d="M16 52l96 48v8L16 60z" fill="var(--surface-2)" />
+        <path d="M16 52l96-48 96 48-96 48z" fill="var(--surface)" />
+      </g>
+    </defs>
+    <g stroke="var(--rule-strong)" fill="none">
+      <path d="M16 56v336M208 56v336" stroke-dasharray="3 5" />
+      <path d="M208 56h68M208 168h68M208 280h68M208 392h68" />
+    </g>
+    <g stroke="var(--ink-muted)" fill="none">
+      <use href="#sheet" y="340" />
+      <g transform="matrix(1 .5 -1 .5 112 344)">
+        <path d="M12 12h32v72H12zM52 12h32v32H52zM52 52h32v32H52z" fill="var(--surface-2)" />
+        <path d="M18 22h20m-20 8h20m-20 8h20m-20 8h20m-20 8h20m-20 8h20m-20 8h10" />
+        <path d="M56 40l6-16 8 8 5-5 5 13zM64 60l12 8-12 8z" fill="var(--rule-strong)" />
+      </g>
+      <use href="#sheet" y="228" />
+      <g transform="matrix(1 .5 -1 .5 112 232)">
+        <path d="M20 12h64v64H20zM12 20h64v64H12z" fill="var(--surface)" />
+        <path d="M20 30h22m-22 10h48m-48 6h36M20 54h20v20H20zM46 58h20m-20 6h20m-20 6h12" />
+      </g>
+      <use href="#sheet" y="116" />
+      <g transform="matrix(1 .5 -1 .5 112 120)">
+        {[40, 30, 36, 24, 40].map((width, i) => (
+          <path d={`M12 ${12 + i * 15}h10v10H12zM30 ${17 + i * 15}h${width}M76 ${17 + i * 15}h8`} />
+        ))}
+      </g>
+    </g>
+    <path d="M16 56l96-48 96 48v8l-96 48-96-48z" fill="var(--accent)" />
+    <g transform="matrix(1 .5 -1 .5 112 8)" stroke="var(--accent-ink)">
+      <path d="M10 10h76v76H10zM28 22v64M14 32h10m-10 8h10m-10 8h10m-10 8h10M34 58h13v21H34zM50 58h13v21H50zM66 58h13v21H66z" fill="none" />
+      <path d="M10 10h76v12H10zM34 28h46v24H34z" fill="var(--accent-wash)" />
+    </g>
+  </svg>
+  <dl>
+    {layers.map(([name, folder, detail]) => (
+      <div><dt>{name}</dt><dd><code>{folder}</code><span>{detail}</span></dd></div>
+    ))}
+  </dl>
+</figure>
+
+<style>
+  .stack { display: grid; grid-template-columns: 52% 1fr; align-items: stretch; margin: 0; gap: 2%; }
+  svg { width: 100%; display: block; }
+  dl { margin: 0; display: grid; grid-template-rows: repeat(4, 1fr); }
+  dl div { align-self: center; }
+  dt { font-weight: var(--weight-headline); font-size: var(--text-lg); }
+  dl div:first-child dt { color: var(--accent); }
+  dd { margin: var(--space-2xs) 0 0; color: var(--ink-muted); font-size: var(--text-read); }
+  span { display: block; font-size: var(--text-sm); }
+  @media (min-width: 54.0625rem) and (max-width: 69rem), (max-width: 36rem) {
+    span { display: none; }
+  }
+  @media (max-width: 40rem) {
+    .stack { grid-template-columns: 48% 1fr; }
+    dd { margin-top: 0; font-size: var(--text-md); }
+  }
+  @media (max-width: 22rem) {
+    .stack { grid-template-columns: 46% 1fr; }
+    dd code { font-size: var(--text-xs); }
+  }
+</style>

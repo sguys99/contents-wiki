@@ -54,7 +54,7 @@ export function pageTitle(collection: Collection, d: Data, id: string): string {
   }
 }
 
-export type NavKey = "posts" | "influencers" | "products" | "overviews" | "board" | "graph" | "drafts";
+export type NavKey = "posts" | "influencers" | "products" | "overviews" | "board" | "graph" | "drafts" | "about";
 
 /** 상세 페이지가 속한 메뉴. 회사는 종합 아래(01 2.1) */
 export function navOf(collection: Collection): NavKey {

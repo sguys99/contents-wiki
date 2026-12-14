@@ -8,7 +8,7 @@
 //   A4 경로 소금        pathSalt 16진 문자열이 dist 전체 바이트와 복호화한 내용에 0
 //   B1 평문 누출        위키 민감 낱말(stem, 핸들, display_name, title, short_title, 협찬 경로, 초안 폴더)이 봉투 밖 바이트에 0
 //                      + 인용 원문 표본이 dist 어디에도(평문으로) 없고 복호화한 내용에는 있음
-//   B2 경로 누출        같은 낱말과 제품·인플루언서·종합 slug가 dist 파일·폴더 경로에 0, 페이지 폴더는 고정 11개와 p/{12자 16진}뿐
+//   B2 경로 누출        같은 낱말과 제품·인플루언서·종합 slug가 dist 파일·폴더 경로에 0, 페이지 폴더는 고정 경로와 p/{12자 16진}뿐
 //   C1 미디어 메타데이터  표본 이미지에 exif·xmp·iptc 없음, 표본 영상(ffprobe가 있으면) format 태그에 title·comment 없음
 //   C2 색인·지도        sitemap*.xml 0, 모든 HTML에 noindex, robots.txt 있음
 //   R  복호화 왕복       보호 페이지마다 봉투가 하나이고 맞는 비밀번호로 풀리며(제목·본문 있음), 틀린 비밀번호·틀린 아이디·
@@ -325,7 +325,7 @@ async function main() {
     for (const w of pathWords) if (lower.includes(w.toLowerCase())) (b2++, err("B2", `경로에 낱말 ${show(w)}: ${CI ? "…" : r}`));
     if (x.f.endsWith("index.html")) {
       const d = path.posix.dirname(r);
-      if (!(d === "." || fixedDirs.has(d) || /^p\/[0-9a-f]{12}$/.test(d))) (b2++, err("B2", `고정 11개와 /p/{h}/ 밖의 페이지 폴더: ${d}`));
+      if (!(d === "." || fixedDirs.has(d) || /^p\/[0-9a-f]{12}$/.test(d))) (b2++, err("B2", `고정 경로와 /p/{h}/ 밖의 페이지 폴더: ${d}`));
     }
   }
 

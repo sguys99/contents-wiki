@@ -36,7 +36,7 @@ const folderId = ({ entry }: { entry: string }) => entry.replace(/\/draft\.md$/,
 
 | 종류 | 주소 | 비고 |
 |---|---|---|
-| 고정 페이지(데이터 없음) | `/`, `/login/`, `/posts/`, `/influencers/`, `/products/`, `/overviews/`, `/drafts/`, `/board/`, `/graph/`, `/guide/`, `/404.html` | 사람이 읽는 이름. 목록·보드·그래프·안내는 내용이 암호화된 `.vpe`에서 오므로 주소에 데이터가 없다 |
+| 고정 페이지(데이터 없음) | `/`, `/login/`, `/posts/`, `/influencers/`, `/products/`, `/overviews/`, `/drafts/`, `/board/`, `/graph/`, `/guide/`, `/about/`, `/404.html` | 사람이 읽는 이름. 목록·보드·그래프·안내는 내용이 암호화된 `.vpe`에서 오므로 주소에 데이터가 없다 |
 | 개별 컨텐츠 페이지 | `/p/{h}/` | 게시물·인플루언서·제품·종합·회사·초안 모두. 따로 `/company/` 주소를 두지 않는다 |
 
 ```
@@ -272,7 +272,7 @@ markdown: { processor: unified({ smartypants: false, gfm: true, remarkPlugins: [
 | 회사 | `wiki/company/*.md` 수 | 1 |
 | 초안 | `outputs/*/draft.md` 수 | 1 |
 
-그 밖의 고정 페이지(홈, 목록 4, 보드, 그래프, 안내, 로그인, 404, 세션 만료·복호화 실패는 01이 정함)는 이 수에 넣지 않는다.
+그 밖의 고정 페이지(홈, 목록 5, 보드, 그래프, 안내, About, 로그인, 404, 세션 만료·복호화 실패는 01이 정함)는 이 수에 넣지 않는다.
 
 ## 8. 시안과 운영의 차이 요약
 
@@ -327,7 +327,7 @@ CI에서는 이 점검 앞에 `uv run python scripts/lint_wiki.py`를 돌려 오
 
 | 항목 | 확인 방법 | 작업 |
 |---|---|---|
-| 페이지 주소 | `dist/p/*/index.html` 수 == 7절 합계(지금 101), 폴더 이름이 모두 12자 16진, 고정 주소 11개 외 다른 최상위 페이지 폴더 없음, E8 0 | 7-6, 8-1 |
+| 페이지 주소 | `dist/p/*/index.html` 수 == 7절 합계(지금 101), 폴더 이름이 모두 12자 16진, 고정 주소 12개 외 다른 최상위 페이지 폴더 없음, E8 0 | 7-6, 8-1 |
 | 해시 계산 | `routes.ts` 단위 테스트: 고정 `pathSalt`·id로 기대 `h`, 대소문자만 다른 id 두 개가 다른 `h`, 경로 표의 정·역방향 일치 | 7-6 |
 | 주소에 식별자 없음 | `find dist -path '*/p/*'`와 모든 출력 경로에서 stem 57·slug·핸들 문자열 0건(05 9절 B2) | 7-12, 8-2 |
 | 스키마가 schema.md와 같음 | 각 키에 대해 좋은 값 1개·나쁜 값 1개 단위 테스트, 현재 위키 전체 통과 | 7-6 |

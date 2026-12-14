@@ -1,5 +1,5 @@
 ---
-// 머리글 (01 2.1, S6, 시안 renderHead). 메뉴 7개, 검색, 테마 메뉴, 로그아웃. 1024px 이하는 메뉴 단추 하나로 접는다.
+// 머리글 (01 2.1, S6, 시안 renderHead). 메뉴 8개, 검색, 테마 메뉴, 로그아웃. 1024px 이하는 메뉴 단추 하나로 접는다.
 import type { NavKey } from "../lib/names.ts";
 import { withBase } from "../lib/routes.ts";
 
@@ -20,6 +20,7 @@ const NAV: Array<[NavKey, string, string]> = [
   ["board", "소재 보드", "board/"],
   ["graph", "그래프", "graph/"],
   ["drafts", "초안", "drafts/"],
+  ["about", "About", "about/"],
 ];
 const THEMES: Array<[string, string, string]> = [
   ["light", "라이트", "sun"],

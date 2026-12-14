@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>바나플레이스 위키 About 시안 비교</title>
+  <link rel="stylesheet" href="../../../site/src/styles/tokens.css">
+  <link rel="stylesheet" href="../../../site/src/styles/site.css">
+  <style>
+    /* Hallmark v2.0.0 / app / DESIGN.md / About 첫 화면 세 가지 구성 */
+    /* 위키의 상단 메뉴와 글꼴을 유지하고 구조도와 사용 예시의 위치를 비교한다. */
+    .bar{padding-bottom:0;isolation:isolate;background:var(--surface-2);position:sticky;top:0;display:flex;gap:clamp(14px,4vw,48px);justify-content:center;z-index:var(--z-sticky-nav);border-bottom:1px solid var(--rule)}
+    .head{z-index:auto}
+    .wm{mask-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4NDkgMTE0IiByb2xlPSJpbWciIGFyaWEtbGFiZWxsZWRieT0idnAtd29yZG1hcmstdGl0bGUiPjx0aXRsZSBpZD0idnAtd29yZG1hcmstdGl0bGUiPlZBTkFQTEFDRTwvdGl0bGU+PHBhdGggZmlsbD0iY3VycmVudENvbG9yIiBkPSJNNzE2LjggMTEzLjhDNzE2LjMgMTEzLjggNzE0LjkgMTEzLjYgNzEzLjYgMTEzLjRDNzEyLjQgMTEzLjIgNzEwLjcgMTEyLjkgNzA5LjkgMTEyLjdDNzAxLjEgMTExLjMgNjkyLjggMTA3LjQgNjg1IDEwMS4yTDY4Mi4zIDk5LjFMNjgwIDk2LjNDNjcyLjggODcuOSA2NjkgODAgNjY2LjggNjkuMkw2NjYgNjUuNUw2NjUuNyA2MUw2NjUuNCA1Ni41TDY2NS43IDUyLjdDNjY3LjkgMjQuOSA2ODMuNCA2IDcwOC4yIDFMNzExLjkgMC4yTDcxNy41IDAuMUw3MjMuMSAtMC4xTDcyNS44IDAuMkM3MzkuNiAxLjYgNzUzLjQgOC43IDc2MC40IDE3LjlDNzY0LjIgMjIuOSA3NjguOCAzMS40IDc2OC44IDMzLjVMNzY4LjggMzQuM0w3NjguMSAzNUw3NjcuNCAzNS42TDc2My44IDM3LjFDNzU5LjYgMzguNyA3NTQuOCA0MC40IDc1My41IDQwLjhMNzUyLjYgNDFMNzUxLjggNDAuN0w3NTEuMSA0MC4zTDc0OS41IDM3LjVDNzQ1LjMgMjkuOSA3NDAuMyAyNSA3MzMuNyAyMS43QzcyOS4xIDE5LjUgNzI2LjcgMTkgNzIwLjYgMTguNkw3MTcuNiAxOC40TDcxNC42IDE4LjlDNzAxLjcgMjAuNyA2OTAuOSAzMS41IDY4Ny42IDQ2QzY4NS45IDUzLjEgNjg1LjcgNTYuOCA2ODYuNSA2MUM2ODYuOCA2Mi40IDY4NyA2My44IDY4NyA2NC4yQzY4NyA2NS45IDY4OS42IDczLjYgNjkxIDc2QzY5Ni45IDg2LjQgNzA0LjYgOTIuMyA3MTQuOCA5NC42TDcxNy4xIDk1LjFMNzIxLjQgOTUuMUw3MjUuNiA5NS4xTDcyNy44IDk0LjZDNzM3LjcgOTIuMSA3NDUuNiA4Ni4yIDc1MC40IDc3LjdMNzUxIDc2LjVMNzUxLjkgNzYuMUw3NTIuNyA3NS43TDc1NC4yIDc2LjFDNzU1LjUgNzYuNCA3NjAuOCA3OC43IDc2NS44IDgxLjFDNzY5LjMgODIuNyA3NjkuNSA4NC4zIDc2Ni43IDg5Qzc1OS41IDEwMS40IDc0NC4xIDExMS42IDczMSAxMTIuOUM3MzAuMSAxMTMgNzI4IDExMy4yIDcyNi4yIDExMy40QzcyMyAxMTMuNyA3MTguMiAxMTQgNzE2LjggMTEzLjhaTTQ2LjQgMTA5LjhMNDMuMyAxMDkuNkw0Mi42IDEwOUM0Mi4xIDEwOC40IDQxLjMgMTA2LjggMzcuOCA5OC44QzM2LjggOTYuMyAzMy42IDg4LjQgMzEuNSA4My4yQzMxIDgxLjkgMzAuMiA4MC4xIDI5LjggNzkuMkMyOS40IDc4LjMgMjguMSA3NS4yIDI3IDcyLjNDMjUuOSA2OS41IDIzLjggNjQgMjIuMiA2MC4yQzIwLjcgNTYuNSAxOC44IDUxLjkgMTguMSA1MEMxNy40IDQ4LjEgMTUuNCA0My4xIDEzLjcgMzguOUMtMC44IDIuOSAtMC41IDMuNyAwLjUgMi43TDEgMi4yTDExLjMgMi4zTDIxLjUgMi40TDIyLjQgMy4zQzIzLjMgNC4zIDIzLjEgNCAyNi4xIDEyLjRDMjcuMiAxNS43IDI4LjUgMTkuMSAyOC45IDIwQzI5LjcgMjIuMSAzMS45IDI3LjcgMzMuNSAzMkMzNC4xIDMzLjkgMzUuOCAzOC4yIDM3LjEgNDEuOEMzOC40IDQ1LjMgMzkuNyA0OC45IDQwIDQ5LjlDNDAuMyA1MC44IDQwLjggNTIgNDEgNTIuNUM0MS4zIDUzIDQyLjMgNTUuOSA0My40IDU4LjlDNDUuNSA2NS4yIDQ3LjEgNjkuMiA0OC40IDcyLjJDNDguOSA3My40IDQ5LjUgNzUuMiA0OS44IDc2LjJDNTAuNCA3OC42IDUwLjggNzkuMiA1MS42IDc5LjJMNTIuMiA3OS4yTDUyLjggNzguMkM1My4xIDc3LjYgNTMuNyA3Ni4xIDU0LjEgNzQuOEM1NC42IDczLjQgNTUuOSA2OS43IDU3LjEgNjYuNUM1OS40IDYwLjQgNjIuNCA1MS45IDY1LjEgNDQuMUM2NiA0MS42IDY3LjIgMzguNCA2Ny43IDM2LjlDNjguMyAzNS40IDcwIDMwLjggNzEuNCAyNi44QzcyLjggMjIuNyA3NC43IDE3LjYgNzUuNSAxNS41Qzc2LjMgMTMuNCA3Ny40IDEwLjMgNzggOC44Qzc5LjMgNC44IDc5LjggMy43IDgwLjYgM0w4MS4zIDIuNEw5MC43IDIuM0wxMDAuMSAyLjJMMTAwLjcgMi42TDEwMS4zIDNMMTAxLjIgNEMxMDEuMSA0LjkgMTAwLjUgNi4zIDk3LjggMTMuNEM5NyAxNS40IDk2IDE4LjEgOTUuNiAxOS4yQzk1LjIgMjAuNCA5NC4yIDIzLjMgOTMuMiAyNS42QzkyLjMgMjggOTAuNiAzMi4zIDg5LjUgMzUuMkM4OC40IDM4LjIgODYuNyA0Mi40IDg1LjkgNDQuNkM4NSA0Ni44IDgzLjggNDkuOCA4My4zIDUxLjJDODIuNyA1Mi43IDgxLjkgNTQuOCA4MS40IDU2QzgxIDU3LjIgNzkuOCA2MCA3OC45IDYyLjRDNzggNjQuNyA3Ni4zIDY5LjEgNzUuMSA3Mi4xQzczLjkgNzUuMiA3Mi40IDc5LjMgNzEuNiA4MS4yQzcwLjkgODMuMiA2OS4zIDg3LjMgNjguMSA5MC40QzY2LjggOTMuNCA2NC45IDk4LjMgNjMuNyAxMDEuNEM2MS4zIDEwNy41IDYwLjcgMTA4LjYgNTkuNyAxMDkuNEw1OSAxMDkuOUw1NC4zIDEwOS45QzUxLjcgMTA5LjkgNDguMiAxMDkuOSA0Ni40IDEwOS44Wk04MS42IDEwOS43QzgxLjEgMTA5LjYgODAuNSAxMDkuNCA4MC4zIDEwOS4xTDgwIDEwOC42TDgwLjEgMTA3LjlDODAuMiAxMDcuNSA4MiAxMDIuOCA4NC4xIDk3LjRDODYuMyA5Mi4xIDg4IDg3LjcgODggODcuNkM4OCA4Ny41IDg4LjggODUuNCA4OS43IDgzQzkxLjYgNzguMyA5My43IDcyLjggOTUuMSA2OS4xQzk3LjcgNjIuMyAxMDAuOSA1NC4zIDEwMy41IDQ3LjlDMTA3LjIgMzguNiAxMTIgMjYuNiAxMTIgMjYuNEMxMTIgMjYuMyAxMTMuOCAyMS44IDExNiAxNi4zQzExOC4yIDEwLjggMTIwLjEgNS44IDEyMC4zIDUuMkMxMjAuNCA0LjcgMTIwLjkgMy44IDEyMS40IDMuM0wxMjIuMiAyLjRMMTI4LjggMi4zTDEzNS40IDIuMkwxMzYuMyAyLjZMMTM3LjIgM0wxMzcuNyAzLjlDMTM4IDQuNCAxMzkuNSA4LjEgMTQxLjEgMTIuMUMxNDIuOCAxNi4xIDE0NC43IDIxIDE0NS42IDIzQzE0Ni40IDI1IDE0Ny43IDI4LjMgMTQ4LjUgMzAuNEMxNDkuMyAzMi40IDE1MS4zIDM3LjMgMTUyLjkgNDEuMkMxNTQuNSA0NS4yIDE1Ni4yIDQ5LjYgMTU2LjggNTFDMTU3LjQgNTIuNCAxNTguMyA1NC44IDE1OC45IDU2LjJDMTU5LjQgNTcuNyAxNjEuMyA2Mi4zIDE2MyA2Ni41QzE2NC43IDcwLjcgMTY2LjYgNzUuNSAxNjcuMyA3Ny4yQzE2OCA3OSAxNzAgODQuMSAxNzEuOCA4OC42QzE3My42IDkzLjIgMTc1LjQgOTcuOCAxNzUuOSA5OC45QzE3OS43IDEwOC4xIDE3OS45IDEwOS4yIDE3Ny42IDEwOS44QzE3Ni4yIDExMC4xIDE2MS45IDExMC4xIDE2MC43IDEwOS43TDE1OS44IDEwOS41TDE1OS4yIDEwOC43QzE1OC44IDEwOC4yIDE1OC4yIDEwNi44IDE1Ny43IDEwNS41QzE1Ny4yIDEwNC4yIDE1Ni40IDEwMi4yIDE1NS45IDEwMUMxNTUgOTkuMSAxNTMuMyA5NC40IDE1MC4zIDg2LjRDMTQ5IDgyLjcgMTQ4LjggODIuMyAxNDcuOSA4MS42TDE0Ny4yIDgxLjFMMTI5LjQgODEuMUwxMTEuNiA4MS4xTDExMC44IDgxLjZMMTEwIDgyTDEwOS41IDgzLjFDMTA5LjIgODMuNyAxMDguNCA4NS44IDEwNy42IDg3LjlDMTA2LjkgODkuOSAxMDUuOCA5Mi45IDEwNS4xIDk0LjRDMTA0LjUgOTUuOSAxMDMuMSA5OS40IDEwMi4xIDEwMi4xQzk5LjkgMTA4IDk5LjUgMTA4LjkgOTguNiAxMDkuNEw5Ny45IDEwOS45TDkwLjIgMTA5LjlDODYgMTA5LjkgODIuMSAxMDkuOCA4MS42IDEwOS43Wk0xODkuNiAxMDkuOUMxODkuNSAxMDkuOCAxODkuMSAxMDkuNyAxODguNyAxMDkuNkMxODguMyAxMDkuNiAxODcuOCAxMDkuMiAxODcuNiAxMDguOUwxODcuMiAxMDguM0wxODcuMiA2Mi45QzE4Ny4yIDM4IDE4Ny4zIDE0LjUgMTg3LjQgMTAuN0wxODcuNiAzLjdMMTg4LjEgM0wxODguNyAyLjRMMTk2LjcgMi4zQzIwNy4zIDIuMiAyMDYuNSAxLjkgMjEwLjMgNy4xQzIxMS40IDguNiAyMTMuMSAxMC45IDIxNCAxMi4xQzIxNC45IDEzLjQgMjE2LjIgMTUuMiAyMTYuOSAxNi4xQzIxNy41IDE3LjEgMjE4LjggMTguOCAyMTkuOCAyMEMyMjAuNyAyMS4yIDIyMiAyMy4xIDIyMi44IDI0LjJDMjIzLjUgMjUuNCAyMjUuMSAyNy43IDIyNi4zIDI5LjJDMjI3LjUgMzAuOCAyMjkuOSAzNC4zIDIzMS43IDM2LjlDMjMzLjUgMzkuNSAyMzYgNDMuMiAyMzcuNCA0NS4xQzIzOC44IDQ3IDI0MiA1MS41IDI0NC41IDU1QzI1NSA2OS43IDI1NS40IDcwLjIgMjU2IDY5LjZDMjU2LjIgNjkuNCAyNTYuMyA1NS42IDI1Ni40IDM2LjdMMjU2LjUgNC4xTDI1Ni44IDMuNUMyNTcgMy4yIDI1Ny40IDIuNyAyNTcuOCAyLjZMMjU4LjQgMi4yTDI2Ni42IDIuM0wyNzQuOSAyLjRMMjc1LjYgMi44TDI3Ni40IDMuMUwyNzYuNyA0TDI3Ni45IDQuOEwyNzcuMSAxOS41QzI3Ny4yIDI3LjUgMjc3LjMgNTAuNiAyNzcuMyA3MC44TDI3Ny4zIDEwNy40TDI3Ni45IDEwOC4yQzI3Ni43IDEwOC43IDI3Ni40IDEwOS4zIDI3Ni4xIDEwOS41TDI3NS43IDEwOS45TDI2OC4zIDExMEwyNjEgMTEwTDI1OS45IDEwOS41TDI1OC44IDEwOS4xTDI1NyAxMDYuNkMyNTYgMTA1LjMgMjUzLjMgMTAxLjcgMjUxIDk4LjVDMjQ4LjcgOTUuNCAyNDUgOTAuMyAyNDIuNyA4Ny4yQzI0MC40IDg0IDIzNi42IDc4LjkgMjM0LjMgNzUuOEMyMjcuMSA2NS45IDIyNS43IDY0IDIyMi42IDU5LjlDMjIxIDU3LjcgMjE5IDU1IDIxOC4zIDUzLjhDMjE3LjEgNTIuMSAyMTUuNiA1MCAyMTAuNCA0My4xQzIwOS41IDQxLjcgMjA4LjcgNDEuNCAyMDguMyA0Mi4yQzIwOC4yIDQyLjQgMjA4LjEgNTcuNCAyMDggNzUuNkwyMDcuOSAxMDguNUwyMDcuMiAxMDkuMkwyMDYuNSAxMDkuOUwxOTguMiAxMDkuOUMxOTMuNiAxMTAgMTg5LjggMTA5LjkgMTg5LjYgMTA5LjlaTTI4OSAxMDkuOEMyODcgMTA5LjQgMjg3LjEgMTA4LjUgMjg5LjQgMTAyLjZDMjkwLjQgMTAwIDI5Mi4xIDk1LjUgMjkzLjMgOTIuNkMyOTUuNyA4Ni4zIDMwMC43IDczLjcgMzAxLjkgNzAuOEMzMDIuNCA2OS42IDMwMy40IDY3IDMwNC4xIDY1QzMwNC44IDYzIDMwNi45IDU3LjcgMzA4LjcgNTMuMkMzMTAuNSA0OC44IDMxMi42IDQzLjQgMzEzLjQgNDEuNEMzMTQuMiAzOS4zIDMxNS45IDM0LjkgMzE3LjMgMzEuNkMzMTguNiAyOC4zIDMxOS44IDI1LjIgMzIwIDI0LjZDMzIwLjMgMjMuNSAzMjQuMSAxNC4yIDMyNS4xIDExLjlDMzI1LjUgMTEuMSAzMjYuMSA5LjUgMzI2LjUgOC40QzMyNi45IDcuMyAzMjcuNiA1LjcgMzI4IDQuOEwzMjguOCAzLjJMMzI5LjYgMi44TDMzMC40IDIuNEwzMzcgMi40TDM0My42IDIuNEwzNDQuNSAyLjlMMzQ1LjQgMy40TDM0Ni4yIDUuM0MzNDguOCAxMS41IDM1MC41IDE1LjcgMzU1LjEgMjcuNEMzNTggMzQuNSAzNjAuOCA0MS43IDM2MS41IDQzLjRDMzYzLjcgNDguNyAzNjUuNSA1My4zIDM2Ni41IDU1LjlDMzY3IDU3LjIgMzY4LjUgNjAuOSAzNjkuNyA2My45QzM3My4yIDcyLjUgMzc3LjMgODIuOSAzNzkuNiA4OUMzODAuOCA5Mi4xIDM4Mi44IDk3LjUgMzg0LjIgMTAxLjFDMzg1LjYgMTA0LjYgMzg2LjggMTA3LjkgMzg2LjggMTA4LjNMMzg2LjggMTA5TDM4Ni4xIDEwOS40TDM4NS40IDEwOS45TDM3Ni44IDEwOS45TDM2OC4xIDEwOS45TDM2Ny40IDEwOS40QzM2Ni40IDEwOC43IDM2NS4xIDEwNS44IDM2MS43IDk2LjRDMzYwLjkgOTQuMyAzNTkuNCA5MC40IDM1OC40IDg3LjZMMzU2LjUgODIuNkwzNTUuOCA4MkwzNTUuMSA4MS4zTDM0Ny4yIDgxLjJDMzM2LjYgODAuOSAzMjAuNiA4MSAzMTkuNCA4MS4yQzMxOC4xIDgxLjUgMzE3LjQgODIuMyAzMTYuNiA4NC4yQzMxNS44IDg2LjQgMzEzLjYgOTIuMiAzMTEuOCA5Ni42QzMxMS4xIDk4LjUgMzEwIDEwMS40IDMwOS41IDEwMi45QzMwOC4xIDEwNi41IDMwNyAxMDguNyAzMDYuMiAxMDkuNEwzMDUuNSAxMDkuOUwyOTcuNSAxMDkuOUMyOTMuMiAxMDkuOSAyODkuMyAxMDkuOSAyODkgMTA5LjhaTTQwNC4xIDEwOS44TDM5OS44IDEwOS42TDM5OS4zIDEwOS4yTDM5OC45IDEwOC43TDM5OC43IDEwMy43QzM5OC40IDk3LjQgMzk4LjcgNi41IDM5OSA1LjFDMzk5LjMgMy42IDM5OS44IDIuOCA0MDAuOSAyLjVMNDAxLjkgMi4yTDQyMy45IDIuM0w0NDUuOSAyLjRMNDQ4LjIgMi45QzQ2MC4yIDUuNyA0NjguOSAxMi44IDQ3Mi45IDIzQzQ4MC42IDQzIDQ3MC45IDY0IDQ1MS4xIDY5LjlDNDQ0LjkgNzEuNyA0NDAuMSA3Mi4yIDQyOC4xIDcyLjJMNDIwLjMgNzIuMkw0MTkuNiA3Mi45TDQxOC45IDczLjVMNDE4LjggOTAuNEM0MTguOCA5OS43IDQxOC43IDEwNy43IDQxOC42IDEwOC4yTDQxOC41IDEwOUw0MTcuOCAxMDkuNEw0MTcuMiAxMDkuOUw0MTIuOCAxMDkuOUM0MTAuNCAxMDkuOSA0MDYuNCAxMDkuOSA0MDQuMSAxMDkuOFpNNDk0LjkgMTA5LjhMNDg5LjYgMTA5LjZMNDg5LjEgMTA5LjNDNDg4LjEgMTA4LjggNDg4LjEgMTA5IDQ4OC4xIDU1LjlMNDg4LjEgNC4xTDQ4OC42IDMuNEw0ODkgMi44TDQ5MC4xIDIuNUw0OTEuMSAyLjJMNDk5IDIuM0w1MDYuOSAyLjRMNTA3LjUgMi44QzUwNy45IDIuOSA1MDguMyAzLjQgNTA4LjUgMy43TDUwOC44IDQuNEw1MDguOSA0Ny45QzUwOC45IDcxLjggNTA5IDkxLjUgNTA5IDkxLjdDNTA5IDkxLjkgNTA5LjIgOTIuMiA1MDkuNSA5Mi41TDUxMCA5M0w1MjkuMyA5M0w1NDguNyA5M0w1NDkuNSA5My4zTDU1MC4zIDkzLjZMNTUwLjcgOTQuNEw1NTEgOTUuMkw1NTEgMTAxLjJDNTUxIDEwNy42IDU1MC44IDEwOC44IDU0OS45IDEwOS40TDU0OS4yIDEwOS44TDUyNC43IDEwOS44QzUxMS4yIDEwOS45IDQ5Ny44IDEwOS44IDQ5NC45IDEwOS44Wk01NjYuOCAxMDkuOEw1NjMuOCAxMDkuNkw1NjMuNCAxMDkuM0M1NjIuNSAxMDguNSA1NjIuOSAxMDcuMSA1NjcuMSA5Ny4yQzU2Ny45IDk1LjQgNTY5LjUgOTEuNCA1NzAuNyA4OC40QzU3MS44IDg1LjMgNTczLjMgODEuNSA1NzQgNzkuOUM1NzQuNyA3OC4yIDU3NS43IDc1LjYgNTc2LjIgNzRDNTc2LjggNzIuNCA1NzguMiA2OC44IDU3OS4zIDY1LjlDNTgwLjUgNjMgNTgyLjggNTcuMiA1ODQuNSA1M0M1ODYuMiA0OC44IDU4OC40IDQzLjMgNTg5LjQgNDAuOEM1OTAuNCAzOC4yIDU5MS42IDM1LjIgNTkyIDM0LjFDNTkyLjYgMzIuMiA1OTcuOSAxOC45IDYwMi4yIDguNEM2MDQuOCAxLjkgNjA0LjUgMi4xIDYxMS4xIDIuM0M2MTMuMiAyLjQgNjE1LjkgMi41IDYxNy4yIDIuNUw2MTkuNiAyLjVMNjIwLjMgMy4zTDYyMS4xIDQuMUw2MjIuNiA3LjlDNjI0IDExLjUgNjI2LjQgMTcuNSA2NDAuNCA1Mi4yQzY0My45IDYxIDY0Ny41IDY5LjggNjQ4LjMgNzEuOUM2NDkgNzMuOSA2NTAuNCA3Ny41IDY1MS40IDc5LjhDNjUyLjMgODIgNjUzLjUgODUuMiA2NTQuMSA4Ni44QzY1NC43IDg4LjMgNjU1LjcgOTAuOSA2NTYuNCA5Mi41QzY2MS44IDEwNS42IDY2Mi43IDEwOC4zIDY2MS44IDEwOS4yTDY2MS4zIDEwOS43TDY1Ny41IDEwOS45QzY1My43IDExMCA2NDUgMTA5LjkgNjQzLjcgMTA5LjZDNjQyLjIgMTA5LjMgNjQxIDEwNi42IDYzMy4yIDg1LjlDNjMyLjUgODQgNjMxLjIgODEuNyA2MzAuNyA4MS40TDYzMC4xIDgxLjFMNjEyLjEgODEuMUw1OTQgODEuMUw1OTMuMyA4MS43QzU5Mi45IDgxLjkgNTkyLjQgODIuNyA1OTIuMiA4My4zQzU5MS41IDg1LjIgNTg1IDEwMiA1ODMuOCAxMDVDNTgyLjYgMTA4LjIgNTgyLjIgMTA4LjkgNTgxLjEgMTA5LjVMNTgwLjQgMTA5LjlMNTc1LjEgMTA5LjlDNTcyLjIgMTA5LjkgNTY4LjUgMTA5LjkgNTY2LjggMTA5LjhaTTc4Mi40IDEwOS43Qzc4MiAxMDkuNSA3ODEuNSAxMDkgNzgxLjMgMTA4LjZMNzgxIDEwNy45TDc4MSA2Ni4yQzc4MSA0My4yIDc4MS4xIDE5LjkgNzgxLjEgMTQuNEw3ODEuMSA0LjRMNzgxLjUgMy42Qzc4MS43IDMuMiA3ODIuMiAyLjcgNzgyLjUgMi42TDc4My4xIDIuM0w4MTUuMiAyLjNMODQ3LjIgMi4yTDg0Ny45IDIuOUw4NDguNiAzLjVMODQ4LjggNS44Qzg0OS4xIDkuNSA4NDkgMTYuNSA4NDguNyAxNy42TDg0OC41IDE4LjVMODQ3LjcgMTguOUw4NDcgMTkuM0w4MjQuNiAxOS4zTDgwMi4zIDE5LjRMODAxLjcgMTkuOUw4MDEuMSAyMC41TDgwMS4xIDMyLjlMODAxLjEgNDUuMkw4MDEuOCA0NS45TDgwMi40IDQ2LjZMODIxLjUgNDYuNUw4NDAuNSA0Ni41TDg0MS4yIDQ3LjFMODQxLjkgNDcuN0w4NDEuOSA1NC44TDg0MiA2MS44TDg0MS44IDYyLjVDODQxLjYgNjIuOCA4NDEuMiA2My4zIDg0MC45IDYzLjVMODQwLjQgNjMuOUw4MjEuMiA2NEw4MDIgNjQuMUw4MDEuNSA2NC43TDgwMSA2NS4zTDgwMS4xIDc4LjdMODAxLjEgOTJMODAxLjcgOTIuNUw4MDIuMyA5M0w4MjQuNCA5M0w4NDYuNSA5M0w4NDcuNCA5My40TDg0OC4zIDkzLjdMODQ4LjUgOTQuNEw4NDguOCA5NS4xTDg0OC44IDEwMS42TDg0OC44IDEwOC4xTDg0OC41IDEwOC43Qzg0OC40IDEwOSA4NDcuOSAxMDkuNCA4NDcuNSAxMDkuNkw4NDYuOSAxMDkuOEw4MTUgMTA5LjlMNzgzLjEgMTEwTDc4Mi40IDEwOS43Wk0xNDEuNiA2NS40QzE0Mi40IDY0LjYgMTQyLjQgNjQuNSAxNDEuNCA2MkMxNDAuOSA2MC44IDEzOS41IDU3LjIgMTM4LjMgNTRDMTM3IDUwLjggMTM1LjUgNDYuOCAxMzQuOSA0NS4xQzEzNC4yIDQzLjUgMTMyLjkgMzkuOSAxMzIgMzcuMkMxMjkuMiAyOS41IDEyOSAyOS40IDEyNi43IDM1LjdDMTI2IDM3LjMgMTI0LjcgNDAuOSAxMjMuNiA0My44QzEyMi41IDQ2LjYgMTIwLjcgNTEuMiAxMTkuOCA1NEMxMTguOCA1Ni44IDExNy41IDYwLjMgMTE2LjkgNjEuN0wxMTUuOSA2NC4yTDExNi4xIDY0LjlDMTE2LjQgNjUuOSAxMTYuOCA2NiAxMjkuMiA2NkwxNDEgNjZMMTQxLjYgNjUuNFpNMzQ5LjUgNjUuNUwzNTAgNjVMMzQ5LjkgNjQuMUMzNDkuOCA2My42IDM0OS40IDYyLjYgMzQ5LjEgNjEuOEMzNDguNyA2MSAzNDggNTkuMiAzNDcuNSA1Ny44QzM0NyA1Ni4zIDM0NS41IDUyLjMgMzQ0LjEgNDguOEMzNDIuOCA0NS4yIDM0MC45IDQwLjIgMzM5LjkgMzcuNUMzMzguOSAzNC44IDMzOCAzMi40IDMzNy45IDMyLjJDMzM3LjggMzEuOSAzMzcuNSAzMS42IDMzNy4yIDMxLjVMMzM2LjcgMzEuMkwzMzYgMzEuOUMzMzUuNiAzMi4zIDMzNSAzMy42IDMzNC42IDM0LjZDMzM0LjIgMzUuNyAzMzMuNyAzNy4zIDMzMy4zIDM4LjFDMzMyLjcgMzkuNyAzMzAuOSA0NC4zIDMyOC4yIDUxLjFDMzI3LjQgNTMuMyAzMjYuMiA1Ni41IDMyNS42IDU4LjJDMzI1IDYwIDMyNC4zIDYyIDMyNCA2Mi44QzMyMy40IDY0LjYgMzIzLjQgNjQuOSAzMjQgNjUuNUwzMjQuNSA2NkwzMzYuOCA2NkwzNDkgNjZMMzQ5LjUgNjUuNVpNNjI0LjcgNjUuNEw2MjUuMyA2NC43TDYyNS4xIDYzLjlDNjI1IDYzLjUgNjI0LjUgNjIuMSA2MjMuOSA2MC45QzYyMi44IDU4LjMgNjIwLjcgNTIuNyA2MTguMiA0NS45QzYxNy4zIDQzLjMgNjE1LjkgMzkuNyA2MTUuMiAzNy45QzYxNC40IDM2LjEgNjEzLjYgMzQuMSA2MTMuNCAzMy41QzYxMy4yIDMyLjggNjEyLjggMzIuMSA2MTIuNiAzMkw2MTIuMiAzMS43TDYxMS44IDMxLjlDNjExLjYgMzIuMSA2MTEuMSAzMi44IDYxMC44IDMzLjZDNjEwLjUgMzQuNSA2MDkuOSAzNS45IDYwOS41IDM2LjhDNjA5LjEgMzcuNiA2MDggNDAuNSA2MDcuMSA0M0M2MDYuMiA0NS41IDYwNC4zIDUwLjUgNjAzIDU0QzYwMCA2MS42IDU5OS4yIDYzLjYgNTk5LjIgNjQuNUw1OTkuMiA2NS4yTDU5OS44IDY1LjZMNjAwLjQgNjZMNjEyLjIgNjZMNjI0IDY2TDYyNC43IDY1LjRaTTQzOC4zIDUzLjlDNDQyLjcgNTMuMiA0NDYuOCA1MS4yIDQ0OS41IDQ4LjVMNDUxLjIgNDYuOEw0NTIuMiA0NC43QzQ1Mi44IDQzLjYgNDUzLjQgNDEuOCA0NTMuNiA0MC45TDQ1NCAzOS4xTDQ1My45IDM2LjFMNDUzLjggMzMuMUw0NTMuMSAzMS4xQzQ1MC45IDI1IDQ0Ni43IDIxLjUgNDM5LjYgMTkuNkw0MzguMSAxOS4zTDQyOS4xIDE5LjNMNDIwIDE5LjJMNDE5LjUgMTkuOEM0MTkuMiAyMCA0MTkgMjAuNSA0MTkgMjAuOEM0MTkgMjYuMiA0MTguOSAzOC43IDQxOSA0NC45TDQxOSA1M0w0MTkuNiA1My42TDQyMC4yIDU0LjJMNDI4LjEgNTQuMkw0MzUuOSA1NC4yTDQzOC4zIDUzLjlaIi8+PC9zdmc+Cg==")}
+    .i-menu{--i:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIxLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgYXJpYS1oaWRkZW49InRydWUiIGZvY3VzYWJsZT0iZmFsc2UiPjxwYXRoIGQ9Ik00IDVoMTYiIC8+IDxwYXRoIGQ9Ik00IDEyaDE2IiAvPiA8cGF0aCBkPSJNNCAxOWgxNiIgLz48L3N2Zz4K")}
+    .i-monitor{--i:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIxLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgYXJpYS1oaWRkZW49InRydWUiIGZvY3VzYWJsZT0iZmFsc2UiPjxyZWN0IHdpZHRoPSIyMCIgaGVpZ2h0PSIxNCIgeD0iMiIgeT0iMyIgcng9IjIiIC8+IDxsaW5lIHgxPSI4IiB4Mj0iMTYiIHkxPSIyMSIgeTI9IjIxIiAvPiA8bGluZSB4MT0iMTIiIHgyPSIxMiIgeTE9IjE3IiB5Mj0iMjEiIC8+PC9zdmc+Cg==")}
+    .i-logout{--i:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIxLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgYXJpYS1oaWRkZW49InRydWUiIGZvY3VzYWJsZT0iZmFsc2UiPjxwYXRoIGQ9Im0xNiAxNyA1LTUtNS01IiAvPiA8cGF0aCBkPSJNMjEgMTJIOSIgLz4gPHBhdGggZD0iTTkgMjFINWEyIDIgMCAwIDEtMi0yVjVhMiAyIDAgMCAxIDItMmg0IiAvPjwvc3ZnPgo=")}
+    .i-search{--i:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIxLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgYXJpYS1oaWRkZW49InRydWUiIGZvY3VzYWJsZT0iZmFsc2UiPjxwYXRoIGQ9Im0yMSAyMS00LjM0LTQuMzQiIC8+IDxjaXJjbGUgY3g9IjExIiBjeT0iMTEiIHI9IjgiIC8+PC9zdmc+Cg==")}
+    .bar button{padding:12px 0;font-size:clamp(13px,2.5vw,16px);color:var(--ink-2);border:none;background:none;cursor:pointer;min-height:44px}
+    .bar button[aria-pressed=true]{border-bottom:2px solid var(--accent);font-weight:680;color:var(--accent)}
+    .bar button:hover{text-decoration:underline}
+    html{scroll-padding-top:64px}
+    html,body{overflow-x:clip}
+    main.wrap{max-width:1280px;margin-block:64px}
+    h1,h2,p,blockquote,ol{margin:0}
+    h1,h2{line-height:1.32;font-weight:660;min-width:0;overflow-wrap:break-word}
+    h1{font-size:var(--text-display)}
+    h2{font-size:var(--text-2xl);margin-bottom:20px}
+    p,td{color:var(--ink-2);line-height:1.75}
+    .lead{max-width:24em;font-size:var(--text-lg);margin-top:20px;text-wrap:pretty}
+    .jump{display:flex;gap:24px;margin-top:24px}
+    .jump a,.example a{display:inline-flex;align-items:center;min-height:44px;font-weight:560}
+    .start,.split,.spread{display:grid;grid-template-columns: .95fr 1.05fr;gap:7%;align-items:center}
+    .start{padding:0 0 56px;border-bottom:1px solid var(--rule-strong)}
+    svg{display:block;width:100%;max-width:560px}
+    .split{align-items:start;margin-top:52px}
+    table{width:100%;border-collapse:collapse}
+    th,td{border-bottom:1px solid var(--rule);text-align:left;padding:13px 0;font-weight:420;line-height:1.55}
+    th:first-child{width:28%;font-weight:580}
+    thead th{font-size:14px;color:var(--ink-muted);border-top:1px solid var(--rule-strong)}
+    ol{padding:0;list-style:none;counter-reset:steps;margin-top:20px}
+    li{counter-increment:steps;display:grid;grid-template-columns:8em 1fr;gap:12px;border-top:1px solid var(--rule);padding-block:20px}
+    li b:before{content:counter(steps) ". ";color:var(--accent)}
+    strong{font-weight:550;font-size:17px}
+    li p{margin-top:8px;color:var(--ink-muted);font-size:15px}
+    main>#ai{border-top:1px solid var(--rule-strong);margin-top:64px;padding-top:40px}
+    .b .lead{max-width:38em;font-size:var(--text-read);margin-top:12px}
+    .b .split{grid-template-columns:1.23fr 1fr}
+    .c .split{grid-template-columns:.9fr 1.1fr}
+    .b h1,.c h1{font-size:var(--text-3xl)}
+    .spread{background:var(--accent);color:var(--accent-ink);padding:56px;grid-template-columns:1fr 1.15fr;gap:5%}
+    .spread h1,.spread h2,.spread p,.spread a{color:inherit}
+    .spread p{font-size:var(--text-read)}
+    .example{border-inline-start:1px solid var(--accent-wash);padding-left:10%}
+    .example h2{font-size:var(--text-xl);margin-bottom:8px}
+    blockquote{font-size:var(--text-lg);margin:18px 0 4px;line-height:1.6}
+    @media(max-width:74rem){.nav,.head-in{gap:16px}}
+    @media(max-width:41rem){
+      .start svg text[font-size="16"]{font-size:21px}
+      .start svg text[font-size="21"]{font-size:26px}
+      .split svg text[font-size="16"]{font-size:18px}
+    }
+    @media(max-width:54rem){main.wrap{margin-block:36px}.start,.split,.spread,.b .split,.c .split{grid-template-columns:1fr;gap:32px}.spread{padding:24px}.example{border:0;padding:0}.split{margin-top:36px}.start{padding-bottom:32px}.start svg{margin:auto}li{grid-template-columns:1fr}table{font-size:15px}}
+  </style>
+</head>
+<body>
+  <div class="bar" role="group" aria-label="About 시안 비교">
+    <button type="button" aria-pressed="true">A　입체 구조도</button>
+    <button type="button" aria-pressed="false">B　페이지 안내</button>
+    <button type="button" aria-pressed="false">C　AI 요청 예시</button>
+  </div>
+
+  <header class="head"><div class="head-in wrap"><a class="brand"><span class="wm"></span><span class="brand-sub">위키</span></a><nav class="nav"><a >게시물</a><a >인플루언서</a><a >제품</a><a >종합</a><a >소재 보드</a><a >그래프</a><a >초안</a><a aria-current="page">About</a></nav><div class="tools"><span class="tool" data-open-search><span class="ic i-search"></span><span class="tool-label">검색</span><kbd>/</kbd></span><span class="tool "><span class="ic i-monitor"></span><span class="tool-label">테마</span></span><span class="tool "><span class="ic i-logout"></span><span class="tool-label">로그아웃</span></span><span class="tool menu-btn"><span class="ic i-menu"></span><span class="tool-label"></span></span></div></div></header>
+  <div id="preview"></div>
+  <template>
+    <main class="wrap a"><div class="start"><div><h1>바나플레이스 위키</h1><p class="lead">네이버 블로그와 인스타그램에 올라온 협찬 게시물을 모았습니다. 제품별로 후기를 비교하고, 다음 콘텐츠에 쓸 사진과 문구를 출처와 함께 고를 수 있습니다.</p><div class="jump"><a href="#pages">주요 페이지</a><a href="#ai">AI로 위키 만들기</a></div></div>
+    <svg role="img" aria-labelledby="stack-title stack-desc" viewBox="0 0 552 448"><title id="stack-title">위키의 구조</title><desc id="stack-desc">원본 자료를 바탕으로 위키 문서를 작성하고 웹 인덱스를 만들어 대시보드에서 자료를 찾습니다.</desc><g stroke-dasharray="3 5">
+      <path d="M28 60v324" fill="none" stroke="var(--rule-strong)" stroke-width="1" stroke-linejoin="round"/>
+      <path d="M220 60v324" fill="none" stroke="var(--rule-strong)" stroke-width="1" stroke-linejoin="round"/></g>
+      <path d="M28,384L124,432L124,440L28,392Z" fill="var(--surface-2)" stroke="var(--ink-muted)" stroke-width="1" stroke-linejoin="round"/>
+      <path d="M220,384L124,432L124,440L220,392Z" fill="var(--surface-3)" stroke="var(--ink-muted)" stroke-width="1" stroke-linejoin="round"/>
+      <path d="M124,336L220,384L124,432L28,384Z" fill="var(--surface)" stroke="var(--ink-muted)" stroke-width="1" stroke-linejoin="round"/>
+      <path d="M124,348L156,364L84,400L52,384Z" fill="var(--surface-2)" stroke="var(--rule-strong)" stroke-width="1" stroke-linejoin="round"/>
+      <path d="M164,368L196,384L164,400L132,384Z" fill="var(--surface-2)" stroke="var(--rule-strong)" stroke-width="1" stroke-linejoin="round"/>
+      <path d="M124,388L156,404L124,420L92,404Z" fill="var(--surface-2)" stroke="var(--rule-strong)" stroke-width="1" stroke-linejoin="round"/>
+      <path d="M120,356L140,366" fill="none" stroke="var(--rule-strong)" stroke-width="1.4" stroke-linejoin="round"/>
+      <path d="M112,360L132,370" fill="none" stroke="var(--rule-strong)" stroke-width="1.4" stroke-linejoin="round"/>
+      <path d="M104,364L124,374" fill="none" stroke="var(--rule-strong)" stroke-width="1.4" stroke-linejoin="round"/>
+      <path d="M96,368L116,378" fill="none" stroke="var(--rule-strong)" stroke-width="1.4" stroke-linejoin="round"/>
+      <path d="M88,372L108,382" fill="none" stroke="var(--rule-strong)" stroke-width="1.4" stroke-linejoin="round"/>
+      <path d="M80,376L100,386" fill="none" stroke="var(--rule-strong)" stroke-width="1.4" stroke-linejoin="round"/>
+      <path d="M72,380L82,385" fill="none" stroke="var(--rule-strong)" stroke-width="1.4" stroke-linejoin="round"/>
+      <path d="M140,384L162,379L162,387L172,387L164,396Z" fill="var(--rule-strong)" stroke="var(--rule-strong)" stroke-width="1" stroke-linejoin="round"/>
+      <path d="M128,398L132,408L112,406Z" fill="var(--rule-strong)" stroke="var(--rule-strong)" stroke-width="1" stroke-linejoin="round"/>
+      <path d="M220 384h56" fill="none" stroke="var(--rule-strong)" stroke-width="1" stroke-linejoin="round"/>
+      <text x="292" y="380" font-size="21" font-weight="650" fill="var(--ink)">원본 자료</text>
+      <text x="292" y="406" font-size="16" font-weight="420" fill="var(--ink-muted)">원문, 사진과 영상</text>
+      <path d="M28,276L124,324L124,332L28,284Z" fill="var(--surface-2)" stroke="var(--ink-muted)" stroke-width="1" stroke-linejoin="round"/>
+      <path d="M220,276L124,324L124,332L220,284Z" fill="var(--surface-3)" stroke="var(--ink-muted)" stroke-width="1" stroke-linejoin="round"/>
+      <path d="M124,228L220,276L124,324L28,276Z" fill="var(--surface)" stroke="var(--ink-muted)" stroke-width="1" stroke-linejoin="round"/>
+      <path d="M132,244L196,276L132,308L68,276Z" fill="var(--surface)" stroke="var(--ink-muted)" stroke-width="1" stroke-linejoin="round"/>
+      <path d="M130,253L152,264" fill="none" stroke="var(--ink-2)" stroke-width="1.4" stroke-linejoin="round"/>
+      <path d="M120,258L168,282" fill="none" stroke="var(--rule-strong)" stroke-width="1.4" stroke-linejoin="round"/>
+      <path d="M114,261L150,279" fill="none" stroke="var(--rule-strong)" stroke-width="1.4" stroke-linejoin="round"/>
+      <path d="M106,265L126,275L106,285L86,275Z" fill="var(--surface-2)" stroke="var(--rule-strong)" stroke-width="1" stroke-linejoin="round"/>
+      <path d="M128,280L148,290" fill="none" stroke="var(--rule-strong)" stroke-width="1.4" stroke-linejoin="round"/>
+      <path d="M122,283L142,293" fill="none" stroke="var(--rule-strong)" stroke-width="1.4" stroke-linejoin="round"/>
+      <path d="M116,286L128,292" fill="none" stroke="var(--rule-strong)" stroke-width="1.4" stroke-linejoin="round"/>
+      <path d="M116,244L180,276L116,308L52,276Z" fill="var(--surface)" stroke="var(--ink-muted)" stroke-width="1" stroke-linejoin="round"/>
+      <path d="M114,253L136,264" fill="none" stroke="var(--ink-2)" stroke-width="1.4" stroke-linejoin="round"/>
+      <path d="M104,258L152,282" fill="none" stroke="var(--rule-strong)" stroke-width="1.4" stroke-linejoin="round"/>
+      <path d="M98,261L134,279" fill="none" stroke="var(--rule-strong)" stroke-width="1.4" stroke-linejoin="round"/>
+      <path d="M90,265L110,275L90,285L70,275Z" fill="var(--surface-2)" stroke="var(--rule-strong)" stroke-width="1" stroke-linejoin="round"/>
+      <path d="M112,280L132,290" fill="none" stroke="var(--rule-strong)" stroke-width="1.4" stroke-linejoin="round"/>
+      <path d="M106,283L126,293" fill="none" stroke="var(--rule-strong)" stroke-width="1.4" stroke-linejoin="round"/>
+      <path d="M100,286L112,292" fill="none" stroke="var(--rule-strong)" stroke-width="1.4" stroke-linejoin="round"/>
+      <path d="M220 276h56" fill="none" stroke="var(--rule-strong)" stroke-width="1" stroke-linejoin="round"/>
+      <text x="292" y="272" font-size="21" font-weight="650" fill="var(--ink)">위키 문서</text>
+      <text x="292" y="298" font-size="16" font-weight="420" fill="var(--ink-muted)">게시물 요약, 인용과 출처</text>
+      <path d="M28,168L124,216L124,224L28,176Z" fill="var(--surface-2)" stroke="var(--ink-muted)" stroke-width="1" stroke-linejoin="round"/>
+      <path d="M220,168L124,216L124,224L220,176Z" fill="var(--surface-3)" stroke="var(--ink-muted)" stroke-width="1" stroke-linejoin="round"/>
+      <path d="M124,120L220,168L124,216L28,168Z" fill="var(--surface)" stroke="var(--ink-muted)" stroke-width="1" stroke-linejoin="round"/>
+      <path d="M124,132L134,137L124,142L114,137Z" fill="var(--surface-2)" stroke="var(--rule-strong)" stroke-width="1" stroke-linejoin="round"/>
+      <path d="M137,143.5L177,163.5" fill="none" stroke="var(--ink-2)" stroke-width="1.4" stroke-linejoin="round"/>
+      <path d="M183,166.5L191,170.5" fill="none" stroke="var(--rule-strong)" stroke-width="1.4" stroke-linejoin="round"/>
+      <path d="M109,139.5L119,144.5L109,149.5L99,144.5Z" fill="var(--surface-2)" stroke="var(--rule-strong)" stroke-width="1" stroke-linejoin="round"/>
+      <path d="M122,151L152,166" fill="none" stroke="var(--ink-2)" stroke-width="1.4" stroke-linejoin="round"/>
+      <path d="M168,174L176,178" fill="none" stroke="var(--rule-strong)" stroke-width="1.4" stroke-linejoin="round"/>
+      <path d="M94,147L104,152L94,157L84,152Z" fill="var(--surface-2)" stroke="var(--rule-strong)" stroke-width="1" stroke-linejoin="round"/>
+      <path d="M107,158.5L143,176.5" fill="none" stroke="var(--ink-2)" stroke-width="1.4" stroke-linejoin="round"/>
+      <path d="M153,181.5L161,185.5" fill="none" stroke="var(--rule-strong)" stroke-width="1.4" stroke-linejoin="round"/>
+      <path d="M79,154.5L89,159.5L79,164.5L69,159.5Z" fill="var(--surface-2)" stroke="var(--rule-strong)" stroke-width="1" stroke-linejoin="round"/>
+      <path d="M92,166L116,178" fill="none" stroke="var(--ink-2)" stroke-width="1.4" stroke-linejoin="round"/>
+      <path d="M138,189L146,193" fill="none" stroke="var(--rule-strong)" stroke-width="1.4" stroke-linejoin="round"/>
+      <path d="M64,162L74,167L64,172L54,167Z" fill="var(--surface-2)" stroke="var(--rule-strong)" stroke-width="1" stroke-linejoin="round"/>
+      <path d="M77,173.5L117,193.5" fill="none" stroke="var(--ink-2)" stroke-width="1.4" stroke-linejoin="round"/>
+      <path d="M123,196.5L131,200.5" fill="none" stroke="var(--rule-strong)" stroke-width="1.4" stroke-linejoin="round"/>
+      <path d="M220 168h56" fill="none" stroke="var(--rule-strong)" stroke-width="1" stroke-linejoin="round"/>
+      <text x="292" y="164" font-size="21" font-weight="650" fill="var(--ink)">웹 인덱스</text>
+      <text x="292" y="190" font-size="16" font-weight="420" fill="var(--ink-muted)">검색어와 문서 연결</text>
+      <path d="M28,60L124,108L124,116L28,68Z" fill="var(--accent)" stroke="var(--accent)" stroke-width="1" stroke-linejoin="round"/>
+      <path d="M220,60L124,108L124,116L220,68Z" fill="var(--accent)" stroke="var(--accent)" stroke-width="1" stroke-linejoin="round"/>
+      <path d="M124,12L220,60L124,108L28,60Z" fill="var(--accent)" stroke="var(--accent)" stroke-width="1" stroke-linejoin="round"/>
+      <path d="M124,22L200,60L124,98L48,60Z" fill="var(--accent)" stroke="var(--accent-ink)" stroke-width="1" stroke-linejoin="round"/>
+      <path d="M124,22L200,60L188,66L112,28Z" fill="var(--accent-ink)" stroke="var(--accent-ink)" stroke-width="1" stroke-linejoin="round"/>
+      <path d="M112,28L130,37L66,69L48,60Z" fill="var(--accent)" stroke="var(--accent-ink)" stroke-width="1" stroke-linejoin="round"/>
+      <path d="M130,43L176,66L152,78L106,55Z" fill="var(--accent-wash)" stroke="var(--accent-wash)" stroke-width="1" stroke-linejoin="round"/>
+      <path d="M106,35L116,40" fill="none" stroke="var(--accent-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+      <path d="M98,39L108,44" fill="none" stroke="var(--accent-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+      <path d="M90,43L100,48" fill="none" stroke="var(--accent-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+      <path d="M82,47L92,52" fill="none" stroke="var(--accent-ink)" stroke-width="1.4" stroke-linejoin="round"/>
+      <path d="M100,58L113,64.5L92,75L79,68.5Z" fill="var(--accent)" stroke="var(--accent-ink)" stroke-width="1" stroke-linejoin="round"/>
+      <path d="M116,66L129,72.5L108,83L95,76.5Z" fill="var(--accent)" stroke="var(--accent-ink)" stroke-width="1" stroke-linejoin="round"/>
+      <path d="M132,74L145,80.5L124,91L111,84.5Z" fill="var(--accent)" stroke="var(--accent-ink)" stroke-width="1" stroke-linejoin="round"/>
+      <path d="M220 60h56" fill="none" stroke="var(--rule-strong)" stroke-width="1" stroke-linejoin="round"/>
+      <text x="292" y="56" font-size="21" font-weight="650" fill="var(--accent)">웹 대시보드</text>
+      <text x="292" y="82" font-size="16" font-weight="420" fill="var(--ink-muted)">게시물, 소재 보드, 그래프</text>
+    </svg></div><div class="split">
+    <section id="pages">
+    <h2>주요 페이지</h2><table><thead>
+    <tr><th>메뉴</th><th>여기서 할 일</th></tr></thead><tbody>
+    <tr><th><a>게시물</a></th><td>원문에서 인용한 문장과 사진 위치 확인</td></tr>
+    <tr><th><a>인플루언서</a></th><td>계정별 협찬 이력과 게시물 비교</td></tr>
+    <tr><th><a>제품</a></th><td>제품별 협찬 사례와 회사 자료 대조</td></tr>
+    <tr><th><a>종합</a></th><td>레시피, 첫 문장, 좋아요 수 비교</td></tr>
+    <tr><th><a>소재 보드</a></th><td>사진과 영상 장면을 골라 출처와 함께 복사</td></tr>
+    <tr><th><a>그래프</a></th><td>제품과 인플루언서를 잇는 게시물 찾기</td></tr>
+    <tr><th><a>초안</a></th><td>자사 콘텐츠 시안과 출처 목록 검토</td></tr></tbody></table>
+    </section>
+    <section id="ai">
+    <h2>AI로 위키 만들기</h2><p>위키 프로젝트를 연 Codex나 Claude Code에 아래 순서로 요청하세요.</p><ol>
+    <li><b>원본 수집</b><div><strong>이 게시물을 수집해 줘. [게시물 URL]</strong><p>원문과 사진이 모두 있는지, 영상이 있다면 자막과 장면이 저장됐는지 살핍니다.</p></div></li>
+    <li><b>위키 작성</b><div><strong>방금 수집한 게시물을 위키에 정리하고 제품과 인플루언서 페이지에 연결해 줘.</strong><p>인용문을 원문과 대조하고 문단 번호나 영상 시각이 맞는지 확인합니다.</p></div></li>
+    <li><b>초안 작성</b><div><strong>이 게시물의 레시피로 인스타 캐러셀 5장과 출처 목록을 만들어 줘.</strong><p>제품 설명은 회사 자료와, 사진은 출처 목록과 대조합니다.</p></div></li></ol>
+    </section></div>
+    </main>
+  </template>
+  <template>
+    <main class="wrap b"><h1>바나플레이스 위키</h1><p class="lead">네이버 블로그와 인스타그램에 올라온 협찬 게시물을 모았습니다. 제품별로 후기를 비교하고, 다음 콘텐츠에 쓸 사진과 문구를 출처와 함께 고를 수 있습니다.</p><div class="split">
+    <section id="pages">
+    <h2>주요 페이지</h2><table><thead>
+    <tr><th>메뉴</th><th>여기서 할 일</th></tr></thead><tbody>
+    <tr><th><a>게시물</a></th><td>원문에서 인용한 문장과 사진 위치 확인</td></tr>
+    <tr><th><a>인플루언서</a></th><td>계정별 협찬 이력과 게시물 비교</td></tr>
+    <tr><th><a>제품</a></th><td>제품별 협찬 사례와 회사 자료 대조</td></tr>
+    <tr><th><a>종합</a></th><td>레시피, 첫 문장, 좋아요 수 비교</td></tr>
+    <tr><th><a>소재 보드</a></th><td>사진과 영상 장면을 골라 출처와 함께 복사</td></tr>
+    <tr><th><a>그래프</a></th><td>제품과 인플루언서를 잇는 게시물 찾기</td></tr>
+    <tr><th><a>초안</a></th><td>자사 콘텐츠 시안과 출처 목록 검토</td></tr></tbody></table>
+    </section>
+    <section>
+    <h2>위키의 구조</h2>
+    <svg role="img" aria-labelledby="bands-title bands-desc" viewBox="0 0 440 392"><title id="bands-title">위키의 구조</title><desc id="bands-desc">원본 자료를 바탕으로 위키 문서를 작성하고 웹 인덱스를 만들어 대시보드에서 자료를 찾습니다.</desc>
+      <path d="M12 354V40l-6 8m6 -8 6 8" fill="none" stroke="var(--rule-strong)" stroke-width="1.6" stroke-linejoin="round"/>
+      <rect x="36" y="300" width="400" height="80" fill="var(--surface-2)" stroke="none"/>
+      <text x="56" y="347" font-size="16" font-weight="500" fill="var(--ink-muted)">01</text>
+      <text x="108" y="334" font-size="19" font-weight="640" fill="var(--ink-2)">원본 자료</text>
+      <text x="108" y="359" font-size="16" font-weight="400" fill="var(--ink-muted)">원문, 사진과 영상</text>
+      <rect x="36" y="204" width="400" height="80" fill="var(--surface-2)" stroke="none"/>
+      <text x="56" y="251" font-size="16" font-weight="500" fill="var(--ink-muted)">02</text>
+      <text x="108" y="238" font-size="19" font-weight="640" fill="var(--ink-2)">위키 문서</text>
+      <text x="108" y="263" font-size="16" font-weight="400" fill="var(--ink-muted)">게시물 요약, 인용과 출처</text>
+      <rect x="36" y="108" width="400" height="80" fill="var(--surface-2)" stroke="none"/>
+      <text x="56" y="155" font-size="16" font-weight="500" fill="var(--ink-muted)">03</text>
+      <text x="108" y="142" font-size="19" font-weight="640" fill="var(--ink-2)">웹 인덱스</text>
+      <text x="108" y="167" font-size="16" font-weight="400" fill="var(--ink-muted)">검색어와 문서 연결</text>
+      <rect x="36" y="12" width="400" height="80" fill="var(--accent)" stroke="none"/>
+      <text x="56" y="59" font-size="16" font-weight="500" fill="var(--surface)">04</text>
+      <text x="108" y="46" font-size="19" font-weight="640" fill="var(--surface)">웹 대시보드</text>
+      <text x="108" y="71" font-size="16" font-weight="400" fill="var(--surface)">게시물, 소재 보드, 그래프</text>
+    </svg>
+    </section></div>
+    <section id="ai">
+    <h2>AI로 위키 만들기</h2><p>위키 프로젝트를 연 Codex나 Claude Code에 아래 순서로 요청하세요.</p><ol>
+    <li><b>원본 수집</b><div><strong>이 게시물을 수집해 줘. [게시물 URL]</strong><p>원문과 사진이 모두 있는지, 영상이 있다면 자막과 장면이 저장됐는지 살핍니다.</p></div></li>
+    <li><b>위키 작성</b><div><strong>방금 수집한 게시물을 위키에 정리하고 제품과 인플루언서 페이지에 연결해 줘.</strong><p>인용문을 원문과 대조하고 문단 번호나 영상 시각이 맞는지 확인합니다.</p></div></li>
+    <li><b>초안 작성</b><div><strong>이 게시물의 레시피로 인스타 캐러셀 5장과 출처 목록을 만들어 줘.</strong><p>제품 설명은 회사 자료와, 사진은 출처 목록과 대조합니다.</p></div></li></ol>
+    </section>
+    </main>
+  </template>
+  <template>
+    <main class="wrap c"><div class="spread"><div><h1>바나플레이스 위키</h1><p class="lead">네이버 블로그와 인스타그램에 올라온 협찬 게시물을 모았습니다. 제품별로 후기를 비교하고, 다음 콘텐츠에 쓸 사진과 문구를 출처와 함께 고를 수 있습니다.</p></div><div class="example">
+    <h2>협찬 게시물 한 건을 추가하려면</h2><p>위키 프로젝트를 열고 AI에 게시물 주소를 보내세요.</p><blockquote>“[게시물 URL]을 수집해서 위키에 정리해 줘. 인용한 문장마다 원문 위치를 적고 제품 페이지에도 연결해 줘.”</blockquote><a href="#ai">단계별 요청과 확인 방법</a></div></div><div class="split">
+    <section>
+    <h2>위키의 구조</h2>
+    <svg role="img" aria-labelledby="bands-title bands-desc" viewBox="0 0 440 392"><title id="bands-title">위키의 구조</title><desc id="bands-desc">원본 자료를 바탕으로 위키 문서를 작성하고 웹 인덱스를 만들어 대시보드에서 자료를 찾습니다.</desc>
+      <path d="M12 354V40l-6 8m6 -8 6 8" fill="none" stroke="var(--rule-strong)" stroke-width="1.6" stroke-linejoin="round"/>
+      <rect x="36" y="300" width="400" height="80" fill="var(--surface-2)" stroke="none"/>
+      <text x="56" y="347" font-size="16" font-weight="500" fill="var(--ink-muted)">01</text>
+      <text x="108" y="334" font-size="19" font-weight="640" fill="var(--ink-2)">원본 자료</text>
+      <text x="108" y="359" font-size="16" font-weight="400" fill="var(--ink-muted)">원문, 사진과 영상</text>
+      <rect x="36" y="204" width="400" height="80" fill="var(--surface-2)" stroke="none"/>
+      <text x="56" y="251" font-size="16" font-weight="500" fill="var(--ink-muted)">02</text>
+      <text x="108" y="238" font-size="19" font-weight="640" fill="var(--ink-2)">위키 문서</text>
+      <text x="108" y="263" font-size="16" font-weight="400" fill="var(--ink-muted)">게시물 요약, 인용과 출처</text>
+      <rect x="36" y="108" width="400" height="80" fill="var(--surface-2)" stroke="none"/>
+      <text x="56" y="155" font-size="16" font-weight="500" fill="var(--ink-muted)">03</text>
+      <text x="108" y="142" font-size="19" font-weight="640" fill="var(--ink-2)">웹 인덱스</text>
+      <text x="108" y="167" font-size="16" font-weight="400" fill="var(--ink-muted)">검색어와 문서 연결</text>
+      <rect x="36" y="12" width="400" height="80" fill="var(--accent)" stroke="none"/>
+      <text x="56" y="59" font-size="16" font-weight="500" fill="var(--surface)">04</text>
+      <text x="108" y="46" font-size="19" font-weight="640" fill="var(--surface)">웹 대시보드</text>
+      <text x="108" y="71" font-size="16" font-weight="400" fill="var(--surface)">게시물, 소재 보드, 그래프</text>
+    </svg>
+    </section>
+    <section id="pages">
+    <h2>주요 페이지</h2><table><thead>
+    <tr><th>메뉴</th><th>여기서 할 일</th></tr></thead><tbody>
+    <tr><th><a>게시물</a></th><td>원문에서 인용한 문장과 사진 위치 확인</td></tr>
+    <tr><th><a>인플루언서</a></th><td>계정별 협찬 이력과 게시물 비교</td></tr>
+    <tr><th><a>제품</a></th><td>제품별 협찬 사례와 회사 자료 대조</td></tr>
+    <tr><th><a>종합</a></th><td>레시피, 첫 문장, 좋아요 수 비교</td></tr>
+    <tr><th><a>소재 보드</a></th><td>사진과 영상 장면을 골라 출처와 함께 복사</td></tr>
+    <tr><th><a>그래프</a></th><td>제품과 인플루언서를 잇는 게시물 찾기</td></tr>
+    <tr><th><a>초안</a></th><td>자사 콘텐츠 시안과 출처 목록 검토</td></tr></tbody></table>
+    </section></div>
+    <section id="ai">
+    <h2>AI로 위키 만들기</h2><p>위키 프로젝트를 연 Codex나 Claude Code에 아래 순서로 요청하세요.</p><ol>
+    <li><b>원본 수집</b><div><strong>이 게시물을 수집해 줘. [게시물 URL]</strong><p>원문과 사진이 모두 있는지, 영상이 있다면 자막과 장면이 저장됐는지 살핍니다.</p></div></li>
+    <li><b>위키 작성</b><div><strong>방금 수집한 게시물을 위키에 정리하고 제품과 인플루언서 페이지에 연결해 줘.</strong><p>인용문을 원문과 대조하고 문단 번호나 영상 시각이 맞는지 확인합니다.</p></div></li>
+    <li><b>초안 작성</b><div><strong>이 게시물의 레시피로 인스타 캐러셀 5장과 출처 목록을 만들어 줘.</strong><p>제품 설명은 회사 자료와, 사진은 출처 목록과 대조합니다.</p></div></li></ol>
+    </section>
+    </main>
+  </template>
+  <script>
+    const tabs = document.querySelectorAll('.bar button')
+    const views = document.querySelectorAll('template')
+    function show(index) {
+      document.querySelector('#preview').replaceChildren(views[index].content.cloneNode(true))
+      tabs.forEach((tab, i) => tab.setAttribute('aria-pressed', String(i === index)))
+      window.scrollTo(0, 0)
+    }
+    tabs.forEach((tab, i) => tab.addEventListener('click', () => show(i)))
+    show(0)
+  </script>
+</body>
+</html>

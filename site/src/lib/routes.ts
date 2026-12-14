@@ -13,8 +13,8 @@ export const PATH_VERSION = "vp-path-v1";
 export const SALT_RE = /^[0-9a-f]{32}$/;
 export const HASH_RE = /^[0-9a-f]{12}$/;
 
-/** 고정 페이지 11개(01 3.1). 사람이 읽는 이름이고 데이터가 없다 */
-export const FIXED_PAGES = ["", "login/", "posts/", "influencers/", "products/", "overviews/", "drafts/", "board/", "graph/", "guide/", "404.html"] as const;
+/** 고정 페이지(01 3.1). 사람이 읽는 이름이고 데이터가 없다 */
+export const FIXED_PAGES = ["", "login/", "posts/", "influencers/", "products/", "overviews/", "drafts/", "board/", "graph/", "guide/", "about/", "404.html"] as const;
 
 // Node 타입 제거(type stripping)로도 읽히도록 매개변수 속성 같은 TS 전용 문법은 쓰지 않는다
 export class RouteError extends Error {

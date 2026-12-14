@@ -1,0 +1,252 @@
+---
+import Base from "../layouts/Base.astro";
+import Icon from "../components/Icon.astro";
+import WikiStack from "../components/WikiStack.astro";
+import WikiFlow from "../components/WikiFlow.astro";
+import { siteData, TYPE } from "../lib/site-data.ts";
+import { withBase } from "../lib/routes.ts";
+
+const base = import.meta.env.BASE_URL;
+const href = (path: string) => withBase(base, path);
+const sd = siteData(base);
+const sample = sd.posts.find(p => p.platform === "blog" && p.products.length);
+const author = sample && sd.influencer.get(sample.influencer);
+const products = sample?.products.flatMap(id => sd.product.get(id) ?? []) ?? [];
+const pages = [
+  ["게시물", "posts/", "인용한 문장과 원문 위치 확인"],
+  ["인플루언서", "influencers/", "계정별 협찬 이력과 게시물 비교"],
+  ["제품", "products/", "제품별 후기와 회사 자료 대조"],
+  ["종합", "overviews/", "레시피, 첫 문장, 좋아요 수 비교"],
+  ["소재 보드", "board/", "사진과 영상 장면을 골라 출처와 함께 복사"],
+  ["그래프", "graph/", "제품과 인플루언서를 잇는 게시물 찾기"],
+  ["초안", "drafts/", "자사 콘텐츠 초안과 출처 목록 검토"],
+];
+const docs = [
+  ["게시물", "wiki/posts/{stem}.md", "게시물 한 건의 요약, 인용, 구성 분석과 대표 이미지"],
+  ["인플루언서", "wiki/influencers/{slug}.md", "계정 소개, 글과 사진의 특징, 협찬 게시물 목록"],
+  ["제품", "wiki/products/{slug}.md", "제품 정보, 맛과 용도, 핵심 카피, 후기에서 강조한 특징"],
+  ["종합", "wiki/overviews/", "레시피 모음, 훅과 카피 모음, 포맷별 성과 비교"],
+  ["회사", "wiki/company/vanaplace.md", "취급 브랜드, 회사 메시지, 말투와 피할 표현"],
+];
+const requests = [
+  {
+    title: "원본 수집", skill: "ingest-post",
+    prompt: "[게시물 URL]을 수집해 줘. 이미 수집한 글이면 저장 위치만 알려 줘.",
+    check: "원문과 사진 수를 확인하세요. 영상이 있으면 빠진 장면이나 자막이 있는지도 살펴보세요.",
+  },
+  {
+    title: "위키 작성", skill: "write-wiki",
+    prompt: "방금 확인한 게시물을 위키에 정리해 줘. 인용한 문장마다 원문 위치를 적고 제품과 인플루언서 페이지에 연결해 줘.",
+    check: "인용문과 문단 번호나 영상 시각을 대조하세요. 위키 검사에서 오류가 없는지도 확인하세요.",
+  },
+  {
+    title: "초안 작성", skill: "create-content",
+    prompt: "이 게시물을 바탕으로 인스타 캐러셀 5장 분량의 초안을 써 줘. 문구와 사진의 출처도 정리해 줘.",
+    check: "제품 설명은 회사 자료와 대조하고, 사진과 인용문은 출처 목록에서 확인하세요.",
+  },
+];
+---
+<Base title="About" current="about">
+  <article class="about wrap">
+    <header class="opening">
+      <div>
+        <h1>바나플레이스 위키</h1>
+        <p>네이버 블로그와 인스타그램에 올라온 협찬 게시물을 모았습니다. 제품별로 후기를 비교하고, 다음 콘텐츠에 쓸 사진과 문구를 출처와 함께 고를 수 있습니다.</p>
+        <nav aria-label="이 페이지의 목차">
+          <a href="#flow">데이터 흐름</a>
+          <a href="#files">폴더와 파일</a>
+          <a href="#pages">주요 페이지</a>
+          <a href="#ai">AI로 위키 만들기</a>
+        </nav>
+      </div>
+      <WikiStack />
+    </header>
+
+    <section class="chapter" id="flow">
+      <h2>원본이 웹에 표시되기까지</h2>
+      <p>게시물 주소를 등록하면 수집 도구가 원문과 미디어를 저장합니다. 위키 문서와 웹용 사진은 이 원본에서 각각 만듭니다.</p>
+      <WikiFlow />
+    </section>
+
+    <section class="chapter" id="files">
+      <h2>폴더와 파일</h2>
+      <p>게시일, 플랫폼, 계정, 게시물 번호를 이은 이름을 <code>stem</code>이라고 합니다. 원본 폴더와 위키 파일에서 같은 이름을 찾으면 두 자료를 대조할 수 있습니다.</p>
+      {sample && (
+        <div class="sample">
+          <h3>블로그 게시물 한 건의 예 <a href={sample.href}>{sample.title}</a></h3>
+          <dl>
+            <div><dt>원본</dt><dd><code>raw/blog/{sample.id}/content.md</code></dd></div>
+            <div><dt>위키</dt><dd><code>wiki/posts/{sample.id}.md</code></dd></div>
+            {author && <div><dt>작성자</dt><dd><code>influencer</code> <a href={author.href}>{author.name}</a></dd></div>}
+            {products.length > 0 && (
+              <div><dt>제품</dt><dd><code>products</code> {products.map((product, i) => (
+                <>{i > 0 && ", "}<a href={product.href}>{product.shortName}</a></>
+              ))}</dd></div>
+            )}
+          </dl>
+        </div>
+      )}
+      <div class="entry">
+        <h3>원본 자료 <code>raw/</code></h3>
+        <div>
+          <table>
+            <caption class="sr">수집한 자료별 파일과 내용</caption>
+            <thead><tr><th scope="col">자료</th><th scope="col">저장 위치와 내용</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">블로그</th><td><code>raw/blog/{"{stem}"}/</code><br />본문은 <code>content.md</code>, 사진은 <code>images/</code>, 전체 화면은 <code>page-full.png</code>에 보관합니다.</td></tr>
+              <tr><th scope="row">인스타그램</th><td><code>raw/insta/{"{stem}"}/</code><br />캡션은 <code>caption.txt</code>, 사진은 <code>images/</code>, 릴스 원본은 <code>video.mp4</code>에 보관합니다.</td></tr>
+              <tr><th scope="row">영상</th><td>블로그 영상은 <code>video-NN/</code>, 캐러셀 속 영상은 <code>slide-NN/</code>으로 구분합니다. 영상별로 음성 전사본 <code>transcript.srt</code>와 대표 장면 <code>keyframes/</code>을 만듭니다.</td></tr>
+              <tr><th scope="row">수집 기록</th><td>게시일, 원문 주소, 반응 수와 이미지에서 읽은 글자를 게시물별로 저장합니다. 수집에 실패한 주소와 사유는 <code>raw/_failed.md</code>에 남깁니다.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="entry">
+        <h3>위키 문서 <code>wiki/</code></h3>
+        <div>
+          <p class="file-key">계정과 제품은 고유 이름인 <code>slug</code>를 파일명으로 씁니다. 게시물에 작성자와 제품을 기록하면 해당 문서의 게시물 목록에도 연결됩니다.</p>
+          <table>
+            <caption class="sr">위키 문서 종류와 기재 항목</caption>
+            <thead><tr><th scope="col">문서</th><th scope="col">파일과 주요 항목</th></tr></thead>
+            <tbody>
+              {docs.map(([name, path, fields]) => (
+                <tr>
+                  <th scope="row">{name}</th>
+                  <td><code>{path}</code><br />{fields}
+                    {path === "wiki/overviews/" && <p><code>recipes.md</code>, <code>hooks-and-copy.md</code>, <code>performance.md</code></p>}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <h4>게시물 문서 한 건에 적는 내용</h4>
+          <ul>
+            <li><strong>기본 정보</strong>에는 원문 주소(<code>url</code>), 게시일(<code>published_at</code>), 협찬 표기(<code>disclosure</code>), 수집 당시의 반응 수(<code>metrics</code>)를 기록합니다.</li>
+            <li><strong>유형</strong>(<code>content_type</code>)은 {Object.values(TYPE).join(", ")} 중 하나를 고릅니다. 요리명과 재료는 <code>tags</code>에 따로 적습니다.</li>
+            <li><strong>필수 항목</strong>은 요약, 구성 분석, 재활용 포인트, 대표 이미지입니다. 구성 분석에는 첫 문장이나 첫 장면, 전체 흐름, 독자에게 요청한 행동을 적습니다.</li>
+            <li><strong>원문에 따라</strong> 제품을 언급한 대목, 레시피와 먹는 법, 해시태그를 덧붙입니다. 인용은 문단, 슬라이드 번호나 영상 시각과 함께 남깁니다.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="entry">
+        <h3>색인과 웹 데이터</h3>
+        <div>
+          <p><code>scripts/build_index.py</code>는 위키를 읽어 <code>index.md</code>의 게시물 목록, 위키 미작성 건과 수집 실패 기록을 갱신합니다.</p>
+          <p>웹사이트는 빌드할 때 위키와 초안 문서를 직접 읽습니다. 화면별로 쓰는 데이터는 <code>site/dist/_data/</code>에 따로 저장합니다.</p>
+          <dl class="data">
+            <div><dt><code>posts.vpe</code></dt><dd>게시물 목록과 필터 정보</dd></div>
+            <div><dt><code>board.vpe</code></dt><dd>소재 보드의 사진, 영상 장면과 출처</dd></div>
+            <div><dt><code>search.vpe</code></dt><dd>제목, 본문, 제품명과 계정 검색용 색인</dd></div>
+            <div><dt><code>graph.vpe</code></dt><dd>문서 사이의 연결과 그래프 배치</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <div class="chapter guides">
+      <section id="pages">
+        <h2>주요 페이지</h2>
+        <table>
+          <thead><tr><th scope="col">메뉴</th><th scope="col">여기서 할 일</th></tr></thead>
+          <tbody>
+            {pages.map(([name, path, action]) => (
+              <tr><th scope="row"><a href={href(path)}>{name}</a></th><td>{action}</td></tr>
+            ))}
+          </tbody>
+        </table>
+        <p>단축키와 출처 복사 방법은 <a href={href("guide/")}>사용 안내</a>에 있습니다.</p>
+      </section>
+      <section id="ai">
+        <h2>AI로 위키 만들기</h2>
+        <p>Codex나 Claude Code에서 위키 프로젝트를 열고 <code>[게시물 URL]</code>을 실제 주소로 바꿔 요청하세요. 초안이 필요하면 마지막 단계까지 진행하세요.</p>
+        <ol>
+          {requests.map(({title, skill, prompt, check}) => (
+            <li>
+              <div class="request">
+                <h3>{title} <code>{skill}</code></h3>
+                <button type="button" class="tbtn copy" data-copy={prompt}>
+                  <Icon name="copy" />요청 복사<span class="sr">, {title}</span>
+                </button>
+              </div>
+              <p class="prompt">{prompt}</p>
+              <p>{check}</p>
+            </li>
+          ))}
+        </ol>
+        <p>초안과 출처 목록은 <code>outputs/</code>의 같은 폴더에 <code>draft.md</code>와 <code>sources.md</code>로 저장합니다. 웹에는 <a href={href("guide/#basis")}>다음 빌드와 배포 후</a>에 반영됩니다.</p>
+      </section>
+    </div>
+  </article>
+</Base>
+
+<style>
+  /* Hallmark v2.0.0 / app / DESIGN.md / About / VP Sans / 입체 구조와 파일 흐름 */
+  /* 넓은 화면은 자료와 설명을 맞대고, 작은 화면은 읽는 순서대로 한 열에 둔다. */
+  /* Hallmark waive 80: 사용자가 선택한 구조도에서 각 층의 자료 종류와 폴더를 대응시킨다. */
+  .about { max-width: 80rem; margin-block: var(--space-2xl) var(--space-3xl); line-height: 1.7; }
+  h1 { font-size: var(--text-display); }
+  h2 { font-size: var(--text-2xl); margin-bottom: var(--space-md); }
+  h3 { font-size: var(--text-lg); }
+  h4 { font-size: var(--text-read); margin-top: var(--space-lg); }
+  p, td, dd, ul { color: var(--ink-2); }
+  code { overflow-wrap: anywhere; }
+  h3 code { font-size: var(--text-sm); font-weight: var(--weight-body); color: var(--ink-muted); margin-left: var(--space-xs); }
+  .opening, .guides { display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); column-gap: 7%; }
+  .opening { align-items: center; }
+  .opening p { max-width: 24em; margin-block: var(--space-lg); font-size: var(--text-lg); }
+  nav { display: flex; flex-wrap: wrap; column-gap: var(--space-lg); font-weight: 550; }
+  nav a, #pages th a { display: inline-flex; align-items: center; min-height: 44px; }
+  .chapter { margin-top: var(--space-2xl); padding-top: var(--space-xl); border-top: 1px solid var(--rule-strong); }
+  .chapter > p { max-width: 44em; font-size: var(--text-read); text-wrap: pretty; }
+  .file-key { margin-bottom: var(--space-md); }
+  .entry, .sample { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.5fr); gap: var(--space-xl); margin-top: var(--space-xl); }
+  .entry + .entry { padding-top: var(--space-xl); border-top: 1px solid var(--rule); }
+  .sample { background: var(--surface-2); padding: var(--space-lg); align-items: center; }
+  .sample h3 { font-size: var(--text-sm); color: var(--ink-muted); }
+  .sample h3 a { display: block; font-size: var(--text-read); margin-top: var(--space-xs); }
+  dl, dd { margin: 0; }
+  dl div { display: grid; grid-template-columns: 4em minmax(0, 1fr); padding-block: var(--space-2xs); }
+  dd code + a { margin-left: var(--space-xs); }
+  dt, th { font-weight: var(--weight-strong); }
+  .data { margin-top: var(--space-md); }
+  .data div { grid-template-columns: 8em minmax(0, 1fr); padding-block: var(--space-xs); border-top: 1px solid var(--rule); }
+  .data dt { color: var(--ink-2); }
+  table { border-collapse: collapse; width: 100%; text-align: left; table-layout: fixed; }
+  th, td { padding-block: var(--space-sm); border-bottom: 1px solid var(--rule); vertical-align: top; }
+  th:first-child { width: 25%; padding-right: var(--space-sm); }
+  thead th { border-top: 1px solid var(--rule-strong); font-size: var(--text-sm); color: var(--ink-muted); }
+  #pages tbody th { padding-block: var(--space-2xs); }
+  #pages td { vertical-align: middle; }
+  ul { padding-left: 1.25em; margin: var(--space-sm) 0 0; }
+  ul li::marker { color: var(--accent); }
+  li + li, p + p { margin-top: var(--space-sm); }
+  ol { list-style: none; padding: 0; counter-reset: requests; margin: var(--space-lg) 0; }
+  ol li { counter-increment: requests; padding-top: var(--space-xs); border-top: 1px solid var(--rule); }
+  ol h3::before { content: counter(requests) ". "; color: var(--accent); }
+  .request { display: flex; gap: var(--space-xs); justify-content: space-between; align-items: center; }
+  .request h3 { font-size: var(--text-read); }
+  .request button { min-height: 44px; }
+  .prompt { font-weight: 550; color: var(--ink); margin-block: var(--space-xs); font-size: var(--text-read); }
+  .prompt + p { font-size: var(--text-sm); color: var(--ink-muted); margin-top: var(--space-xs); }
+  table + p { margin-top: var(--space-md); }
+  @media (max-width: 69rem) {
+    .about { max-width: 60rem; }
+    .opening, .guides { column-gap: 4%; }
+    .entry, .sample { grid-template-columns: minmax(0, 1fr); gap: var(--space-md); }
+    #pages th:first-child { width: 32%; }
+  }
+  @media (max-width: 54rem) {
+    .about { max-width: 42rem; margin-block: var(--space-xl) var(--space-2xl); }
+    .opening, .guides { grid-template-columns: minmax(0, 1fr); row-gap: var(--space-xl); }
+    .chapter { margin-top: var(--space-xl); padding-top: var(--space-lg); }
+    .opening p { margin-block: var(--space-md); max-width: none; }
+    nav { column-gap: var(--space-md); font-size: var(--text-sm); }
+    .sample { padding: var(--space-md); }
+    .sample dl div, .data div { grid-template-columns: minmax(0, 1fr); }
+    th:first-child { width: 32%; }
+    th, td { font-size: var(--text-sm); }
+    td code { font-size: var(--text-xs); }
+    .request h3 code { display: block; margin: var(--space-2xs) 0 0; }
+  }
+  @media print { .copy, .opening nav { display: none; } tr, .sample, li { break-inside: avoid; } }
+</style>

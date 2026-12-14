@@ -74,7 +74,7 @@ a:visited { color: var(--link); }
 
 .wm { display: block; height: 15px; aspect-ratio: 849 / 114; background-color: currentColor; -webkit-mask: url("../assets/brand/vanaplace-wordmark.svg") center / contain no-repeat; mask: url("../assets/brand/vanaplace-wordmark.svg") center / contain no-repeat; }
 
-/* 머리: 바탕색 머리글(S6), 메뉴 7개 */
+/* 머리: 바탕색 머리글(S6), 메뉴 8개 */
 .head { border-bottom: var(--rule-hair) solid var(--rule); background: var(--surface); position: relative; z-index: var(--z-sticky-nav); }
 .head-in { display: flex; align-items: center; gap: var(--space-xl); min-height: var(--header-height); }
 .brand { display: inline-flex; align-items: baseline; gap: var(--space-sm); color: var(--ink); text-decoration: none; min-height: 44px; align-items: center; }
@@ -626,6 +626,9 @@ html:has(body.has-tray) { scroll-padding-bottom: 6rem; } /* 띠가 화면 아래
   .post-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .prevnext { grid-template-columns: minmax(0, 1fr); }
   .recent { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (min-width: 64.0625rem) and (max-width: 74rem) {
+  .head-in, .nav { gap: var(--space-md); }
 }
 @media (max-width: 64rem) {
   .nav { display: none; }

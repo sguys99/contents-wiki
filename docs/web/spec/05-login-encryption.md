@@ -126,7 +126,7 @@ AES-256-GCM, 태그 128비트(MDN `AesGcmParams` 기본값).
 
 | 어디 | 누구나 보는 것 | 보이지 않는 것 |
 |---|---|---|
-| Pages 사이트 | 고정 주소 11개(03 2.1)의 껍데기, 로그인 화면, 요청한 주소의 암호문·미디어. 파일 목록(디렉터리 열람)은 없다 | 본문·데이터(암호문), 어떤 `/p/{h}/`·`/m/{id}`가 있는지(해시를 추측해야 함: 페이지 48비트, 미디어 80비트) |
+| Pages 사이트 | 고정 주소 12개(03 2.1)의 껍데기, 로그인 화면, 요청한 주소의 암호문·미디어. 파일 목록(디렉터리 열람)은 없다 | 본문·데이터(암호문), 어떤 `/p/{h}/`·`/m/{id}`가 있는지(해시를 추측해야 함: 페이지 48비트, 미디어 80비트) |
 | 소스 레포 `sguys99/contents-wiki`(2026-12-12 W16 변경으로 public) | 모든 소스와 git 이력: `raw/` 원문·사진·영상(LFS), 위키·초안, `site/crypto/kdf.json`(salt·kid)·`paths.json`(`pathSalt`), 워크플로 | 비밀번호(`VP_SITE_PASSWORD`는 Actions secret, 로컬은 gitignore된 `site/.env`) |
 | 소스 레포 Actions 탭 | 실행 기록·로그(Pages 아티팩트 묶기 로그의 해시 파일 이름 포함), 보관 기간 동안의 `github-pages` 아티팩트(보관 1일), 캐시 키 이름 | 비밀값(`***`로 가려짐) |
 
@@ -139,7 +139,7 @@ AES-256-GCM, 태그 128비트(MDN `AesGcmParams` 기본값).
 |---|---|---|
 | A 어디에도 없음 | `references/` PDF·원본 사진(W8 축소본 제외), IR 자료 내용, 쿠키 경로(`--cookies-from-browser`, Chrome 프로필 경로, `sessionid`), Notion·GitHub 토큰, 비밀번호, `pathSalt`(`site/crypto/paths.json` 값, 03 2.1), raw 원본 파일(`meta.json`, `ocr.json`, `scenes.json`, `transcript.srt`, `content.md`, `caption.txt`, `audio.m4a`, `source/`, 원본 `video.mp4`·이미지), 업로더 원래 파일명·원본 URL(`pstatic.net`, `cdninstagram`, `fbcdn`), `.git`·`.env`·`CLAUDE.md`·`docs/`·`scripts/`·`.claude/` | 평문·암호문 모두 금지 |
 | B 암호문 안에만 | stem, 핸들, `display_name`, 협찬 경로·수량, `notion_url`, 확인 필요 메모, 자료명(`바실라키스 소개서 p.7`, `VANAPLACE_IR_Deck p.22`처럼 W9 텍스트), raw 경로(보드 복사용) | `.vpe`와 페이지 봉투 안. **파일 경로·폴더 이름에도 없음**(W17) |
-| C 평문 허용 | 워드마크, 로그인 연출컷, 글꼴, CSS·JS(데이터 없음), 미디어 파생본(해시 이름), `robots.txt`, 고정 주소 11개, `/p/{h}/`(의미 없는 해시), `kdf.json`의 salt·kid(공개값, 3절) | |
+| C 평문 허용 | 워드마크, 로그인 연출컷, 글꼴, CSS·JS(데이터 없음), 미디어 파생본(해시 이름), `robots.txt`, 고정 주소 12개, `/p/{h}/`(의미 없는 해시), `kdf.json`의 salt·kid(공개값, 3절) | |
 
 ### 9.3 검사
 
@@ -152,7 +152,7 @@ AES-256-GCM, 태그 128비트(MDN `AesGcmParams` 기본값).
 | A3 복호화 후 | 키로 모든 봉투를 풀어 A2 목록 중 자료명 예외(`p.N` 텍스트)를 뺀 패턴, 비밀번호 문자열, PDF 시그니처 `%PDF` 검색 | 0건 |
 | A4 경로 소금 | `pathSalt` 16진 문자열을 `grep -rF`로 `dist` 전체(평문)와 복호화한 내용에서 찾기 | 0건 |
 | B1 평문 누출 | 위키에서 만든 민감 낱말 목록(stem 57, 핸들, `display_name` 32, `short_title`, `title`, 협찬 경로 값)을 `grep -F -f`로 `.vpe`·봉투 밖 모든 바이트(HTML의 `<main>` 밖, JS, CSS)에서 찾기 | 0건 |
-| B2 경로 누출 | 같은 낱말 목록과 slug·인플루언서 slug를 `find dist` 출력(모든 파일·폴더 경로)에서 찾기. 페이지 폴더는 고정 11개와 `p/[0-9a-f]{12}/`뿐(03 E8) | 0건 |
+| B2 경로 누출 | 같은 낱말 목록과 slug·인플루언서 slug를 `find dist` 출력(모든 파일·폴더 경로)에서 찾기. 페이지 폴더는 고정 12개와 `p/[0-9a-f]{12}/`뿐(03 E8) | 0건 |
 | C1 미디어 메타데이터 | 표본 이미지 `sharp().metadata()`에 `exif`·`xmp` 없음, 표본 영상 `ffprobe -show_format`에 `title`·`comment` 없음 | 없음 |
 | C2 색인·지도 | `dist`에 `sitemap*.xml` 없음, 모든 HTML에 `noindex` | 통과 |
 | C3 레포·Actions | 실행 로그(`gh run view --log`)에 비밀번호 문자열 0(가려진 `***`만), 워크플로가 secret을 출력하지 않음, 모든 외부 액션이 SHA 고정(06 5.1·11절) | 통과 |

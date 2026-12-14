@@ -1,0 +1,83 @@
+---
+// 원본은 아래, 웹 화면은 위. 좁은 화면에서는 같은 경로를 읽는 순서로 풀어 쓴다.
+const nodes = [
+  { x: 4, y: 4, name: "문서 색인", path: "index.md", detail: "Obsidian용 게시물 목록" },
+  { x: 420, y: 4, name: "웹 인덱스", path: "site/dist/_data/", detail: "검색, 목록, 소재, 관계 정보" },
+  { x: 836, y: 4, name: "웹 대시보드", path: "site/dist/", detail: "팀원이 보는 페이지", focus: true },
+  { x: 4, y: 208, name: "회사 제공 자료", path: "references", detail: "제품 설명과 브랜드 기준" },
+  { x: 420, y: 208, name: "위키 문서", path: "wiki/", detail: "인용, 요약, 제품과 계정 연결", focus: true },
+  { x: 836, y: 208, name: "웹용 사진과 영상", path: "site/dist/m/", detail: "페이지에서 쓰는 파일만 복사" },
+  { x: 4, y: 412, name: "게시물 주소", path: "ingest-post", detail: "직접 입력하거나 Notion에서 선택" },
+  { x: 420, y: 412, name: "원본 자료", path: "raw/blog/  raw/insta/", detail: "원문과 미디어를 그대로 보관" },
+  { x: 836, y: 412, name: "미디어 변환", path: "site/scripts/media.mjs", detail: "이미지 크기와 영상 형식 조정" },
+];
+---
+<div class="flow">
+  <svg viewBox="0 0 1120 528" role="img" aria-labelledby="flow-title flow-desc">
+    <title id="flow-title">게시물 주소에서 웹 대시보드까지</title>
+    <desc id="flow-desc">수집한 원본과 회사 자료로 위키 문서를 쓰고 문서 색인과 웹 인덱스를 따로 만듭니다. 웹에서는 인덱스와 원본에서 변환한 사진과 영상을 함께 읽습니다.</desc>
+    <defs>
+      <marker id="flow-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+        <path d="M0 0L8 4L0 8Z" fill="var(--ink-muted)" />
+      </marker>
+    </defs>
+    <g fill="none" stroke="var(--ink-muted)" stroke-width="1.5" marker-end="url(#flow-arrow)">
+      <path d="M284 468H418" />
+      <path d="M560 412V322" />
+      <path d="M284 264H418" />
+      <path d="M488 208V168Q488 160 480 160H152Q144 160 144 152V118" />
+      <path d="M560 208V118" />
+      <path d="M700 60H834" />
+      <path d="M700 468H834" />
+      <path d="M976 412V322" />
+      <path d="M976 208V118" />
+    </g>
+    <g class="actions" text-anchor="middle">
+      <text x="352" y="456">ingest.py</text>
+      <text x="352" y="252">사실 대조</text>
+      <text x="316" y="148">build_index.py</text>
+      <text x="768" y="48">데이터 읽기</text>
+      <text x="768" y="456">원본 읽기</text>
+    </g>
+    <g class="actions">
+      <text x="572" y="371">write-wiki</text>
+      <text x="572" y="167">사이트 빌드</text>
+      <text x="988" y="371">파일 생성</text>
+      <text x="988" y="167">화면에 표시</text>
+    </g>
+    {nodes.map(({ x, y, name, path, detail, focus }) => (
+      <g class:list={["node", { focus }]}>
+        <rect x={x} y={y} width="280" height="112" rx="4" />
+        <text x={x+20} y={y+34} class="name">{name}</text>
+        <text x={x+20} y={y+60} class="file">{path}</text>
+        <text x={x+20} y={y+90}>{detail}</text>
+      </g>
+    ))}
+  </svg>
+  <ol class="compact">
+    <li><strong>게시물 주소 수집</strong>직접 보낸 링크나 Notion의 주소를 <code>ingest.py</code>로 수집해 <code>raw/blog/</code>와 <code>raw/insta/</code>에 나눠 보관합니다.</li>
+    <li><strong>위키 작성</strong><code>write-wiki</code>가 원문을 토대로 <code>wiki/</code>에 문서를 씁니다. 제품 정보는 회사 제공 자료와 대조합니다.</li>
+    <li><strong>두 가지 색인</strong><code>build_index.py</code>는 문서 목록 <code>index.md</code>를 갱신합니다. 사이트 빌드 때는 위키에서 <code>site/dist/_data/</code>를 따로 만듭니다.</li>
+    <li><strong>웹 대시보드</strong><code>site/scripts/media.mjs</code>가 원본을 웹용으로 변환합니다. <code>site/dist/</code>의 화면이 웹 인덱스와 <code>site/dist/m/</code>의 사진과 영상을 불러옵니다.</li>
+  </ol>
+</div>
+
+<style>
+  .flow { margin-top: var(--space-xl); }
+  svg { display: block; width: 100%; fill: var(--ink-2); font-size: 16px; }
+  .actions { fill: var(--ink-muted); font-size: 15px; }
+  rect { fill: var(--surface); stroke: var(--rule-strong); }
+  .name { fill: var(--ink); font-size: 20px; font-weight: var(--weight-headline); }
+  .file { font-family: var(--font-mono); font-size: 15px; }
+  .focus rect { fill: var(--accent-wash); stroke: var(--accent); }
+  .focus .name { fill: var(--link); }
+  .compact { display: none; }
+  @media (max-width: 69rem) {
+    svg { display: none; }
+    .compact { display: grid; margin: 0; padding: 0; list-style: none; gap: 44px; }
+    li { padding: var(--space-md); border: 1px solid var(--rule-strong); position: relative; }
+    li:not(:last-child)::after { content: ""; position: absolute; inset: 100% auto auto 50%; height: 32px; width: 12px; transform: translate(-50%, 6px); background: var(--ink-muted); clip-path: polygon(45% 0, 55% 0, 55% 76%, 100% 76%, 50% 100%, 0 76%, 45% 76%); }
+    li:last-child { background: var(--accent-wash); border-color: var(--accent); }
+    strong { display: block; margin-bottom: var(--space-2xs); }
+  }
+</style>

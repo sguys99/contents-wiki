@@ -65,7 +65,7 @@ export default defineConfig({
 | 8 | `node scripts/encrypt.mjs` | 05: `<main>`·데이터 암호화, `dist/m/`에 쓰인 파생본만 복사 | 비밀번호 없음 |
 | 9 | `node scripts/audit-dist.mjs` | 05 9절 금지 목록 | 1건 이상 |
 
-페이지 주소(W17, 03 2.1): 개별 페이지는 `site/src/pages/p/[h].astro` 하나가 만들고, `h`는 `site/src/lib/routes.ts`가 `site/crypto/paths.json`의 `pathSalt`로 계산한다. 고정 페이지 11개(`/`, `/login/`, `/posts/`, `/influencers/`, `/products/`, `/overviews/`, `/drafts/`, `/board/`, `/graph/`, `/guide/`, `/404.html`)만 `src/pages/`에 이름 있는 파일로 둔다. `paths.json`은 레포에 커밋하고(비밀번호와 달리 CI secret이 아님), `dist/`에는 들어가지 않는다(05 9절 A4). 레포가 public이 된 뒤(W16 변경)에는 누구나 `pathSalt`로 stem의 주소를 계산할 수 있다(W6처럼 보호 효과가 사라짐, 레포를 다시 private으로 돌릴 때를 대비해 검사는 유지).
+페이지 주소(W17, 03 2.1): 개별 페이지는 `site/src/pages/p/[h].astro` 하나가 만들고, `h`는 `site/src/lib/routes.ts`가 `site/crypto/paths.json`의 `pathSalt`로 계산한다. 고정 페이지 12개(`/`, `/login/`, `/posts/`, `/influencers/`, `/products/`, `/overviews/`, `/drafts/`, `/board/`, `/graph/`, `/guide/`, `/about/`, `/404.html`)만 `src/pages/`에 이름 있는 파일로 둔다. `paths.json`은 레포에 커밋하고(비밀번호와 달리 CI secret이 아님), `dist/`에는 들어가지 않는다(05 9절 A4). 레포가 public이 된 뒤(W16 변경)에는 누구나 `pathSalt`로 stem의 주소를 계산할 수 있다(W6처럼 보호 효과가 사라짐, 레포를 다시 private으로 돌릴 때를 대비해 검사는 유지).
 
 ## 4. 미디어 파이프라인 `site/scripts/media.mjs` (7-7)
 
@@ -294,7 +294,7 @@ gh release delete "$tag" --yes --cleanup-tag
 | 배포 | `main` push → `site` 실행 1회, `build`·`deploy` 성공, 환경 URL = `https://sguys99.github.io/contents-wiki/`. 로그인·전 페이지 순회(`auth-check.mjs https://sguys99.github.io/contents-wiki/ --crawl`) | 7-13 |
 | 권한·액션 고정 | 워크플로 최상위 `permissions: {}`, `build` 잡 `contents: read`만, `deploy` 잡 `pages: write`·`id-token: write`만. 모든 `uses:`가 40자 SHA + 태그 주석(`grep -E 'uses: [^ ]+@[0-9a-f]{40} # v' .github/workflows/*.yml`). actionlint 오류 0 | 7-13 |
 | 비밀값 | 실행 로그 전체(`gh run view --log`)에 비밀번호 문자열 0건(가려진 `***`만), secret이 빠지면 "비밀번호 secret 확인" 단계에서 실패 | 7-13, 8-2 |
-| 주소 생성 | `dist/p/` 폴더 101개, 고정 페이지 11개, E8 0(03 11절) | 7-6 |
+| 주소 생성 | `dist/p/` 폴더 101개, 고정 페이지 12개, E8 0(03 11절) | 7-6 |
 | 로컬 빌드 같은 결과 | 같은 커밋의 CI·로컬 `dist` HTML·`.vpe` `diff` 0 | 7-13 |
 | 성능 예산 | Lighthouse(홈·게시물·보드·그래프) 7절 표 이하, LCP·CLS 기록 | 8-7 |
 | 빌드 시간 | 6절 네 경우 실측 | 8-7 |
